@@ -2419,17 +2419,53 @@
                 <div class="space-y-4">
                     <div class="space-y-2.5">
                         <div class="relative rounded-2xl overflow-hidden border shadow-sm" style="border-color: var(--border-color);">
-                            <div id="regionalWorldMap" class="relative w-full aspect-[2/1] min-h-[340px] sm:min-h-[440px] select-none overflow-hidden overscroll-contain" style="touch-action: none;"></div>
-                            <div class="absolute top-3 right-3 z-40 flex items-center gap-1 rounded-xl themed-card p-1 shadow-md border" style="border-color: var(--border-color);">
-                                <button type="button" onclick="zoomRegionalMap(1.4)" class="w-8 h-8 rounded-lg themed-sub hover:brightness-95 font-black text-base flex items-center justify-center cursor-pointer" title="Hineinzoomen" aria-label="Hineinzoomen">+</button>
-                                <button type="button" onclick="zoomRegionalMap(1 / 1.4)" class="w-8 h-8 rounded-lg themed-sub hover:brightness-95 font-black text-base flex items-center justify-center cursor-pointer" title="Herauszoomen" aria-label="Herauszoomen">&minus;</button>
-                                <button type="button" id="regionalZoomPctBtn" onclick="resetRegionalZoomOnly()" class="px-2 h-8 rounded-lg themed-sub hover:brightness-95 font-mono font-black text-[11px] flex items-center justify-center cursor-pointer" title="Auf Standard-Zoom zurücksetzen">150%</button>
-                                <button type="button" onclick="resetRegionalMapView()" class="w-8 h-8 rounded-lg themed-sub hover:brightness-95 font-black text-base flex items-center justify-center cursor-pointer" title="Karte zurücksetzen &amp; zentrieren" aria-label="Karte zurücksetzen und zentrieren">&#8982;</button>
+                            <div id="regionalWorldMap" class="relative w-full aspect-[2/1] min-h-[260px] sm:min-h-[400px] select-none overflow-hidden"></div>
+                            <div class="absolute top-3 left-3 z-30 hidden sm:flex items-center gap-2.5 px-2.5 py-1 rounded-xl themed-card/90 backdrop-blur-sm border shadow-sm text-[11px] font-bold" style="border-color: var(--border-color);">
+                                <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Ausgewählt</span>
+                                <span class="inline-flex items-center gap-1.5 opacity-70"><span class="w-2 h-2 rounded-full bg-slate-400"></span>Weitere</span>
                             </div>
+                            <button
+                                type="button"
+                                onclick="openRegionalMapLightbox()"
+                                class="absolute top-3 right-3 z-40 px-2.5 py-1.5 rounded-xl themed-card hover:brightness-95 border shadow-md text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer transition"
+                                style="border-color: var(--border-color);"
+                                title="Weltkarte im Vollbild öffnen"
+                                aria-label="Weltkarte im Vollbild öffnen"
+                            >
+                                <span aria-hidden="true">&#10530;</span>
+                                <span>Vollbild</span>
+                            </button>
                             <div id="regionalMapFloatingCard" class="hidden absolute bottom-3 left-3 z-40 max-w-[290px] w-[calc(100%-1.5rem)] sm:w-[270px]"></div>
                         </div>
                         <div id="regionalSelectedInfoBar" class="themed-sub rounded-2xl p-3 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
-                            <span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben (Mausrad oder +/− zum Zoomen).</span>
+                            <span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben und die Dex-Vorschau zu öffnen.</span>
+                        </div>
+                    </div>
+
+                    <!-- Optionales Vollbild-Lightbox-Modal für die statische Weltkarte -->
+                    <div
+                        id="regionalMapLightbox"
+                        onclick="closeRegionalMapLightbox()"
+                        class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Regionale Weltkarte Vollbild"
+                    >
+                        <div onclick="event.stopPropagation()" class="w-full max-w-6xl themed-card rounded-3xl overflow-hidden shadow-2xl border" style="border-color: var(--border-color);">
+                            <div class="px-4 py-3 border-b flex items-center justify-between gap-3" style="border-color: var(--border-color);">
+                                <div id="regionalLightboxTitle" class="text-sm font-black truncate">Regionale Weltkarte · Vollbild</div>
+                                <button
+                                    type="button"
+                                    onclick="closeRegionalMapLightbox()"
+                                    class="px-3 py-1 rounded-xl themed-sub hover:brightness-95 text-xs font-black cursor-pointer transition shrink-0"
+                                >
+                                    &#10005; Schließen
+                                </button>
+                            </div>
+                            <div class="relative w-full aspect-[2/1] max-h-[78vh] overflow-hidden">
+                                <div id="regionalLightboxMap" class="relative w-full h-full select-none overflow-hidden"></div>
+                                <div id="regionalLightboxFloatingCard" class="hidden absolute bottom-3 left-3 z-40 max-w-[290px] w-[calc(100%-1.5rem)] sm:w-[270px]"></div>
+                            </div>
                         </div>
                     </div>
 
@@ -18746,21 +18782,39 @@
 
         function resetRegionalMapView() {
             appState.regionalSelectedId = null;
-            regionalMapView.scale = DEFAULT_REGIONAL_SCALE;
-            regionalMapView.vx = DEFAULT_REGIONAL_VX;
-            regionalMapView.vy = DEFAULT_REGIONAL_VY;
+            regionalMapView.scale = 1;
+            regionalMapView.vx = 0;
+            regionalMapView.vy = 0;
             renderRegionalsView();
         }
 
         function selectRegionalPokemon(regId, fromMap = false) {
             const togglingOff = (appState.regionalSelectedId === regId && fromMap);
             appState.regionalSelectedId = togglingOff ? null : regId;
-            if (appState.regionalSelectedId) {
-                const chosen = REGIONAL_POKEMON_DATA.find(x => x.id === regId);
-                if (chosen) fitRegionalBounds(chosen);
-            }
             renderRegionalsView();
         }
+
+        function openRegionalMapLightbox() {
+            const lb = document.getElementById('regionalMapLightbox');
+            if (!lb) return;
+            lb.classList.remove('hidden');
+            renderRegionalsView();
+        }
+
+        function closeRegionalMapLightbox() {
+            const lb = document.getElementById('regionalMapLightbox');
+            if (!lb) return;
+            lb.classList.add('hidden');
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const lb = document.getElementById('regionalMapLightbox');
+                if (lb && !lb.classList.contains('hidden')) {
+                    closeRegionalMapLightbox();
+                }
+            }
+        });
 
         function getFilteredRegionals() {
             const q = (document.getElementById('regionalSearchInput')?.value || '').trim().toLowerCase();
@@ -18876,25 +18930,17 @@
         };
 
         const regionalMapView = {
-            scale: DEFAULT_REGIONAL_SCALE,
-            vx: DEFAULT_REGIONAL_VX,
-            vy: DEFAULT_REGIONAL_VY,
+            scale: 1,
+            vx: 0,
+            vy: 0,
             eventsBound: false,
             suppressNextClick: false
         };
 
         function clampRegionalMapTransform() {
-            regionalMapView.scale = Math.max(MIN_REGIONAL_SCALE, Math.min(MAX_REGIONAL_SCALE, regionalMapView.scale));
-            const vw = 1000 / regionalMapView.scale;
-            const vh = 500 / regionalMapView.scale;
-            if (regionalMapView.scale <= 1.001) {
-                regionalMapView.scale = 1;
-                regionalMapView.vx = 0;
-                regionalMapView.vy = 0;
-                return;
-            }
-            regionalMapView.vx = Math.max(0, Math.min(1000 - vw, regionalMapView.vx));
-            regionalMapView.vy = Math.max(0, Math.min(500 - vh, regionalMapView.vy));
+            regionalMapView.scale = 1;
+            regionalMapView.vx = 0;
+            regionalMapView.vy = 0;
         }
 
         function applyRegionalMapTransform() {
@@ -18959,8 +19005,9 @@
         }
 
         function bindRegionalMapZoomPan(mapBox) {
-            if (!mapBox || regionalMapView.eventsBound) return;
-            regionalMapView.eventsBound = true;
+            // Statische Weltkarte (Draft 4): Kein Wischen, kein Dragging, kein Mausrad-Zoom-Blockieren
+            if (mapBox) regionalMapView.eventsBound = true;
+            return;
 
             // Mausrad-Zoom (fokussiert auf Cursor-Position)
             mapBox.addEventListener('wheel', (e) => {
@@ -19225,7 +19272,7 @@
             if (infoBar) {
                 infoBar.classList.toggle('hidden', Boolean(selectedItem));
                 if (!selectedItem) {
-                    infoBar.innerHTML = `<span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben (Mausrad oder +/− zum Zoomen).</span>`;
+                    infoBar.innerHTML = `<span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben und die Dex-Vorschau zu öffnen.</span>`;
                 }
             }
 
@@ -19396,8 +19443,28 @@
             } else {
                 mapBox.innerHTML = renderStaticWorldMapSvg(selectedItem) + pinsHtml;
             }
-            const pctBtn = document.getElementById('regionalZoomPctBtn');
-            if (pctBtn) pctBtn.textContent = `${Math.round(regionalMapView.scale * 100)}%`;
+
+            // Vollbild-Lightbox synchronisieren, falls geöffnet
+            const lbModal = document.getElementById('regionalMapLightbox');
+            if (lbModal && !lbModal.classList.contains('hidden')) {
+                const lbMap = document.getElementById('regionalLightboxMap');
+                const lbTitle = document.getElementById('regionalLightboxTitle');
+                const lbFloat = document.getElementById('regionalLightboxFloatingCard');
+                if (lbTitle) {
+                    lbTitle.textContent = selectedItem
+                        ? `Weltkarte · ${selectedItem.name} (${selectedItem.regionLabel})`
+                        : 'Regionale Weltkarte · Vollbild';
+                }
+                if (lbMap) {
+                    const cleanSvg = renderStaticWorldMapSvg(selectedItem)
+                        .replace(/id="(?:regionalWorldSvg|regionalBandOverlayGroup|regionalCountriesGroup)"/g, '');
+                    lbMap.innerHTML = cleanSvg + pinsHtml;
+                }
+                if (lbFloat && floatingCard) {
+                    lbFloat.classList.toggle('hidden', !selectedItem);
+                    lbFloat.innerHTML = selectedItem ? floatingCard.innerHTML : '';
+                }
+            }
         }
 
         // Debounce-Helfer für flüssige Sucheingaben ohne Main-Thread-Blockade bei jedem Tastendruck
