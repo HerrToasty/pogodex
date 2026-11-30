@@ -20000,7 +20000,7 @@
                 const t = btn.getAttribute('data-tc-pick');
                 const active = isDefense ? activeDefs.includes(t) : activeAtk === t;
                 btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-                btn.className = `flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl cursor-pointer transition group ${active ? 'bg-emerald-500/12 ring-2 ring-emerald-400 shadow-sm' : 'hover:bg-slate-500/10 opacity-85 hover:opacity-100'}`;
+                btn.className = `flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl cursor-pointer transition group ${active ? 'bg-emerald-500/12 ring-1 ring-emerald-500/60 shadow-sm' : 'hover:bg-slate-500/10 opacity-85 hover:opacity-100'}`;
             });
 
             container.querySelectorAll('[data-tc-graph-mode]').forEach(btn => {
@@ -20369,11 +20369,11 @@
                         type="button"
                         data-tc-pick="${t}"
                         onclick="selectTypeChartType('${t}')"
-                        class="flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl cursor-pointer transition group ${isSelected ? 'bg-emerald-500/12 ring-2 ring-emerald-400 shadow-sm' : 'hover:bg-slate-500/10 opacity-85 hover:opacity-100'}"
+                        class="flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl cursor-pointer transition group ${isSelected ? 'bg-emerald-500/12 ring-1 ring-emerald-500/60 shadow-sm' : 'hover:bg-slate-500/10 opacity-85 hover:opacity-100'}"
                         title="${t}"
                         aria-pressed="${isSelected ? 'true' : 'false'}"
                     >
-                        ${renderTypeIconImg(t, `w-11 h-11 sm:w-12 sm:h-12 shadow-sm transition group-hover:scale-105 ${isSelected ? 'scale-105 ring-2 ring-emerald-400' : ''}`)}
+                        ${renderTypeIconImg(t, `w-11 h-11 sm:w-12 sm:h-12 shadow-sm transition group-hover:scale-105 ${isSelected ? 'scale-105' : ''}`)}
                         <span class="text-[10px] sm:text-[11px] font-black leading-tight text-center truncate max-w-full">${t}</span>
                     </button>
                 `;
