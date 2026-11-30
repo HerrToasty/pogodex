@@ -13031,9 +13031,9 @@
             const { ivAtk, ivDef, ivHp } = getFsIvs();
             const isDmaxActive = Boolean(appState.fsIsDmax && !p.isMega && !p.isGmax);
             const isShadowActive = Boolean(appState.fsIsShadow && !p.isMega && !p.isGmax && !isDmaxActive);
-            const effShadow = isShadowActive;
-            const effPurified = !isShadowActive && appState.lvlPurified;
-            const effLucky = !isShadowActive && appState.lvlLucky;
+            const effShadow = Boolean(isShadowActive || appState.lvlShadow);
+            const effPurified = !effShadow && appState.lvlPurified;
+            const effLucky = !effShadow && appState.lvlLucky;
             let totalDust = 0, totalCandy = 0, totalXl = 0, steps = 0;
 
             for (let l = sLvl; l < tLvl - 0.001; l += 0.5) {
@@ -13114,8 +13114,8 @@
                 const active = Math.abs(ps - sLvl) < 0.01;
                 if (active) {
                     btn.className = 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-black border cursor-pointer transition text-center text-white shadow-sm';
-                    btn.style.background = '#28cbb0';
-                    btn.style.borderColor = '#28cbb0';
+                    btn.style.background = 'var(--powerup-grad)';
+                    btn.style.borderColor = 'transparent';
                 } else {
                     btn.className = 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-extrabold border themed-card opacity-85 hover:opacity-100 cursor-pointer transition text-center';
                     btn.style.removeProperty('background');
@@ -13223,16 +13223,25 @@
         function onFsLevelModToggle(modKey, checked) {
             if (modKey === 'shadow') {
                 appState.lvlShadow = checked;
+                if (!checked && appState.fsIsShadow) {
+                    appState.fsIsShadow = false;
+                }
                 if (checked) {
                     appState.lvlPurified = false;
                     appState.lvlLucky = false;
                 }
             } else if (modKey === 'purified') {
                 appState.lvlPurified = checked;
-                if (checked) appState.lvlShadow = false;
+                if (checked) {
+                    appState.lvlShadow = false;
+                    if (appState.fsIsShadow) appState.fsIsShadow = false;
+                }
             } else if (modKey === 'lucky') {
                 appState.lvlLucky = checked;
-                if (checked) appState.lvlShadow = false;
+                if (checked) {
+                    appState.lvlShadow = false;
+                    if (appState.fsIsShadow) appState.fsIsShadow = false;
+                }
             }
             renderFsDexDetail();
         }
@@ -14714,9 +14723,9 @@
             if (subTab === 'all' || subTab === 'levelup') {
                 const sLvl = appState.lvlStart;
                 const tLvl = appState.lvlTarget;
-                const effShadow = isShadowActive;
-                const effPurified = !isShadowActive && appState.lvlPurified;
-                const effLucky = !isShadowActive && appState.lvlLucky;
+                const effShadow = Boolean(isShadowActive || appState.lvlShadow);
+                const effPurified = !effShadow && appState.lvlPurified;
+                const effLucky = !effShadow && appState.lvlLucky;
                 let totalDust = 0, totalCandy = 0, totalXl = 0, steps = 0;
 
                 for (let l = sLvl; l < tLvl - 0.001; l += 0.5) {
@@ -14745,38 +14754,47 @@
                     [40, 'L40 Max']
                 ].map(([ps, lbl]) => {
                     const active = Math.abs(ps - sLvl) < 0.01;
-                    return `<button type="button" data-sbtn="${ps}" onclick="setFsLevelStart(${ps})" class="${active ? 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-black border cursor-pointer transition text-center text-white shadow-sm' : 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-extrabold border themed-card opacity-85 hover:opacity-100 cursor-pointer transition text-center'}" style="${active ? 'background: #28cbb0; border-color: #28cbb0;' : 'border-color: var(--border-color);'}">${lbl}</button>`;
+                    return `<button type="button" data-sbtn="${ps}" onclick="setFsLevelStart(${ps})" class="${active ? 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-black border cursor-pointer transition text-center text-white shadow-sm' : 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-extrabold border themed-card opacity-85 hover:opacity-100 cursor-pointer transition text-center'}" style="${active ? 'background: var(--powerup-grad); border-color: transparent;' : 'border-color: var(--border-color);'}">${lbl}</button>`;
                 }).join('');
 
-                const levelModControlsHtml = isShadowActive
-                    ? `
-                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-600/15 text-purple-500 text-[11px] font-extrabold border border-purple-500/30" title="Crypto-Pokémon können nicht erlöst oder Glücks sein">
-                            <span class="px-1.5 py-0.5 rounded-full bg-purple-600 text-white text-[9px] font-black uppercase leading-none">Crypto</span>
-                            <span>+20% Staub &amp; Bonbons</span>
-                        </div>
-                    `
-                    : `
-                        <div class="inline-flex items-center justify-center gap-1.5 flex-wrap">
-                            <button
-                                type="button"
-                                onclick="onFsLevelModToggle('purified', ${!appState.lvlPurified})"
-                                class="px-3 py-1 rounded-full text-[11px] font-black border transition cursor-pointer ${appState.lvlPurified ? 'border-[#28cbb0] bg-[#28cbb0] text-white shadow-sm' : 'themed-card opacity-80 hover:opacity-100'}"
-                                style="${appState.lvlPurified ? '' : 'border-color: var(--border-color);'}"
-                                title="Erlöst: -10% Sternenstaub & Bonbons"
-                            >
-                                Erlöst &#8722;10%
-                            </button>
-                            <button
-                                type="button"
-                                onclick="onFsLevelModToggle('lucky', ${!appState.lvlLucky})"
-                                class="px-3 py-1 rounded-full text-[11px] font-black border transition cursor-pointer ${appState.lvlLucky ? 'border-amber-500 bg-amber-500 text-white shadow-sm' : 'themed-card opacity-80 hover:opacity-100 hover:text-amber-500'}"
-                                style="${appState.lvlLucky ? '' : 'border-color: var(--border-color);'}"
-                                title="Glücks-Pokémon: -50% Sternenstaub"
-                            >
-                                Glück &#8722;50%
-                            </button>
-                        </div>
-                    `;
+                const purifiedSvg = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M10 1.5L12.1 7.2L18 9.5L12.1 11.8L10 17.5L7.9 11.8L2 9.5L7.9 7.2Z" fill="${effPurified ? '#ffffff' : '#38bdf8'}"/><circle cx="15.2" cy="4.2" r="1.4" fill="${effPurified ? '#e0f2fe' : '#7dd3fc'}"/></svg>`;
+                const luckySvg = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M9 2.2L10.7 6.8L15.3 8.5L10.7 10.2L9 14.8L7.3 10.2L2.7 8.5L7.3 6.8Z" fill="${effLucky ? '#ffffff' : '#f59e0b'}"/><path d="M15.2 11.5L16.1 13.7L18.3 14.6L16.1 15.5L15.2 17.7L14.3 15.5L12.1 14.6L14.3 13.7Z" fill="${effLucky ? '#fef3c7' : '#fbbf24'}"/></svg>`;
+                const shadowSvg = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M10.8 1.8C11.4 4.7 15.2 6.8 15.2 11.3C15.2 14.9 12.8 17.8 10 17.8C7.2 17.8 4.8 14.9 4.8 11.5C4.8 8.9 6.3 7.1 7.3 5.9C7.2 7.5 8 8.6 8.8 9C8.2 6.5 9.2 3.7 10.8 1.8Z" fill="${effShadow ? '#ffffff' : '#9333ea'}"/><path d="M10 15.8C11.3 15.8 12.4 14.5 12.4 12.8C12.4 11.2 11.2 10.2 10.4 9.2C10.1 10.6 9.3 11.2 8.7 11.8C8.1 12.4 7.8 13.1 7.8 13.7C7.8 14.9 8.8 15.8 10 15.8Z" fill="${effShadow ? '#e9d5ff' : '#c084fc'}"/></svg>`;
+
+                const levelModControlsHtml = `
+                    <div class="inline-flex items-center justify-center gap-1.5 flex-wrap">
+                        <button
+                            type="button"
+                            onclick="onFsLevelModToggle('purified', ${!effPurified})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border transition cursor-pointer ${effPurified ? 'border-sky-500 bg-sky-500 text-white shadow-sm' : 'themed-card opacity-85 hover:opacity-100 hover:text-sky-500'}"
+                            style="${effPurified ? '' : 'border-color: var(--border-color);'}"
+                            title="Erlöst: −10% Sternenstaub & Bonbons"
+                        >
+                            ${purifiedSvg}
+                            <span>Erlöst &#8722;10%</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="onFsLevelModToggle('lucky', ${!effLucky})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border transition cursor-pointer ${effLucky ? 'border-amber-500 bg-amber-500 text-white shadow-sm' : 'themed-card opacity-85 hover:opacity-100 hover:text-amber-500'}"
+                            style="${effLucky ? '' : 'border-color: var(--border-color);'}"
+                            title="Glücks-Pokémon: −50% Sternenstaub"
+                        >
+                            ${luckySvg}
+                            <span>Glück &#8722;50%</span>
+                        </button>
+                        <button
+                            type="button"
+                            onclick="onFsLevelModToggle('shadow', ${!effShadow})"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-black border transition cursor-pointer ${effShadow ? 'border-purple-600 bg-purple-600 text-white shadow-sm' : 'themed-card opacity-85 hover:opacity-100 hover:text-purple-500'}"
+                            style="${effShadow ? '' : 'border-color: var(--border-color);'}"
+                            title="Crypto-Pokémon: +20% Sternenstaub & Bonbons"
+                        >
+                            ${shadowSvg}
+                            <span>Crypto +20%</span>
+                        </button>
+                    </div>
+                `;
 
                 levelUpSectionHtml = `
                     <div class="themed-sub rounded-[2rem] overflow-hidden border shadow-sm w-full" style="border-color: var(--border-color);">
