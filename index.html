@@ -14759,8 +14759,6 @@
                     [15, 'L15 Forschung'],
                     [20, 'L20 Raid / Ei'],
                     [25, 'L25 Wetter-Boost'],
-                    [30, 'L30 Wild'],
-                    [35, 'L35 Wetter-Wild'],
                     [40, 'L40 Max']
                 ].map(([ps, lbl]) => {
                     const active = Math.abs(ps - sLvl) < 0.01;
@@ -14816,7 +14814,7 @@
                                         <button id="fsLvlStartPlusBtn" type="button" onclick="stepFsLevelStart(0.5)" ${sLvl >= 50 ? 'disabled' : ''} class="w-6 h-6 rounded-full border themed-card font-black text-xs flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed active:scale-90 transition" style="border-color: #28cbb0; color: #20b89e;" title="Start-Level +0,5">+</button>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
+                                <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
                                     ${startPresetsHtml}
                                 </div>
                             </div>
