@@ -15176,7 +15176,7 @@
 
                 const purifiedSvg = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M10 1.5L12.1 7.2L18 9.5L12.1 11.8L10 17.5L7.9 11.8L2 9.5L7.9 7.2Z" fill="${effPurified ? '#ffffff' : '#38bdf8'}"/><circle cx="15.2" cy="4.2" r="1.4" fill="${effPurified ? '#e0f2fe' : '#7dd3fc'}"/></svg>`;
                 const luckySvg = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M9 2.2L10.7 6.8L15.3 8.5L10.7 10.2L9 14.8L7.3 10.2L2.7 8.5L7.3 6.8Z" fill="${effLucky ? '#ffffff' : '#f59e0b'}"/><path d="M15.2 11.5L16.1 13.7L18.3 14.6L16.1 15.5L15.2 17.7L14.3 15.5L12.1 14.6L14.3 13.7Z" fill="${effLucky ? '#fef3c7' : '#fbbf24'}"/></svg>`;
-                const shadowSvg = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5 shrink-0" aria-hidden="true"><path d="M10.8 1.8C11.4 4.7 15.2 6.8 15.2 11.3C15.2 14.9 12.8 17.8 10 17.8C7.2 17.8 4.8 14.9 4.8 11.5C4.8 8.9 6.3 7.1 7.3 5.9C7.2 7.5 8 8.6 8.8 9C8.2 6.5 9.2 3.7 10.8 1.8Z" fill="${effShadow ? '#ffffff' : '#9333ea'}"/><path d="M10 15.8C11.3 15.8 12.4 14.5 12.4 12.8C12.4 11.2 11.2 10.2 10.4 9.2C10.1 10.6 9.3 11.2 8.7 11.8C8.1 12.4 7.8 13.1 7.8 13.7C7.8 14.9 8.8 15.8 10 15.8Z" fill="${effShadow ? '#e9d5ff' : '#c084fc'}"/></svg>`;
+                const shadowSvg = renderShadowSvg({ sizeClass: 'w-3.5 h-3.5', monochrome: effShadow, title: '' });
 
                 const levelModControlsHtml = `
                     <div class="inline-flex items-center justify-center gap-1.5 flex-wrap">
