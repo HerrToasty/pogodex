@@ -13007,33 +13007,13 @@
             refreshFsLevelUpInPlace();
         }
 
-        function onFsLevelStartCpInput(rawVal) {
-            const p = getCurrentFsPokemon();
-            if (!p) return;
-            const targetCp = parseInt(String(rawVal || '').replace(/[^\d]/g, ''), 10);
-            if (!Number.isFinite(targetCp) || targetCp < 10) return;
-            const { ivAtk, ivDef, ivHp } = getFsIvs();
-            let bestLvl = 1;
-            let bestDiff = Infinity;
-            for (let l = 1; l <= 50; l += 0.5) {
-                const diff = Math.abs(calculatePokemonCp(p.atk, p.def, p.hp, l, ivAtk, ivDef, ivHp) - targetCp);
-                if (diff < bestDiff) {
-                    bestDiff = diff;
-                    bestLvl = l;
-                }
-            }
-            appState.lvlStart = bestLvl;
-            if (appState.lvlTarget < bestLvl) appState.lvlTarget = bestLvl;
-            refreshFsLevelUpInPlace(true);
-        }
-
         function setFsLevelPreset(startLvl, targetLvl) {
             appState.lvlStart = startLvl;
             appState.lvlTarget = targetLvl;
             refreshFsLevelUpInPlace();
         }
 
-        function refreshFsLevelUpInPlace(skipCpInputSync = false) {
+        function refreshFsLevelUpInPlace() {
             const p = getCurrentFsPokemon();
             if (!p) return;
             const sLvl = appState.lvlStart;
@@ -13075,13 +13055,6 @@
             setTxt('fsLvlTotalDust', formatNum(totalDust, 0));
             setTxt('fsLvlTotalCandy', formatNum(totalCandy, 0));
             setTxt('fsLvlTotalXl', formatNum(totalXl, 0));
-
-            if (!skipCpInputSync) {
-                const cpInput = document.getElementById('fsLvlStartCpInput');
-                if (cpInput && document.activeElement !== cpInput) {
-                    cpInput.value = cpStart;
-                }
-            }
 
             const xlOp = totalXl > 0 ? '1' : '0.35';
             const xlIconWrap = document.getElementById('fsLvlXlIconWrap');
@@ -14800,14 +14773,8 @@
                         <!-- 1. Oberer Bereich (volle Kartenbreite) mit weißem WP-Halbkreis & orangem Power-Up-Zuwachs -->
                         <div class="w-full px-4 sm:px-6 pt-4 pb-2 space-y-3">
                             <div class="space-y-2">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <div class="inline-flex items-center gap-2">
-                                        <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Start:</span>
-                                        <label class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full themed-card border focus-within:border-[#28cbb0] transition" style="border-color: var(--border-color);" title="Aktuelle WP eintippen – erkennt das genaue Level anhand deiner gewählten IVs">
-                                            <span class="text-[10px] font-extrabold opacity-65">WP</span>
-                                            <input id="fsLvlStartCpInput" type="number" inputmode="numeric" value="${cpStart}" oninput="onFsLevelStartCpInput(this.value)" class="w-14 bg-transparent text-xs font-mono font-black outline-none tabular-nums" aria-label="Aktuelle WP eingeben" />
-                                        </label>
-                                    </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Aktuelles Level</span>
                                     <div class="inline-flex items-center gap-1.5">
                                         <button id="fsLvlStartMinusBtn" type="button" onclick="stepFsLevelStart(-0.5)" ${sLvl <= 1 ? 'disabled' : ''} class="w-6 h-6 rounded-full border themed-card font-black text-xs flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed active:scale-90 transition" style="border-color: #28cbb0; color: #20b89e;" title="Start-Level −0,5">&#8722;</button>
                                         <span id="fsLvlStartLvl" class="font-mono font-black text-xs w-14 text-center tabular-nums">Lvl ${fmtLvlDe(sLvl)}</span>
