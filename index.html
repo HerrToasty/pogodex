@@ -319,6 +319,12 @@
             box-shadow: 0 4px 12px rgba(2, 132, 199, 0.36);
         }
 
+        .pogo-mode-switch[data-mode="upcoming"] .pogo-mode-thumb {
+            transform: translateX(calc(100% + 4px));
+            background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.36);
+        }
+
         .pogo-mode-switch > button {
             position: relative;
             z-index: 1;
@@ -1446,9 +1452,6 @@
                     <div class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                         Ziel-Boss-Typen
                     </div>
-                    <p class="text-[11px] font-semibold" style="color: var(--text-muted);">
-                        Raids: ohne G-Max • Max-Battles: nur Dynamax, Gigadynamax &amp; Spezial
-                    </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <input type="hidden" id="cmpBossType1" value="Drache" />
@@ -1670,29 +1673,10 @@
 
                 <!-- RECHTS: AKTIVES POKÉMON INSPEKTOR-PANEL MIT INTEGRIERTEN TOOLS -->
                 <div class="lg:col-span-7 themed-card rounded-3xl p-4 sm:p-5 shadow-sm flex flex-col gap-4 lg:sticky lg:top-[5.5rem] lg:h-[calc(100vh-7rem)] lg:min-h-[420px]">
-                    <div class="shrink-0 flex flex-col gap-3 border-b pb-3.5" style="border-color: var(--border-color);">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                            <div>
-                                <h2 class="text-base sm:text-lg font-black">
-                                    Dex-Eintrag
-                                </h2>
-                            </div>
-
-                            <!-- Großes Direktwechsel-Suchmenü mit breitem Dropdown -->
-                            <div class="relative w-full sm:w-72 md:w-80">
-                                <input
-                                    type="text"
-                                    id="inspectorQuickSearch"
-                                    placeholder="Pokémon schnell suchen (z. B. Rayquaza)..."
-                                    oninput="handleInspectorQuickSearch(this.value)"
-                                    class="themed-sub rounded-xl px-3.5 py-2 text-xs sm:text-sm font-extrabold focus:outline-none w-full"
-                                />
-                                <div
-                                    id="inspectorQuickResults"
-                                    class="hidden dex-scrollbox absolute right-0 top-full mt-1.5 themed-card rounded-2xl shadow-2xl z-30 max-h-80 overflow-y-auto p-2 space-y-1.5 min-w-[330px] sm:min-w-[420px] border-2 border-emerald-500/30"
-                                ></div>
-                            </div>
-                        </div>
+                    <div class="shrink-0 flex flex-col gap-2.5 border-b pb-3.5" style="border-color: var(--border-color);">
+                        <h2 class="text-base sm:text-lg font-black">
+                            Dex-Eintrag
+                        </h2>
 
                         <div class="flex flex-wrap items-center gap-1.5 py-0.5">
                             <button type="button" onclick="setFsDexSubTab('all')" data-fstab="all" class="fs-subtab-btn px-3 py-1.5 rounded-xl text-xs font-black bg-emerald-500 text-white cursor-pointer shrink-0 shadow-sm">
@@ -2185,15 +2169,17 @@
                     </div>
                 </div>
 
-                <!-- Untertab-Navigation: Aktuelle vs. Upcoming Raidbosse -->
+                <!-- Untertab-Navigation: Aktuelle vs. Bevorstehende Raidbosse -->
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-color);">
                     <div
                         id="raidBossSubTabSwitch"
-                        class="inline-flex items-center gap-1 p-1 rounded-2xl themed-sub border"
+                        data-mode="current"
+                        class="pogo-mode-switch themed-sub p-1 rounded-full inline-grid grid-cols-2 gap-1 shadow-inner border w-full sm:w-auto"
                         style="border-color: var(--border-color);"
                         role="tablist"
                         aria-label="Raidbosse Zeitraum wählen"
                     >
+                        <span class="pogo-mode-thumb" aria-hidden="true"></span>
                         <button
                             type="button"
                             id="raidSubTabCurrentBtn"
@@ -2201,10 +2187,10 @@
                             role="tab"
                             aria-selected="true"
                             onclick="setRaidBossTab('current')"
-                            class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-500 text-white shadow-sm cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap"
+                            class="px-3.5 py-1.5 rounded-full text-xs font-black text-white cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                         >
                             <span>Aktuelle Raidbosse</span>
-                            <span id="raidCurrentCountBadge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black">0</span>
+                            <span id="raidCurrentCountBadge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-200">0</span>
                         </button>
                         <button
                             type="button"
@@ -2213,10 +2199,10 @@
                             role="tab"
                             aria-selected="false"
                             onclick="setRaidBossTab('upcoming')"
-                            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap"
+                            class="px-3.5 py-1.5 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
                         >
                             <span>Bevorstehende Raidbosse</span>
-                            <span id="raidUpcomingCountBadge" class="px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black">0</span>
+                            <span id="raidUpcomingCountBadge" class="px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-200">0</span>
                         </button>
                     </div>
                 </div>
@@ -2294,9 +2280,6 @@
                         <h2 class="text-lg font-black mt-1">
                             Aktuelle &amp; kommende Events (Live-Countdown, Zeitraum &amp; Boni)
                         </h2>
-                        <p class="text-xs font-semibold" style="color: var(--text-muted);">
-                            Automatisch synchronisiert über ScrapedDuck (LeekDuck) &amp; LilyDex (GO Calendar) mit Echtzeit-Restzeitberechnung.
-                        </p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -2408,9 +2391,6 @@
                         <h2 class="text-lg sm:text-xl font-black mt-0.5">
                             Regionale Pokémon
                         </h2>
-                        <p class="text-xs font-semibold mt-0.5" style="color: var(--text-muted);">
-                            Klicke auf ein Pokémon-Symbol auf der Weltkarte oder in der Liste, um sein Verbreitungsgebiet anzuzeigen und Details im Pokédex zu öffnen.
-                        </p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <button
@@ -2472,9 +2452,6 @@
                                 <span>Vollbild</span>
                             </button>
                             <div id="regionalMapFloatingCard" class="hidden absolute bottom-3 left-3 z-40 max-w-[290px] w-[calc(100%-1.5rem)] sm:w-[270px]"></div>
-                        </div>
-                        <div id="regionalSelectedInfoBar" class="themed-sub rounded-2xl p-3 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
-                            <span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben und die Dex-Vorschau zu öffnen.</span>
                         </div>
                     </div>
 
@@ -9778,9 +9755,6 @@
                             +
                         </div>
                         <h3 class="text-lg font-black mt-4">Slot ${slotLetter}: Pokémon auswählen</h3>
-                        <p class="text-xs font-semibold max-w-xs mt-1" style="color: var(--text-muted);">
-                            Klicke hier, um ein Pokémon aus allen 1.025 Basis-Formen für den Direktvergleich zu laden. Crypto-, Mega- &amp; Dynamax/Gigadynamax-Formen wählst du direkt an der Karte.
-                        </p>
                     </div>
                 `;
                 return;
@@ -11972,60 +11946,6 @@
                     return negated ? !hit : hit;
                 });
             });
-        }
-
-        function handleInspectorQuickSearch(query) {
-            const resBox = document.getElementById('inspectorQuickResults');
-            if (!resBox) return;
-            const q = (query || '').trim();
-            if (!q) {
-                resBox.classList.add('hidden');
-                return;
-            }
-            const familyCache = new Map();
-            const isSpecialCmd = /[&,;!+@]|^mega|^legend|^mysteri|^crypto|^nurauseiern|^alola|^galar|^hisui|^paldea|^item|^entwickeln|^unreleas|^dynamax|^dmax|^(?:wp|cp|kp|hp)\d/i.test(q);
-            const matches = FULL_DEX_LIST.filter(p => {
-                if (p.isMega || p.isGmax || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm) return false;
-                const altForms = FULL_DEX_LIST.filter(x => x.dex === p.dex && (x.isMega || x.isGmax || isEntryFusionForm(x) || isEntryCrownedForm(x) || x.isSeasonForm));
-                return matchesDexSearchQuery(p, altForms, q, familyCache);
-            }).slice(0, isSpecialCmd ? 24 : 12);
-
-            if (matches.length === 0) {
-                resBox.innerHTML = `<div class="p-3 text-xs font-bold opacity-70">Kein Pokémon gefunden</div>`;
-            } else {
-                resBox.innerHTML = matches.map(p => {
-                    const cp40 = calculatePokemonCp(p.atk, p.def, p.hp, 40, 15, 15, 15);
-                    const hasMega = FULL_DEX_LIST.some(x => x.dex === p.dex && x.isMega);
-                    const hasFusion = FULL_DEX_LIST.some(x => x.dex === p.dex && isEntryFusionForm(x));
-                    const hasGmax = FULL_DEX_LIST.some(x => x.dex === p.dex && x.isGmax);
-                    return `
-                        <div onclick="openPokemonInInspector('${p.id}'); document.getElementById('inspectorQuickResults').classList.add('hidden'); document.getElementById('inspectorQuickSearch').value = '';" class="p-2.5 rounded-xl hover:bg-emerald-500/15 flex items-center justify-between gap-3 cursor-pointer transition">
-                            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-                                ${renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 shrink-0', p.dex)}
-                                <div class="min-w-0 flex-1">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="text-sm font-black leading-snug break-words">${p.name}</span>
-                                        ${hasMega ? `<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[9px] font-black inline-flex items-center gap-1">${renderMegaEnergySvg(p, { sizeClass: 'w-3 h-3', title: `${p.name}-Mega-Energie` })}<span>Mega</span></span>` : ''}
-                                        ${hasFusion ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[9px] font-black">Fusion</span>' : ''}
-                                        ${hasGmax ? `<span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-500 text-[9px] font-black inline-flex items-center gap-1">${renderDynamaxSvg({ isGmax: true, sizeClass: 'w-3 h-3' })}<span>G-Max</span></span>` : ''}
-                                    </div>
-                                    <div class="text-[11px] font-mono opacity-80 flex items-center gap-1.5 flex-wrap">
-                                        <span class="font-bold">#${String(p.dex).padStart(4, '0')}</span>
-                                        <span>•</span>
-                                        <span class="font-bold text-emerald-600 dark:text-emerald-400">${formatNum(p.baseEdps || 0, 1)} eDPS</span>
-                                        <span>•</span>
-                                        <span>WP ${formatNum(cp40, 0)}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-1 shrink-0">
-                                ${renderTypeBadges(p.types, false)}
-                            </div>
-                        </div>
-                    `;
-                }).join('');
-            }
-            resBox.classList.remove('hidden');
         }
 
         function parseSearchTypeTokens(query) {
@@ -15268,12 +15188,16 @@
         function setRaidBossTab(tab) {
             const nextTab = tab === 'upcoming' ? 'upcoming' : 'current';
             appState.raidBossTab = nextTab;
+            const sw = document.getElementById('raidBossSubTabSwitch');
             const curBtn = document.getElementById('raidSubTabCurrentBtn');
             const upBtn = document.getElementById('raidSubTabUpcomingBtn');
             const curBadge = document.getElementById('raidCurrentCountBadge');
             const upBadge = document.getElementById('raidUpcomingCountBadge');
-            const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-500 text-white shadow-sm cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap';
-            const inactiveCls = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap';
+            if (sw) {
+                sw.setAttribute('data-mode', nextTab);
+            }
+            const activeCls = 'px-3.5 py-1.5 rounded-full text-xs font-black text-white cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+            const inactiveCls = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
             if (curBtn) {
                 curBtn.setAttribute('aria-selected', nextTab === 'current' ? 'true' : 'false');
                 curBtn.className = nextTab === 'current' ? activeCls : inactiveCls;
@@ -15284,13 +15208,13 @@
             }
             if (curBadge) {
                 curBadge.className = nextTab === 'current'
-                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black'
-                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black';
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-200'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-200';
             }
             if (upBadge) {
                 upBadge.className = nextTab === 'upcoming'
-                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black'
-                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black';
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-200'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-200';
             }
             renderRaidBosses();
         }
@@ -18682,9 +18606,6 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div>
                             <h3 class="text-base font-black">Dynamisches Typen-Netzwerk (Sehr effektiv 1,6×)</h3>
-                            <p class="text-[11px] font-semibold" style="color: var(--text-muted);">
-                                Animierte Pfeile fließen vom Angreifer &rarr; Ziel (1,6×). Hover hebt Kanten hervor, Klick wählt den Typ.
-                            </p>
                         </div>
                         <div class="inline-flex items-center p-0.5 rounded-xl themed-sub border self-start sm:self-auto" style="border-color: var(--border-color);" role="tablist" aria-label="Netzwerk-Ansicht">
                             <button
@@ -18909,9 +18830,6 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h2 class="text-lg sm:text-xl font-black">Pokémon GO Typen-Chart</h2>
-                            <p class="text-xs font-semibold" style="color: var(--text-muted);">
-                                Exakte Pokémon-GO-Multiplikatoren (1,6× / 0,625× / 0,39×) für Angreifer &amp; Doppeltypen
-                            </p>
                         </div>
 
                         <div class="inline-flex items-center p-1 rounded-2xl themed-sub border self-start sm:self-auto" style="border-color: var(--border-color);" role="tablist" aria-label="Typen-Chart Modus">
@@ -19503,7 +19421,6 @@
             const listBox = document.getElementById('regionalListContainer');
             const mapBox = document.getElementById('regionalWorldMap');
             const badgeEl = document.getElementById('regionalCountBadge');
-            const infoBar = document.getElementById('regionalSelectedInfoBar');
             if (!listBox) return;
 
             const filtered = getFilteredRegionals();
@@ -19582,13 +19499,6 @@
                 } else {
                     floatingCard.classList.add('hidden');
                     floatingCard.innerHTML = '';
-                }
-            }
-
-            if (infoBar) {
-                infoBar.classList.toggle('hidden', Boolean(selectedItem));
-                if (!selectedItem) {
-                    infoBar.innerHTML = `<span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben und die Dex-Vorschau zu öffnen.</span>`;
                 }
             }
 
