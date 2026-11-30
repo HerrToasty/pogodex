@@ -13008,10 +13008,10 @@
             const pct = (typeof visualPct === 'number' && !isNaN(visualPct))
                 ? Math.max(0, Math.min(1, visualPct))
                 : levelToCpArcPct(clamped, 50);
-            const arcLen = 402.12;
+            const arcLen = 502.65;
             const theta = Math.PI * (1 - pct);
-            const dotX = (160 + 128 * Math.cos(theta)).toFixed(2);
-            const dotY = (126 - 128 * Math.sin(theta)).toFixed(2);
+            const dotX = (200 + 160 * Math.cos(theta)).toFixed(2);
+            const dotY = (172 - 160 * Math.sin(theta)).toFixed(2);
 
             const activeArc = (cached && cached.activeArc) || document.getElementById('fsHeroArcActive');
             if (activeArc) activeArc.setAttribute('stroke-dashoffset', (arcLen * (1 - pct)).toFixed(2));
@@ -13091,15 +13091,15 @@
                 }
                 const rect = svgEl.getBoundingClientRect();
                 return {
-                    vx: rect.width ? ((clientX - rect.left) / rect.width) * 320 : 160,
-                    vy: rect.height ? ((clientY - rect.top) / rect.height) * 135 : 0
+                    vx: rect.width ? ((clientX - rect.left) / rect.width) * 400 : 200,
+                    vy: rect.height ? ((clientY - rect.top) / rect.height) * 180 : 0
                 };
             };
 
             const calcFromPointer = (clientX, clientY) => {
                 const { vx, vy } = toSvgCoords(clientX, clientY);
-                const dx = vx - 160;
-                const dy = 126 - vy;
+                const dx = vx - 200;
+                const dy = 172 - vy;
                 let pct;
                 if (dy <= 0) {
                     pct = dx < 0 ? 0 : 1;
@@ -13356,11 +13356,11 @@
             const heroCp = calculatePokemonCp(p.atk, p.def, p.hp, effHeroLvl, fsIvs.ivAtk, fsIvs.ivDef, fsIvs.ivHp);
             const heroStats = calculatePokemonEffectiveStats(p, effHeroLvl, fsIvs.ivAtk, fsIvs.ivDef, fsIvs.ivHp, isShadowActive);
             const heroPct = levelToCpArcPct(heroLvl, 50);
-            const heroArcLen = 402.12;
+            const heroArcLen = 502.65;
             const heroDashOffset = (heroArcLen * (1 - heroPct)).toFixed(1);
             const heroTheta = Math.PI * (1 - heroPct);
-            const heroDotX = (160 + 128 * Math.cos(heroTheta)).toFixed(1);
-            const heroDotY = (126 - 128 * Math.sin(heroTheta)).toFixed(1);
+            const heroDotX = (200 + 160 * Math.cos(heroTheta)).toFixed(1);
+            const heroDotY = (172 - 160 * Math.sin(heroTheta)).toFixed(1);
             const heroLvlLabel = Number.isInteger(heroLvl) ? heroLvl : heroLvl.toFixed(1);
             const buddyKm = getPokemonBuddyDistanceKm(p);
             const megaEnergyPerCycle = buddyKm * 5;
@@ -13462,11 +13462,11 @@
                         </div>
 
                         <!-- Interaktiver WP-Bogen (Drag & Drop für Level 1–50) + Zentriertes Pokémon-Artwork -->
-                        <div class="relative z-20 mt-1 flex flex-col items-center justify-center h-28 sm:h-32">
+                        <div class="relative z-20 mt-2 sm:mt-3 flex flex-col items-center justify-center h-36 sm:h-44">
                             <svg
                                 id="fsHeroArcSvg"
-                                class="absolute inset-x-0 bottom-0 z-30 w-full max-w-[300px] mx-auto h-28 sm:h-32 overflow-visible select-none"
-                                viewBox="0 0 320 135"
+                                class="absolute inset-x-0 bottom-0 z-30 w-full max-w-[360px] sm:max-w-[400px] mx-auto h-36 sm:h-44 overflow-visible select-none"
+                                viewBox="0 0 400 180"
                                 style="touch-action: none;"
                                 onpointerdown="startFsHeroArcDrag(event, this)"
                                 role="slider"
@@ -13476,14 +13476,14 @@
                                 aria-valuenow="${heroLvl}"
                             >
                                 <title>Ziehen oder klicken für Level 1–50</title>
-                                <path d="M 32 126 A 128 128 0 0 1 288 126" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="4" stroke-linecap="round" />
-                                <path id="fsHeroArcActive" d="M 32 126 A 128 128 0 0 1 288 126" fill="none" stroke="${stageArcColor}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${heroArcLen}" stroke-dashoffset="${heroDashOffset}" />
+                                <path d="M 40 172 A 160 160 0 0 1 360 172" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round" />
+                                <path id="fsHeroArcActive" d="M 40 172 A 160 160 0 0 1 360 172" fill="none" stroke="${stageArcColor}" stroke-width="5.5" stroke-linecap="round" stroke-dasharray="${heroArcLen}" stroke-dashoffset="${heroDashOffset}" />
                                 <!-- Großzügige Klick-/Ziehfläche entlang des Bogens -->
-                                <path d="M 32 126 A 128 128 0 0 1 288 126" fill="none" stroke="transparent" stroke-width="28" stroke-linecap="round" class="cursor-pointer" />
-                                <circle id="fsHeroArcDot" cx="${heroDotX}" cy="${heroDotY}" r="7" fill="#ffffff" stroke="rgba(15,23,42,0.35)" stroke-width="1.5" class="cursor-grab active:cursor-grabbing" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.45));" />
-                                <circle id="fsHeroArcDotHit" cx="${heroDotX}" cy="${heroDotY}" r="20" fill="transparent" class="cursor-grab active:cursor-grabbing" />
+                                <path d="M 40 172 A 160 160 0 0 1 360 172" fill="none" stroke="transparent" stroke-width="34" stroke-linecap="round" class="cursor-pointer" />
+                                <circle id="fsHeroArcDot" cx="${heroDotX}" cy="${heroDotY}" r="8.5" fill="#ffffff" stroke="rgba(15,23,42,0.35)" stroke-width="1.8" class="cursor-grab active:cursor-grabbing" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));" />
+                                <circle id="fsHeroArcDotHit" cx="${heroDotX}" cy="${heroDotY}" r="24" fill="transparent" class="cursor-grab active:cursor-grabbing" />
                             </svg>
-                            <div class="pointer-events-none relative z-20 translate-y-4 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
+                            <div class="pointer-events-none relative z-20 translate-y-5 sm:translate-y-6 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
                                 ${activeFormAnim ? '<span class="form-switch-ring" aria-hidden="true"></span>' : ''}
                                 ${renderSpriteImg(p.spriteId, displayFormName, `w-28 h-28 sm:w-32 sm:h-32 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.42)]')}`, p.dex, isShinyActive)}
                             </div>
