@@ -13007,13 +13007,33 @@
             refreshFsLevelUpInPlace();
         }
 
+        function onFsLevelStartCpInput(rawVal) {
+            const p = getCurrentFsPokemon();
+            if (!p) return;
+            const targetCp = parseInt(String(rawVal || '').replace(/[^\d]/g, ''), 10);
+            if (!Number.isFinite(targetCp) || targetCp < 10) return;
+            const { ivAtk, ivDef, ivHp } = getFsIvs();
+            let bestLvl = 1;
+            let bestDiff = Infinity;
+            for (let l = 1; l <= 50; l += 0.5) {
+                const diff = Math.abs(calculatePokemonCp(p.atk, p.def, p.hp, l, ivAtk, ivDef, ivHp) - targetCp);
+                if (diff < bestDiff) {
+                    bestDiff = diff;
+                    bestLvl = l;
+                }
+            }
+            appState.lvlStart = bestLvl;
+            if (appState.lvlTarget < bestLvl) appState.lvlTarget = bestLvl;
+            refreshFsLevelUpInPlace(true);
+        }
+
         function setFsLevelPreset(startLvl, targetLvl) {
             appState.lvlStart = startLvl;
             appState.lvlTarget = targetLvl;
             refreshFsLevelUpInPlace();
         }
 
-        function refreshFsLevelUpInPlace() {
+        function refreshFsLevelUpInPlace(skipCpInputSync = false) {
             const p = getCurrentFsPokemon();
             if (!p) return;
             const sLvl = appState.lvlStart;
@@ -13056,6 +13076,13 @@
             setTxt('fsLvlTotalCandy', formatNum(totalCandy, 0));
             setTxt('fsLvlTotalXl', formatNum(totalXl, 0));
 
+            if (!skipCpInputSync) {
+                const cpInput = document.getElementById('fsLvlStartCpInput');
+                if (cpInput && document.activeElement !== cpInput) {
+                    cpInput.value = cpStart;
+                }
+            }
+
             const xlOp = totalXl > 0 ? '1' : '0.35';
             const xlIconWrap = document.getElementById('fsLvlXlIconWrap');
             const xlValEl = document.getElementById('fsLvlTotalXl');
@@ -13070,11 +13097,16 @@
             const pS = getFsPowerUpArcPoint(sLvl);
             const pT = getFsPowerUpArcPoint(tLvl);
             const kStart = document.getElementById('fsPowerUpKnobStart');
+            const kStartHalo = document.getElementById('fsPowerUpStartHalo');
             const kTarget = document.getElementById('fsPowerUpKnobTarget');
             const kHalo = document.getElementById('fsPowerUpKnobHalo');
             if (kStart) {
                 kStart.setAttribute('cx', pS.x.toFixed(1));
                 kStart.setAttribute('cy', pS.y.toFixed(1));
+            }
+            if (kStartHalo) {
+                kStartHalo.setAttribute('cx', pS.x.toFixed(1));
+                kStartHalo.setAttribute('cy', pS.y.toFixed(1));
             }
             if (kTarget) {
                 kTarget.setAttribute('cx', pT.x.toFixed(1));
@@ -13117,25 +13149,46 @@
             const rect = svgEl.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
 
+            const toSvg = (clientX, clientY) => ({
+                x: ((clientX - rect.left) / rect.width) * 280,
+                y: ((clientY - rect.top) / rect.height) * 144
+            });
+
+            const pClick = toSvg(e.clientX, e.clientY);
+            const pS = getFsPowerUpArcPoint(appState.lvlStart || 20);
+            const pT = getFsPowerUpArcPoint(appState.lvlTarget || 40);
+            const distStart = Math.hypot(pClick.x - pS.x, pClick.y - pS.y);
+            const distTarget = Math.hypot(pClick.x - pT.x, pClick.y - pT.y);
+            const activeKnob = distStart <= distTarget ? 'start' : 'target';
+
             try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
 
             let rafId = 0;
             let lastX = e.clientX;
             let lastY = e.clientY;
-            let lastApplied = appState.lvlTarget;
+            let lastApplied = activeKnob === 'start' ? appState.lvlStart : appState.lvlTarget;
 
             const applyPointer = (clientX, clientY) => {
-                const sx = ((clientX - rect.left) / rect.width) * 280;
-                const sy = ((clientY - rect.top) / rect.height) * 144;
-                const dx = sx - FS_POWERUP_ARC_CX;
-                const dy = Math.max(0, FS_POWERUP_ARC_CY - sy);
+                const ptSvg = toSvg(clientX, clientY);
+                const dx = ptSvg.x - FS_POWERUP_ARC_CX;
+                const dy = Math.max(0, FS_POWERUP_ARC_CY - ptSvg.y);
                 const angle = Math.atan2(dy, dx);
                 const frac = 1 - (angle / Math.PI);
-                const lvl = Math.max(appState.lvlStart || 1, fsPowerUpFracToLvl(frac));
-                if (lvl !== lastApplied) {
-                    lastApplied = lvl;
-                    appState.lvlTarget = lvl;
-                    refreshFsLevelUpInPlace();
+                const rawLvl = fsPowerUpFracToLvl(frac);
+                if (activeKnob === 'start') {
+                    const nextStart = Math.min(appState.lvlTarget || 50, rawLvl);
+                    if (nextStart !== lastApplied) {
+                        lastApplied = nextStart;
+                        appState.lvlStart = nextStart;
+                        refreshFsLevelUpInPlace();
+                    }
+                } else {
+                    const nextTarget = Math.max(appState.lvlStart || 1, rawLvl);
+                    if (nextTarget !== lastApplied) {
+                        lastApplied = nextTarget;
+                        appState.lvlTarget = nextTarget;
+                        refreshFsLevelUpInPlace();
+                    }
                 }
             };
 
@@ -14705,7 +14758,10 @@
                 const startPresetsHtml = [
                     [15, 'L15 Forschung'],
                     [20, 'L20 Raid / Ei'],
-                    [25, 'L25 Wetter-Boost']
+                    [25, 'L25 Wetter-Boost'],
+                    [30, 'L30 Wild'],
+                    [35, 'L35 Wetter-Wild'],
+                    [40, 'L40 Max']
                 ].map(([ps, lbl]) => {
                     const active = Math.abs(ps - sLvl) < 0.01;
                     return `<button type="button" data-sbtn="${ps}" onclick="setFsLevelStart(${ps})" class="${active ? 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-black border cursor-pointer transition text-center text-white shadow-sm' : 'fs-lvl-start-preset-btn py-1 rounded-full text-[11px] font-extrabold border themed-card opacity-85 hover:opacity-100 cursor-pointer transition text-center'}" style="${active ? 'background: #28cbb0; border-color: #28cbb0;' : 'border-color: var(--border-color);'}">${lbl}</button>`;
@@ -14746,15 +14802,21 @@
                         <!-- 1. Oberer Bereich (volle Kartenbreite) mit weißem WP-Halbkreis & orangem Power-Up-Zuwachs -->
                         <div class="w-full px-4 sm:px-6 pt-4 pb-2 space-y-3">
                             <div class="space-y-2">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Aktuelles Level</span>
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="inline-flex items-center gap-2">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Start:</span>
+                                        <label class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full themed-card border focus-within:border-[#28cbb0] transition" style="border-color: var(--border-color);" title="Aktuelle WP eintippen – erkennt das genaue Level anhand deiner gewählten IVs">
+                                            <span class="text-[10px] font-extrabold opacity-65">WP</span>
+                                            <input id="fsLvlStartCpInput" type="number" inputmode="numeric" value="${cpStart}" oninput="onFsLevelStartCpInput(this.value)" class="w-14 bg-transparent text-xs font-mono font-black outline-none tabular-nums" aria-label="Aktuelle WP eingeben" />
+                                        </label>
+                                    </div>
                                     <div class="inline-flex items-center gap-1.5">
                                         <button id="fsLvlStartMinusBtn" type="button" onclick="stepFsLevelStart(-0.5)" ${sLvl <= 1 ? 'disabled' : ''} class="w-6 h-6 rounded-full border themed-card font-black text-xs flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed active:scale-90 transition" style="border-color: #28cbb0; color: #20b89e;" title="Start-Level −0,5">&#8722;</button>
                                         <span id="fsLvlStartLvl" class="font-mono font-black text-xs w-14 text-center tabular-nums">Lvl ${fmtLvlDe(sLvl)}</span>
                                         <button id="fsLvlStartPlusBtn" type="button" onclick="stepFsLevelStart(0.5)" ${sLvl >= 50 ? 'disabled' : ''} class="w-6 h-6 rounded-full border themed-card font-black text-xs flex items-center justify-center cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed active:scale-90 transition" style="border-color: #28cbb0; color: #20b89e;" title="Start-Level +0,5">+</button>
                                     </div>
                                 </div>
-                                <div class="grid grid-cols-3 gap-2">
+                                <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
                                     ${startPresetsHtml}
                                 </div>
                             </div>
@@ -14768,7 +14830,7 @@
                                         class="w-full overflow-visible select-none cursor-pointer"
                                         style="touch-action: none;"
                                         role="slider"
-                                        aria-label="Power-Up Ziel-Level auf dem WP-Bogen wählen"
+                                        aria-label="Start- und Ziel-Level direkt auf dem WP-Bogen ziehen"
                                         aria-valuemin="1"
                                         aria-valuemax="50"
                                     >
@@ -14780,7 +14842,8 @@
                                         <path d="M 22 130 A 118 118 0 0 1 258 130" fill="none" stroke="currentColor" stroke-opacity="0.16" stroke-width="4.5" stroke-linecap="round" />
                                         <path id="fsPowerUpArcStart" d="${arcStartD}" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" filter="url(#fsWhiteArcShadow)" />
                                         <path id="fsPowerUpArcGain" d="${arcGainD}" fill="none" stroke="#f29d38" stroke-width="5.5" stroke-linecap="round" filter="url(#fsWhiteArcShadow)" />
-                                        <circle id="fsPowerUpKnobStart" cx="${pStartArc.x.toFixed(1)}" cy="${pStartArc.y.toFixed(1)}" r="4.2" fill="#ffffff" filter="url(#fsWhiteArcShadow)" />
+                                        <circle id="fsPowerUpStartHalo" cx="${pStartArc.x.toFixed(1)}" cy="${pStartArc.y.toFixed(1)}" r="10.5" fill="#28cbb0" fill-opacity="0.22" />
+                                        <circle id="fsPowerUpKnobStart" cx="${pStartArc.x.toFixed(1)}" cy="${pStartArc.y.toFixed(1)}" r="5.5" fill="#ffffff" stroke="#28cbb0" stroke-width="2.2" filter="url(#fsWhiteArcShadow)" />
                                         <circle id="fsPowerUpKnobHalo" cx="${pTargetArc.x.toFixed(1)}" cy="${pTargetArc.y.toFixed(1)}" r="10.5" fill="#f29d38" fill-opacity="0.26" />
                                         <circle id="fsPowerUpKnobTarget" cx="${pTargetArc.x.toFixed(1)}" cy="${pTargetArc.y.toFixed(1)}" r="5.5" fill="#ffffff" stroke="#f29d38" stroke-width="2.5" filter="url(#fsWhiteArcShadow)" />
                                     </svg>
