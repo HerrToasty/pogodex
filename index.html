@@ -16883,16 +16883,25 @@
                     arr.forEach(sp => {
                         const rawName = String(sp?.name || (typeof sp === 'string' ? sp : '')).trim();
                         if (!rawName) return;
-                        const d = guessDexFromBossName(rawName, null);
+                        const isRealMewtwo = /mewtwo|mewtu/i.test(rawName);
+                        const guessedDex = guessDexFromBossName(rawName, null);
+                        let resolvedDex = (guessedDex && (guessedDex !== 150 || isRealMewtwo)) ? guessedDex : null;
+                        if (!resolvedDex && sp?.image) {
+                            const imgMatch = String(sp.image).match(/(?:pm|pokemon_icon_|\/)(\d{1,4})(?:[._-]|$)/i);
+                            if (imgMatch) {
+                                const parsed = parseInt(imgMatch[1], 10);
+                                if (parsed >= 1 && parsed <= 1025) resolvedDex = parsed;
+                            }
+                        }
                         const canBeShiny = Boolean(forceShiny || sp?.canBeShiny);
                         if (canBeShiny) anyShinyFeatured = true;
                         const key = rawName.toLowerCase();
                         const existing = featuredByKey.get(key);
                         if (!existing) {
-                            const localEntry = d ? FULL_DEX_LIST.find(x => x.dex === d && !x.isMega && !x.isGmax) : null;
+                            const localEntry = resolvedDex ? getBaseEntryForDex(resolvedDex) : null;
                             const entry = {
                                 name: localEntry ? localEntry.name : rawName,
-                                dex: d && d !== 150 ? d : (rawName.toLowerCase().includes('mewtwo') ? 150 : null),
+                                dex: resolvedDex,
                                 canBeShiny,
                                 role
                             };
@@ -16901,8 +16910,8 @@
                         } else if (canBeShiny && !existing.canBeShiny) {
                             existing.canBeShiny = true;
                         }
-                        if (d && (d !== 150 || rawName.toLowerCase().includes('mewtwo')) && !featuredDexIds.includes(d)) {
-                            featuredDexIds.push(d);
+                        if (resolvedDex && !featuredDexIds.includes(resolvedDex)) {
+                            featuredDexIds.push(resolvedDex);
                         }
                     });
                 };
