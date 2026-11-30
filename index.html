@@ -7076,7 +7076,7 @@
 
         function isSpecialNonBaseForm(p) {
             if (!p) return false;
-            if (p.isMega || p.isGmax || p.isRegionForm || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm) return true;
+            if (p.isMega || p.isGmax || p.isRegionForm || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm || p.isStyleForm) return true;
             const spNum = Number(p.spriteId);
             return Number.isFinite(spNum) && spNum > 10000 && spNum !== Number(p.dex);
         }
@@ -7585,6 +7585,7 @@
             const nonMegaGmaxByDex = new Map();
             const relatedFormsByDex = new Map();
             const seasonByDex = new Map();
+            const styleByDex = new Map();
             const crownedByDex = new Map();
             const megasByDex = new Map();
             const fusionsByDex = new Map();
@@ -7621,10 +7622,11 @@
                     const low = p.name.toLowerCase();
                     if (!nameLowerToBase.has(low)) nameLowerToBase.set(low, p);
                 }
-                if (p.isMega || p.isGmax || isFusion || isCrowned || p.isSeasonForm) {
+                if (p.isMega || p.isGmax || isFusion || isCrowned || p.isSeasonForm || p.isStyleForm) {
                     pushMapArr(relatedFormsByDex, p.dex, p);
                 }
                 if (p.isSeasonForm) pushMapArr(seasonByDex, p.dex, p);
+                if (p.isStyleForm) pushMapArr(styleByDex, p.dex, p);
                 if (isCrowned) pushMapArr(crownedByDex, p.dex, p);
                 if (p.isMega) {
                     pushMapArr(megasByDex, p.dex, p);
@@ -7652,6 +7654,7 @@
                 nonMegaGmaxByDex,
                 relatedFormsByDex,
                 seasonByDex,
+                styleByDex,
                 crownedByDex,
                 megasByDex,
                 fusionsByDex,
@@ -8780,6 +8783,34 @@
                 EVOLUTION_CHAINS_DATA[585] = deerlingChain;
                 EVOLUTION_CHAINS_DATA[586] = deerlingChain;
             }
+
+            // Alle 4 regionalen Stil-Formen für Choreogel (#741) sicherstellen (analog zu Sesokitz)
+            const oricorioBase = FULL_DEX_LIST.find(x => x.dex === 741 && !x.isMega && !x.isGmax && !x.isStyleForm);
+            if (oricorioBase) {
+                oricorioBase.styleKey = 'baile';
+                const oricorioStyles = [
+                    { key: 'pom-pom', label: 'Cheerleading-Stil', spriteId: 10123, types: ['Elektro', 'Flug'] },
+                    { key: 'pau', label: 'Hula-Stil', spriteId: 10124, types: ['Psycho', 'Flug'] },
+                    { key: 'sensu', label: 'Buyo-Stil', spriteId: 10125, types: ['Geist', 'Flug'] }
+                ];
+                oricorioStyles.forEach(({ key, label, spriteId, types }) => {
+                    const formId = `oricorio-${key}`;
+                    if (FULL_DEX_LIST.some(x => x.id === formId)) return;
+                    const styleEntry = {
+                        ...oricorioBase,
+                        id: formId,
+                        spriteId,
+                        name: `Choreogel (${label})`,
+                        types: [...types],
+                        fastMoves: [...(oricorioBase.fastMoves || ['Klaps'])],
+                        chargedMoves: [...(oricorioBase.chargedMoves || ['Orkan'])],
+                        isStyleForm: true,
+                        styleKey: key
+                    };
+                    ensurePokemonDialgaDexStats(styleEntry);
+                    FULL_DEX_LIST.push(styleEntry);
+                });
+            }
         }
         // Synchron beim Skript-Start ausführen, damit alle 1.025 Pokémon sofort mit 100% echten GameMaster-Werten bereitstehen
         initBase1025FromEmbeddedSnapshot();
@@ -9200,16 +9231,19 @@
 
         function getSelectableFormsForDex(dexNum, currentBaseEntry = null) {
             const idx = getDexIndex();
-            const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry) && !isEntryCrownedForm(currentBaseEntry) && !currentBaseEntry.isSeasonForm)
+            const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry) && !isEntryCrownedForm(currentBaseEntry) && !currentBaseEntry.isSeasonForm && !currentBaseEntry.isStyleForm)
                 ? currentBaseEntry
                 : (idx.baseByDex.get(dexNum) || null);
             const seasonForms = idx.seasonByDex.get(dexNum) || [];
+            const styleForms = idx.styleByDex.get(dexNum) || [];
             const crownedForms = idx.crownedByDex.get(dexNum) || [];
             const forms = [];
             if (base) {
                 const baseLabel = seasonForms.length > 0
                     ? 'Frühling'
-                    : ((dexNum === 888 || dexNum === 889) ? 'Heldenhafter Krieger' : 'Basis');
+                    : (styleForms.length > 0
+                        ? 'Flamenco'
+                        : ((dexNum === 888 || dexNum === 889) ? 'Heldenhafter Krieger' : 'Basis'));
                 forms.push({
                     key: base.id,
                     label: baseLabel,
@@ -9229,6 +9263,22 @@
                             badge: sLabel,
                             entry: sf,
                             isSeasonMode: true,
+                            isDmaxMode: false,
+                            isShadowMode: false
+                        });
+                    });
+                }
+                if (styleForms.length > 0) {
+                    const styleLabelMap = { 'pom-pom': 'Cheerleading', pau: 'Hula', sensu: 'Buyo' };
+                    styleForms.forEach(sf => {
+                        const sLabel = styleLabelMap[sf.styleKey] || sf.name;
+                        forms.push({
+                            key: sf.id,
+                            label: sLabel,
+                            fullName: sf.name,
+                            badge: sLabel,
+                            entry: sf,
+                            isStyleMode: true,
                             isDmaxMode: false,
                             isShadowMode: false
                         });
@@ -10216,7 +10266,7 @@
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="flex gap-1">${renderTypeBadges(p.types, false)}</div>
-                                <div class="text-[10px] font-bold uppercase opacity-65 mt-0.5">${p.types.join(' / ')}</div>
+                                <div class="text-[10px] font-bold uppercase opacity-65 mt-0.5">${p.types.join(' <span class="mx-1">/</span> ')}</div>
                             </div>
                             <div>
                                 <div id="slot${slotLetter}-edps" class="font-black font-mono text-emerald-600 dark:text-emerald-400">${formatNum(m.eDps, 2)}</div>
@@ -11822,7 +11872,7 @@
                 return;
             }
             const currentP = getCurrentFsPokemon();
-            const matchBase = Boolean(currentP && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm));
+            const matchBase = Boolean(currentP && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm));
             box.querySelectorAll('.dex-tile-card[data-dex-id]').forEach(card => {
                 const cid = card.getAttribute('data-dex-id');
                 const cdex = Number(card.getAttribute('data-dex-num'));
@@ -12339,8 +12389,8 @@
             const idx = getDexIndex();
 
             const filtered = FULL_DEX_LIST.filter(p => {
-                // Mega-, Fusions- (Necrozma/Kyurem), Formwechsel- (Zacian/Zamazenta), Jahreszeiten- (Sesokitz/Kronjuwild) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar
-                if (p.isMega || p.isGmax || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm) return false;
+                // Mega-, Fusions- (Necrozma/Kyurem), Formwechsel- (Zacian/Zamazenta), Jahreszeiten- (Sesokitz/Kronjuwild), Stil- (Choreogel) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar
+                if (p.isMega || p.isGmax || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm || p.isStyleForm) return false;
                 const relatedForms = idx.relatedFormsByDex.get(p.dex) || EMPTY_FORMS_ARR;
                 if (onlyForms && !isSpecialNonBaseForm(p) && relatedForms.length === 0) return false;
                 if (!onlyForms && (p.dex < minDex || p.dex > maxDex)) return false;
@@ -12427,7 +12477,7 @@
         }
 
         function renderEmbeddedDexCardHtml(p, currentP, isShinyMode) {
-            const isSelected = currentP && (currentP.id === p.id || (currentP.dex === p.dex && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm) && !p.isRegionForm));
+            const isSelected = currentP && (currentP.id === p.id || (currentP.dex === p.dex && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm) && !p.isRegionForm));
             const isReleased = isEntryReleasedInPogo(p);
             return `
                 <div
@@ -13837,7 +13887,7 @@
                             </div>
                             <div class="px-1.5 pb-2 flex flex-col items-center justify-center">
                                 <div class="flex items-center justify-center gap-1.5">${renderTypeBadges(p.types, false)}</div>
-                                <div class="text-[10px] font-extrabold uppercase opacity-70 mt-1 truncate max-w-full">${p.types.join(' / ')}</div>
+                                <div class="text-[10px] font-extrabold uppercase opacity-70 mt-1 truncate max-w-full">${p.types.join(' <span class="mx-1">/</span> ')}</div>
                             </div>
                             <div class="px-1.5 pb-2 border-l" style="border-color: var(--border-color);">
                                 <div class="text-sm sm:text-base font-black font-mono text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
@@ -19556,10 +19606,10 @@
             { id: 'reg-hawlucha', dex: 701, name: 'Resladero', types: ['Kampf', 'Flug'], zone: 'Südamerika', regionLabel: 'Mexiko (inkl. US-Grenzstädte)', source: 'Wildnis', shiny: false, color: '#10b981', pin: [23.6, -102.5], bounds: [[14.5, -117], [32.7, -86.7]] },
             { id: 'reg-klefki', dex: 707, name: 'Clavion', types: ['Stahl', 'Fee'], zone: 'Europa', regionLabel: 'Frankreich & angrenzende Grenzregionen (u. a. Südwest-DE, CH, BE, UK-Süd)', source: 'Wildnis', shiny: false, color: '#6366f1', pin: [46.6, 2.4], bounds: [[42.3, -4.8], [51.1, 8.2]] },
             // GEN 7
-            { id: 'reg-oricorio-baile', dex: 741, name: 'Choreogel (Flamenco-Stil)', types: ['Feuer', 'Flug'], zone: 'Europa', regionLabel: 'Europa, Naher Osten & Afrika', source: 'Wildnis', shiny: true, color: '#dc2626', pin: [40.4, -3.7], bounds: [[-35, -18], [70, 55]] },
-            { id: 'reg-oricorio-pom', dex: 741, name: 'Choreogel (Cheerleading-Stil)', types: ['Elektro', 'Flug'], zone: 'Nordamerika', regionLabel: 'Nord- & Südamerika', source: 'Wildnis', shiny: true, color: '#facc15', pin: [33.0, -97.0], bounds: [[-55, -165], [68, -32]] },
-            { id: 'reg-oricorio-pau', dex: 741, name: 'Choreogel (Hula-Stil)', types: ['Psycho', 'Flug'], zone: 'Ozeanien', regionLabel: 'Afrikanische, Asiatische, Pazifik- & Karibik-Inseln (z. B. Hawaii, Kanaren, Mallorca)', source: 'Wildnis', shiny: true, color: '#ec4899', pin: [21.3, -157.8], bounds: [[-22, -165], [29, -150]] },
-            { id: 'reg-oricorio-sensu', dex: 741, name: 'Choreogel (Buyo-Stil)', types: ['Geist', 'Flug'], zone: 'Asien', regionLabel: 'Asien-Pazifik', source: 'Wildnis', shiny: true, color: '#7c3aed', pin: [35.0, 135.7], bounds: [[-44, 72], [55, 176]] },
+            { id: 'reg-oricorio-baile', dex: 741, spriteId: 741, name: 'Choreogel (Flamenco-Stil)', types: ['Feuer', 'Flug'], zone: 'Europa', regionLabel: 'Europa, Naher Osten & Afrika', source: 'Wildnis', shiny: true, color: '#dc2626', pin: [40.4, -3.7], bounds: [[-35, -18], [70, 55]] },
+            { id: 'reg-oricorio-pom', dex: 741, spriteId: 10123, dexFormId: 'oricorio-pom-pom', name: 'Choreogel (Cheerleading-Stil)', types: ['Elektro', 'Flug'], zone: 'Nordamerika', regionLabel: 'Nord- & Südamerika', source: 'Wildnis', shiny: true, color: '#facc15', pin: [33.0, -97.0], bounds: [[-55, -165], [68, -32]] },
+            { id: 'reg-oricorio-pau', dex: 741, spriteId: 10124, dexFormId: 'oricorio-pau', name: 'Choreogel (Hula-Stil)', types: ['Psycho', 'Flug'], zone: 'Ozeanien', regionLabel: 'Afrikanische, Asiatische, Pazifik- & Karibik-Inseln (z. B. Hawaii, Kanaren, Mallorca)', source: 'Wildnis', shiny: true, color: '#ec4899', pin: [21.3, -157.8], bounds: [[-22, -165], [29, -150]] },
+            { id: 'reg-oricorio-sensu', dex: 741, spriteId: 10125, dexFormId: 'oricorio-sensu', name: 'Choreogel (Buyo-Stil)', types: ['Geist', 'Flug'], zone: 'Asien', regionLabel: 'Asien-Pazifik', source: 'Wildnis', shiny: true, color: '#7c3aed', pin: [35.0, 135.7], bounds: [[-44, 72], [55, 176]] },
             { id: 'reg-comfey', dex: 764, name: 'Curelei', types: ['Fee'], zone: 'Ozeanien', regionLabel: 'Hawaii (USA)', source: 'Wildnis', shiny: false, color: '#14b8a6', pin: [20.8, -156.3], bounds: [[18.8, -160.5], [22.3, -154.7]] },
             { id: 'reg-celesteela', dex: 797, name: 'Kaguron', types: ['Stahl', 'Flug'], zone: 'Hemisphäre', regionLabel: 'Südliche Hemisphäre (5★ Ultrabestien-Raids)', source: 'Raid', shiny: true, color: '#10b981', pin: [-33.9, 151.2], bounds: [[-55, -80], [0, 178]] },
             { id: 'reg-kartana', dex: 798, name: 'Katagami', types: ['Pflanze', 'Stahl'], zone: 'Hemisphäre', regionLabel: 'Nördliche Hemisphäre (5★ Ultrabestien-Raids)', source: 'Raid', shiny: true, color: '#22c55e', pin: [48.1, 11.6], bounds: [[0, -165], [70, 175]] },
@@ -20028,11 +20078,14 @@
             if (badgeEl) badgeEl.textContent = `${filtered.length} von ${REGIONAL_POKEMON_DATA.length} Regionalen`;
 
             const dexIdx = getDexIndex();
+            const resolveRegionalDexEntry = (it) => (it.dexFormId ? dexIdx.byId.get(it.dexFormId) : null) || dexIdx.nonMegaGmaxByDex.get(it.dex);
+            const formatRegionalInspectorArg = (it) => (it.dexFormId ? `'${String(it.dexFormId).replace(/'/g, "\\'")}'` : it.dex);
             const selectedItem = REGIONAL_POKEMON_DATA.find(x => x.id === appState.regionalSelectedId) || null;
             const floatingCard = document.getElementById('regionalMapFloatingCard');
             if (floatingCard) {
                 if (selectedItem) {
-                    const selDexEntry = dexIdx.nonMegaGmaxByDex.get(selectedItem.dex);
+                    const selDexEntry = resolveRegionalDexEntry(selectedItem);
+                    const selSpriteId = selectedItem.spriteId || (selDexEntry && selDexEntry.spriteId) || selectedItem.dex;
                     const selTypes = (selDexEntry && Array.isArray(selDexEntry.types) && selDexEntry.types.length > 0)
                         ? selDexEntry.types
                         : (Array.isArray(selectedItem.types) && selectedItem.types.length > 0 ? selectedItem.types : ['Normal']);
@@ -20065,7 +20118,7 @@
                                     </button>
                                 </div>
                                 <div class="absolute inset-x-0 bottom-4 z-20 flex items-center justify-center pointer-events-none">
-                                    ${renderSpriteImg(selectedItem.dex, selectedItem.name, 'w-16 h-16 sm:w-[72px] sm:h-[72px] drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]', selectedItem.dex)}
+                                    ${renderSpriteImg(selSpriteId, selectedItem.name, 'w-16 h-16 sm:w-[72px] sm:h-[72px] drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]', selectedItem.dex)}
                                 </div>
                             </div>
 
@@ -20089,7 +20142,7 @@
                                 <div class="pt-0.5">
                                     <button
                                         type="button"
-                                        onclick="openPokemonInInspector(${selectedItem.dex})"
+                                        onclick="openPokemonInInspector(${formatRegionalInspectorArg(selectedItem)})"
                                         class="w-full px-3 py-1.5 rounded-xl bg-emerald-500 hover:brightness-105 text-white text-[11px] font-black cursor-pointer shadow-sm transition text-center"
                                     >
                                         Im Pokédex öffnen &#8594;
@@ -20135,7 +20188,8 @@
 
                 const renderCard = (item) => {
                     const isSel = item.id === appState.regionalSelectedId;
-                    const dexEntry = dexIdx.nonMegaGmaxByDex.get(item.dex);
+                    const dexEntry = resolveRegionalDexEntry(item);
+                    const itemSpriteId = item.spriteId || (dexEntry && dexEntry.spriteId) || item.dex;
                     const types = (dexEntry && Array.isArray(dexEntry.types) && dexEntry.types.length > 0)
                         ? dexEntry.types
                         : (Array.isArray(item.types) && item.types.length > 0 ? item.types : ['Normal']);
@@ -20162,7 +20216,7 @@
                                     <span class="px-1.5 py-0.5 rounded-md backdrop-blur-sm text-[8px] font-black leading-none whitespace-nowrap ${srcPillCls}">${item.source}</span>
                                 </div>
                                 <div class="absolute inset-x-0 bottom-2 z-20 flex items-center justify-center pointer-events-none">
-                                    ${renderSpriteImg(item.dex, item.name, 'w-14 h-14 sm:w-16 sm:h-16 group-hover:scale-110 transition duration-200 drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]', item.dex)}
+                                    ${renderSpriteImg(itemSpriteId, item.name, 'w-14 h-14 sm:w-16 sm:h-16 group-hover:scale-110 transition duration-200 drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]', item.dex)}
                                 </div>
                             </div>
 
@@ -20184,7 +20238,7 @@
                                     <div class="text-[10px] font-bold opacity-75 truncate">${item.regionLabel}</div>
                                     <button
                                         type="button"
-                                        onclick="event.stopPropagation(); openPokemonInInspector(${item.dex});"
+                                        onclick="event.stopPropagation(); openPokemonInInspector(${formatRegionalInspectorArg(item)});"
                                         class="text-[9px] font-black text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
                                     >
                                         Im Dex öffnen &#8594;
@@ -20234,7 +20288,7 @@
                 const inView = leftPct >= -8 && leftPct <= 108 && topPct >= -12 && topPct <= 112;
                 const isSel = item.id === appState.regionalSelectedId;
                 const dimmedCls = (selectedItem && !isSel) ? 'opacity-45 hover:opacity-100' : '';
-                const spriteUrl = getSpriteUrlById(item.dex, false, item.dex);
+                const spriteUrl = getSpriteUrlById(item.spriteId || item.dex, false, item.dex);
                 const safeTitle = `${item.name} – ${item.regionLabel}`.replace(/"/g, '&quot;');
                 return `
                     <button
