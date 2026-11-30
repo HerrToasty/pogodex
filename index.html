@@ -7105,6 +7105,46 @@
             return DMAX_RELEASED_DEX_SET.has(dex) || LIVE_DMAX_RELEASED_DEX_SET.has(dex);
         }
 
+        function isEntryShadowReleasedInPogo(entry) {
+            if (!entry || isEntryMegaOrProto(entry) || entry.isGmax) return false;
+            if (!isEntryReleasedInPogo(entry)) return false;
+            const dex = Number(entry.dex);
+            return Boolean(entry.canShadow || LIVE_RELEASED_SHADOW_SET.has(dex));
+        }
+
+        function getFormReleaseStatus(entry, { isShadow = false, isDmax = false } = {}) {
+            if (!entry) return { released: true, badgeLabel: '', formLabel: '' };
+            const id = String(entry.id || '').toLowerCase();
+            if (isShadow) {
+                const ok = isEntryShadowReleasedInPogo(entry);
+                return ok
+                    ? { released: true, badgeLabel: '', formLabel: '' }
+                    : { released: false, badgeLabel: 'Unreleast (Crypto)', formLabel: 'Crypto-Form' };
+            }
+            if (entry.isGmax) {
+                const ok = isEntryGmaxReleased(entry);
+                return ok
+                    ? { released: true, badgeLabel: '', formLabel: '' }
+                    : { released: false, badgeLabel: 'Unreleast (Gigadynamax)', formLabel: 'Gigadynamax-Form' };
+            }
+            if (isDmax || SPECIAL_MAX_ELIGIBLE_IDS.has(id)) {
+                const ok = isEntryMaxReleased(entry);
+                return ok
+                    ? { released: true, badgeLabel: '', formLabel: '' }
+                    : { released: false, badgeLabel: 'Unreleast (Dynamax)', formLabel: 'Dynamax-Form' };
+            }
+            if (entry.isMega) {
+                const ok = isEntryReleasedInPogo(entry);
+                return ok
+                    ? { released: true, badgeLabel: '', formLabel: '' }
+                    : { released: false, badgeLabel: 'Unreleast (Mega)', formLabel: 'Mega-Form' };
+            }
+            const ok = isEntryReleasedInPogo(entry);
+            return ok
+                ? { released: true, badgeLabel: '', formLabel: '' }
+                : { released: false, badgeLabel: 'Unreleast', formLabel: 'Pokémon' };
+        }
+
         function isEntryReleasedInPogo(entry) {
             if (!entry) return true;
             const id = String(entry.id || '').toLowerCase();
@@ -11671,9 +11711,10 @@
             });
         }
 
-        function matchSingleDexSearchTerm(p, relatedForms, rawTerm, familyCache) {
+        function matchSingleDexSearchTerm(p, relatedForms, rawTerm, familyCache, searchContext = null) {
             const term = String(rawTerm || '').trim().toLowerCase();
             if (!term) return true;
+            const ctx = searchContext || {};
 
             // 1. Familie: +Bisasam
             if (term.startsWith('+')) {
@@ -11733,6 +11774,9 @@
             }
             if (term === 'dynamax' || term === 'dmax') {
                 const pId = String(p.id || '').toLowerCase();
+                if (ctx.wantsUnreleased) {
+                    return !p.isMega && !p.isGmax;
+                }
                 return isEntryDmaxBaseEligible(p) ||
                     SPECIAL_MAX_ELIGIBLE_IDS.has(pId) ||
                     (relatedForms || []).some(f => SPECIAL_MAX_ELIGIBLE_IDS.has(String(f.id || '').toLowerCase()));
@@ -11744,7 +11788,10 @@
                 return (relatedForms || []).some(f => isEntryFusionForm(f));
             }
             if (term === 'crypto' || term === 'shadow') {
-                return Boolean(p.canShadow);
+                if (ctx.wantsUnreleased) {
+                    return !p.isMega && !p.isGmax;
+                }
+                return isEntryShadowReleasedInPogo(p);
             }
             if (term === 'legendär' || term === 'legendaer' || term === 'legendary') {
                 return LEGENDARY_DEX_SET.has(p.dex);
@@ -11771,7 +11818,29 @@
                 return isEntryReleasedInPogo(p);
             }
             if (term === 'unreleast' || term === 'unreleased') {
-                return !isEntryReleasedInPogo(p);
+                if (ctx.wantsCrypto) {
+                    return !isEntryShadowReleasedInPogo(p);
+                }
+                if (ctx.wantsDmax) {
+                    const pId = String(p.id || '').toLowerCase();
+                    if (SPECIAL_MAX_ELIGIBLE_IDS.has(pId)) {
+                        return !isEntryMaxReleased(p);
+                    }
+                    const specialMaxRel = (relatedForms || []).find(f => SPECIAL_MAX_ELIGIBLE_IDS.has(String(f.id || '').toLowerCase()));
+                    if (specialMaxRel) {
+                        return !isEntryMaxReleased(specialMaxRel);
+                    }
+                    return !isEntryMaxReleased(p);
+                }
+                if (ctx.wantsGmax) {
+                    return (relatedForms || []).some(f => f.isGmax && !isEntryGmaxReleased(f));
+                }
+                if (ctx.wantsMega) {
+                    return (relatedForms || []).some(f => f.isMega && !isEntryReleasedInPogo(f));
+                }
+                return !isEntryReleasedInPogo(p) ||
+                    DMAX_UPCOMING_DEX_SET.has(Number(p.dex)) ||
+                    (relatedForms || []).some(f => !isEntryReleasedInPogo(f));
             }
 
             // 7. Standard-Textsuche (Name, Typ, Attacke, Alternativform)
@@ -11800,6 +11869,20 @@
             const andClauses = q.split('&').map(s => s.trim()).filter(Boolean);
             if (andClauses.length === 0) return true;
 
+            const positiveTokens = new Set();
+            andClauses.forEach(clause => {
+                clause.split(/[,;]/).map(s => s.trim().toLowerCase()).forEach(tok => {
+                    if (tok && !tok.startsWith('!')) positiveTokens.add(tok);
+                });
+            });
+            const searchContext = {
+                wantsCrypto: positiveTokens.has('crypto') || positiveTokens.has('shadow'),
+                wantsDmax: positiveTokens.has('dynamax') || positiveTokens.has('dmax'),
+                wantsGmax: positiveTokens.has('gigadynamax') || positiveTokens.has('gmax'),
+                wantsMega: positiveTokens.has('mega') || positiveTokens.has('mega4') || positiveTokens.has('supermax'),
+                wantsUnreleased: positiveTokens.has('unreleast') || positiveTokens.has('unreleased')
+            };
+
             return andClauses.every(clause => {
                 const orTerms = clause.split(/[,;]/).map(s => s.trim()).filter(Boolean);
                 if (orTerms.length === 0) return true;
@@ -11811,7 +11894,7 @@
                         t = t.slice(1).trim();
                     }
                     if (!t) return true;
-                    const hit = matchSingleDexSearchTerm(p, relatedForms, t, familyCache);
+                    const hit = matchSingleDexSearchTerm(p, relatedForms, t, familyCache, searchContext);
                     return negated ? !hit : hit;
                 });
             });
@@ -13018,12 +13101,16 @@
             const selectableForms = getSelectableFormsForDex(p.dex, (!p.isMega && !p.isGmax && !isFusionForm) ? p : null);
             const activeInspectorKey = isShadowActive ? `${p.id}__crypto` : (isDmaxActive ? `${p.id}__dmax` : p.id);
             const displayFormName = isShadowActive ? `Crypto-${p.name}` : (isDmaxActive ? `Dynamax-${p.name}` : p.name);
-            const isReleased = isEntryReleasedInPogo(p);
+            const formRelease = getFormReleaseStatus(p, { isShadow: isShadowActive, isDmax: isDmaxActive });
+            const isReleased = formRelease.released;
             const unreleasedNoticeHtml = !isReleased ? `
                 <div class="relative z-10 rounded-2xl p-3 bg-slate-700/15 dark:bg-slate-600/25 border border-slate-500/40 flex items-start gap-2.5 text-xs">
-                    <span class="px-2 py-0.5 rounded-md bg-slate-600 text-white text-[10px] font-black uppercase shrink-0 mt-0.5">Unreleast</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-600 text-white text-[10px] font-black uppercase shrink-0 mt-0.5">${formRelease.badgeLabel}</span>
                     <div class="font-bold opacity-90 leading-relaxed">
-                        Dieses Pokémon bzw. diese Form ist <span class="font-black">noch nicht in Pokémon GO</span> erschienen. Alle angezeigten Werte und DPS-Berechnungen basieren auf GameMaster-/Vorab-Daten und können sich bis zum offiziellen Release noch ändern.
+                        ${formRelease.formLabel && formRelease.formLabel !== 'Pokémon'
+                            ? `Die <span class="font-black">${formRelease.formLabel}</span> von ${p.name} ist <span class="font-black">noch nicht in Pokémon GO</span> freigeschaltet.`
+                            : `Dieses Pokémon bzw. diese Form ist <span class="font-black">noch nicht in Pokémon GO</span> erschienen.`}
+                        Alle angezeigten Werte und DPS-Berechnungen basieren auf GameMaster-/Vorab-Daten und können sich bis zum offiziellen Release noch ändern.
                     </div>
                 </div>
             ` : '';
@@ -13285,7 +13372,7 @@
                                         #${String(p.dex).padStart(4, '0')}
                                     </span>
                                     ${isShinyActive ? '<span class="px-2 py-0.5 rounded-lg bg-amber-400/25 text-amber-200 border border-amber-300/40 text-[10px] font-black uppercase">✦ Shiny</span>' : ''}
-                                    ${!isReleased ? '<span class="px-2 py-0.5 rounded-lg bg-slate-900/70 text-white text-[10px] font-black uppercase">Unreleast</span>' : ''}
+                                    ${!isReleased ? `<span class="px-2 py-0.5 rounded-lg bg-slate-900/75 border border-white/15 backdrop-blur-sm text-white text-[10px] font-black uppercase">${formRelease.badgeLabel}</span>` : ''}
                                 </div>
                                 ${heroRankingPillsHtml}
                             </div>
