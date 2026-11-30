@@ -14299,6 +14299,20 @@
                 return `<div class="flex items-center gap-1.5 flex-wrap">${typeBtns}${overallBtn}${tankBtn}</div>`;
             })();
 
+            const regionalEntry = findRegionalEntryForPokemon(p);
+            const regionalHeroPillHtml = regionalEntry ? `
+                <button
+                    type="button"
+                    onclick="openRegionalFromInspector('${regionalEntry.id}')"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/35 hover:bg-sky-500/55 border border-sky-200/50 backdrop-blur-sm text-white text-[10px] font-black cursor-pointer transition shadow-sm"
+                    title="Regionales Pokémon: ${escapeHtml(regionalEntry.regionLabel)} (${escapeHtml(regionalEntry.source)}) – Auf Weltkarte anzeigen"
+                >
+                    <span aria-hidden="true">🌍</span>
+                    <span>Regional · ${escapeHtml(regionalEntry.zone)}</span>
+                    <span class="opacity-80" aria-hidden="true">↗</span>
+                </button>
+            ` : '';
+
             const overviewHtml = `
                 <div class="themed-sub rounded-3xl overflow-hidden border shadow-sm" style="border-color: var(--border-color);">
                     <!-- IN-GAME HERO STAGE: WP-Bogen, Sprite & Wetterboost oben rechts -->
@@ -14312,6 +14326,7 @@
                                     <span class="px-2 py-0.5 rounded-lg bg-black/40 backdrop-blur-sm text-white font-mono text-xs font-black">
                                         #${String(p.dex).padStart(4, '0')}
                                     </span>
+                                    ${regionalHeroPillHtml}
                                     ${isShinyActive ? '<span class="px-2 py-0.5 rounded-lg bg-amber-400/25 text-amber-200 border border-amber-300/40 text-[10px] font-black uppercase">✦ Shiny</span>' : ''}
                                     ${!isReleased ? `<span class="px-2 py-0.5 rounded-lg bg-slate-900/75 border border-white/15 backdrop-blur-sm text-white text-[10px] font-black uppercase">${formRelease.badgeLabel}</span>` : ''}
                                 </div>
@@ -20217,6 +20232,32 @@
         function selectRegionalPokemon(regId, fromMap = false) {
             const togglingOff = (appState.regionalSelectedId === regId && fromMap);
             appState.regionalSelectedId = togglingOff ? null : regId;
+            renderRegionalsView(true);
+        }
+
+        function findRegionalEntryForPokemon(p) {
+            if (!p || !Array.isArray(REGIONAL_POKEMON_DATA)) return null;
+            const byForm = REGIONAL_POKEMON_DATA.find(r => r.dexFormId && r.dexFormId === p.id);
+            if (byForm) return byForm;
+            const dexEntries = REGIONAL_POKEMON_DATA.filter(r => r.dex === p.dex);
+            if (!dexEntries.length) return null;
+            if (p.isStyleForm) {
+                const hasSpecificForms = dexEntries.some(r => Boolean(r.dexFormId));
+                return hasSpecificForms ? null : (dexEntries.find(r => !r.dexFormId) || null);
+            }
+            return dexEntries.find(r => !r.dexFormId) || null;
+        }
+
+        function openRegionalFromInspector(regId) {
+            if (!regId) return;
+            const searchEl = document.getElementById('regionalSearchInput');
+            const zoneEl = document.getElementById('regionalZoneFilter');
+            const sourceEl = document.getElementById('regionalSourceFilter');
+            if (searchEl) searchEl.value = '';
+            if (zoneEl) zoneEl.value = 'ALL';
+            if (sourceEl) sourceEl.value = 'ALL';
+            appState.regionalSelectedId = regId;
+            switchTab('regionals');
             renderRegionalsView(true);
         }
 
