@@ -7763,6 +7763,14 @@
             }).join('');
         }
 
+        function renderCenteredDualTypeLabel(typesArr, cls = 'text-[10px] font-extrabold uppercase opacity-70 mt-1') {
+            const list = Array.isArray(typesArr) ? typesArr.filter(Boolean) : [];
+            if (list.length === 2) {
+                return `<div class="w-full grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center ${cls}"><span class="text-right truncate">${list[0]}</span><span class="px-1.5 text-center opacity-75">/</span><span class="text-left truncate">${list[1]}</span></div>`;
+            }
+            return `<div class="${cls} text-center truncate max-w-full">${list[0] || ''}</div>`;
+        }
+
         // Dark / Light Mode Toggle with strictly Unicode \u2600 (☀) and \u263E (☾)
         function readSyncThemePref() {
             let saved = null;
@@ -10266,7 +10274,7 @@
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="flex gap-1">${renderTypeBadges(p.types, false)}</div>
-                                <div class="text-[10px] font-bold uppercase opacity-65 mt-0.5">${p.types.join(' <span class="mx-1">/</span> ')}</div>
+                                ${renderCenteredDualTypeLabel(p.types, 'text-[10px] font-bold uppercase opacity-65 mt-0.5')}
                             </div>
                             <div>
                                 <div id="slot${slotLetter}-edps" class="font-black font-mono text-emerald-600 dark:text-emerald-400">${formatNum(m.eDps, 2)}</div>
@@ -13887,7 +13895,7 @@
                             </div>
                             <div class="px-1.5 pb-2 flex flex-col items-center justify-center">
                                 <div class="flex items-center justify-center gap-1.5">${renderTypeBadges(p.types, false)}</div>
-                                <div class="text-[10px] font-extrabold uppercase opacity-70 mt-1 truncate max-w-full">${p.types.join(' <span class="mx-1">/</span> ')}</div>
+                                ${renderCenteredDualTypeLabel(p.types, 'text-[10px] font-extrabold uppercase opacity-70 mt-1')}
                             </div>
                             <div class="px-1.5 pb-2 border-l" style="border-color: var(--border-color);">
                                 <div class="text-sm sm:text-base font-black font-mono text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
