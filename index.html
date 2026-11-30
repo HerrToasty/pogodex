@@ -10954,24 +10954,19 @@
             return getFullRankedMaxTanksList(incomingTypeOrAll).slice(0, 6);
         }
 
-        function getFullRankedAttackersList(typeOrAll = 'ALL', forcedMode = null, forcedHideUnreleased = null, forcedIncludeMods = null) {
-            const candidates = [];
-            const isMaxMode = (forcedMode || appState.compareMode) === 'max';
-            const hideUnreleased = forcedHideUnreleased !== null ? Boolean(forcedHideUnreleased) : appState.top6HideUnreleased;
-            const includeMega = forcedIncludeMods ? Boolean(forcedIncludeMods.mega) : appState.top6IncludeMega;
-            const includeShadow = forcedIncludeMods ? Boolean(forcedIncludeMods.shadow) : appState.top6IncludeShadow;
+        function _getSupersetRankedAttackersList(typeOrAll = 'ALL', isMaxMode = false, rankMegaLvlKey = 4) {
             const isAllTypes = !typeOrAll || typeOrAll === 'ALL';
-            const rankMegaLvlKey = appState.rankingMegaLevel || 4;
-            const atkCacheKey = `atk|${isAllTypes ? 'ALL' : typeOrAll}|${isMaxMode ? 'max' : 'raid'}|${hideUnreleased ? 1 : 0}|${includeMega ? 1 : 0}|${includeShadow ? 1 : 0}|${rankMegaLvlKey}`;
-            const cachedAtk = _readRankingMemo(atkCacheKey);
-            if (cachedAtk) return cachedAtk;
+            const baseCacheKey = `atk_base|${isAllTypes ? 'ALL' : typeOrAll}|${isMaxMode ? 'max' : 'raid'}|${isMaxMode ? 0 : rankMegaLvlKey}`;
+            const cachedBase = _readRankingMemo(baseCacheKey);
+            if (cachedBase) return cachedBase;
+
+            const candidates = [];
 
             if (isMaxMode) {
                 FULL_DEX_LIST.forEach(p => {
                     // In Max-Battles sind ausschließlich Dynamax-, Gigadynamax- & offizielle Spezial-Max-Pokémon zugelassen
                     if (!isEntryMaxBattleEligible(p)) return;
                     const isReleased = isEntryMaxReleased(p);
-                    if (hideUnreleased && !isReleased) return;
 
                     const isDmax = isEntryDmaxBaseEligible(p);
                     const idLower = String(p.id || '').toLowerCase();
@@ -11078,24 +11073,22 @@
                 const sortedMax = candidates.sort((a, b) =>
                     (b.maxDmg - a.maxDmg) || (b.eDps - a.eDps) || (b.cp40 - a.cp40)
                 );
-                _storeRankingMemo(atkCacheKey, sortedMax);
+                _storeRankingMemo(baseCacheKey, sortedMax);
                 return sortedMax;
             }
 
             FULL_DEX_LIST.forEach(p => {
                 if (p.isGmax) return;
-                if (p.isMega && !includeMega) return;
                 if (!isAllTypes && !p.types.includes(typeOrAll)) return;
                 const isReleased = isEntryReleasedInPogo(p);
-                if (hideUnreleased && !isReleased) return;
 
                 const variants = [{ isShadow: false, displayName: p.name }];
-                if (p.canShadow && includeShadow) {
+                if (p.canShadow) {
                     variants.push({ isShadow: true, displayName: `Crypto-${p.name}` });
                 }
 
                 variants.forEach(v => {
-                    const rankMegaLvl = p.isMega ? getEffectiveMegaLevel(p, appState.rankingMegaLevel) : 0;
+                    const rankMegaLvl = p.isMega ? getEffectiveMegaLevel(p, rankMegaLvlKey) : 0;
                     const best = isAllTypes
                         ? findBestDialgaDexMoveset(p, {
                             level: 40,
@@ -11144,12 +11137,51 @@
             });
 
             const sortedRaid = candidates.sort((a, b) => (b.eDps - a.eDps) || (b.cp40 - a.cp40));
-            _storeRankingMemo(atkCacheKey, sortedRaid);
+            _storeRankingMemo(baseCacheKey, sortedRaid);
             return sortedRaid;
         }
 
+        function getFullRankedAttackersList(typeOrAll = 'ALL', forcedMode = null, forcedHideUnreleased = null, forcedIncludeMods = null) {
+            const isMaxMode = (forcedMode || appState.compareMode) === 'max';
+            const hideUnreleased = forcedHideUnreleased !== null ? Boolean(forcedHideUnreleased) : appState.top6HideUnreleased;
+            const includeMega = forcedIncludeMods ? Boolean(forcedIncludeMods.mega) : appState.top6IncludeMega;
+            const includeShadow = forcedIncludeMods ? Boolean(forcedIncludeMods.shadow) : appState.top6IncludeShadow;
+            const rankMegaLvlKey = appState.rankingMegaLevel || 4;
+
+            const superset = _getSupersetRankedAttackersList(typeOrAll, isMaxMode, rankMegaLvlKey);
+            if (isMaxMode) {
+                return hideUnreleased ? superset.filter(item => item.isReleased) : superset;
+            }
+            if (includeMega && includeShadow && !hideUnreleased) {
+                return superset;
+            }
+            return superset.filter(item => {
+                if (!includeMega && item.p.isMega) return false;
+                if (!includeShadow && item.isShadow) return false;
+                if (hideUnreleased && !item.isReleased) return false;
+                return true;
+            });
+        }
+
         function getTop6AttackersForType(targetType) {
-            return getFullRankedAttackersList(targetType).slice(0, 6);
+            const isMaxMode = appState.compareMode === 'max';
+            const hideUnreleased = appState.top6HideUnreleased;
+            const includeMega = appState.top6IncludeMega;
+            const includeShadow = appState.top6IncludeShadow;
+            const rankMegaLvlKey = appState.rankingMegaLevel || 4;
+
+            const superset = _getSupersetRankedAttackersList(targetType, isMaxMode, rankMegaLvlKey);
+            const top6 = [];
+            for (let i = 0; i < superset.length && top6.length < 6; i++) {
+                const item = superset[i];
+                if (hideUnreleased && !item.isReleased) continue;
+                if (!isMaxMode) {
+                    if (!includeMega && item.p.isMega) continue;
+                    if (!includeShadow && item.isShadow) continue;
+                }
+                top6.push(item);
+            }
+            return top6;
         }
 
         function renderRankingFormBadge(item) {
