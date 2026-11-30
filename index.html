@@ -14097,9 +14097,9 @@
         }
 
         const PVP_IV_LEAGUES = [
-            { key: 'gl', short: 'SL', name: 'Superliga',   cap: 1500,     capLabel: '≤1500',  accent: '#0ea5e9' },
-            { key: 'ul', short: 'HL', name: 'Hyperliga',   cap: 2500,     capLabel: '≤2500',  accent: '#f59e0b' },
-            { key: 'ml', short: 'ML', name: 'Meisterliga', cap: Infinity, capLabel: 'Lvl 50', accent: '#a855f7' }
+            { key: 'gl', iconKey: '1500',  short: 'SL', name: 'Superliga',   cap: 1500,     capLabel: '≤1500',  accent: '#0ea5e9' },
+            { key: 'ul', iconKey: '2500',  short: 'HL', name: 'Hyperliga',   cap: 2500,     capLabel: '≤2500',  accent: '#f59e0b' },
+            { key: 'ml', iconKey: '10000', short: 'ML', name: 'Meisterliga', cap: Infinity, capLabel: 'Lvl 50', accent: '#a855f7' }
         ];
         const _pvpIvTableCache = new Map();
         let _pvpCpmByHalfLvl = null;
@@ -14237,7 +14237,7 @@
 
             const summaryInlineHtml = leagueRows.map(({ lg, rank, rankColorCls }) => `
                 <span class="inline-flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                    ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-3.5 h-3.5', title: lg.name })}
                     <span>${lg.short}</span>
                     ${rank > 0
                         ? `<strong class="${rankColorCls}">#${rank}</strong>`
@@ -14250,7 +14250,7 @@
                     ${leagueRows.map(({ lg, rank, pctStr, cp, lvlStr, best, rankColorCls, isBestSelected }) => `
                         <div class="flex items-center justify-between gap-2 text-[11px] font-mono px-2.5 py-1.5 rounded-xl themed-sub">
                             <span class="inline-flex items-center gap-1.5 min-w-0">
-                                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                                ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-4 h-4', title: lg.name })}
                                 <span class="font-bold shrink-0">${lg.short}</span>
                                 ${rank > 0 ? `
                                     <span class="font-black ${rankColorCls} shrink-0">#${rank}</span>
