@@ -15,13 +15,14 @@
     <meta name="apple-mobile-web-app-title" content="GO Dex">
     <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
     <link rel="dns-prefetch" href="https://raw.githubusercontent.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = { darkMode: ['class', '.dark-mode'] };
     </script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&display=swap');
-
         :root {
             color-scheme: light;
             --bg-main: linear-gradient(180deg, #b8ebd0 0%, #d8f3dc 45%, #e8f6f3 100%);
@@ -64,7 +65,6 @@
             color: var(--text-main);
             min-height: 100vh;
             margin: 0;
-            transition: background 0.25s ease, color 0.25s ease;
         }
 
         .font-mono {
@@ -92,7 +92,7 @@
             border-radius: 0.85rem;
             font-size: 0.8rem;
             font-weight: 800;
-            transition: all 0.2s ease;
+            transition: color 0.06s ease-out, background-color 0.12s ease, opacity 0.08s ease-out, box-shadow 0.14s ease, transform 0.1s ease;
             white-space: nowrap;
             cursor: pointer;
             color: var(--text-main);
@@ -110,6 +110,19 @@
             color: #ffffff;
             text-shadow: 0 1px 1px rgba(0, 60, 45, 0.22);
             box-shadow: 0 3px 10px rgba(10, 184, 164, 0.34);
+        }
+
+        /* Knackige, verzögerungsfreie Schriftfarben-Reaktion auf allen interaktiven Buttons & Tabs */
+        button.transition,
+        [role="tab"].transition,
+        [role="button"].transition,
+        .fs-subtab-btn,
+        .raid-tier-btn,
+        .event-filter-btn,
+        .pvp-league-pill {
+            transition-property: background-color, border-color, opacity, box-shadow, transform, filter !important;
+            transition-duration: 120ms !important;
+            transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
         }
 
         button.bg-emerald-500,
@@ -329,7 +342,7 @@
             position: relative;
             z-index: 1;
             background: transparent;
-            transition: color 0.22s ease, opacity 0.22s ease, transform 0.14s ease;
+            transition: color 0.06s ease-out, opacity 0.08s ease-out, transform 0.12s ease !important;
         }
 
         .pogo-mode-switch > button:active {
@@ -357,7 +370,7 @@
         body.dark-mode .cal-badge-indigo { background: rgba(99, 102, 241, 0.24); color: #a5b4fc; }
         body.dark-mode .cal-weekday-weekend { color: #818cf8; }
 
-        /* Silky 60fps GPU-Shimmer-Skeleton (Pokéball) für ladende Pokémon-Sprites */
+        /* Silky 60fps GPU-Shimmer-Skeleton (ohne teure Backdrop-/Pixel-Blur-Shader) für ladende Pokémon-Sprites */
         @keyframes pogoSkeletonSheen {
             0%   { transform: translate3d(-130%, 0, 0); }
             100% { transform: translate3d(130%, 0, 0); }
@@ -375,15 +388,11 @@
             position: absolute;
             inset: 10%;
             border-radius: 9999px;
-            border: 1px solid rgba(100, 116, 139, 0.22);
+            border: 1px solid rgba(100, 116, 139, 0.18);
             background:
-                radial-gradient(circle at 38% 35%, rgba(255, 255, 255, 0.72) 0%, rgba(148, 163, 184, 0.26) 55%, rgba(100, 116, 139, 0.16) 100%);
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-            filter: blur(3px);
+                radial-gradient(circle at 38% 35%, rgba(255, 255, 255, 0.68) 0%, rgba(148, 163, 184, 0.22) 58%, rgba(100, 116, 139, 0.10) 100%);
             pointer-events: none;
             overflow: hidden;
-            transition: opacity 0.28s ease-out, filter 0.28s ease-out;
         }
 
         .sprite-skeleton-shimmer::after {
@@ -397,14 +406,13 @@
                 transparent 72%
             );
             transform: translate3d(-130%, 0, 0);
-            will-change: transform;
             animation: pogoSkeletonSheen 1.6s linear infinite;
         }
 
         body.dark-mode .sprite-skeleton-shimmer {
-            border-color: rgba(148, 163, 184, 0.24);
+            border-color: rgba(148, 163, 184, 0.20);
             background:
-                radial-gradient(circle at 38% 35%, rgba(148, 163, 184, 0.34) 0%, rgba(51, 65, 85, 0.42) 58%, rgba(30, 41, 59, 0.28) 100%);
+                radial-gradient(circle at 38% 35%, rgba(148, 163, 184, 0.30) 0%, rgba(51, 65, 85, 0.36) 58%, rgba(30, 41, 59, 0.22) 100%);
         }
 
         body.dark-mode .sprite-skeleton-shimmer::after {
@@ -417,25 +425,23 @@
         }
 
         .sprite-skeleton-wrap.is-loaded .sprite-skeleton-shimmer {
-            opacity: 0;
+            display: none;
         }
 
         .sprite-skeleton-wrap.is-loaded .sprite-skeleton-shimmer::after,
         .sprite-skeleton-wrap.is-error .sprite-skeleton-shimmer::after {
             animation: none;
-            opacity: 0;
+            display: none;
         }
 
         .sprite-skeleton-wrap > img {
             opacity: 0;
-            filter: blur(10px);
-            transform: scale(0.92);
-            transition: opacity 0.26s ease-out, filter 0.32s ease-out, transform 0.28s ease-out;
+            transform: scale(0.95);
+            transition: opacity 0.18s ease-out, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .sprite-skeleton-wrap.is-loaded > img {
             opacity: 1;
-            filter: blur(0);
             transform: scale(1);
         }
 
@@ -463,7 +469,6 @@
             display: inline-block;
             color: #fde047;
             animation: rankGoldPulse 2.4s ease-in-out infinite;
-            will-change: transform, filter;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -616,7 +621,6 @@
             bottom: 0;
             border-radius: 9999px;
             background: linear-gradient(90deg, #10b981 0%, #14b8a6 55%, #f59e0b 100%);
-            will-change: left, width;
         }
         .pogo-dual-thumb {
             position: absolute;
@@ -630,7 +634,6 @@
             transform: translate(-50%, -50%);
             cursor: grab;
             transition: transform 0.12s ease, box-shadow 0.12s ease;
-            will-change: left, transform;
             z-index: 3;
         }
         .pogo-dual-thumb.target-thumb {
@@ -645,6 +648,7 @@
             cursor: grabbing;
             transform: translate(-50%, -50%) scale(1.22);
             box-shadow: 0 4px 14px rgba(16, 185, 129, 0.42);
+            will-change: left, transform;
             z-index: 6;
         }
         .pogo-dual-thumb.target-thumb.is-dragging {
@@ -902,6 +906,7 @@
         .pogo-tab-entering-left {
             position: relative;
             z-index: 2;
+            contain: layout style;
             will-change: transform, opacity;
             animation: tabSwipeInFromRight 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -909,6 +914,7 @@
         .pogo-tab-entering-right {
             position: relative;
             z-index: 2;
+            contain: layout style;
             will-change: transform, opacity;
             animation: tabSwipeInFromLeft 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
@@ -921,6 +927,7 @@
             width: 100%;
             z-index: 1;
             pointer-events: none;
+            contain: layout style;
             will-change: transform, opacity;
             animation: tabSwipeOutToLeft 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards;
         }
@@ -933,6 +940,7 @@
             width: 100%;
             z-index: 1;
             pointer-events: none;
+            contain: layout style;
             will-change: transform, opacity;
             animation: tabSwipeOutToRight 0.24s cubic-bezier(0.32, 0.72, 0, 1) forwards;
         }
@@ -7335,6 +7343,31 @@
         }
 
         const THEME_IDB_KEY = '__pref:pogoTheme';
+        const MAX_SPRITE_BLOB_URLS = 320;
+
+        function setSpriteBlobUrl(keyUrl, objUrl) {
+            if (!keyUrl || !objUrl) return;
+            if (SPRITE_BLOB_URLS.has(keyUrl)) {
+                const prev = SPRITE_BLOB_URLS.get(keyUrl);
+                SPRITE_BLOB_URLS.delete(keyUrl);
+                if (prev && prev !== objUrl) {
+                    try { URL.revokeObjectURL(prev); } catch (e) {}
+                }
+            } else if (SPRITE_BLOB_URLS.size >= MAX_SPRITE_BLOB_URLS) {
+                const oldestKey = SPRITE_BLOB_URLS.keys().next().value;
+                if (oldestKey !== undefined) {
+                    const oldestBlobUrl = SPRITE_BLOB_URLS.get(oldestKey);
+                    SPRITE_BLOB_URLS.delete(oldestKey);
+                    SPRITE_MEM_LOADED.delete(oldestBlobUrl);
+                    if (oldestBlobUrl) {
+                        try { URL.revokeObjectURL(oldestBlobUrl); } catch (e) {}
+                    }
+                }
+            }
+            SPRITE_BLOB_URLS.set(keyUrl, objUrl);
+            SPRITE_MEM_LOADED.add(keyUrl);
+            SPRITE_MEM_LOADED.add(objUrl);
+        }
 
         function applyCachedBlobsToPendingImgs() {
             if (typeof document === 'undefined' || !document.querySelectorAll) return;
@@ -7361,23 +7394,18 @@
                         const now = Date.now();
                         const rows = Array.isArray(req.result) ? req.result : [];
                         let savedThemeFromIdb = null;
-                        rows.forEach(row => {
-                            if (!row || !row.url) return;
+                        const validRows = [];
+                        for (let i = 0; i < rows.length; i++) {
+                            const row = rows[i];
+                            if (!row || !row.url) continue;
                             if (row.url === THEME_IDB_KEY && (row.value === 'dark' || row.value === 'light')) {
                                 savedThemeFromIdb = row.value;
-                                return;
+                                continue;
                             }
-                            if (!row.blob) return;
-                            if (row.ts && (now - row.ts) > SPRITE_IDB_MAX_AGE_MS) return;
-                            if (!SPRITE_BLOB_URLS.has(row.url)) {
-                                try {
-                                    const objUrl = URL.createObjectURL(row.blob);
-                                    SPRITE_BLOB_URLS.set(row.url, objUrl);
-                                    SPRITE_MEM_LOADED.add(row.url);
-                                    SPRITE_MEM_LOADED.add(objUrl);
-                                } catch (e) {}
-                            }
-                        });
+                            if (!row.blob) continue;
+                            if (row.ts && (now - row.ts) > SPRITE_IDB_MAX_AGE_MS) continue;
+                            validRows.push(row);
+                        }
                         if (savedThemeFromIdb && !hasExplicitSyncThemePref()) {
                             const isDark = savedThemeFromIdb === 'dark';
                             if (document.body) document.body.classList.toggle('dark-mode', isDark);
@@ -7385,7 +7413,25 @@
                             try { localStorage.setItem('pogoTheme', savedThemeFromIdb); } catch (e) {}
                             try { sessionStorage.setItem('pogoTheme', savedThemeFromIdb); } catch (e) {}
                         }
-                        applyCachedBlobsToPendingImgs();
+                        validRows.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+                        const hydrateSlice = validRows.slice(0, 260);
+                        const runHydrate = () => {
+                            for (let i = hydrateSlice.length - 1; i >= 0; i--) {
+                                const row = hydrateSlice[i];
+                                if (!SPRITE_BLOB_URLS.has(row.url)) {
+                                    try {
+                                        const objUrl = URL.createObjectURL(row.blob);
+                                        setSpriteBlobUrl(row.url, objUrl);
+                                    } catch (e) {}
+                                }
+                            }
+                            applyCachedBlobsToPendingImgs();
+                        };
+                        if (typeof requestIdleCallback === 'function') {
+                            requestIdleCallback(runHydrate, { timeout: 600 });
+                        } else {
+                            setTimeout(runHydrate, 16);
+                        }
                     };
                 } catch (e) {}
             });
@@ -7402,8 +7448,7 @@
                     if (!blob || blob.size === 0 || blob.size > 2 * 1024 * 1024) return;
                     try {
                         const objUrl = URL.createObjectURL(blob);
-                        SPRITE_BLOB_URLS.set(url, objUrl);
-                        SPRITE_MEM_LOADED.add(objUrl);
+                        setSpriteBlobUrl(url, objUrl);
                     } catch (e) {}
                     return openSpriteCacheDb().then(db => {
                         if (!db) return;
@@ -7485,6 +7530,202 @@
 
         // IndexedDB-Sprites beim Start direkt vorwärmen
         hydrateSpriteCacheFromIdb();
+
+        // =========================================================================
+        // PAINT-FIRST UI SCHEDULER, O(1) DEX-INDEX & TAB-DIRTY-TRACKING
+        // =========================================================================
+        const _paintScheduleRegistry = new Map();
+
+        function cancelScheduledPaint(key) {
+            const prev = _paintScheduleRegistry.get(key);
+            if (!prev) return;
+            if (prev.rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(prev.rafId);
+            if (prev.timerId) clearTimeout(prev.timerId);
+            _paintScheduleRegistry.delete(key);
+        }
+
+        // Führt schwere DOM-Rebuilds erst NACH dem nächsten Browser-Paint aus,
+        // damit Button-Schriftfarben, aktive Pills & Sliding-Thumbs sofort in Frame 1 reagieren.
+        function scheduleAfterPaint(key, fn) {
+            cancelScheduledPaint(key);
+            const handle = { rafId: 0, timerId: 0 };
+            _paintScheduleRegistry.set(key, handle);
+            if (typeof requestAnimationFrame === 'function') {
+                handle.rafId = requestAnimationFrame(() => {
+                    handle.rafId = 0;
+                    handle.timerId = setTimeout(() => {
+                        _paintScheduleRegistry.delete(key);
+                        fn();
+                    }, 0);
+                });
+            } else {
+                handle.timerId = setTimeout(() => {
+                    _paintScheduleRegistry.delete(key);
+                    fn();
+                }, 0);
+            }
+        }
+
+        let _dexIndexCache = null;
+        let _dexIndexLen = -1;
+        let _dexIndexVersion = 0;
+
+        function invalidateDexIndex() {
+            _dexIndexVersion += 1;
+            _dexIndexCache = null;
+        }
+
+        function getDexIndex() {
+            if (_dexIndexCache && _dexIndexLen === FULL_DEX_LIST.length) {
+                return _dexIndexCache;
+            }
+            const byId = new Map();
+            const byDex = new Map();
+            const baseByDex = new Map();
+            const nonMegaGmaxByDex = new Map();
+            const relatedFormsByDex = new Map();
+            const seasonByDex = new Map();
+            const crownedByDex = new Map();
+            const megasByDex = new Map();
+            const fusionsByDex = new Map();
+            const gmaxByDex = new Map();
+            const hasMegaByDex = new Set();
+            const nameLowerToBase = new Map();
+
+            const pushMapArr = (map, k, val) => {
+                let arr = map.get(k);
+                if (!arr) {
+                    arr = [];
+                    map.set(k, arr);
+                }
+                arr.push(val);
+            };
+
+            for (let i = 0; i < FULL_DEX_LIST.length; i++) {
+                const p = FULL_DEX_LIST[i];
+                if (!p) continue;
+                byId.set(p.id, p);
+                pushMapArr(byDex, p.dex, p);
+
+                const isFusion = typeof isEntryFusionForm === 'function' && isEntryFusionForm(p);
+                const isCrowned = typeof isEntryCrownedForm === 'function' && isEntryCrownedForm(p);
+                const isSpecial = typeof isSpecialNonBaseForm === 'function' && isSpecialNonBaseForm(p);
+
+                if (!p.isMega && !p.isGmax && !nonMegaGmaxByDex.has(p.dex)) {
+                    nonMegaGmaxByDex.set(p.dex, p);
+                }
+                if (!isSpecial && !baseByDex.has(p.dex)) {
+                    baseByDex.set(p.dex, p);
+                }
+                if (!isSpecial && p.name) {
+                    const low = p.name.toLowerCase();
+                    if (!nameLowerToBase.has(low)) nameLowerToBase.set(low, p);
+                }
+                if (p.isMega || p.isGmax || isFusion || isCrowned || p.isSeasonForm) {
+                    pushMapArr(relatedFormsByDex, p.dex, p);
+                }
+                if (p.isSeasonForm) pushMapArr(seasonByDex, p.dex, p);
+                if (isCrowned) pushMapArr(crownedByDex, p.dex, p);
+                if (p.isMega) {
+                    pushMapArr(megasByDex, p.dex, p);
+                    hasMegaByDex.add(p.dex);
+                }
+                if (isFusion) pushMapArr(fusionsByDex, p.dex, p);
+                if (p.isGmax) pushMapArr(gmaxByDex, p.dex, p);
+            }
+
+            // Fallback für Dex-Nummern, die nur Regional-/Sonderformen besitzen
+            byDex.forEach((list, dexNum) => {
+                if (!baseByDex.has(dexNum)) {
+                    const fb = list.find(x => !x.isMega && !x.isGmax && !x.isRegionForm)
+                        || nonMegaGmaxByDex.get(dexNum)
+                        || list[0];
+                    if (fb) baseByDex.set(dexNum, fb);
+                }
+            });
+
+            _dexIndexLen = FULL_DEX_LIST.length;
+            _dexIndexCache = {
+                byId,
+                byDex,
+                baseByDex,
+                nonMegaGmaxByDex,
+                relatedFormsByDex,
+                seasonByDex,
+                crownedByDex,
+                megasByDex,
+                fusionsByDex,
+                gmaxByDex,
+                hasMegaByDex,
+                nameLowerToBase
+            };
+            return _dexIndexCache;
+        }
+
+        const _tabNeedsRender = {
+            pokedex: true,
+            compare: true,
+            tierlist: true,
+            pvp: true,
+            raids: true,
+            events: true,
+            regionals: true,
+            typechart: true
+        };
+        const _tabLastMinuteBucket = { raids: -1, events: -1 };
+
+        function markTabsDirty(tabs = null) {
+            const list = Array.isArray(tabs) ? tabs : TAB_ORDER;
+            for (let i = 0; i < list.length; i++) {
+                _tabNeedsRender[list[i]] = true;
+            }
+        }
+
+        function markTabClean(tabId) {
+            _tabNeedsRender[tabId] = false;
+            if (tabId === 'raids' || tabId === 'events') {
+                _tabLastMinuteBucket[tabId] = Math.floor(Date.now() / 60000);
+            }
+        }
+
+        function doesTabNeedRender(tabId) {
+            if (_tabNeedsRender[tabId]) return true;
+            if (tabId === 'raids' || tabId === 'events') {
+                return _tabLastMinuteBucket[tabId] !== Math.floor(Date.now() / 60000);
+            }
+            return false;
+        }
+
+        function renderTabContentNow(tabId) {
+            if (tabId === 'pokedex') {
+                renderFsDexDetail();
+                renderEmbeddedDex();
+            } else if (tabId === 'compare') {
+                renderCompareAll();
+                renderTop6ByTypeSection();
+            } else if (tabId === 'tierlist') {
+                renderTierlistView();
+            } else if (tabId === 'pvp') {
+                renderPvpView();
+                if (!appState.pvpSyncedFromLive && !appState.pvpSyncInFlight) {
+                    syncLivePvPokeRankings(false);
+                }
+            } else if (tabId === 'raids') {
+                renderRaidBosses();
+            } else if (tabId === 'events') {
+                renderEventsSection();
+            } else if (tabId === 'regionals') {
+                renderRegionalsView();
+                setTimeout(() => {
+                    if (typeof invalidateRegionalMapSize === 'function') {
+                        invalidateRegionalMapSize();
+                    }
+                }, 260);
+            } else if (tabId === 'typechart') {
+                renderTypeChartView();
+            }
+            markTabClean(tabId);
+        }
 
         function renderSpriteImg(spriteId, name, sizeClass = 'w-12 h-12', fallbackDex = 1, isShiny = false) {
             const safeAlt = String(name || 'Pokemon').replace(/"/g, '&quot;');
@@ -7609,50 +7850,38 @@
             });
         }
 
-        // Tab Switching (compare, pokedex, tierlist, raids, events, regionals, typechart) mit schicker Swipe-Transition nach links/rechts
+        // Tab Switching (compare, pokedex, tierlist, pvp, raids, events, regionals, typechart) – Paint-First & gecacht
         function switchTab(tabId, forcedDir = null, opts = {}) {
             if (!TAB_ORDER.includes(tabId)) return;
             const prevTab = appState.activeTab;
             appState.activeTab = tabId;
 
+            cancelScheduledPaint('tabSwitchRender');
+
             document.querySelectorAll('.nav-tab-btn').forEach(btn => {
                 const isActive = btn.getAttribute('data-tab') === tabId;
                 btn.classList.toggle('active', isActive);
                 if (isActive && typeof btn.scrollIntoView === 'function') {
-                    btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                    const navParent = btn.parentElement;
+                    if (navParent && navParent.scrollWidth > navParent.clientWidth + 4) {
+                        btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                    }
                 }
             });
 
-            if (tabId === 'pokedex') {
-                renderFsDexDetail();
-                renderEmbeddedDex();
-            } else if (tabId === 'compare') {
-                renderCompareAll();
-                renderTop6ByTypeSection();
-            } else if (tabId === 'tierlist') {
-                renderTierlistView();
-            } else if (tabId === 'pvp') {
-                renderPvpView();
-                if (!appState.pvpSyncedFromLive && !appState.pvpSyncInFlight) {
-                    syncLivePvPokeRankings(false);
-                }
-            } else if (tabId === 'raids') {
-                renderRaidBosses();
-            } else if (tabId === 'events') {
-                renderEventsSection();
-            } else if (tabId === 'regionals') {
-                renderRegionalsView();
-                setTimeout(() => {
-                    if (typeof invalidateRegionalMapSize === 'function') {
-                        invalidateRegionalMapSize();
-                    }
-                }, 260);
-            } else if (tabId === 'typechart') {
-                renderTypeChartView();
-            }
+            const shouldRender = !opts.skipInitialRender && (Boolean(opts.forceRender) || doesTabNeedRender(tabId));
 
             if (!prevTab || prevTab === tabId) {
                 clearTabSwipeAnimationState(tabId);
+                if (shouldRender) {
+                    if (opts.immediateRender) {
+                        renderTabContentNow(tabId);
+                    } else {
+                        scheduleAfterPaint('tabSwitchRender', () => {
+                            if (appState.activeTab === tabId) renderTabContentNow(tabId);
+                        });
+                    }
+                }
                 return;
             }
 
@@ -7695,7 +7924,17 @@
             }
 
             if (!opts?.skipScrollReset && typeof window.scrollY === 'number' && window.scrollY > 140 && typeof window.scrollTo === 'function') {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+                window.scrollTo(0, 0);
+            }
+
+            if (shouldRender) {
+                if (opts.immediateRender) {
+                    renderTabContentNow(tabId);
+                } else {
+                    scheduleAfterPaint('tabSwitchRender', () => {
+                        if (appState.activeTab === tabId) renderTabContentNow(tabId);
+                    });
+                }
             }
         }
 
@@ -8027,7 +8266,7 @@
                                     aria-pressed="${isCurrent ? 'true' : 'false'}"
                                     aria-label="${lvInfo.title}"
                                     title="${lvInfo.title}: ${lvInfo.shortBonus}"
-                                    class="${circleSize} ${circleAnimCls} text-white rounded-full flex items-center justify-center cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95 shrink-0"
+                                    class="${circleSize} ${circleAnimCls} text-white rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 shrink-0"
                                     style="${circleBg} ${ringStyle}"
                                 >
                                     ${renderIngameMegaHelixIconSvg(iconSize)}
@@ -8066,8 +8305,20 @@
                     ? '0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c'
                     : '';
             });
-            renderTop6ByTypeSection();
-            if (appState.activeTab === 'pokedex') renderFsDexDetail();
+            markTabsDirty(['compare', 'tierlist', 'pokedex']);
+            const curTab = appState.activeTab;
+            scheduleAfterPaint('rankingMegaLvl', () => {
+                if (curTab === 'tierlist') {
+                    renderTierlistView();
+                    markTabClean('tierlist');
+                } else if (curTab === 'compare') {
+                    renderTop6ByTypeSection();
+                    markTabClean('compare');
+                } else if (curTab === 'pokedex') {
+                    renderFsDexDetail();
+                    markTabClean('pokedex');
+                }
+            });
         }
 
         function getCpmForLevel(level) {
@@ -8548,7 +8799,7 @@
             };
         }
 
-        function setCompareBattleMode(mode) {
+        function setCompareBattleMode(mode, opts = {}) {
             appState.compareMode = mode;
             const cmpSwitch = document.getElementById('compareModeSwitch');
             const tlSwitch = document.getElementById('tierlistModeSwitch');
@@ -8582,28 +8833,42 @@
             }
 
             if (mode === 'raid') {
+                const idx = getDexIndex();
                 ['slotA', 'slotB'].forEach(slotKey => {
                     const s = appState[slotKey];
                     if (s && s.entry.isGmax) {
-                        const base = FULL_DEX_LIST.find(p => p.dex === s.entry.dex && !p.isGmax && !p.isMega) || POKEMON_MASTER_DATA[0];
+                        const base = idx.nonMegaGmaxByDex.get(s.entry.dex) || POKEMON_MASTER_DATA[0];
                         s.entry = base;
                     }
                 });
             }
 
-            renderCompareAll();
-            renderTop6ByTypeSection();
+            markTabsDirty(['compare', 'tierlist']);
+            if (opts && opts.skipRender) return;
+
+            syncMaxModeFilterControls();
+            scheduleAfterPaint('compareModeSwitch', () => {
+                if (appState.activeTab === 'tierlist') {
+                    renderTierlistView();
+                    markTabClean('tierlist');
+                } else if (appState.activeTab === 'compare') {
+                    renderCompareAll();
+                    renderTop6ByTypeSection();
+                    markTabClean('compare');
+                }
+            });
         }
 
         function loadEntryIntoSlot(slotLetter, entryIdOrDex, forceShadow = false, forceDmax = false) {
-            const found = FULL_DEX_LIST.find(p => p.id === entryIdOrDex) ||
-                          FULL_DEX_LIST.find(p => String(p.dex) === String(entryIdOrDex) && !p.isMega && !p.isGmax) ||
-                          FULL_DEX_LIST.find(p => String(p.dex) === String(entryIdOrDex));
+            const idx = getDexIndex();
+            const asDex = Number(entryIdOrDex);
+            const found = idx.byId.get(entryIdOrDex) ||
+                          (!Number.isNaN(asDex) ? (idx.nonMegaGmaxByDex.get(asDex) || idx.byDex.get(asDex)?.[0]) : null);
             if (!found) return;
 
             let targetEntry = found;
             if (appState.compareMode === 'raid' && found.isGmax) {
-                targetEntry = FULL_DEX_LIST.find(p => p.dex === found.dex && !p.isGmax && !p.isMega) || found;
+                targetEntry = idx.nonMegaGmaxByDex.get(found.dex) || found;
             }
             const slotObj = createSlotStateFromEntry(targetEntry);
             const targetIdLower = String(targetEntry.id || '').toLowerCase();
@@ -8930,18 +9195,16 @@
         }
 
         function getBaseEntryForDex(dexNum) {
-            return FULL_DEX_LIST.find(x => x.dex === dexNum && !isSpecialNonBaseForm(x)) ||
-                   FULL_DEX_LIST.find(x => x.dex === dexNum && !x.isMega && !x.isGmax && !x.isRegionForm) ||
-                   FULL_DEX_LIST.find(x => x.dex === dexNum && !x.isMega && !x.isGmax) ||
-                   FULL_DEX_LIST.find(x => x.dex === dexNum);
+            return getDexIndex().baseByDex.get(dexNum) || null;
         }
 
         function getSelectableFormsForDex(dexNum, currentBaseEntry = null) {
+            const idx = getDexIndex();
             const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry) && !isEntryCrownedForm(currentBaseEntry) && !currentBaseEntry.isSeasonForm)
                 ? currentBaseEntry
-                : getBaseEntryForDex(dexNum);
-            const seasonForms = FULL_DEX_LIST.filter(x => x.dex === dexNum && x.isSeasonForm);
-            const crownedForms = FULL_DEX_LIST.filter(x => x.dex === dexNum && isEntryCrownedForm(x));
+                : (idx.baseByDex.get(dexNum) || null);
+            const seasonForms = idx.seasonByDex.get(dexNum) || [];
+            const crownedForms = idx.crownedByDex.get(dexNum) || [];
             const forms = [];
             if (base) {
                 const baseLabel = seasonForms.length > 0
@@ -8981,7 +9244,7 @@
                     isShadowMode: true
                 });
             }
-            const megas = FULL_DEX_LIST.filter(x => x.dex === dexNum && x.isMega);
+            const megas = idx.megasByDex.get(dexNum) || [];
             megas.forEach(m => {
                 let shortLabel = m.name;
                 if (m.id.endsWith('-x')) shortLabel = 'Mega X';
@@ -8999,7 +9262,7 @@
                     isShadowMode: false
                 });
             });
-            const fusions = FULL_DEX_LIST.filter(x => x.dex === dexNum && isEntryFusionForm(x));
+            const fusions = idx.fusionsByDex.get(dexNum) || [];
             fusions.forEach(fn => {
                 const nameLower = String(fn.name || '').toLowerCase();
                 let shortLabel = fn.name;
@@ -9036,7 +9299,7 @@
                     isShadowMode: false
                 });
             });
-            const gmaxes = dexNum === 890 ? [] : FULL_DEX_LIST.filter(x => x.dex === dexNum && x.isGmax);
+            const gmaxes = dexNum === 890 ? [] : (idx.gmaxByDex.get(dexNum) || []);
             gmaxes.forEach(g => {
                 forms.push({
                     key: g.id,
@@ -9065,9 +9328,10 @@
         function switchSlotForm(slotLetter, formKey) {
             const s = appState[`slot${slotLetter}`];
             if (!s || !s.entry) return;
+            const idx = getDexIndex();
             if (formKey.endsWith('__crypto')) {
                 const baseId = formKey.replace('__crypto', '');
-                const baseEntry = FULL_DEX_LIST.find(x => x.id === baseId) || getBaseEntryForDex(s.entry.dex);
+                const baseEntry = idx.byId.get(baseId) || getBaseEntryForDex(s.entry.dex);
                 if (baseEntry) {
                     s.entry = baseEntry;
                     s.isDmax = false;
@@ -9076,14 +9340,14 @@
                 }
             } else if (formKey.endsWith('__dmax')) {
                 const baseId = formKey.replace('__dmax', '');
-                const baseEntry = FULL_DEX_LIST.find(x => x.id === baseId) || getBaseEntryForDex(s.entry.dex);
+                const baseEntry = idx.byId.get(baseId) || getBaseEntryForDex(s.entry.dex);
                 if (baseEntry) {
                     s.entry = baseEntry;
                     s.isDmax = true;
                     s.isShadow = false;
                 }
             } else {
-                const target = FULL_DEX_LIST.find(x => x.id === formKey);
+                const target = idx.byId.get(formKey);
                 if (target) {
                     s.entry = target;
                     s.isDmax = false;
@@ -10066,14 +10330,34 @@
 
         function selectTop6Type(typeName) {
             appState.top6Type = typeName;
-            renderTop6ByTypeSection();
+            document.querySelectorAll('#top6TypeButtonsRow [data-top6-type]').forEach(btn => {
+                const t = btn.getAttribute('data-top6-type');
+                const active = t === typeName;
+                const meta = TYPE_META[t];
+                btn.className = `px-2.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition ${active ? 'text-white shadow-sm' : 'themed-sub opacity-80 hover:opacity-100'}`;
+                btn.style.background = active && meta ? meta.color : '';
+            });
+            scheduleAfterPaint('top6Section', () => {
+                renderTop6ByTypeSection();
+                markTabClean('compare');
+            });
         }
 
         function onTop6FilterToggle(key, checked) {
             if (key === 'mega') appState.top6IncludeMega = Boolean(checked);
             if (key === 'shadow') appState.top6IncludeShadow = Boolean(checked);
             if (key === 'hideUnreleased') appState.top6HideUnreleased = Boolean(checked);
-            renderTop6ByTypeSection();
+            syncMaxModeFilterControls();
+            markTabsDirty(['compare', 'tierlist']);
+            scheduleAfterPaint('top6FilterToggle', () => {
+                if (appState.activeTab === 'tierlist') {
+                    renderTierlistView();
+                    markTabClean('tierlist');
+                } else if (appState.activeTab === 'compare') {
+                    renderTop6ByTypeSection();
+                    markTabClean('compare');
+                }
+            });
         }
 
         function getRankingEntryKey(id, isShadow = false, isDmax = false) {
@@ -10154,7 +10438,11 @@
             appState.tierlistMaxRole = role === 'tank' ? 'tank' : 'attacker';
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
-            renderTierlistView();
+            syncMaxModeFilterControls();
+            scheduleAfterPaint('tierlistRoleSwitch', () => {
+                renderTierlistView();
+                markTabClean('tierlist');
+            });
         }
 
         function computeMaxAttackDamageLvl40(p, maxInfo, targetType = 'ALL') {
@@ -10585,11 +10873,33 @@
             return '';
         }
 
+        function syncTierlistTypeButtonsDom(typeOrAll) {
+            const isMaxMode = appState.compareMode === 'max';
+            const isMaxTankMode = isMaxMode && appState.tierlistMaxRole === 'tank';
+            const allActiveClass = isMaxTankMode ? 'bg-sky-600 text-white shadow-sm' : (isMaxMode ? 'bg-rose-500 text-white shadow-sm' : 'bg-emerald-500 text-white shadow-sm');
+            document.querySelectorAll('[data-tl-type]').forEach(btn => {
+                const t = btn.getAttribute('data-tl-type');
+                const active = t === typeOrAll;
+                if (t === 'ALL') {
+                    btn.className = `pogo-tierlist-all-btn col-span-3 sm:col-span-2 px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-black flex items-center justify-center whitespace-nowrap cursor-pointer transition ${active ? allActiveClass : 'themed-sub opacity-85 hover:opacity-100'}`;
+                    btn.style.background = '';
+                } else {
+                    const meta = TYPE_META[t];
+                    btn.className = `px-1.5 xl:px-2 py-1.5 rounded-xl text-[11px] xl:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition ${active ? 'text-white shadow-sm ring-2 ring-white/40' : 'themed-sub opacity-85 hover:opacity-100'}`;
+                    btn.style.background = active && meta ? meta.color : '';
+                }
+            });
+        }
+
         function selectTierlistTypeFilter(typeOrAll) {
             appState.tierlistTypeFilter = typeOrAll;
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
-            renderTierlistView();
+            syncTierlistTypeButtonsDom(typeOrAll);
+            scheduleAfterPaint('tierlistTypeFilter', () => {
+                renderTierlistView();
+                markTabClean('tierlist');
+            });
         }
 
         function scrollToFullRankingTop() {
@@ -10768,6 +11078,7 @@
                 const allBtnHtml = `
                     <button
                         type="button"
+                        data-tl-type="ALL"
                         onclick="selectTierlistTypeFilter('ALL')"
                         class="pogo-tierlist-all-btn col-span-3 sm:col-span-2 px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-black flex items-center justify-center whitespace-nowrap cursor-pointer transition ${allActive ? allActiveClass : 'themed-sub opacity-85 hover:opacity-100'}"
                     >
@@ -10780,6 +11091,7 @@
                     return `
                         <button
                             type="button"
+                            data-tl-type="${t}"
                             onclick="selectTierlistTypeFilter('${t}')"
                             class="px-1.5 xl:px-2 py-1.5 rounded-xl text-[11px] xl:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition ${active ? 'text-white shadow-sm ring-2 ring-white/40' : 'themed-sub opacity-85 hover:opacity-100'}"
                             style="${active ? `background:${meta.color}` : ''}"
@@ -11119,6 +11431,7 @@
                 const allBtnHtml = `
                     <button
                         type="button"
+                        data-tl-type="ALL"
                         onclick="selectTierlistTypeFilter('ALL')"
                         class="pogo-tierlist-all-btn col-span-3 sm:col-span-2 px-2.5 py-1.5 rounded-xl text-[11px] xl:text-xs font-black flex items-center justify-center whitespace-nowrap cursor-pointer transition ${allActive ? allActiveClass : 'themed-sub opacity-85 hover:opacity-100'}"
                     >
@@ -11131,6 +11444,7 @@
                     return `
                         <button
                             type="button"
+                            data-tl-type="${t}"
                             onclick="selectTierlistTypeFilter('${t}')"
                             class="px-1.5 xl:px-2 py-1.5 rounded-xl text-[11px] xl:text-xs font-extrabold flex items-center justify-center gap-1 whitespace-nowrap cursor-pointer transition ${active ? 'text-white shadow-sm ring-2 ring-white/40' : 'themed-sub opacity-85 hover:opacity-100'}"
                             style="${active ? `background:${meta.color}` : ''}"
@@ -11347,6 +11661,9 @@
         function renderTop6ByTypeSection() {
             if (appState.activeTab === 'tierlist') {
                 renderTierlistView();
+                markTabClean('tierlist');
+                markTabsDirty(['compare']);
+                return;
             }
             const btnRow = document.getElementById('top6TypeButtonsRow');
             const grid = document.getElementById('top6RankingGrid');
@@ -11376,6 +11693,7 @@
                 return `
                     <button
                         type="button"
+                        data-top6-type="${t}"
                         onclick="selectTop6Type('${t}')"
                         class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition ${active ? 'text-white shadow-sm' : 'themed-sub opacity-80 hover:opacity-100'}"
                         style="${active ? `background:${meta.color}` : ''}"
@@ -11497,6 +11815,26 @@
         // 3. VOLLSTÄNDIGER POKÉDEX (#0001 - #1025+) & INTEGRIERTE RECHNER-SEKTION
         // =========================================================================
 
+        function updateEmbeddedDexSelectionHighlight() {
+            const box = document.getElementById('embeddedDexScrollBox');
+            if (!box || box.children.length === 0) {
+                renderEmbeddedDex(false);
+                return;
+            }
+            const currentP = getCurrentFsPokemon();
+            const matchBase = Boolean(currentP && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm));
+            box.querySelectorAll('.dex-tile-card[data-dex-id]').forEach(card => {
+                const cid = card.getAttribute('data-dex-id');
+                const cdex = Number(card.getAttribute('data-dex-num'));
+                const isReg = card.getAttribute('data-is-region') === '1';
+                const isSelected = Boolean(currentP && (currentP.id === cid || (matchBase && currentP.dex === cdex && !isReg)));
+                card.classList.toggle('border-emerald-500', isSelected);
+                card.classList.toggle('ring-2', isSelected);
+                card.classList.toggle('ring-emerald-500/40', isSelected);
+                card.classList.toggle('hover:border-emerald-500/50', !isSelected);
+            });
+        }
+
         function selectInspectorForm(formKey) {
             const prevKey = appState.fsIsShadow
                 ? `${appState.fsSelectedDex}__crypto`
@@ -11517,7 +11855,7 @@
             }
 
             if (prevKey !== formKey) {
-                const targetEntry = FULL_DEX_LIST.find(x => x.id === appState.fsSelectedDex);
+                const targetEntry = getDexIndex().byId.get(appState.fsSelectedDex);
                 const animKind = appState.fsIsShadow
                     ? 'crypto'
                     : ((targetEntry?.isMega || isEntryFusionForm(targetEntry) || isEntryCrownedForm(targetEntry))
@@ -11526,8 +11864,9 @@
                 appState.formSwitchAnim = { ts: Date.now(), kind: animKind };
             }
 
+            updateEmbeddedDexSelectionHighlight();
             renderFsDexDetail();
-            renderEmbeddedDex();
+            markTabClean('pokedex');
         }
 
         function openFullRankingSection(typeOrAll = 'ALL') {
@@ -11539,9 +11878,10 @@
             if (searchInput) searchInput.value = '';
 
             if (!wasInTierlist) {
-                switchTab('tierlist', null, { skipScrollReset: true });
+                switchTab('tierlist', null, { skipScrollReset: true, forceRender: true, immediateRender: true });
             } else {
                 renderTierlistView();
+                markTabClean('tierlist');
             }
 
             setTimeout(() => {
@@ -11551,14 +11891,14 @@
         }
 
         function openFullRankingFromInspector(typeOrAll, pokemonId, isShadow = false, isDmax = false, maxRole = 'attacker') {
-            const targetEntry = FULL_DEX_LIST.find(x => x.id === pokemonId);
+            const targetEntry = getDexIndex().byId.get(pokemonId);
             const wantMax = Boolean(isDmax || (targetEntry && targetEntry.isGmax));
             const wasInTierlist = appState.activeTab === 'tierlist';
 
             if (wantMax && appState.compareMode !== 'max') {
-                setCompareBattleMode('max');
+                setCompareBattleMode('max', { skipRender: true });
             } else if (!wantMax && appState.compareMode === 'max') {
-                setCompareBattleMode('raid');
+                setCompareBattleMode('raid', { skipRender: true });
             }
 
             if (appState.compareMode === 'max') {
@@ -11573,6 +11913,7 @@
             } else if (targetEntry && !isEntryMaxReleased(targetEntry) && appState.top6HideUnreleased) {
                 appState.top6HideUnreleased = false;
             }
+            markTabsDirty(['compare', 'tierlist']);
 
             const effectiveDmax = appState.compareMode === 'max' && targetEntry ? isEntryDmaxBaseEligible(targetEntry) : Boolean(isDmax);
             const effectiveShadow = appState.compareMode === 'raid' && Boolean(isShadow);
@@ -11592,8 +11933,7 @@
             const searchInput = document.getElementById('tierlistSearchInput');
             if (searchInput) searchInput.value = '';
 
-            switchTab('tierlist', null, { skipScrollReset: true });
-            renderTierlistView();
+            switchTab('tierlist', null, { skipScrollReset: true, forceRender: true, immediateRender: true });
 
             setTimeout(() => {
                 scrollToFullRankingSection();
@@ -11626,23 +11966,31 @@
             const leftScrollBox = document.getElementById('embeddedDexScrollBox');
             const prevScrollTop = leftScrollBox ? leftScrollBox.scrollTop : 0;
             if (!wasInPokedex) {
-                switchTab('pokedex');
+                switchTab('pokedex', null, { skipInitialRender: true, skipScrollReset: true });
             }
             updateFsSubTabButtons();
             syncMegaPresetFromPokemon(getCurrentFsPokemon());
-            renderFsDexDetail();
-            renderEmbeddedDex();
+            updateEmbeddedDexSelectionHighlight();
             if (leftScrollBox) {
                 leftScrollBox.scrollTop = prevScrollTop;
             }
-            const detailBox = document.getElementById('fsDexDetailBox');
-            if (detailBox) {
-                detailBox.scrollTop = 0;
-            }
-            if (window.innerWidth < 1024) {
-                detailBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            } else if (!wasInPokedex && window.scrollTo) {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
+            const finalizeInspectorRender = () => {
+                renderFsDexDetail();
+                markTabClean('pokedex');
+                const detailBox = document.getElementById('fsDexDetailBox');
+                if (detailBox) {
+                    detailBox.scrollTop = 0;
+                }
+                if (window.innerWidth < 1024) {
+                    detailBox?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                } else if (!wasInPokedex && window.scrollTo) {
+                    window.scrollTo(0, 0);
+                }
+            };
+            if (wasInPokedex) {
+                scheduleAfterPaint('openInspectorDetail', finalizeInspectorRender);
+            } else {
+                finalizeInspectorRender();
             }
         }
 
@@ -11967,6 +12315,8 @@
             return matchesSet(entry.types) || (relatedForms || []).some(f => matchesSet(f.types));
         }
 
+        const EMPTY_FORMS_ARR = [];
+
         function getFilteredSortedDex(searchQuery, genRange, typeFilter, sortMode, hideGmaxInRaid = false, typeFilter2 = 'ALL') {
             const q = (searchQuery || '').trim();
             let minDex = 1, maxDex = 9999;
@@ -11986,11 +12336,12 @@
                 selectedDropdownTypes.push(typeFilter2);
             }
             const familyCache = new Map();
+            const idx = getDexIndex();
 
             const filtered = FULL_DEX_LIST.filter(p => {
                 // Mega-, Fusions- (Necrozma/Kyurem), Formwechsel- (Zacian/Zamazenta), Jahreszeiten- (Sesokitz/Kronjuwild) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar
                 if (p.isMega || p.isGmax || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm) return false;
-                const relatedForms = FULL_DEX_LIST.filter(x => x.dex === p.dex && (x.isMega || x.isGmax || isEntryFusionForm(x) || isEntryCrownedForm(x) || x.isSeasonForm));
+                const relatedForms = idx.relatedFormsByDex.get(p.dex) || EMPTY_FORMS_ARR;
                 if (onlyForms && !isSpecialNonBaseForm(p) && relatedForms.length === 0) return false;
                 if (!onlyForms && (p.dex < minDex || p.dex > maxDex)) return false;
                 if (selectedDropdownTypes.length > 0 && !entryHasAllTypes(p, relatedForms, selectedDropdownTypes)) return false;
@@ -12063,8 +12414,11 @@
             appState.fsIsShiny = Boolean(checked);
             const listChk = document.getElementById('dexListToggleShiny');
             if (listChk) listChk.checked = appState.fsIsShiny;
-            renderEmbeddedDex(false);
-            renderFsDexDetail();
+            scheduleAfterPaint('dexShinyToggle', () => {
+                renderEmbeddedDex(false);
+                renderFsDexDetail();
+                markTabClean('pokedex');
+            });
         }
 
         function setFsSpriteBgMode(mode) {
@@ -12073,12 +12427,15 @@
         }
 
         function renderEmbeddedDexCardHtml(p, currentP, isShinyMode) {
-            const isSelected = currentP && (currentP.id === p.id || (currentP.dex === p.dex && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP)) && !p.isRegionForm));
+            const isSelected = currentP && (currentP.id === p.id || (currentP.dex === p.dex && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm) && !p.isRegionForm));
             const isReleased = isEntryReleasedInPogo(p);
             return `
                 <div
                     role="button"
                     tabindex="0"
+                    data-dex-id="${p.id}"
+                    data-dex-num="${p.dex}"
+                    data-is-region="${p.isRegionForm ? '1' : '0'}"
                     onclick="openPokemonInInspector('${p.id}')"
                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPokemonInInspector('${p.id}');}"
                     class="dex-tile-card themed-sub rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between gap-0.5 border transition relative overflow-hidden cursor-pointer group text-center ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/40' : 'hover:border-emerald-500/50'}"
@@ -12135,16 +12492,23 @@
             box.innerHTML = slice.map(p => renderEmbeddedDexCardHtml(p, currentP, isShinyMode)).join('');
         }
 
-        // Window Scroll Listener für nahtloses Infinite Scrolling auf Mobilgeräten (passive)
+        // Window Scroll Listener für nahtloses Infinite Scrolling auf Mobilgeräten (rAF-gethrottelt & passive, ohne Layout-Thrashing)
+        let _dexWindowScrollTicking = false;
         window.addEventListener('scroll', () => {
-            if (appState.activeTab !== 'pokedex') return;
-            if ((window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 420)) {
-                if (appState.embeddedDexLimit < FULL_DEX_LIST.length) {
-                    const prevLimit = appState.embeddedDexLimit;
-                    appState.embeddedDexLimit += 48;
-                    renderEmbeddedDex(true, prevLimit);
+            if (appState.activeTab !== 'pokedex' || _dexWindowScrollTicking) return;
+            _dexWindowScrollTicking = true;
+            requestAnimationFrame(() => {
+                _dexWindowScrollTicking = false;
+                if (appState.activeTab !== 'pokedex') return;
+                const docHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
+                if ((window.innerHeight + window.scrollY) >= (docHeight - 420)) {
+                    if (appState.embeddedDexLimit < FULL_DEX_LIST.length) {
+                        const prevLimit = appState.embeddedDexLimit;
+                        appState.embeddedDexLimit += 48;
+                        renderEmbeddedDex(true, prevLimit);
+                    }
                 }
-            }
+            });
         }, { passive: true });
 
         // Picker Modal (Slot A / Slot B)
@@ -12227,17 +12591,20 @@
             grid.innerHTML = list.map(p => renderPickerModalCardHtml(p, useShadow)).join('');
         }
 
-        // Sub-Tab Steuerung im Pokédex-Inspektor
+        // Sub-Tab Steuerung im Pokédex-Inspektor (Paint-First für sofortiges Button-Feedback)
         function setFsDexSubTab(subTab) {
-            const detailBox = document.getElementById('fsDexDetailBox');
-            const prevScroll = detailBox ? detailBox.scrollTop : 0;
             appState.fsSubTab = subTab;
             updateFsSubTabButtons();
-            renderFsDexDetail();
-            if (detailBox) {
-                const maxScroll = Math.max(0, detailBox.scrollHeight - detailBox.clientHeight);
-                detailBox.scrollTop = Math.min(prevScroll, maxScroll);
-            }
+            scheduleAfterPaint('fsDexSubTab', () => {
+                const detailBox = document.getElementById('fsDexDetailBox');
+                const prevScroll = detailBox ? detailBox.scrollTop : 0;
+                renderFsDexDetail();
+                markTabClean('pokedex');
+                if (detailBox) {
+                    const maxScroll = Math.max(0, detailBox.scrollHeight - detailBox.clientHeight);
+                    detailBox.scrollTop = Math.min(prevScroll, maxScroll);
+                }
+            });
         }
 
         function renderCustomSpriteImg(url, fallbackUrl, name, sizeClass = 'w-14 h-14') {
@@ -12265,10 +12632,14 @@
 
         function getCurrentFsPokemon() {
             const idOrDex = appState.fsSelectedDex;
-            const exact = FULL_DEX_LIST.find(x => x.id === idOrDex);
+            const idx = getDexIndex();
+            const exact = idx.byId.get(idOrDex);
             if (exact) return exact;
-            const byDexBase = FULL_DEX_LIST.find(x => String(x.dex) === String(idOrDex) && !x.isMega && !x.isGmax);
-            return byDexBase || FULL_DEX_LIST.find(x => String(x.dex) === String(idOrDex)) || FULL_DEX_LIST[0];
+            const asDex = Number(idOrDex);
+            if (!Number.isNaN(asDex)) {
+                return idx.nonMegaGmaxByDex.get(asDex) || idx.byDex.get(asDex)?.[0] || FULL_DEX_LIST[0];
+            }
+            return FULL_DEX_LIST[0];
         }
 
         const MEGA_ENERGY_LVL1_BY_DEX = {
@@ -12288,8 +12659,9 @@
             // Crypto-, Gigadynamax-, Dynamax- und Regionalformen (z. B. Galar-Lahmus) können keine Mega-Entwicklung durchführen
             if (opts.isShadow || opts.isDmax || p.isGmax || p.isRegionForm) return null;
 
+            const idx = getDexIndex();
             // Ausschließlich die direkt Mega-fähige Entwicklungsstufe (p.dex) prüfen – keine Vorstufen wie Schillok (#8)
-            const hasMegaFormInDex = p.isMega || FULL_DEX_LIST.some(x => x.dex === p.dex && x.isMega);
+            const hasMegaFormInDex = p.isMega || idx.hasMegaByDex.has(p.dex);
             const isEligible = appState.gmDexLoaded
                 ? hasMegaFormInDex
                 : (hasMegaFormInDex || CLASSIC_POGO_MEGA_DEX_SET.has(p.dex));
@@ -12299,7 +12671,7 @@
             if (!cost) return null;
 
             const isPrimal = p.dex === 382 || p.dex === 383;
-            const megaEntry = FULL_DEX_LIST.find(x => x.dex === p.dex && x.isMega);
+            const megaEntry = idx.megasByDex.get(p.dex)?.[0] || null;
             return {
                 dex: p.dex,
                 cost,
@@ -12575,11 +12947,14 @@
         function onFsCounterFilterToggle(key, checked) {
             if (key === 'mega') appState.counterIncludeMega = checked;
             if (key === 'shadow') appState.counterIncludeShadow = checked;
-            renderFsDexDetail();
+            scheduleAfterPaint('fsCounterToggle', () => {
+                renderFsDexDetail();
+                markTabClean('pokedex');
+            });
         }
 
         const DEX_RANKING_CACHE = {
-            dexLen: -1,
+            stamp: '',
             raidOverall: null,
             raidByType: {},
             maxOverall: null,
@@ -12587,12 +12962,37 @@
             maxTankOverall: null
         };
 
+        const _inspectorCounterMemo = new Map();
+
+        function _getPoolRankIndexMap(pool, mode) {
+            if (!pool) return null;
+            if (pool._rankIdxMap) return pool._rankIdxMap;
+            const m = new Map();
+            for (let i = 0; i < pool.length; i++) {
+                const it = pool[i];
+                const k = mode === 'max'
+                    ? `${it.p.id}|${it.isDmax ? 1 : 0}`
+                    : (mode === 'tank'
+                        ? `id:${it.p.id}`
+                        : `${it.p.id}|${it.isShadow ? 1 : 0}`);
+                if (!m.has(k)) m.set(k, i);
+                if (mode === 'tank') {
+                    const sig = `sig:${it.p.dex}|${it.p.def}|${it.p.hp}|${(it.p.types || []).join(',')}`;
+                    if (!m.has(sig)) m.set(sig, i);
+                }
+            }
+            pool._rankIdxMap = m;
+            return m;
+        }
+
         function invalidateDexRankingCache(onlyMax = false) {
             DEX_RANKING_CACHE.maxOverall = null;
             DEX_RANKING_CACHE.maxByType = {};
             DEX_RANKING_CACHE.maxTankOverall = null;
+            _inspectorCounterMemo.clear();
             if (!onlyMax) {
-                DEX_RANKING_CACHE.dexLen = -1;
+                invalidateDexIndex();
+                DEX_RANKING_CACHE.stamp = '';
                 DEX_RANKING_CACHE.raidOverall = null;
                 DEX_RANKING_CACHE.raidByType = {};
             }
@@ -12600,8 +13000,9 @@
 
         function getDexPokemonRankings(p, isShadowActive, isDmaxActive = false) {
             if (!p) return { overallRank: null, overallTotal: 0, typeRanks: [], isMaxRanking: false, tankRank: null, tankTotal: 0, tankRoleTag: null };
-            if (DEX_RANKING_CACHE.dexLen !== FULL_DEX_LIST.length) {
-                DEX_RANKING_CACHE.dexLen = FULL_DEX_LIST.length;
+            const curStamp = `${_getRankingMemoStamp()}|${appState.rankingMegaLevel || 4}`;
+            if (DEX_RANKING_CACHE.stamp !== curStamp) {
+                DEX_RANKING_CACHE.stamp = curStamp;
                 DEX_RANKING_CACHE.raidOverall = null;
                 DEX_RANKING_CACHE.raidByType = {};
                 DEX_RANKING_CACHE.maxOverall = null;
@@ -12615,7 +13016,8 @@
                     DEX_RANKING_CACHE.maxOverall = getFullRankedAttackersList('ALL', 'max', false);
                 }
                 const overallPool = DEX_RANKING_CACHE.maxOverall;
-                const overallIdx = overallPool.findIndex(item => item.p.id === p.id && item.isDmax === Boolean(isDmaxActive));
+                const maxKey = `${p.id}|${isDmaxActive ? 1 : 0}`;
+                const overallIdx = _getPoolRankIndexMap(overallPool, 'max').get(maxKey) ?? -1;
                 const overallRank = overallIdx >= 0 ? overallIdx + 1 : null;
 
                 let evalTypes = [];
@@ -12639,7 +13041,7 @@
                         DEX_RANKING_CACHE.maxByType[typeName] = getFullRankedAttackersList(typeName, 'max', false);
                     }
                     const tPool = DEX_RANKING_CACHE.maxByType[typeName];
-                    const tIdx = tPool.findIndex(item => item.p.id === p.id && item.isDmax === Boolean(isDmaxActive));
+                    const tIdx = _getPoolRankIndexMap(tPool, 'max').get(maxKey) ?? -1;
                     if (tIdx < 0) return null;
                     return {
                         type: typeName,
@@ -12652,10 +13054,11 @@
                     DEX_RANKING_CACHE.maxTankOverall = getFullRankedMaxTanksList('ALL', false);
                 }
                 const tankPool = DEX_RANKING_CACHE.maxTankOverall;
-                const pSig = `${p.dex}|${p.def}|${p.hp}|${(p.types || []).join(',')}`;
-                let tankIdx = tankPool.findIndex(item => item.p.id === p.id);
+                const tankMap = _getPoolRankIndexMap(tankPool, 'tank');
+                let tankIdx = tankMap.get(`id:${p.id}`) ?? -1;
                 if (tankIdx < 0) {
-                    tankIdx = tankPool.findIndex(item => `${item.p.dex}|${item.p.def}|${item.p.hp}|${(item.p.types || []).join(',')}` === pSig);
+                    const pSig = `sig:${p.dex}|${p.def}|${p.hp}|${(p.types || []).join(',')}`;
+                    tankIdx = tankMap.get(pSig) ?? -1;
                 }
                 const tankEntry = tankIdx >= 0 ? tankPool[tankIdx] : null;
                 const tankRank = tankIdx >= 0 ? tankIdx + 1 : null;
@@ -12675,8 +13078,9 @@
                 DEX_RANKING_CACHE.raidOverall = getFullRankedAttackersList('ALL', 'raid', false, { mega: true, shadow: true });
             }
 
+            const raidKey = `${p.id}|${isShadowActive ? 1 : 0}`;
             const overallPool = DEX_RANKING_CACHE.raidOverall;
-            let overallRank = overallPool.findIndex(item => item.p.id === p.id && item.isShadow === Boolean(isShadowActive));
+            let overallRank = _getPoolRankIndexMap(overallPool, 'raid').get(raidKey) ?? -1;
             if (overallRank >= 0) {
                 overallRank += 1;
             } else {
@@ -12692,7 +13096,7 @@
                 }
 
                 const tPool = DEX_RANKING_CACHE.raidByType[typeName];
-                let rank = tPool.findIndex(item => item.p.id === p.id && item.isShadow === Boolean(isShadowActive));
+                let rank = _getPoolRankIndexMap(tPool, 'raid').get(raidKey) ?? -1;
                 if (rank >= 0) {
                     rank += 1;
                 } else {
@@ -13284,7 +13688,7 @@
             const heroLvlLabel = Number.isInteger(heroLvl) ? heroLvl : heroLvl.toFixed(1);
             const buddyKm = getPokemonBuddyDistanceKm(p);
             const megaEnergyPerCycle = buddyKm * 5;
-            const hasMegaForDex = Boolean(p.isMega || FULL_DEX_LIST.some(x => x.dex === p.dex && x.isMega));
+            const hasMegaForDex = Boolean(p.isMega || getDexIndex().hasMegaByDex.has(p.dex));
 
             const heroRankingPillsHtml = (() => {
                 const dexRankings = getDexPokemonRankings(p, isShadowActive, isDmaxActive);
@@ -13837,53 +14241,59 @@
                 });
 
                 const isMaxBossView = Boolean(isDmaxActive || p.isGmax || SPECIAL_MAX_ELIGIBLE_IDS.has(String(p.id || '').toLowerCase()));
-                const candidateCounters = [];
-                // Evaluiere alle Top-Angreifer aus FULL_DEX_LIST (bei Dynamax/G-Max ausschließlich Dynamax-fähige inkl. Gigadynamax & Max-Sonderformen: Endynalos, Königsschwert-Zacian, Königsschild-Zamazenta)
-                FULL_DEX_LIST.forEach(cand => {
-                    const candIdLower = String(cand.id || '').toLowerCase();
-                    const isSpecialMaxCand = SPECIAL_MAX_ELIGIBLE_IDS.has(candIdLower);
-                    if (isMaxBossView) {
-                        if (cand.isMega || isEntryFusionForm(cand)) return;
-                        if (!isEntryMaxBattleEligible(cand)) return;
-                        if (cand.atk < 160) return;
-                    } else {
-                        if (cand.isGmax) return;
-                        if (cand.atk < 220) return;
-                        if (cand.isMega && !appState.counterIncludeMega) return;
-                    }
-
-                    const variants = isMaxBossView
-                        ? [{ isShadow: false, isDmax: !cand.isGmax && !isSpecialMaxCand, label: (cand.isGmax || isSpecialMaxCand) ? cand.name : `Dynamax-${cand.name}` }]
-                        : [{ isShadow: false, isDmax: false, label: cand.name }];
-                    if (!isMaxBossView && cand.canShadow && appState.counterIncludeShadow) {
-                        variants.push({ isShadow: true, isDmax: false, label: `Crypto-${cand.name}` });
-                    }
-
-                    variants.forEach(v => {
-                        const bestCombo = findBestDialgaDexMoveset(cand, {
-                            level: 40,
-                            isShadow: v.isShadow,
-                            defType1: defT1,
-                            defType2: defT2
-                        });
-                        if (bestCombo && bestCombo.maxEff >= 1.5) {
-                            candidateCounters.push({
-                                pokemon: cand,
-                                displayName: v.label,
-                                isShadow: v.isShadow,
-                                isDmax: v.isDmax,
-                                fastRaw: bestCombo.fastRaw,
-                                chargedRaw: bestCombo.chargedRaw,
-                                maxEff: bestCombo.maxEff,
-                                eDps: bestCombo.eDps,
-                                tdo: bestCombo.tdo
-                            });
+                const counterMemoKey = `${_getRankingMemoStamp()}|${defT1}|${defT2}|${isMaxBossView ? 1 : 0}|${appState.counterIncludeMega ? 1 : 0}|${appState.counterIncludeShadow ? 1 : 0}|${appState.rankingMegaLevel || 4}`;
+                let top6Counters = _inspectorCounterMemo.get(counterMemoKey);
+                if (!top6Counters) {
+                    const candidateCounters = [];
+                    // Evaluiere alle Top-Angreifer aus FULL_DEX_LIST (bei Dynamax/G-Max ausschließlich Dynamax-fähige inkl. Gigadynamax & Max-Sonderformen: Endynalos, Königsschwert-Zacian, Königsschild-Zamazenta)
+                    FULL_DEX_LIST.forEach(cand => {
+                        const candIdLower = String(cand.id || '').toLowerCase();
+                        const isSpecialMaxCand = SPECIAL_MAX_ELIGIBLE_IDS.has(candIdLower);
+                        if (isMaxBossView) {
+                            if (cand.isMega || isEntryFusionForm(cand)) return;
+                            if (!isEntryMaxBattleEligible(cand)) return;
+                            if (cand.atk < 160) return;
+                        } else {
+                            if (cand.isGmax) return;
+                            if (cand.atk < 220) return;
+                            if (cand.isMega && !appState.counterIncludeMega) return;
                         }
-                    });
-                });
 
-                candidateCounters.sort((a, b) => b.eDps - a.eDps);
-                const top6Counters = candidateCounters.slice(0, 6);
+                        const variants = isMaxBossView
+                            ? [{ isShadow: false, isDmax: !cand.isGmax && !isSpecialMaxCand, label: (cand.isGmax || isSpecialMaxCand) ? cand.name : `Dynamax-${cand.name}` }]
+                            : [{ isShadow: false, isDmax: false, label: cand.name }];
+                        if (!isMaxBossView && cand.canShadow && appState.counterIncludeShadow) {
+                            variants.push({ isShadow: true, isDmax: false, label: `Crypto-${cand.name}` });
+                        }
+
+                        variants.forEach(v => {
+                            const bestCombo = findBestDialgaDexMoveset(cand, {
+                                level: 40,
+                                isShadow: v.isShadow,
+                                defType1: defT1,
+                                defType2: defT2
+                            });
+                            if (bestCombo && bestCombo.maxEff >= 1.5) {
+                                candidateCounters.push({
+                                    pokemon: cand,
+                                    displayName: v.label,
+                                    isShadow: v.isShadow,
+                                    isDmax: v.isDmax,
+                                    fastRaw: bestCombo.fastRaw,
+                                    chargedRaw: bestCombo.chargedRaw,
+                                    maxEff: bestCombo.maxEff,
+                                    eDps: bestCombo.eDps,
+                                    tdo: bestCombo.tdo
+                                });
+                            }
+                        });
+                    });
+
+                    candidateCounters.sort((a, b) => b.eDps - a.eDps);
+                    top6Counters = candidateCounters.slice(0, 6);
+                    if (_inspectorCounterMemo.size > 160) _inspectorCounterMemo.clear();
+                    _inspectorCounterMemo.set(counterMemoKey, top6Counters);
+                }
 
                 countersSectionHtml = `
                     <div class="themed-sub rounded-3xl p-4 sm:p-5 space-y-4">
@@ -14584,45 +14994,64 @@
                     if (b.tier === 'Crypto') {
                         if (!LIVE_RELEASED_SHADOW_SET.has(dex)) changed = true;
                         LIVE_RELEASED_SHADOW_SET.add(dex);
-                        FULL_DEX_LIST.forEach(e => {
-                            if (e.dex === dex && !isSpecialNonBaseForm(e) && !e.canShadow) {
+                        const dexEntries = getDexIndex().byDex.get(dex) || [];
+                        for (let i = 0; i < dexEntries.length; i++) {
+                            const e = dexEntries[i];
+                            if (!isSpecialNonBaseForm(e) && !e.canShadow) {
                                 e.canShadow = true;
                                 changed = true;
                             }
-                        });
+                        }
                     }
                 }
             });
             if (changed) {
                 invalidateDexRankingCache(false);
+                markTabsDirty();
             }
             if (shouldRefreshUi && changed) {
-                renderEmbeddedDex();
-                renderTop6ByTypeSection();
-                renderFsDexDetail();
+                const curTab = appState.activeTab || 'pokedex';
+                if (curTab === 'pokedex') {
+                    renderEmbeddedDex();
+                    renderFsDexDetail();
+                    markTabClean('pokedex');
+                } else if (curTab === 'compare') {
+                    renderTop6ByTypeSection();
+                    markTabClean('compare');
+                } else if (curTab === 'tierlist') {
+                    renderTierlistView();
+                    markTabClean('tierlist');
+                }
             }
         }
 
         function refreshOpenUiAfterDexSync(alsoRefreshRaidNames = true) {
+            invalidateDexIndex();
+            markTabsDirty();
+            const idx = getDexIndex();
             if (appState.slotA?.entry?.id) {
-                const updatedA = FULL_DEX_LIST.find(x => x.id === appState.slotA.entry.id);
+                const updatedA = idx.byId.get(appState.slotA.entry.id);
                 if (updatedA) appState.slotA.entry = updatedA;
             }
             if (appState.slotB?.entry?.id) {
-                const updatedB = FULL_DEX_LIST.find(x => x.id === appState.slotB.entry.id);
+                const updatedB = idx.byId.get(appState.slotB.entry.id);
                 if (updatedB) appState.slotB.entry = updatedB;
             }
             const tab = appState.activeTab || 'pokedex';
             if (tab === 'pokedex') {
                 renderEmbeddedDex(false);
                 renderFsDexDetail();
+                markTabClean('pokedex');
             } else if (tab === 'compare') {
                 renderCompareAll();
                 renderTop6ByTypeSection();
+                markTabClean('compare');
             } else if (tab === 'tierlist') {
                 renderTierlistView();
+                markTabClean('tierlist');
             } else if (tab === 'regionals') {
                 renderRegionalsView();
+                markTabClean('regionals');
             }
             const pickerModal = document.getElementById('pokemonPickerModal');
             if (pickerModal && !pickerModal.classList.contains('hidden')) {
@@ -15178,7 +15607,7 @@
                 .trim()
                 .toLowerCase();
             if (EN_NAME_TO_DEX_MAP[cleaned]) return EN_NAME_TO_DEX_MAP[cleaned];
-            const deMatch = FULL_DEX_LIST.find(p => !isSpecialNonBaseForm(p) && p.name && p.name.toLowerCase() === cleaned);
+            const deMatch = getDexIndex().nameLowerToBase.get(cleaned);
             if (deMatch) return deMatch.dex;
             const firstWord = cleaned.split(/\s+/)[0];
             if (EN_NAME_TO_DEX_MAP[firstWord]) return EN_NAME_TO_DEX_MAP[firstWord];
@@ -15208,15 +15637,18 @@
             }
             if (curBadge) {
                 curBadge.className = nextTab === 'current'
-                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-200'
-                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-200';
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-150'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-150';
             }
             if (upBadge) {
                 upBadge.className = nextTab === 'upcoming'
-                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-200'
-                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-200';
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-150'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-150';
             }
-            renderRaidBosses();
+            scheduleAfterPaint('raidBossTab', () => {
+                renderRaidBosses();
+                markTabClean('raids');
+            });
         }
 
         function setRaidTierFilter(tier) {
@@ -15224,14 +15656,13 @@
             document.querySelectorAll('.raid-tier-btn').forEach(btn => {
                 const active = btn.getAttribute('data-rtier') === tier;
                 btn.className = active
-                    ? 'raid-tier-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer inline-flex items-center gap-1.5 transition-all duration-200 shadow-sm'
-                    : 'raid-tier-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer inline-flex items-center gap-1.5 transition-all duration-200';
-                if (active) {
-                    void btn.offsetWidth;
-                    btn.classList.add('filter-btn-pop');
-                }
+                    ? 'raid-tier-btn filter-btn-pop px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer inline-flex items-center gap-1.5 shadow-sm'
+                    : 'raid-tier-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer inline-flex items-center gap-1.5';
             });
-            renderRaidBosses();
+            scheduleAfterPaint('raidTierFilter', () => {
+                renderRaidBosses();
+                markTabClean('raids');
+            });
         }
 
         function resolveBossExpirationInfo(boss) {
@@ -15410,6 +15841,7 @@
                 if (rawCandidates.length === 0) {
                     const words = title.split(/[\s:,()–—-]+/).filter(w => w.length >= 3);
                     const matchedDexes = new Set();
+                    const idx = getDexIndex();
                     words.forEach(w => {
                         const low = w.toLowerCase();
                         const enDex = EN_NAME_TO_DEX_MAP[low];
@@ -15418,7 +15850,7 @@
                             rawCandidates.push({ dex: enDex, rawName: title, shiny: true, role: '' });
                             return;
                         }
-                        const deMatch = FULL_DEX_LIST.find(p => !isSpecialNonBaseForm(p) && p.name.toLowerCase() === low);
+                        const deMatch = idx.nameLowerToBase.get(low);
                         if (deMatch && !matchedDexes.has(deMatch.dex)) {
                             matchedDexes.add(deMatch.dex);
                             rawCandidates.push({ dex: deMatch.dex, rawName: title, shiny: true, role: '' });
@@ -15427,6 +15859,7 @@
                 }
 
                 const startDayKey = new Date(startMs).toISOString().slice(0, 10);
+                const idx = getDexIndex();
 
                 rawCandidates.forEach((cand, cIdx) => {
                     const baseEntry = getBaseEntryForDex(cand.dex);
@@ -15438,7 +15871,7 @@
                     let displayEntry = baseEntry;
                     let displayName = baseEntry.name;
 
-                    const wantsMega = isMegaEvent || /\b(mega|proto|primal)[\s-]/i.test(cand.rawName) || (/\b(mega|proto|primal)[\s-]/i.test(title) && FULL_DEX_LIST.some(x => x.dex === cand.dex && x.isMega));
+                    const wantsMega = isMegaEvent || /\b(mega|proto|primal)[\s-]/i.test(cand.rawName) || (/\b(mega|proto|primal)[\s-]/i.test(title) && idx.hasMegaByDex.has(cand.dex));
                     const wantsCrypto = isCryptoEvent || /\b(crypto|shadow)[\s-]/i.test(cand.rawName);
                     const wantsMax = isMaxEvent || /dynamax|gigadynamax|gigantamax|unendynamax|eternamax/i.test(cand.rawName);
 
@@ -15447,7 +15880,7 @@
                         const isPrimal = /proto|primal/i.test(combText);
                         tierSubLabel = isPrimal ? 'Proto-Raid' : (/debüt|debut|tag|day/i.test(combText) ? 'Mega-Raid-Tag' : 'Mega-Raid');
                         const xyzMatch = combText.match(/\b([XYZ])\b/i);
-                        const megaList = FULL_DEX_LIST.filter(x => x.dex === cand.dex && x.isMega);
+                        const megaList = idx.megasByDex.get(cand.dex) || [];
                         const matchedMega = (xyzMatch && megaList.find(m => m.id.endsWith(`-${xyzMatch[1].toLowerCase()}`))) || megaList[0];
                         if (matchedMega) {
                             displayEntry = matchedMega;
@@ -15468,7 +15901,7 @@
                             displayName = 'Endynalos (Unendynamax)';
                         } else if (isGmax) {
                             tierSubLabel = 'G-Max 6★';
-                            const gmaxEntry = FULL_DEX_LIST.find(x => x.dex === cand.dex && x.isGmax);
+                            const gmaxEntry = idx.gmaxByDex.get(cand.dex)?.[0] || null;
                             if (gmaxEntry) {
                                 displayEntry = gmaxEntry;
                                 displayName = gmaxEntry.name;
@@ -15579,11 +16012,19 @@
             };
         }
 
+        let _upcomingRaidBossesMemoRef = null;
+        let _upcomingRaidBossesMemoKey = '';
+
         function renderRaidBosses() {
             const grid = document.getElementById('raidBossesGrid');
             if (!grid) return;
 
-            UPCOMING_RAID_BOSSES_DATA = extractUpcomingRaidBossesFromEvents();
+            const upKey = `${Array.isArray(EVENTS_DATA) ? EVENTS_DATA.length : 0}|${FULL_DEX_LIST.length}|${Math.floor(Date.now() / 60000)}`;
+            if (_upcomingRaidBossesMemoRef !== EVENTS_DATA || _upcomingRaidBossesMemoKey !== upKey) {
+                UPCOMING_RAID_BOSSES_DATA = extractUpcomingRaidBossesFromEvents();
+                _upcomingRaidBossesMemoRef = EVENTS_DATA;
+                _upcomingRaidBossesMemoKey = upKey;
+            }
             const curBadge = document.getElementById('raidCurrentCountBadge');
             const upBadge = document.getElementById('raidUpcomingCountBadge');
             if (curBadge) curBadge.textContent = String(RAID_BOSSES_DATA.length);
@@ -15952,7 +16393,11 @@
                     b.name = resolveGermanBossName(b.enName, b.spriteId, null, b.tier);
                 }
             });
-            renderRaidBosses();
+            markTabsDirty(['raids']);
+            if (appState.activeTab === 'raids') {
+                renderRaidBosses();
+                markTabClean('raids');
+            }
         }
 
         async function syncScrapedDuckRaids(forceRefresh = false) {
@@ -15960,6 +16405,13 @@
             const syncTimeEl = document.getElementById('raidLastSyncTime');
             const sourcePref = document.getElementById('raidApiSourceSelect')?.value || 'AUTO';
             let recentCache = null;
+            const refreshRaidsIfVisible = () => {
+                markTabsDirty(['raids']);
+                if (appState.activeTab === 'raids') {
+                    renderRaidBosses();
+                    markTabClean('raids');
+                }
+            };
 
             // Optional als schnelle Sofort-Vorschau (< 30 Min alt), blockiert aber NIEMALS den frischen API-Abruf
             try {
@@ -15968,7 +16420,7 @@
                     recentCache = cached;
                     if (!forceRefresh && (Date.now() - cached.ts < 30 * 60 * 1000)) {
                         RAID_BOSSES_DATA = cached.items;
-                        renderRaidBosses();
+                        refreshRaidsIfVisible();
                     }
                 }
             } catch (e) {}
@@ -16055,7 +16507,7 @@
                     appState.raidsSyncedFromLive = true;
                     RAID_BOSSES_DATA = finalBosses;
                     applyLiveRaidsToDexReleaseSets(finalBosses, true);
-                    renderRaidBosses();
+                    refreshRaidsIfVisible();
                     const nowStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
                     if (badge) badge.textContent = `Quelle: Live ${sourceLabel} (${finalBosses.length} aktive Bosse)`;
                     if (syncTimeEl) syncTimeEl.textContent = `Live: ${nowStr} Uhr`;
@@ -16071,7 +16523,7 @@
                     if (recentCache) {
                         const ageMin = Math.max(1, Math.round((Date.now() - recentCache.ts) / 60000));
                         RAID_BOSSES_DATA = recentCache.items;
-                        renderRaidBosses();
+                        refreshRaidsIfVisible();
                         if (badge) badge.textContent = `Offline-Cache (${recentCache.sourceLabel} • ${recentCache.items.length} Bosse)`;
                         if (syncTimeEl) syncTimeEl.textContent = `Cache vor ${ageMin} Min`;
                     } else if (badge) {
@@ -16195,7 +16647,10 @@
                     ? 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer'
                     : 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer';
             });
-            renderEventsSection();
+            scheduleAfterPaint('eventFilter', () => {
+                renderEventsSection();
+                markTabClean('events');
+            });
         }
 
         const EVENT_CATEGORY_FILTERS = [
@@ -16240,8 +16695,24 @@
         }
 
         function setEventCategoryFilter(catKey) {
-            appState.eventCategoryFilter = catKey || 'ALL';
-            renderEventsSection();
+            const nextKey = catKey || 'ALL';
+            appState.eventCategoryFilter = nextKey;
+            document.querySelectorAll('#eventCategoryFilterRow [data-ev-cat]').forEach(btn => {
+                const k = btn.getAttribute('data-ev-cat');
+                const cf = EVENT_CATEGORY_FILTERS.find(x => x.key === k);
+                if (!cf) return;
+                const isActive = k === nextKey;
+                const cntAttr = Number(btn.getAttribute('data-ev-cnt') || 0);
+                btn.className = isActive
+                    ? `${cf.activeCls} px-2.5 py-1 rounded-full text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer transition`
+                    : `themed-sub hover:brightness-95 px-2.5 py-1 rounded-full text-[11px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition ${cntAttr === 0 && k !== 'ALL' ? 'opacity-50' : 'opacity-90 hover:opacity-100'}`;
+                const dotEl = btn.querySelector('[data-ev-dot]');
+                if (dotEl) dotEl.className = `w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'bg-white' : cf.dot}`;
+            });
+            scheduleAfterPaint('eventCatFilter', () => {
+                renderEventsSection();
+                markTabClean('events');
+            });
         }
 
         function setEventViewMode(mode) {
@@ -16270,7 +16741,10 @@
             if (listEl) listEl.classList.toggle('hidden', nextMode !== 'list');
             if (calEl) calEl.classList.toggle('hidden', nextMode !== 'calendar');
 
-            renderEventsSection();
+            scheduleAfterPaint('eventViewMode', () => {
+                renderEventsSection();
+                markTabClean('events');
+            });
         }
 
         function getMondayOfDate(dateObj) {
@@ -16298,6 +16772,11 @@
         function setEventCalendarView(view) {
             const nextView = view === 'week' ? 'week' : 'month';
             appState.eventCalendarView = nextView;
+            document.querySelectorAll('#eventsCalendarContainer [data-cal-view]').forEach(btn => {
+                const active = btn.getAttribute('data-cal-view') === nextView;
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                btn.className = `px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition ${active ? 'bg-indigo-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}`;
+            });
             if (nextView === 'week') {
                 const anchor = parseLocalIsoDate(appState.eventCalendarSelectedDay)
                     || new Date(appState.eventCalendarYear, appState.eventCalendarMonth, 1);
@@ -16312,7 +16791,10 @@
                 appState.eventCalendarYear = anchor.getFullYear();
                 appState.eventCalendarMonth = anchor.getMonth();
             }
-            renderEventsSection();
+            scheduleAfterPaint('eventCalView', () => {
+                renderEventsSection();
+                markTabClean('events');
+            });
         }
 
         function changeEventCalendarMonth(delta) {
@@ -16864,6 +17346,7 @@
                                 <button
                                     type="button"
                                     role="tab"
+                                    data-cal-view="month"
                                     aria-selected="${!isWeekView ? 'true' : 'false'}"
                                     onclick="setEventCalendarView('month')"
                                     class="px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition ${!isWeekView ? 'bg-indigo-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
@@ -16873,6 +17356,7 @@
                                 <button
                                     type="button"
                                     role="tab"
+                                    data-cal-view="week"
                                     aria-selected="${isWeekView ? 'true' : 'false'}"
                                     onclick="setEventCalendarView('week')"
                                     class="px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition ${isWeekView ? 'bg-indigo-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
@@ -16995,8 +17479,8 @@
                         ? `${cf.activeCls} px-2.5 py-1 rounded-full text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer transition`
                         : `themed-sub hover:brightness-95 px-2.5 py-1 rounded-full text-[11px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition ${cnt === 0 && cf.key !== 'ALL' ? 'opacity-50' : 'opacity-90 hover:opacity-100'}`;
                     return `
-                        <button type="button" onclick="setEventCategoryFilter('${cf.key}')" class="${cls}">
-                            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'bg-white' : cf.dot}"></span>
+                        <button type="button" data-ev-cat="${cf.key}" data-ev-cnt="${cnt}" onclick="setEventCategoryFilter('${cf.key}')" class="${cls}">
+                            <span data-ev-dot class="w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'bg-white' : cf.dot}"></span>
                             <span>${cf.label}</span>
                             <span class="font-mono text-[10px] ${isActive ? 'opacity-90' : 'opacity-65'}">(${cnt})</span>
                         </button>
@@ -17355,6 +17839,17 @@
             const sourcePref = document.getElementById('eventApiSourceSelect')?.value || 'AUTO';
             let recentCache = null;
 
+            const refreshEventsAndRaidsIfVisible = () => {
+                markTabsDirty(['events', 'raids']);
+                if (appState.activeTab === 'events') {
+                    renderEventsSection();
+                    markTabClean('events');
+                } else if (appState.activeTab === 'raids') {
+                    renderRaidBosses();
+                    markTabClean('raids');
+                }
+            };
+
             // Optional als schnelle Sofort-Vorschau (< 30 Min alt), blockiert aber NIEMALS den frischen API-Abruf
             try {
                 const cached = JSON.parse(localStorage.getItem('pogoLiveEventsCache_v5') || 'null');
@@ -17362,7 +17857,7 @@
                     recentCache = cached;
                     if (!forceRefresh && (Date.now() - cached.ts < 30 * 60 * 1000)) {
                         EVENTS_DATA = cached.items;
-                        renderEventsSection();
+                        refreshEventsAndRaidsIfVisible();
                     }
                 }
             } catch (e) {}
@@ -17407,8 +17902,7 @@
 
                 if (finalEvents.length > 0) {
                     EVENTS_DATA = finalEvents;
-                    renderEventsSection();
-                    renderRaidBosses();
+                    refreshEventsAndRaidsIfVisible();
                     const nowStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
                     if (badge) badge.textContent = `Quelle: Live ${sourceLabel} (${finalEvents.length} Events geladen)`;
                     if (syncTimeEl) syncTimeEl.textContent = `Live: ${nowStr} Uhr`;
@@ -17422,17 +17916,16 @@
                 } else if (recentCache) {
                     const ageMin = Math.max(1, Math.round((Date.now() - recentCache.ts) / 60000));
                     EVENTS_DATA = recentCache.items;
-                    renderEventsSection();
-                    renderRaidBosses();
+                    refreshEventsAndRaidsIfVisible();
                     if (badge) badge.textContent = `Offline-Cache (${recentCache.sourceLabel} • ${recentCache.items.length} Events)`;
                     if (syncTimeEl) syncTimeEl.textContent = `Cache vor ${ageMin} Min`;
                 } else {
                     if (badge) badge.textContent = `Quelle: Kuratierte Event-Datenbank (${EVENTS_DATA.length} Events • Offline-Fallback)`;
-                    renderEventsSection();
+                    refreshEventsAndRaidsIfVisible();
                 }
             } catch (e) {
                 if (badge) badge.textContent = 'Quelle: Kuratierte Event-Datenbank (Offline-Fallback aktiv)';
-                renderEventsSection();
+                refreshEventsAndRaidsIfVisible();
             }
         }
 
@@ -17805,7 +18298,19 @@
             urshifu_single_strike: { id: 'urshifu-single-strike', dex: 892, formTag: 'Fokussierter Stil' }
         };
 
+        const _pvpSpeciesMemo = new Map();
+        let _pvpSpeciesMemoLen = -1;
+
         function resolvePvpSpeciesEntry(speciesId, speciesName = '', fallbackDex = null) {
+            if (_pvpSpeciesMemoLen !== FULL_DEX_LIST.length) {
+                _pvpSpeciesMemo.clear();
+                _pvpSpeciesMemoLen = FULL_DEX_LIST.length;
+            }
+            const memoKey = `${speciesId}|${speciesName}|${fallbackDex || ''}`;
+            const cached = _pvpSpeciesMemo.get(memoKey);
+            if (cached) return cached;
+
+            const idx = getDexIndex();
             const rawId = String(speciesId || '').toLowerCase().trim();
             const isShadow = rawId.endsWith('_shadow');
             const cleanId = isShadow ? rawId.replace(/_shadow$/, '') : rawId;
@@ -17823,14 +18328,14 @@
 
             let dexObj = null;
             if (ov && ov.id) {
-                dexObj = FULL_DEX_LIST.find(p => p.id === ov.id);
+                dexObj = idx.byId.get(ov.id) || null;
             }
             if (!dexObj) {
-                dexObj = FULL_DEX_LIST.find(p => p.id === hyphenClean || p.id === cleanId);
+                dexObj = idx.byId.get(hyphenClean) || idx.byId.get(cleanId) || null;
             }
             if (!dexObj && regionTag) {
                 const regKey = regionTag === 'Alola' ? 'alola' : regionTag === 'Galar' ? 'galar' : regionTag === 'Hisui' ? 'hisui' : 'paldea';
-                dexObj = FULL_DEX_LIST.find(p => p.id === `${hyphenBase}-${regKey}` || p.id === `${hyphenBase}-${regKey}ian`);
+                dexObj = idx.byId.get(`${hyphenBase}-${regKey}`) || idx.byId.get(`${hyphenBase}-${regKey}ian`) || null;
             }
             if (!dexObj) {
                 const guessedDex = (ov && ov.dex)
@@ -17839,12 +18344,11 @@
                     || EN_NAME_TO_DEX_MAP[cleanId.replace(/_/g, ' ')]
                     || EN_NAME_TO_DEX_MAP[String(speciesName || '').replace(/\s*\(.*?\)\s*/g, '').trim().toLowerCase()];
                 if (guessedDex) {
-                    dexObj = FULL_DEX_LIST.find(p => p.dex === guessedDex && !p.isMega && !p.isGmax)
-                        || FULL_DEX_LIST.find(p => p.dex === guessedDex);
+                    dexObj = idx.nonMegaGmaxByDex.get(guessedDex) || idx.byDex.get(guessedDex)?.[0] || null;
                 }
             }
             if (!dexObj) {
-                dexObj = FULL_DEX_LIST.find(p => p.id === hyphenBase);
+                dexObj = idx.byId.get(hyphenBase) || null;
             }
 
             const dexNum = dexObj ? dexObj.dex : (ov?.dex || fallbackDex || 1);
@@ -17858,7 +18362,7 @@
                 displayName = `${displayName} (${ov.formTag})`;
             }
 
-            return {
+            const result = {
                 dex: dexNum,
                 spriteId,
                 types,
@@ -17867,20 +18371,17 @@
                 regionTag,
                 targetId: dexObj ? dexObj.id : String(dexNum)
             };
+            if (_pvpSpeciesMemo.size < 400) _pvpSpeciesMemo.set(memoKey, result);
+            return result;
         }
 
         function openPvpPokemonInDex(targetId, isShadow = false) {
-            const p = FULL_DEX_LIST.find(x => x.id === targetId || String(x.dex) === String(targetId));
-            if (p) {
-                appState.fsSelectedDex = p.id;
-                appState.fsIsShadow = Boolean(isShadow && p.canShadow !== false && !p.isMega && !p.isGmax);
-                appState.fsIsDmax = false;
-            }
-            switchTab('pokedex');
-            const detail = document.getElementById('fsDexDetailBox');
-            if (detail && typeof detail.scrollIntoView === 'function') {
-                detail.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+            const idx = getDexIndex();
+            const asDex = Number(targetId);
+            const p = idx.byId.get(targetId) || (!Number.isNaN(asDex) ? (idx.nonMegaGmaxByDex.get(asDex) || idx.byDex.get(asDex)?.[0]) : null);
+            const resolvedId = p ? p.id : targetId;
+            const allowShadow = Boolean(isShadow && p && p.canShadow !== false && !p.isMega && !p.isGmax);
+            openPokemonInInspector(resolvedId, null, allowShadow, false);
         }
 
         function setPvpLeagueFilter(leagueKey) {
@@ -17891,12 +18392,16 @@
                     ? 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer bg-emerald-500 text-white shadow-sm'
                     : 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer themed-sub';
             });
-            renderPvpView();
+            scheduleAfterPaint('pvpLeagueFilter', () => {
+                renderPvpView();
+                markTabClean('pvp');
+            });
         }
 
         function onPvpSearchInput(val) {
             appState.pvpSearchQuery = String(val || '').trim().toLowerCase();
             renderPvpView();
+            markTabClean('pvp');
         }
 
         async function fetchPvPokeLeagueTop50(leagueMeta) {
@@ -17919,6 +18424,13 @@
             if (appState.pvpSyncInFlight) return;
             const badge = document.getElementById('pvpDataSourceBadge');
             const pulseDot = document.getElementById('pvpLivePulseDot');
+            const refreshPvpIfVisible = () => {
+                markTabsDirty(['pvp']);
+                if (appState.activeTab === 'pvp') {
+                    renderPvpView();
+                    markTabClean('pvp');
+                }
+            };
 
             const cacheKey = 'pogoLivePvPokeRankings_v1';
             let recentCache = null;
@@ -17938,7 +18450,7 @@
                 appState.pvpLastSyncTs = recentCache.ts;
                 if (badge) badge.textContent = 'Quelle: PvPoke Live-API (zwischengespeichert • Top 50 je Liga)';
                 if (pulseDot) pulseDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
-                renderPvpView();
+                refreshPvpIfVisible();
                 return;
             }
 
@@ -17976,7 +18488,7 @@
                 if (badge) badge.textContent = 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
             } finally {
                 appState.pvpSyncInFlight = false;
-                renderPvpView();
+                refreshPvpIfVisible();
             }
         }
 
@@ -18348,9 +18860,44 @@
             }
         });
 
+        function syncTypeChartButtonsDom() {
+            const container = document.getElementById('typeChartContainer');
+            if (!container) return;
+            const isDefense = appState.typeChartMode === 'defense';
+            const showAll = Boolean(appState.typeChartGraphShowAll);
+            const activeAtk = TYPES.includes(appState.typeChartAtkType) ? appState.typeChartAtkType : 'Feuer';
+            const activeDefs = (Array.isArray(appState.typeChartDefTypes) && appState.typeChartDefTypes.length > 0)
+                ? appState.typeChartDefTypes.filter(t => TYPES.includes(t)).slice(0, 2)
+                : ['Drache', 'Flug'];
+
+            container.querySelectorAll('[data-tc-mode]').forEach(btn => {
+                const mode = btn.getAttribute('data-tc-mode');
+                const active = (mode === 'defense') === isDefense;
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                btn.className = `px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition ${active ? (mode === 'defense' ? 'bg-indigo-500 text-white shadow-sm' : 'bg-emerald-500 text-white shadow-sm') : 'opacity-75 hover:opacity-100'}`;
+            });
+
+            container.querySelectorAll('[data-tc-pick]').forEach(btn => {
+                const t = btn.getAttribute('data-tc-pick');
+                const active = isDefense ? activeDefs.includes(t) : activeAtk === t;
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                btn.className = `flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl cursor-pointer transition group ${active ? 'bg-emerald-500/12 ring-2 ring-emerald-400 shadow-sm' : 'hover:bg-slate-500/10 opacity-85 hover:opacity-100'}`;
+            });
+
+            container.querySelectorAll('[data-tc-graph-mode]').forEach(btn => {
+                const mAll = btn.getAttribute('data-tc-graph-mode') === 'all';
+                const active = mAll === showAll;
+                btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                btn.className = `px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition ${active ? (mAll ? 'bg-indigo-500 text-white shadow-sm' : 'bg-emerald-500 text-white shadow-sm') : 'opacity-75 hover:opacity-100'}`;
+            });
+        }
+
         function setTypeChartMode(mode) {
-            appState.typeChartMode = mode === 'defense' ? 'defense' : 'attack';
-            renderTypeChartView();
+            const next = mode === 'defense' ? 'defense' : 'attack';
+            if (appState.typeChartMode === next) return;
+            appState.typeChartMode = next;
+            syncTypeChartButtonsDom();
+            scheduleAfterPaint('typeChart', () => renderTypeChartView());
         }
 
         function selectTypeChartType(typeName) {
@@ -18370,7 +18917,8 @@
                 }
                 appState.typeChartDefTypes = cur.length > 0 ? cur : [typeName];
             }
-            renderTypeChartView();
+            syncTypeChartButtonsDom();
+            scheduleAfterPaint('typeChart', () => renderTypeChartView());
         }
 
         function focusTypeChartFromMatrix(mode, typeName) {
@@ -18382,7 +18930,8 @@
                 appState.typeChartMode = 'attack';
                 appState.typeChartAtkType = typeName;
             }
-            renderTypeChartView();
+            syncTypeChartButtonsDom();
+            scheduleAfterPaint('typeChart', () => renderTypeChartView());
         }
 
         const TYPE_GRAPH_POSITIONS = {
@@ -18407,8 +18956,15 @@
         };
 
         function toggleTypeChartGraphShowAll(showAll) {
-            appState.typeChartGraphShowAll = Boolean(showAll);
-            renderTypeChartView();
+            const next = Boolean(showAll);
+            if (Boolean(appState.typeChartGraphShowAll) === next) return;
+            appState.typeChartGraphShowAll = next;
+            syncTypeChartButtonsDom();
+            if (document.getElementById('typeChartGraphSvg')) {
+                highlightTypeChartGraphNode(null);
+            } else {
+                scheduleAfterPaint('typeChart', () => renderTypeChartView());
+            }
         }
 
         function highlightTypeChartGraphNode(hoverType) {
@@ -18611,6 +19167,7 @@
                             <button
                                 type="button"
                                 role="tab"
+                                data-tc-graph-mode="focus"
                                 aria-selected="${!showAll ? 'true' : 'false'}"
                                 onclick="toggleTypeChartGraphShowAll(false)"
                                 class="px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition ${!showAll ? 'bg-emerald-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
@@ -18620,6 +19177,7 @@
                             <button
                                 type="button"
                                 role="tab"
+                                data-tc-graph-mode="all"
                                 aria-selected="${showAll ? 'true' : 'false'}"
                                 onclick="toggleTypeChartGraphShowAll(true)"
                                 class="px-2.5 py-1 rounded-lg text-xs font-black cursor-pointer transition ${showAll ? 'bg-indigo-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
@@ -18690,6 +19248,7 @@
                 return `
                     <button
                         type="button"
+                        data-tc-pick="${t}"
                         onclick="selectTypeChartType('${t}')"
                         class="flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-2xl cursor-pointer transition group ${isSelected ? 'bg-emerald-500/12 ring-2 ring-emerald-400 shadow-sm' : 'hover:bg-slate-500/10 opacity-85 hover:opacity-100'}"
                         title="${t}"
@@ -18769,62 +19328,18 @@
                 summaryCardsHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${defCards.join('')}</div>`;
             }
 
-            // 18x18 Vollständige Effektivitäts-Matrix
-            const matrixHeaderCols = TYPES.map(defType => {
-                const isColActive = isDefense && activeDefs.includes(defType);
-                return `
-                    <th class="px-1.5 py-2 text-center align-bottom min-w-[56px] ${isColActive ? 'bg-indigo-500/15' : ''}">
-                        <button
-                            type="button"
-                            onclick="focusTypeChartFromMatrix('defense', '${defType}')"
-                            class="w-9 h-9 rounded-full mx-auto flex items-center justify-center cursor-pointer hover:brightness-110 transition shadow-sm ${isColActive ? 'ring-2 ring-indigo-400' : ''}"
-                            title="Verteidiger: ${defType}"
-                        >
-                            ${renderTypeIconImg(defType, 'w-9 h-9')}
-                        </button>
-                        <div class="text-[10px] font-black mt-1 whitespace-nowrap leading-tight opacity-90">${defType}</div>
-                    </th>
+            let interactivePart = document.getElementById('typeChartInteractivePart');
+            let matrixPart = document.getElementById('typeChartMatrixPart');
+            if (!interactivePart || !matrixPart || !container.contains(matrixPart)) {
+                container.innerHTML = `
+                    <div id="typeChartInteractivePart" class="space-y-4"></div>
+                    <div id="typeChartMatrixPart"></div>
                 `;
-            }).join('');
+                interactivePart = document.getElementById('typeChartInteractivePart');
+                matrixPart = document.getElementById('typeChartMatrixPart');
+            }
 
-            const matrixRowsHtml = TYPES.map(atkType => {
-                const row = TYPE_CHART[atkType] || {};
-                const isRowActive = !isDefense && activeAtk === atkType;
-
-                const cells = TYPES.map(defType => {
-                    const m = row[defType] || 1;
-                    const isColActive = isDefense && activeDefs.includes(defType);
-                    const highlightBg = (isRowActive || isColActive) ? 'bg-indigo-500/10' : '';
-                    let badge = `<span class="text-[11px] font-bold opacity-25">&middot;</span>`;
-                    if (m > 1.05) {
-                        badge = `<span class="inline-flex items-center justify-center w-10 h-7 rounded-lg bg-emerald-500 text-white text-[10px] font-black font-mono shadow-sm">1,6×</span>`;
-                    } else if (m <= 0.5) {
-                        badge = `<span class="inline-flex items-center justify-center w-10 h-7 rounded-lg bg-indigo-600 text-white text-[10px] font-black font-mono shadow-sm">0,39</span>`;
-                    } else if (m < 0.95) {
-                        badge = `<span class="inline-flex items-center justify-center w-10 h-7 rounded-lg bg-rose-500/85 text-white text-[10px] font-black font-mono shadow-sm">0,63</span>`;
-                    }
-                    return `<td class="p-1 text-center ${highlightBg}" title="${atkType} → ${defType}: ${m === 1 ? '1× (Normal)' : m + '×'}">${badge}</td>`;
-                }).join('');
-
-                return `
-                    <tr class="border-t ${isRowActive ? 'bg-indigo-500/10' : ''}" style="border-color: var(--border-color);">
-                        <th class="sticky left-0 z-10 px-2 py-1.5 text-left themed-card border-r ${isRowActive ? 'bg-indigo-500/15' : ''}" style="border-color: var(--border-color);">
-                            <button
-                                type="button"
-                                onclick="focusTypeChartFromMatrix('attack', '${atkType}')"
-                                class="inline-flex items-center gap-2 cursor-pointer group"
-                                title="Angreifer: ${atkType}"
-                            >
-                                ${renderTypeIconImg(atkType, `w-9 h-9 group-hover:brightness-110 transition shadow-sm ${isRowActive ? 'ring-2 ring-emerald-400' : ''}`)}
-                                <span class="text-[11px] font-black whitespace-nowrap leading-tight opacity-90 group-hover:opacity-100">${atkType}</span>
-                            </button>
-                        </th>
-                        ${cells}
-                    </tr>
-                `;
-            }).join('');
-
-            container.innerHTML = `
+            interactivePart.innerHTML = `
                 <!-- Interaktiver Typ-Checker -->
                 <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -18836,6 +19351,7 @@
                             <button
                                 type="button"
                                 role="tab"
+                                data-tc-mode="attack"
                                 aria-selected="${!isDefense ? 'true' : 'false'}"
                                 onclick="setTypeChartMode('attack')"
                                 class="px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition ${!isDefense ? 'bg-emerald-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
@@ -18845,6 +19361,7 @@
                             <button
                                 type="button"
                                 role="tab"
+                                data-tc-mode="defense"
                                 aria-selected="${isDefense ? 'true' : 'false'}"
                                 onclick="setTypeChartMode('defense')"
                                 class="px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition ${isDefense ? 'bg-indigo-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
@@ -18865,40 +19382,124 @@
 
                 <!-- Dynamisches Typen-Netzwerk (SVG Graph mit Pfeilen) -->
                 ${renderTypeChartGraphSection(isDefense, activeAtk, activeDefs)}
-
-                <!-- Vollständige 18x18 Matrix -->
-                <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-base font-black">Komplette 18×18 Effektivitäts-Matrix</h3>
-                            <p class="text-[11px] font-semibold" style="color: var(--text-muted);">
-                                Zeilen = Angreifer-Typ • Spalten = Verteidiger-Typ (Klick auf Typ markiert Zeile/Spalte)
-                            </p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-black">
-                            <span class="px-2 py-0.5 rounded-lg bg-emerald-500 text-white font-mono">1,6× Sehr effektiv</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-rose-500/85 text-white font-mono">0,63× Resistent</span>
-                            <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-mono">0,39× Doppelt resistent</span>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto rounded-2xl border" style="border-color: var(--border-color);">
-                        <table class="w-full border-collapse text-xs">
-                            <thead>
-                                <tr class="themed-sub">
-                                    <th class="sticky left-0 z-20 p-2 text-left text-[10px] font-black uppercase tracking-wider themed-sub border-r" style="border-color: var(--border-color);">
-                                        Angr. &darr; / Vert. &rarr;
-                                    </th>
-                                    ${matrixHeaderCols}
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${matrixRowsHtml}
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
             `;
+
+            // 18x18 Matrix einmalig ins DOM mounten, danach nur noch Zeilen-/Spalten-Highlights in-place umschalten
+            if (!matrixPart.dataset.mounted) {
+                const matrixHeaderCols = TYPES.map(defType => `
+                    <th data-tc-col="${defType}" class="px-1.5 py-2 text-center align-bottom min-w-[56px]">
+                        <button
+                            type="button"
+                            data-tc-col-btn="${defType}"
+                            onclick="focusTypeChartFromMatrix('defense', '${defType}')"
+                            class="w-9 h-9 rounded-full mx-auto flex items-center justify-center cursor-pointer hover:brightness-110 transition shadow-sm"
+                            title="Verteidiger: ${defType}"
+                        >
+                            ${renderTypeIconImg(defType, 'w-9 h-9')}
+                        </button>
+                        <div class="text-[10px] font-black mt-1 whitespace-nowrap leading-tight opacity-90">${defType}</div>
+                    </th>
+                `).join('');
+
+                const matrixRowsHtml = TYPES.map(atkType => {
+                    const row = TYPE_CHART[atkType] || {};
+                    const cells = TYPES.map(defType => {
+                        const m = row[defType] || 1;
+                        let badge = `<span class="text-[11px] font-bold opacity-25">&middot;</span>`;
+                        if (m > 1.05) {
+                            badge = `<span class="inline-flex items-center justify-center w-10 h-7 rounded-lg bg-emerald-500 text-white text-[10px] font-black font-mono shadow-sm">1,6×</span>`;
+                        } else if (m <= 0.5) {
+                            badge = `<span class="inline-flex items-center justify-center w-10 h-7 rounded-lg bg-indigo-600 text-white text-[10px] font-black font-mono shadow-sm">0,39</span>`;
+                        } else if (m < 0.95) {
+                            badge = `<span class="inline-flex items-center justify-center w-10 h-7 rounded-lg bg-rose-500/85 text-white text-[10px] font-black font-mono shadow-sm">0,63</span>`;
+                        }
+                        return `<td data-tc-cell-atk="${atkType}" data-tc-cell-def="${defType}" class="p-1 text-center" title="${atkType} → ${defType}: ${m === 1 ? '1× (Normal)' : m + '×'}">${badge}</td>`;
+                    }).join('');
+
+                    return `
+                        <tr data-tc-row="${atkType}" class="border-t" style="border-color: var(--border-color);">
+                            <th data-tc-row-head="${atkType}" class="sticky left-0 z-10 px-2 py-1.5 text-left themed-card border-r" style="border-color: var(--border-color);">
+                                <button
+                                    type="button"
+                                    onclick="focusTypeChartFromMatrix('attack', '${atkType}')"
+                                    class="inline-flex items-center gap-2 cursor-pointer group"
+                                    title="Angreifer: ${atkType}"
+                                >
+                                    ${renderTypeIconImg(atkType, 'w-9 h-9 group-hover:brightness-110 transition shadow-sm')}
+                                    <span class="text-[11px] font-black whitespace-nowrap leading-tight opacity-90 group-hover:opacity-100">${atkType}</span>
+                                </button>
+                            </th>
+                            ${cells}
+                        </tr>
+                    `;
+                }).join('');
+
+                matrixPart.innerHTML = `
+                    <!-- Vollständige 18x18 Matrix -->
+                    <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h3 class="text-base font-black">Komplette 18×18 Effektivitäts-Matrix</h3>
+                                <p class="text-[11px] font-semibold" style="color: var(--text-muted);">
+                                    Zeilen = Angreifer-Typ • Spalten = Verteidiger-Typ (Klick auf Typ markiert Zeile/Spalte)
+                                </p>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-black">
+                                <span class="px-2 py-0.5 rounded-lg bg-emerald-500 text-white font-mono">1,6× Sehr effektiv</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-rose-500/85 text-white font-mono">0,63× Resistent</span>
+                                <span class="px-2 py-0.5 rounded-lg bg-indigo-600 text-white font-mono">0,39× Doppelt resistent</span>
+                            </div>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-2xl border" style="border-color: var(--border-color);">
+                            <table class="w-full border-collapse text-xs">
+                                <thead>
+                                    <tr class="themed-sub">
+                                        <th class="sticky left-0 z-20 p-2 text-left text-[10px] font-black uppercase tracking-wider themed-sub border-r" style="border-color: var(--border-color);">
+                                            Angr. &darr; / Vert. &rarr;
+                                        </th>
+                                        ${matrixHeaderCols}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${matrixRowsHtml}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+                matrixPart.dataset.mounted = '1';
+            }
+
+            // Zeilen-/Spalten-Highlights der 18x18 Matrix in-place aktualisieren
+            const activeDefSet = isDefense ? new Set(activeDefs) : null;
+            matrixPart.querySelectorAll('th[data-tc-col]').forEach(th => {
+                const isCol = Boolean(activeDefSet && activeDefSet.has(th.getAttribute('data-tc-col')));
+                th.classList.toggle('bg-indigo-500/15', isCol);
+                const btn = th.querySelector('[data-tc-col-btn]');
+                if (btn) {
+                    btn.classList.toggle('ring-2', isCol);
+                    btn.classList.toggle('ring-indigo-400', isCol);
+                }
+            });
+            matrixPart.querySelectorAll('tr[data-tc-row]').forEach(tr => {
+                const isRow = !isDefense && tr.getAttribute('data-tc-row') === activeAtk;
+                tr.classList.toggle('bg-indigo-500/10', isRow);
+                const head = tr.querySelector('th[data-tc-row-head]');
+                if (head) {
+                    head.classList.toggle('bg-indigo-500/15', isRow);
+                    const iconImg = head.querySelector('img');
+                    if (iconImg) {
+                        iconImg.classList.toggle('ring-2', isRow);
+                        iconImg.classList.toggle('ring-emerald-400', isRow);
+                    }
+                }
+            });
+            matrixPart.querySelectorAll('td[data-tc-cell-atk]').forEach(td => {
+                const isRow = !isDefense && td.getAttribute('data-tc-cell-atk') === activeAtk;
+                const isCol = Boolean(activeDefSet && activeDefSet.has(td.getAttribute('data-tc-cell-def')));
+                td.classList.toggle('bg-indigo-500/10', isRow || isCol);
+            });
         }
 
         // =========================================================================
@@ -19019,13 +19620,13 @@
             regionalMapView.scale = 1;
             regionalMapView.vx = 0;
             regionalMapView.vy = 0;
-            renderRegionalsView();
+            renderRegionalsView(true);
         }
 
         function selectRegionalPokemon(regId, fromMap = false) {
             const togglingOff = (appState.regionalSelectedId === regId && fromMap);
             appState.regionalSelectedId = togglingOff ? null : regId;
-            renderRegionalsView();
+            renderRegionalsView(true);
         }
 
         function openRegionalMapLightbox() {
@@ -19417,7 +20018,7 @@
             `;
         }
 
-        function renderRegionalsView() {
+        function renderRegionalsView(selectionOnly = false) {
             const listBox = document.getElementById('regionalListContainer');
             const mapBox = document.getElementById('regionalWorldMap');
             const badgeEl = document.getElementById('regionalCountBadge');
@@ -19426,11 +20027,12 @@
             const filtered = getFilteredRegionals();
             if (badgeEl) badgeEl.textContent = `${filtered.length} von ${REGIONAL_POKEMON_DATA.length} Regionalen`;
 
+            const dexIdx = getDexIndex();
             const selectedItem = REGIONAL_POKEMON_DATA.find(x => x.id === appState.regionalSelectedId) || null;
             const floatingCard = document.getElementById('regionalMapFloatingCard');
             if (floatingCard) {
                 if (selectedItem) {
-                    const selDexEntry = FULL_DEX_LIST.find(x => x.dex === selectedItem.dex && !x.isMega && !x.isGmax);
+                    const selDexEntry = dexIdx.nonMegaGmaxByDex.get(selectedItem.dex);
                     const selTypes = (selDexEntry && Array.isArray(selDexEntry.types) && selDexEntry.types.length > 0)
                         ? selDexEntry.types
                         : (Array.isArray(selectedItem.types) && selectedItem.types.length > 0 ? selectedItem.types : ['Normal']);
@@ -19502,8 +20104,23 @@
                 }
             }
 
-            // 1. Liste unten nach Kontinenten sortiert & gruppiert rendern
-            if (filtered.length === 0) {
+            // 1. Liste unten nach Kontinenten sortiert & gruppiert rendern (bei reiner Auswahländerung in-place aktualisieren!)
+            const existingCards = selectionOnly ? listBox.querySelectorAll('[id^="regional-card-"]') : null;
+            if (selectionOnly && existingCards && existingCards.length > 0) {
+                const targetCardId = appState.regionalSelectedId ? `regional-card-${appState.regionalSelectedId}` : '';
+                existingCards.forEach(cardEl => {
+                    const isSel = cardEl.id === targetCardId;
+                    cardEl.classList.toggle('border-emerald-500', isSel);
+                    cardEl.classList.toggle('ring-2', isSel);
+                    cardEl.classList.toggle('ring-emerald-500/35', isSel);
+                    cardEl.classList.toggle('hover:border-emerald-500/60', !isSel);
+                    if (isSel) {
+                        cardEl.style.removeProperty('border-color');
+                    } else {
+                        cardEl.style.borderColor = 'var(--border-color)';
+                    }
+                });
+            } else if (filtered.length === 0) {
                 listBox.innerHTML = `<div class="themed-sub rounded-2xl p-6 text-center text-xs font-bold opacity-70">Keine regionalen Pokémon für diesen Filter gefunden.</div>`;
             } else {
                 const CONTINENT_ORDER = [
@@ -19518,7 +20135,7 @@
 
                 const renderCard = (item) => {
                     const isSel = item.id === appState.regionalSelectedId;
-                    const dexEntry = FULL_DEX_LIST.find(x => x.dex === item.dex && !x.isMega && !x.isGmax);
+                    const dexEntry = dexIdx.nonMegaGmaxByDex.get(item.dex);
                     const types = (dexEntry && Array.isArray(dexEntry.types) && dexEntry.types.length > 0)
                         ? dexEntry.types
                         : (Array.isArray(item.types) && item.types.length > 0 ? item.types : ['Normal']);
@@ -19608,7 +20225,7 @@
             const vx = regionalMapView.vx;
             const vy = regionalMapView.vy;
 
-            const pinsHtml = filtered.map(item => {
+            const buildPinsHtml = () => filtered.map(item => {
                 const [lat, lon] = item.pin;
                 const sx = geoToSvgX(lon);
                 const sy = geoToSvgY(lat);
@@ -19622,6 +20239,7 @@
                 return `
                     <button
                         type="button"
+                        data-reg-id="${item.id}"
                         data-svgx="${sx.toFixed(2)}"
                         data-svgy="${sy.toFixed(2)}"
                         onclick="selectRegionalPokemon('${item.id}', true)"
@@ -19664,10 +20282,31 @@
                         pEl.removeAttribute('vector-effect');
                     }
                 });
-                mapBox.querySelectorAll('.regional-map-pin').forEach(el => el.remove());
-                mapBox.insertAdjacentHTML('beforeend', pinsHtml);
+                const existingPins = selectionOnly ? mapBox.querySelectorAll('.regional-map-pin[data-reg-id]') : null;
+                if (selectionOnly && existingPins && existingPins.length > 0) {
+                    existingPins.forEach(pinEl => {
+                        const isSel = pinEl.getAttribute('data-reg-id') === appState.regionalSelectedId;
+                        const isDimmed = Boolean(selectedItem && !isSel);
+                        pinEl.classList.toggle('is-active', isSel);
+                        pinEl.classList.toggle('opacity-45', isDimmed);
+                        pinEl.classList.toggle('hover:opacity-100', isDimmed);
+                        const sx = parseFloat(pinEl.getAttribute('data-svgx'));
+                        const sy = parseFloat(pinEl.getAttribute('data-svgy'));
+                        if (Number.isFinite(sx) && Number.isFinite(sy)) {
+                            const leftPct = ((sx - vx) / vw) * 100;
+                            const topPct = ((sy - vy) / vh) * 100;
+                            const inView = leftPct >= -8 && leftPct <= 108 && topPct >= -12 && topPct <= 112;
+                            pinEl.style.left = `${leftPct.toFixed(2)}%`;
+                            pinEl.style.top = `${topPct.toFixed(2)}%`;
+                            pinEl.style.display = inView ? '' : 'none';
+                        }
+                    });
+                } else {
+                    mapBox.querySelectorAll('.regional-map-pin').forEach(el => el.remove());
+                    mapBox.insertAdjacentHTML('beforeend', buildPinsHtml());
+                }
             } else {
-                mapBox.innerHTML = renderStaticWorldMapSvg(selectedItem) + pinsHtml;
+                mapBox.innerHTML = renderStaticWorldMapSvg(selectedItem) + buildPinsHtml();
             }
 
             // Vollbild-Lightbox synchronisieren, falls geöffnet
@@ -19684,7 +20323,7 @@
                 if (lbMap) {
                     const cleanSvg = renderStaticWorldMapSvg(selectedItem)
                         .replace(/id="(?:regionalWorldSvg|regionalBandOverlayGroup|regionalCountriesGroup)"/g, '');
-                    lbMap.innerHTML = cleanSvg + pinsHtml;
+                    lbMap.innerHTML = cleanSvg + buildPinsHtml();
                 }
                 if (lbFloat && floatingCard) {
                     lbFloat.classList.toggle('hidden', !selectedItem);
@@ -19726,6 +20365,7 @@
             // Init Ansichten: Nur den aktiven Pokédex-Tab sofort rendern (inaktive Tabs werden bei Bedarf in switchTab gerendert)
             renderFsDexDetail();
             renderEmbeddedDex(false);
+            markTabClean('pokedex');
             initTabSwipeGestures();
             initCookieNoticeBanner();
 
