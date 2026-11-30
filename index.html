@@ -7318,6 +7318,9 @@
                     if (spriteId.includes('/other/home/') && !spriteId.includes('/shiny/')) {
                         return spriteId.replace('/other/home/', '/other/home/shiny/');
                     }
+                    if (spriteId.endsWith('.icon.png') && !spriteId.endsWith('.s.icon.png')) {
+                        return spriteId.replace(/\.icon\.png$/, '.s.icon.png');
+                    }
                     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/${fallbackDex || 1}.png`;
                 }
                 return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/${spriteId}.png`;
@@ -8880,6 +8883,29 @@
                     ]
                 },
                 {
+                    dex: 150,
+                    baseSlug: 'mewtwo',
+                    baseName: 'Mewtu',
+                    baseKey: 'normal',
+                    baseShortLabel: 'Normal',
+                    forms: [
+                        {
+                            key: 'armored',
+                            label: 'Rüstungsform',
+                            customName: 'Rüstungs-Mewtu',
+                            shortLabel: 'Rüstungs-Mewtu',
+                            spriteId: 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Pokemon%20-%20256x256/Addressable%20Assets/pm150.fA.icon.png',
+                            types: ['Psycho'],
+                            atk: 182,
+                            def: 278,
+                            hp: 214,
+                            canShadow: false,
+                            fastMoves: ['Konfusion', 'Eisenschweif'],
+                            chargedMoves: ['Psychostoß*', 'Seher', 'Wuchtschlag', 'Erdbeben', 'Steinhagel']
+                        }
+                    ]
+                },
+                {
                     dex: 351,
                     baseSlug: 'castform',
                     baseName: 'Formeo',
@@ -9042,13 +9068,16 @@
                         ...baseEntry,
                         id: formId,
                         spriteId: f.spriteId,
-                        name: `${spec.baseName} (${f.label})`,
+                        name: f.customName || `${spec.baseName} (${f.label})`,
                         types: [...(f.types || baseEntry.types || ['Normal'])],
                         atk: f.atk != null ? f.atk : baseEntry.atk,
                         def: f.def != null ? f.def : baseEntry.def,
                         hp: f.hp != null ? f.hp : baseEntry.hp,
+                        canShadow: f.canShadow !== undefined ? f.canShadow : baseEntry.canShadow,
                         fastMoves: [...(f.fastMoves || baseEntry.fastMoves || ['Tackle'])],
                         chargedMoves: [...(f.chargedMoves || baseEntry.chargedMoves || ['Bodyslam'])],
+                        bestFast: f.fastMoves ? f.fastMoves[0] : baseEntry.bestFast,
+                        bestCharged: f.chargedMoves ? f.chargedMoves[0] : baseEntry.bestCharged,
                         isStyleForm: true,
                         styleKey: f.key,
                         styleShortLabel: f.shortLabel || f.label
