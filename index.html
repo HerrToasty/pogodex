@@ -20287,12 +20287,24 @@
         // =========================================================================
 
         const POGO_SEARCH_STAR_OPTIONS = [
-            { val: '0*,1*,2*',             label: '0–2★',        text: 'alle 0–2★ Pokémon' },
-            { val: '3*,4*',                label: '3–4★',        text: 'alle 3–4★ Pokémon' },
-            { val: '4*',                   label: '4★ (100%)',   text: 'alle 4★ (100% IV) Pokémon' },
-            { val: '0-1ang&3-4vert&3-4kp', label: 'PvP-IV',      text: 'alle PvP-IV-Kandidaten (0–1 ANG, 3–4 VERT/KP)' },
-            { val: '0ang&0vert&0kp',       label: '0% (Nundo)',  text: 'alle 0%-IV (Nundo) Pokémon' },
-            { val: '',                     label: 'Alle',        text: 'alle Pokémon' }
+            { val: '0*,1*,2*',                           label: '0–2★',                   text: 'alle 0–2★ Pokémon' },
+            { val: '3*,4*',                              label: '3–4★',                   text: 'alle 3–4★ Pokémon' },
+            { val: '4*',                                 label: '4★ (100%)',              text: 'alle 4★ (100% IV) Pokémon' },
+            { val: '4ang,4vert&4ang,4kp&4vert,4kp&!4*',  label: 'Silberner Kronkorken',   text: 'alle Silberner-Kronkorken-Kandidaten (exakt 2×15 IV)' },
+            { val: '0-1ang&3-4vert&3-4kp',               label: 'PvP-IV',                 text: 'alle PvP-IV-Kandidaten (0–1 ANG, 3–4 VERT/KP)' },
+            { val: '0ang&0vert&0kp',                     label: '0% (Nundo)',             text: 'alle 0%-IV (Nundo) Pokémon' },
+            { val: '',                                   label: 'Alle',                   text: 'alle Pokémon' }
+        ];
+        const POGO_SEARCH_IV_VALUE_OPTIONS = [
+            { key: '4ang',          label: '15 ANG (4ang)' },
+            { key: '4vert',         label: '15 VERT (4vert)' },
+            { key: '4kp',           label: '15 KP (4kp)' },
+            { key: '3-4ang',        label: '11–15 ANG' },
+            { key: '3-4vert',       label: '11–15 VERT' },
+            { key: '3-4kp',         label: '11–15 KP' },
+            { key: '0ang',          label: '0 ANG' },
+            { key: '0-1ang',        label: '0–5 ANG' },
+            { key: 'hypertraining', label: 'Hypertraining' }
         ];
         const POGO_SEARCH_AGE_OPTIONS = [
             { val: 'alter0',         label: 'Heute',          text: ' von heute' },
@@ -20360,6 +20372,7 @@
             stars: '0*,1*,2*',
             age: 'alter0',
             customQuery: '',
+            ivValues: {},
             excludes: {
                 schillernd: true,
                 '4*': true,
@@ -20389,6 +20402,7 @@
             pogoSearchBuilderState.stars = '';
             pogoSearchBuilderState.age = '';
             pogoSearchBuilderState.customQuery = '';
+            pogoSearchBuilderState.ivValues = {};
             Object.keys(pogoSearchBuilderState.excludes).forEach(k => pogoSearchBuilderState.excludes[k] = false);
             pogoSearchBuilderState.extras = {};
             pogoSearchBuilderState.copied = false;
@@ -20397,6 +20411,12 @@
 
         function setSearchBuilderField(field, val) {
             pogoSearchBuilderState[field] = val;
+            pogoSearchBuilderState.copied = false;
+            renderSearchStringBuilder();
+        }
+
+        function toggleSearchBuilderIvValue(key) {
+            pogoSearchBuilderState.ivValues[key] = !pogoSearchBuilderState.ivValues[key];
             pogoSearchBuilderState.copied = false;
             renderSearchStringBuilder();
         }
@@ -20431,13 +20451,21 @@
             const customTrim = st.customQuery.trim();
             if (customTrim) parts.push(customTrim);
             if (st.stars) parts.push(st.stars);
+
+            const activeIvVals = POGO_SEARCH_IV_VALUE_OPTIONS.filter(o => st.ivValues[o.key]);
+            activeIvVals.forEach(o => parts.push(o.key));
+
             if (st.age) parts.push(st.age);
 
             const activeExtras = POGO_SEARCH_EXTRA_OPTIONS.filter(o => st.extras[o.key]);
             activeExtras.forEach(o => parts.push(o.key));
 
+            const alreadyHasNot4 = st.stars && st.stars.includes('!4*');
             const activeExcludes = POGO_SEARCH_EXCLUDE_OPTIONS.filter(o => st.excludes[o.key]);
-            activeExcludes.forEach(o => parts.push('!' + o.key));
+            activeExcludes.forEach(o => {
+                if (o.key === '4*' && alreadyHasNot4) return;
+                parts.push('!' + o.key);
+            });
 
             const query = parts.join('&');
 
@@ -20445,7 +20473,8 @@
             const ageObj = POGO_SEARCH_AGE_OPTIONS.find(o => o.val === st.age) || POGO_SEARCH_AGE_OPTIONS[POGO_SEARCH_AGE_OPTIONS.length - 1];
             let plain = `Zeigt ${starObj.text}${ageObj.text}`;
             if (customTrim) plain += ` passend zu „${customTrim}“`;
-            if (activeExtras.length) plain += ` (${activeExtras.map(o => o.label).join(', ')})`;
+            const combinedTags = [...activeIvVals.map(o => o.label), ...activeExtras.map(o => o.label)];
+            if (combinedTags.length) plain += ` (${combinedTags.join(', ')})`;
             if (activeExcludes.length) plain += `, außer: ${activeExcludes.map(o => o.label).join(', ')}`;
             plain += '.';
 
@@ -20518,14 +20547,23 @@
                     <!-- 1. Bewertung, Zeitraum & Extra-Filter -->
                     <div class="rounded-2xl themed-sub border p-3.5 space-y-3" style="border-color: var(--border-color);">
                         <div class="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                            1. Bewertung, Zeitraum &amp; Extra-Filter
+                            1. Bewertung, IV-Werte &amp; Extra-Filter
                         </div>
                         <div class="space-y-1.5">
-                            <div class="text-[10px] font-extrabold uppercase opacity-65">Bewertung / IV</div>
+                            <div class="text-[10px] font-extrabold uppercase opacity-65">Bewertung / IV-Vorlagen</div>
                             <div class="flex flex-wrap gap-1.5">
                                 ${POGO_SEARCH_STAR_OPTIONS.map(o => {
                                     const active = st.stars === o.val;
                                     return `<button type="button" onclick="setSearchBuilderField('stars', '${o.val}')" class="px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer border transition ${active ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'themed-card opacity-80 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${o.label}</button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="text-[10px] font-extrabold uppercase opacity-65">IV-Einzelwerte (ANG / VERT / KP)</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                ${POGO_SEARCH_IV_VALUE_OPTIONS.map(o => {
+                                    const active = Boolean(st.ivValues[o.key]);
+                                    return `<button type="button" onclick="toggleSearchBuilderIvValue('${o.key}')" class="px-2 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer border transition ${active ? 'border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'themed-card opacity-75 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${active ? '+ ' : ''}${o.label}</button>`;
                                 }).join('')}
                             </div>
                         </div>
