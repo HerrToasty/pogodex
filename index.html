@@ -8792,33 +8792,164 @@
                 EVOLUTION_CHAINS_DATA[586] = deerlingChain;
             }
 
-            // Alle 4 regionalen Stil-Formen für Choreogel (#741) sicherstellen (analog zu Sesokitz)
-            const oricorioBase = FULL_DEX_LIST.find(x => x.dex === 741 && !x.isMega && !x.isGmax && !x.isStyleForm);
-            if (oricorioBase) {
-                oricorioBase.styleKey = 'baile';
-                const oricorioStyles = [
-                    { key: 'pom-pom', label: 'Cheerleading-Stil', spriteId: 10123, types: ['Elektro', 'Flug'] },
-                    { key: 'pau', label: 'Hula-Stil', spriteId: 10124, types: ['Psycho', 'Flug'] },
-                    { key: 'sensu', label: 'Buyo-Stil', spriteId: 10125, types: ['Geist', 'Flug'] }
-                ];
-                oricorioStyles.forEach(({ key, label, spriteId, types }) => {
-                    const formId = `oricorio-${key}`;
+            // Alle regionalen Stil-, Farb-, Schnitt-, Muster- & Varianten-Formen (analog zu Sesokitz) sicherstellen
+            const REGIONAL_STYLE_SPECS = [
+                {
+                    dex: 128,
+                    baseSlug: 'tauros',
+                    baseName: 'Tauros',
+                    baseKey: 'kanto',
+                    baseShortLabel: 'Kanto',
+                    forms: [
+                        { key: 'paldea-combat', label: 'Paldea-Gefechtsvariante', shortLabel: 'Paldea (Gefecht)', spriteId: 10250, types: ['Kampf'], atk: 210, def: 193, hp: 181, fastMoves: ['Doppelkick', 'Tackle', 'Zen-Kopfstoß'], chargedMoves: ['Nahkampf', 'Erdbeben', 'Eisenschädel', 'Wegbereiter'] },
+                        { key: 'paldea-blaze', label: 'Paldea-Flammenvariante', shortLabel: 'Paldea (Flammen)', spriteId: 10251, types: ['Kampf', 'Feuer'], atk: 210, def: 193, hp: 181, fastMoves: ['Doppelkick', 'Tackle', 'Zen-Kopfstoß'], chargedMoves: ['Nitroladung', 'Erdbeben', 'Eisenschädel', 'Wegbereiter'] },
+                        { key: 'paldea-aqua', label: 'Paldea-Flutenvariante', shortLabel: 'Paldea (Fluten)', spriteId: 10252, types: ['Kampf', 'Wasser'], atk: 210, def: 193, hp: 181, fastMoves: ['Doppelkick', 'Tackle', 'Zen-Kopfstoß'], chargedMoves: ['Wasserdüse', 'Erdbeben', 'Eisenschädel', 'Wegbereiter'] }
+                    ]
+                },
+                {
+                    dex: 422,
+                    baseSlug: 'shellos',
+                    baseName: 'Schalellos',
+                    baseKey: 'west',
+                    baseShortLabel: 'Westliches Meer',
+                    forms: [
+                        { key: 'east', label: 'Östliches Meer', shortLabel: 'Östliches Meer', spriteId: '422-east' }
+                    ]
+                },
+                {
+                    dex: 423,
+                    baseSlug: 'gastrodon',
+                    baseName: 'Gastrodon',
+                    baseKey: 'west',
+                    baseShortLabel: 'Westliches Meer',
+                    forms: [
+                        { key: 'east', label: 'Östliches Meer', shortLabel: 'Östliches Meer', spriteId: '423-east' }
+                    ]
+                },
+                {
+                    dex: 550,
+                    baseSlug: 'basculin',
+                    baseName: 'Barschuft',
+                    baseKey: 'red',
+                    baseShortLabel: 'Rotlinig',
+                    forms: [
+                        { key: 'blue', label: 'Blaulinig', shortLabel: 'Blaulinig', spriteId: 10016 },
+                        { key: 'white', label: 'Weißlinig', shortLabel: 'Weißlinig', spriteId: 10247 }
+                    ]
+                },
+                {
+                    dex: 666,
+                    baseSlug: 'vivillon',
+                    baseName: 'Vivillon',
+                    baseKey: 'meadow',
+                    baseShortLabel: 'Blumenmeer',
+                    forms: [
+                        { key: 'continental', label: 'Kontinentalmuster', shortLabel: 'Kontinental', spriteId: '666-continental' },
+                        { key: 'garden', label: 'Ziergartenmuster', shortLabel: 'Ziergarten', spriteId: '666-garden' },
+                        { key: 'elegant', label: 'Prunkmuster', shortLabel: 'Prunk', spriteId: '666-elegant' },
+                        { key: 'marine', label: 'Marinemuster', shortLabel: 'Marine', spriteId: '666-marine' },
+                        { key: 'polar', label: 'Polarmuster', shortLabel: 'Polar', spriteId: '666-polar' },
+                        { key: 'icy-snow', label: 'Frostmuster', shortLabel: 'Frost', spriteId: '666-icy-snow' },
+                        { key: 'tundra', label: 'Tundramuster', shortLabel: 'Tundra', spriteId: '666-tundra' },
+                        { key: 'high-plains', label: 'Dürremuster', shortLabel: 'Dürre', spriteId: '666-high-plains' },
+                        { key: 'modern', label: 'Innovationsmuster', shortLabel: 'Innovation', spriteId: '666-modern' },
+                        { key: 'archipelago', label: 'Archipelmuster', shortLabel: 'Archipel', spriteId: '666-archipelago' },
+                        { key: 'river', label: 'Flussdeltamuster', shortLabel: 'Flussdelta', spriteId: '666-river' },
+                        { key: 'sandstorm', label: 'Sandmuster', shortLabel: 'Sand', spriteId: '666-sandstorm' },
+                        { key: 'monsoon', label: 'Monsunmuster', shortLabel: 'Monsun', spriteId: '666-monsoon' },
+                        { key: 'savanna', label: 'Savannenmuster', shortLabel: 'Savanne', spriteId: '666-savanna' },
+                        { key: 'sun', label: 'Sonnenmuster', shortLabel: 'Sonne', spriteId: '666-sun' },
+                        { key: 'ocean', label: 'Ozeanmuster', shortLabel: 'Ozean', spriteId: '666-ocean' },
+                        { key: 'jungle', label: 'Dschungelmuster', shortLabel: 'Dschungel', spriteId: '666-jungle' }
+                    ]
+                },
+                ...[
+                    { dex: 669, baseSlug: 'flabebe', baseName: 'Flabébé' },
+                    { dex: 670, baseSlug: 'floette', baseName: 'Floette' },
+                    { dex: 671, baseSlug: 'florges', baseName: 'Florges' }
+                ].map(({ dex, baseSlug, baseName }) => ({
+                    dex,
+                    baseSlug,
+                    baseName,
+                    baseKey: 'red',
+                    baseShortLabel: 'Rotblütler',
+                    forms: [
+                        { key: 'yellow', label: 'Gelbblütler', shortLabel: 'Gelbblütler', spriteId: `${dex}-yellow` },
+                        { key: 'blue', label: 'Blaublütler', shortLabel: 'Blaublütler', spriteId: `${dex}-blue` },
+                        { key: 'white', label: 'Weißblütler', shortLabel: 'Weißblütler', spriteId: `${dex}-white` },
+                        { key: 'orange', label: 'Orangeblütler', shortLabel: 'Orangeblütler', spriteId: `${dex}-orange` }
+                    ]
+                })),
+                {
+                    dex: 676,
+                    baseSlug: 'furfrou',
+                    baseName: 'Coiffwaff',
+                    baseKey: 'natural',
+                    baseShortLabel: 'Normalform',
+                    forms: [
+                        { key: 'diamond', label: 'Diamant-Schnitt', shortLabel: 'Diamant', spriteId: '676-diamond' },
+                        { key: 'star', label: 'Sternchen-Schnitt', shortLabel: 'Sternchen', spriteId: '676-star' },
+                        { key: 'la-reine', label: 'Dame-Schnitt', shortLabel: 'Dame', spriteId: '676-la-reine' },
+                        { key: 'kabuki', label: 'Kabuki-Schnitt', shortLabel: 'Kabuki', spriteId: '676-kabuki' },
+                        { key: 'pharaoh', label: 'Pharao-Schnitt', shortLabel: 'Pharao', spriteId: '676-pharaoh' },
+                        { key: 'debutante', label: 'Kavalier-Schnitt', shortLabel: 'Kavalier', spriteId: '676-debutante' },
+                        { key: 'dandy', label: 'Zottel-Schnitt', shortLabel: 'Zottel', spriteId: '676-dandy' },
+                        { key: 'matron', label: 'Fräulein-Schnitt', shortLabel: 'Fräulein', spriteId: '676-matron' },
+                        { key: 'heart', label: 'Herzchen-Schnitt', shortLabel: 'Herzchen', spriteId: '676-heart' }
+                    ]
+                },
+                {
+                    dex: 741,
+                    baseSlug: 'oricorio',
+                    baseName: 'Choreogel',
+                    baseKey: 'baile',
+                    baseShortLabel: 'Flamenco',
+                    forms: [
+                        { key: 'pom-pom', label: 'Cheerleading-Stil', shortLabel: 'Cheerleading', spriteId: 10123, types: ['Elektro', 'Flug'] },
+                        { key: 'pau', label: 'Hula-Stil', shortLabel: 'Hula', spriteId: 10124, types: ['Psycho', 'Flug'] },
+                        { key: 'sensu', label: 'Buyo-Stil', shortLabel: 'Buyo', spriteId: 10125, types: ['Geist', 'Flug'] }
+                    ]
+                },
+                {
+                    dex: 978,
+                    baseSlug: 'tatsugiri',
+                    baseName: 'Nigiragi',
+                    baseKey: 'curly',
+                    baseShortLabel: 'Gebogen',
+                    forms: [
+                        { key: 'droopy', label: 'Hängende Form', shortLabel: 'Hängend', spriteId: 10258 },
+                        { key: 'stretchy', label: 'Gestreckte Form', shortLabel: 'Gestreckt', spriteId: 10259 }
+                    ]
+                }
+            ];
+
+            REGIONAL_STYLE_SPECS.forEach(spec => {
+                const baseEntry = FULL_DEX_LIST.find(x => x.dex === spec.dex && !x.isMega && !x.isGmax && !x.isStyleForm && !x.isSeasonForm);
+                if (!baseEntry) return;
+                baseEntry.styleKey = spec.baseKey;
+                baseEntry.baseStyleLabel = spec.baseShortLabel;
+                spec.forms.forEach(f => {
+                    const formId = `${spec.baseSlug}-${f.key}`;
                     if (FULL_DEX_LIST.some(x => x.id === formId)) return;
                     const styleEntry = {
-                        ...oricorioBase,
+                        ...baseEntry,
                         id: formId,
-                        spriteId,
-                        name: `Choreogel (${label})`,
-                        types: [...types],
-                        fastMoves: [...(oricorioBase.fastMoves || ['Klaps'])],
-                        chargedMoves: [...(oricorioBase.chargedMoves || ['Orkan'])],
+                        spriteId: f.spriteId,
+                        name: `${spec.baseName} (${f.label})`,
+                        types: [...(f.types || baseEntry.types || ['Normal'])],
+                        atk: f.atk != null ? f.atk : baseEntry.atk,
+                        def: f.def != null ? f.def : baseEntry.def,
+                        hp: f.hp != null ? f.hp : baseEntry.hp,
+                        fastMoves: [...(f.fastMoves || baseEntry.fastMoves || ['Tackle'])],
+                        chargedMoves: [...(f.chargedMoves || baseEntry.chargedMoves || ['Bodyslam'])],
                         isStyleForm: true,
-                        styleKey: key
+                        styleKey: f.key,
+                        styleShortLabel: f.shortLabel || f.label
                     };
                     ensurePokemonDialgaDexStats(styleEntry);
                     FULL_DEX_LIST.push(styleEntry);
                 });
-            }
+            });
         }
         // Synchron beim Skript-Start ausführen, damit alle 1.025 Pokémon sofort mit 100% echten GameMaster-Werten bereitstehen
         initBase1025FromEmbeddedSnapshot();
@@ -9250,7 +9381,7 @@
                 const baseLabel = seasonForms.length > 0
                     ? 'Frühling'
                     : (styleForms.length > 0
-                        ? 'Flamenco'
+                        ? (base.baseStyleLabel || 'Basis')
                         : ((dexNum === 888 || dexNum === 889) ? 'Heldenhafter Krieger' : 'Basis'));
                 forms.push({
                     key: base.id,
@@ -9277,9 +9408,8 @@
                     });
                 }
                 if (styleForms.length > 0) {
-                    const styleLabelMap = { 'pom-pom': 'Cheerleading', pau: 'Hula', sensu: 'Buyo' };
                     styleForms.forEach(sf => {
-                        const sLabel = styleLabelMap[sf.styleKey] || sf.name;
+                        const sLabel = sf.styleShortLabel || sf.name;
                         forms.push({
                             key: sf.id,
                             label: sLabel,
@@ -10028,16 +10158,26 @@
             const familyName = chain[0]?.name || fallbackName;
             const activeSeasonKey = (activeEntry && activeEntry.seasonKey && activeEntry.seasonKey !== 'spring') ? activeEntry.seasonKey : null;
             const seasonLabels = { summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' };
+            const activeStyleKey = (activeEntry && activeEntry.isStyleForm && activeEntry.styleKey) ? activeEntry.styleKey : null;
+            const dexIdx = getDexIndex();
             return chain.map((step, idx) => {
                 let stepSpriteId = step.dex;
                 let stepName = step.name;
                 let stepClickArg = step.dex;
                 if (activeSeasonKey && (step.dex === 585 || step.dex === 586)) {
                     const slug = step.dex === 585 ? 'deerling' : 'sawsbuck';
-                    const sTarget = FULL_DEX_LIST.find(x => x.id === `${slug}-${activeSeasonKey}`);
+                    const sTarget = dexIdx.byId.get(`${slug}-${activeSeasonKey}`);
                     if (sTarget) {
                         stepSpriteId = sTarget.spriteId;
                         stepName = `${step.name} (${seasonLabels[activeSeasonKey] || activeSeasonKey})`;
+                        stepClickArg = `'${sTarget.id}'`;
+                    }
+                } else if (activeStyleKey && (step.dex === 422 || step.dex === 423 || step.dex === 669 || step.dex === 670 || step.dex === 671)) {
+                    const slugMap = { 422: 'shellos', 423: 'gastrodon', 669: 'flabebe', 670: 'floette', 671: 'florges' };
+                    const sTarget = dexIdx.byId.get(`${slugMap[step.dex]}-${activeStyleKey}`);
+                    if (sTarget) {
+                        stepSpriteId = sTarget.spriteId;
+                        stepName = sTarget.name;
                         stepClickArg = `'${sTarget.id}'`;
                     }
                 } else if (hasEnergyTransforms && step.dex === dexNum && baseEntry) {
@@ -19585,8 +19725,8 @@
             { id: 'reg-illumise', dex: 314, name: 'Illumise', types: ['Käfer'], zone: 'Hemisphäre', regionLabel: 'Nord-/Südamerika & Afrika', source: 'Wildnis', shiny: true, color: '#a855f7', pin: [-6.0, -58.0], bounds: [[-54, -135], [58, 48]] },
             // GEN 4
             { id: 'reg-pachirisu', dex: 417, name: 'Pachirisu', types: ['Elektro'], zone: 'Nordamerika', regionLabel: 'Alaska, Nord-Kanada & Russland (ab ca. 52°N)', source: 'Wildnis', shiny: true, color: '#38bdf8', pin: [62.5, -114.4], bounds: [[52, -168], [72, -55]] },
-            { id: 'reg-shellos-west', dex: 422, name: 'Schalellos (Westliches Meer)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre (westlich des Nullmeridians)', source: 'Wildnis', shiny: true, color: '#f472b6', pin: [34.0, -82.0], bounds: [[-55, -168], [68, 0]] },
-            { id: 'reg-shellos-east', dex: 422, name: 'Schalellos (Östliches Meer)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre (östlich des Nullmeridians)', source: 'Wildnis', shiny: true, color: '#06b6d4', pin: [42.0, 48.0], bounds: [[-45, 0], [68, 176]] },
+            { id: 'reg-shellos-west', dex: 422, spriteId: 422, name: 'Schalellos (Westliches Meer)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre (westlich des Nullmeridians)', source: 'Wildnis', shiny: true, color: '#f472b6', pin: [34.0, -82.0], bounds: [[-55, -168], [68, 0]] },
+            { id: 'reg-shellos-east', dex: 422, spriteId: '422-east', dexFormId: 'shellos-east', name: 'Schalellos (Östliches Meer)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre (östlich des Nullmeridians)', source: 'Wildnis', shiny: true, color: '#06b6d4', pin: [42.0, 48.0], bounds: [[-45, 0], [68, 176]] },
             { id: 'reg-chatot', dex: 441, name: 'Plaudagei', types: ['Normal', 'Flug'], zone: 'Hemisphäre', regionLabel: 'Südliche Hemisphäre (Südamerika, Südafrika, Australien, NZ)', source: 'Wildnis', shiny: true, color: '#14b8a6', pin: [-24.0, 24.0], bounds: [[-55, -80], [0, 178]] },
             { id: 'reg-mimejr', dex: 439, name: 'Pantimimi', types: ['Psycho', 'Fee'], zone: 'Europa', regionLabel: 'Europa (exklusiv in 5-km-Eiern)', source: 'Spezial', shiny: true, color: '#c084fc', pin: [47.5, 14.5], bounds: [[36, -10], [68, 32]] },
             { id: 'reg-carnivine', dex: 455, name: 'Venuflibis', types: ['Pflanze'], zone: 'Nordamerika', regionLabel: 'Südosten der USA (Florida, Georgia, Carolinas, Alabama)', source: 'Wildnis', shiny: true, color: '#22c55e', pin: [31.5, -83.5], bounds: [[24.5, -90], [36.5, -75.5]] },
@@ -19599,17 +19739,17 @@
             { id: 'reg-panpour', dex: 515, name: 'Sodamak', types: ['Wasser'], zone: 'Nordamerika', regionLabel: 'Nord-/Südamerika & Grönland', source: 'Wildnis', shiny: true, color: '#3b82f6', pin: [35.0, -90.0], bounds: [[-55, -165], [72, -25]] },
             { id: 'reg-throh', dex: 538, name: 'Jiutesto', types: ['Kampf'], zone: 'Hemisphäre', regionLabel: 'Nord-/Südamerika & Afrika', source: 'Wildnis', shiny: true, color: '#dc2626', pin: [12.0, -68.0], bounds: [[-54, -140], [58, 48]] },
             { id: 'reg-sawk', dex: 539, name: 'Karadonis', types: ['Kampf'], zone: 'Hemisphäre', regionLabel: 'Europa, Asien & Ozeanien', source: 'Wildnis', shiny: true, color: '#2563eb', pin: [51.0, 42.0], bounds: [[-44, -10], [68, 176]] },
-            { id: 'reg-basculin-red', dex: 550, name: 'Barschuft (Rotlinig)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre', source: 'Wildnis', shiny: true, color: '#e11d48', pin: [34.0, 96.0], bounds: [[-45, 0], [68, 176]] },
-            { id: 'reg-basculin-blue', dex: 550, name: 'Barschuft (Blaulinig)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre', source: 'Wildnis', shiny: true, color: '#0284c7', pin: [42.0, -104.0], bounds: [[-55, -168], [68, 0]] },
+            { id: 'reg-basculin-red', dex: 550, spriteId: 550, name: 'Barschuft (Rotlinig)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre', source: 'Wildnis', shiny: true, color: '#e11d48', pin: [34.0, 96.0], bounds: [[-45, 0], [68, 176]] },
+            { id: 'reg-basculin-blue', dex: 550, spriteId: 10016, dexFormId: 'basculin-blue', name: 'Barschuft (Blaulinig)', types: ['Wasser'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre', source: 'Wildnis', shiny: true, color: '#0284c7', pin: [42.0, -104.0], bounds: [[-55, -168], [68, 0]] },
             { id: 'reg-maractus', dex: 556, name: 'Maracamba', types: ['Pflanze'], zone: 'Südamerika', regionLabel: 'Süd-USA, Mexiko, Karibik, Mittel- & Südamerika', source: 'Wildnis', shiny: true, color: '#22c55e', pin: [19.4, -99.1], bounds: [[-55, -118], [32, -34]] },
             { id: 'reg-sigilyph', dex: 561, name: 'Symvolara', types: ['Psycho', 'Flug'], zone: 'Afrika', regionLabel: 'Ägypten, Griechenland, Israel & angrenzende Gebiete', source: 'Wildnis', shiny: true, color: '#eab308', pin: [30.0, 31.2], bounds: [[22, 19], [41.5, 36]] },
             { id: 'reg-bouffalant', dex: 626, name: 'Bisofank', types: ['Normal'], zone: 'Nordamerika', regionLabel: 'New York City & US-Ostküsten-Umgebung (ca. 400 km Radius)', source: 'Wildnis', shiny: true, color: '#92400e', pin: [40.7, -74.0], bounds: [[38.5, -77.5], [42.8, -70.5]] },
             { id: 'reg-heatmor', dex: 631, name: 'Furnifraß', types: ['Feuer'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre', source: 'Wildnis', shiny: true, color: '#f97316', pin: [26.0, -100.0], bounds: [[-55, -168], [68, 0]] },
             { id: 'reg-durant', dex: 632, name: 'Fermicula', types: ['Käfer', 'Stahl'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre', source: 'Wildnis', shiny: true, color: '#64748b', pin: [46.0, 68.0], bounds: [[-45, 0], [68, 176]] },
             // GEN 6
-            { id: 'reg-flabebe-red', dex: 669, name: 'Flabébé (Rotblütler)', types: ['Fee'], zone: 'Europa', regionLabel: 'Europa, Naher Osten & Afrika', source: 'Wildnis', shiny: true, color: '#ef4444', pin: [51.2, 10.4], bounds: [[-35, -18], [70, 55]] },
-            { id: 'reg-flabebe-blue', dex: 669, name: 'Flabébé (Blaublütler)', types: ['Fee'], zone: 'Asien', regionLabel: 'Asien-Pazifik', source: 'Wildnis', shiny: true, color: '#3b82f6', pin: [35.0, 128.0], bounds: [[-44, 72], [55, 176]] },
-            { id: 'reg-flabebe-yellow', dex: 669, name: 'Flabébé (Gelbblütler)', types: ['Fee'], zone: 'Nordamerika', regionLabel: 'Nord- & Südamerika', source: 'Wildnis', shiny: true, color: '#eab308', pin: [37.0, -96.0], bounds: [[-55, -165], [68, -32]] },
+            { id: 'reg-flabebe-red', dex: 669, spriteId: 669, name: 'Flabébé (Rotblütler)', types: ['Fee'], zone: 'Europa', regionLabel: 'Europa, Naher Osten & Afrika', source: 'Wildnis', shiny: true, color: '#ef4444', pin: [51.2, 10.4], bounds: [[-35, -18], [70, 55]] },
+            { id: 'reg-flabebe-blue', dex: 669, spriteId: '669-blue', dexFormId: 'flabebe-blue', name: 'Flabébé (Blaublütler)', types: ['Fee'], zone: 'Asien', regionLabel: 'Asien-Pazifik', source: 'Wildnis', shiny: true, color: '#3b82f6', pin: [35.0, 128.0], bounds: [[-44, 72], [55, 176]] },
+            { id: 'reg-flabebe-yellow', dex: 669, spriteId: '669-yellow', dexFormId: 'flabebe-yellow', name: 'Flabébé (Gelbblütler)', types: ['Fee'], zone: 'Nordamerika', regionLabel: 'Nord- & Südamerika', source: 'Wildnis', shiny: true, color: '#eab308', pin: [37.0, -96.0], bounds: [[-55, -165], [68, -32]] },
             { id: 'reg-furfrou', dex: 676, name: 'Coiffwaff (Regionale Schnitte)', types: ['Normal'], zone: 'Hemisphäre', regionLabel: 'Formwechsel je Region: Königin (Frankreich), Pharao (Ägypten), Kabuki (Japan), Diamant (EMEA), Stern (Asien-Pazifik), Kavalier (Amerika)', source: 'Spezial', shiny: true, color: '#ec4899', pin: [48.85, 2.35], bounds: [[24, -10], [56, 36]] },
             { id: 'reg-hawlucha', dex: 701, name: 'Resladero', types: ['Kampf', 'Flug'], zone: 'Südamerika', regionLabel: 'Mexiko (inkl. US-Grenzstädte)', source: 'Wildnis', shiny: false, color: '#10b981', pin: [23.6, -102.5], bounds: [[14.5, -117], [32.7, -86.7]] },
             { id: 'reg-klefki', dex: 707, name: 'Clavion', types: ['Stahl', 'Fee'], zone: 'Europa', regionLabel: 'Frankreich & angrenzende Grenzregionen (u. a. Südwest-DE, CH, BE, UK-Süd)', source: 'Wildnis', shiny: false, color: '#6366f1', pin: [46.6, 2.4], bounds: [[42.3, -4.8], [51.1, 8.2]] },
@@ -19626,12 +19766,12 @@
             // GEN 8
             { id: 'reg-stonjourner', dex: 874, name: 'Humanolith', types: ['Gestein'], zone: 'Europa', regionLabel: 'Großbritannien / Vereinigtes Königreich (UK)', source: 'Wildnis', shiny: false, color: '#78716c', pin: [51.18, -1.83], bounds: [[49.8, -8.2], [58.7, 1.8]] },
             // GEN 9
-            { id: 'reg-tauros-blaze', dex: 128, name: 'Paldea-Tauros (Flammenvariante)', types: ['Kampf', 'Feuer'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre (3★ Raids)', source: 'Raid', shiny: false, color: '#ef4444', pin: [52.5, 13.4], bounds: [[-45, 0], [68, 176]] },
-            { id: 'reg-tauros-aqua', dex: 128, name: 'Paldea-Tauros (Flutenvariante)', types: ['Kampf', 'Wasser'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre (3★ Raids)', source: 'Raid', shiny: false, color: '#0ea5e9', pin: [34.0, -118.2], bounds: [[-55, -168], [68, 0]] },
-            { id: 'reg-tauros-combat', dex: 128, name: 'Paldea-Tauros (Gefechtsvariante)', types: ['Kampf'], zone: 'Europa', regionLabel: 'Iberische Halbinsel (Spanien & Portugal – 3★ Raids)', source: 'Raid', shiny: false, color: '#64748b', pin: [40.4, -3.7], bounds: [[36.0, -9.5], [43.8, 3.3]] },
-            { id: 'reg-tatsugiri-curly', dex: 978, name: 'Nigiragi (Gebogene Form)', types: ['Drache', 'Wasser'], zone: 'Europa', regionLabel: 'Europa, Naher Osten & Afrika', source: 'Raid', shiny: false, color: '#f97316', pin: [48.2, 16.3], bounds: [[-35, -18], [70, 55]] },
-            { id: 'reg-tatsugiri-droopy', dex: 978, name: 'Nigiragi (Hängende Form)', types: ['Drache', 'Wasser'], zone: 'Nordamerika', regionLabel: 'Nord- & Südamerika', source: 'Raid', shiny: false, color: '#f472b6', pin: [41.8, -87.6], bounds: [[-55, -165], [68, -32]] },
-            { id: 'reg-tatsugiri-stretchy', dex: 978, name: 'Nigiragi (Gestreckte Form)', types: ['Drache', 'Wasser'], zone: 'Asien', regionLabel: 'Asien-Pazifik', source: 'Raid', shiny: false, color: '#facc15', pin: [35.6, 139.6], bounds: [[-44, 72], [55, 176]] },
+            { id: 'reg-tauros-blaze', dex: 128, spriteId: 10251, dexFormId: 'tauros-paldea-blaze', name: 'Paldea-Tauros (Flammenvariante)', types: ['Kampf', 'Feuer'], zone: 'Hemisphäre', regionLabel: 'Östliche Hemisphäre (3★ Raids)', source: 'Raid', shiny: false, color: '#ef4444', pin: [52.5, 13.4], bounds: [[-45, 0], [68, 176]] },
+            { id: 'reg-tauros-aqua', dex: 128, spriteId: 10252, dexFormId: 'tauros-paldea-aqua', name: 'Paldea-Tauros (Flutenvariante)', types: ['Kampf', 'Wasser'], zone: 'Hemisphäre', regionLabel: 'Westliche Hemisphäre (3★ Raids)', source: 'Raid', shiny: false, color: '#0ea5e9', pin: [34.0, -118.2], bounds: [[-55, -168], [68, 0]] },
+            { id: 'reg-tauros-combat', dex: 128, spriteId: 10250, dexFormId: 'tauros-paldea-combat', name: 'Paldea-Tauros (Gefechtsvariante)', types: ['Kampf'], zone: 'Europa', regionLabel: 'Iberische Halbinsel (Spanien & Portugal – 3★ Raids)', source: 'Raid', shiny: false, color: '#64748b', pin: [40.4, -3.7], bounds: [[36.0, -9.5], [43.8, 3.3]] },
+            { id: 'reg-tatsugiri-curly', dex: 978, spriteId: 978, name: 'Nigiragi (Gebogene Form)', types: ['Drache', 'Wasser'], zone: 'Europa', regionLabel: 'Europa, Naher Osten & Afrika', source: 'Raid', shiny: false, color: '#f97316', pin: [48.2, 16.3], bounds: [[-35, -18], [70, 55]] },
+            { id: 'reg-tatsugiri-droopy', dex: 978, spriteId: 10258, dexFormId: 'tatsugiri-droopy', name: 'Nigiragi (Hängende Form)', types: ['Drache', 'Wasser'], zone: 'Nordamerika', regionLabel: 'Nord- & Südamerika', source: 'Raid', shiny: false, color: '#f472b6', pin: [41.8, -87.6], bounds: [[-55, -165], [68, -32]] },
+            { id: 'reg-tatsugiri-stretchy', dex: 978, spriteId: 10259, dexFormId: 'tatsugiri-stretchy', name: 'Nigiragi (Gestreckte Form)', types: ['Drache', 'Wasser'], zone: 'Asien', regionLabel: 'Asien-Pazifik', source: 'Raid', shiny: false, color: '#facc15', pin: [35.6, 139.6], bounds: [[-44, 72], [55, 176]] },
             { id: 'reg-vivillon', dex: 666, name: 'Vivillon (18 regionale Muster)', types: ['Käfer', 'Flug'], zone: 'Hemisphäre', regionLabel: 'Weltweit 18 Postkarten-Regionen (u. a. Kontinental, Ziergarten, Blumenmeer, Frost, Monsun, Ozean, Sand, Savanne, Sonne)', source: 'Spezial', shiny: true, color: '#ec4899', pin: [50.8, 9.5], bounds: [[-45, -160], [68, 175]] },
             { id: 'reg-bruxish', dex: 779, name: 'Knirfish', types: ['Wasser', 'Psycho'], zone: 'Hemisphäre', regionLabel: 'Tropische & subtropische Küsten / Inseln (Event- & Saison-Spawn)', source: 'Wildnis', shiny: true, color: '#f43f5e', pin: [18.5, -66.1], bounds: [[-26, -165], [30, 175]] }
         ];
