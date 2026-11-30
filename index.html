@@ -20460,7 +20460,7 @@
             _pogoSearchCopyTimer = setTimeout(() => {
                 pogoSearchBuilderState.copied = false;
                 const b = document.getElementById('pogoSearchBuilderCopyBtn');
-                if (b) b.textContent = '📋 Kopieren';
+                if (b) b.textContent = '⧉ Kopieren';
             }, 1800);
         }
 
@@ -20485,10 +20485,10 @@
                         </h2>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="applySearchBuilderPreset('cday')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">🧹 C-Day Aufräumen</button>
-                        <button type="button" onclick="applySearchBuilderPreset('pvp')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">⚔️ PvP-Kandidaten</button>
-                        <button type="button" onclick="applySearchBuilderPreset('trade')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">🤝 Tausch-Futter</button>
-                        <button type="button" onclick="applySearchBuilderPreset('shiny')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">✨ Neue Shinys</button>
+                        <button type="button" onclick="applySearchBuilderPreset('cday')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">✕ C-Day Aufräumen</button>
+                        <button type="button" onclick="applySearchBuilderPreset('pvp')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">⚔&#xFE0E; PvP-Kandidaten</button>
+                        <button type="button" onclick="applySearchBuilderPreset('trade')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">⇄ Tausch-Futter</button>
+                        <button type="button" onclick="applySearchBuilderPreset('shiny')" class="px-2.5 py-1.5 rounded-full themed-sub border hover:border-emerald-500 text-[11px] font-extrabold cursor-pointer transition" style="border-color: var(--border-color);">✦ Neue Shinys</button>
                     </div>
                 </div>
 
@@ -20572,7 +20572,7 @@
                         class="px-4 py-2 rounded-full text-xs font-black shrink-0 cursor-pointer hover:brightness-95 active:scale-95 transition shadow-sm self-start sm:self-auto"
                         style="background: var(--powerup-grad); color: #0b3d33;"
                     >
-                        ${st.copied ? '✓ Kopiert!' : '📋 Kopieren'}
+                        ${st.copied ? '✓ Kopiert!' : '⧉ Kopieren'}
                     </button>
                 </div>
             `;
