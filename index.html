@@ -12933,10 +12933,83 @@
             renderFsDexDetail();
         }
 
+        const FS_POWERUP_ARC_CX = 140;
+        const FS_POWERUP_ARC_CY = 130;
+        const FS_POWERUP_ARC_R = 118;
+
+        function fsPowerUpLvlToFrac(lvl) {
+            const clamped = Math.max(1, Math.min(50, Number(lvl) || 1));
+            return clamped <= 40
+                ? ((clamped - 1) / 39) * 0.84
+                : 0.84 + ((clamped - 40) / 10) * 0.16;
+        }
+
+        function fsPowerUpFracToLvl(frac) {
+            const f = Math.max(0, Math.min(1, frac));
+            const raw = f <= 0.84
+                ? (1 + (f / 0.84) * 39)
+                : (40 + ((f - 0.84) / 0.16) * 10);
+            return Math.max(1, Math.min(50, Math.round(raw * 2) / 2));
+        }
+
+        function getFsPowerUpArcPoint(lvl) {
+            const angle = Math.PI * (1 - fsPowerUpLvlToFrac(lvl));
+            return {
+                x: FS_POWERUP_ARC_CX + FS_POWERUP_ARC_R * Math.cos(angle),
+                y: FS_POWERUP_ARC_CY - FS_POWERUP_ARC_R * Math.sin(angle)
+            };
+        }
+
+        function getFsPowerUpArcSegment(l1, l2) {
+            if (l2 <= l1) return '';
+            const p1 = getFsPowerUpArcPoint(l1);
+            const p2 = getFsPowerUpArcPoint(l2);
+            return `M ${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A ${FS_POWERUP_ARC_R} ${FS_POWERUP_ARC_R} 0 0 1 ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+        }
+
+        function setFsLevelStart(val) {
+            const next = Math.max(1, Math.min(50, Math.round(Number(val) * 2) / 2));
+            appState.lvlStart = next;
+            if (appState.lvlTarget < next) appState.lvlTarget = next;
+            refreshFsLevelUpInPlace();
+        }
+
+        function stepFsLevelStart(delta) {
+            setFsLevelStart((appState.lvlStart || 20) + delta);
+        }
+
+        function setFsLevelTarget(val) {
+            const minTarget = appState.lvlStart || 1;
+            appState.lvlTarget = Math.max(minTarget, Math.min(50, Math.round(Number(val) * 2) / 2));
+            refreshFsLevelUpInPlace();
+        }
+
+        function stepFsLevelTarget(delta) {
+            setFsLevelTarget((appState.lvlTarget || 40) + delta);
+        }
+
+        function setFsLevelLeaguePreset(cpCap) {
+            const p = getCurrentFsPokemon();
+            if (!p) return;
+            let bestLvl = 1;
+            for (let l = 1; l <= 50; l += 0.5) {
+                if (calculatePokemonCp(p.atk, p.def, p.hp, l, 15, 15, 15) <= cpCap) {
+                    bestLvl = l;
+                } else {
+                    break;
+                }
+            }
+            if (appState.lvlStart > bestLvl) {
+                appState.lvlStart = Math.max(1, Math.floor(bestLvl - 5));
+            }
+            appState.lvlTarget = bestLvl;
+            refreshFsLevelUpInPlace();
+        }
+
         function setFsLevelPreset(startLvl, targetLvl) {
             appState.lvlStart = startLvl;
             appState.lvlTarget = targetLvl;
-            renderFsDexDetail();
+            refreshFsLevelUpInPlace();
         }
 
         function refreshFsLevelUpInPlace() {
@@ -12962,137 +13035,121 @@
             const cpStart = calculatePokemonCp(p.atk, p.def, p.hp, sLvl, 15, 15, 15);
             const cpTarget = calculatePokemonCp(p.atk, p.def, p.hp, tLvl, 15, 15, 15);
             const cpDelta = Math.max(0, cpTarget - cpStart);
-            const sPct = ((sLvl - 1) / 49) * 100;
-            const tPct = ((tLvl - 1) / 49) * 100;
+            const isXl = tLvl > 40;
+            const accentHex = isXl ? '#8b5cf6' : '#10b981';
+            const fmtLvl = (l) => l.toFixed(1).replace('.', ',');
 
             const setTxt = (id, val) => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = val;
             };
+            const setColor = (id, hex) => {
+                const el = document.getElementById(id);
+                if (el) el.style.color = hex;
+            };
 
-            setTxt('fsLvlStartLvl', sLvl.toFixed(1));
+            setTxt('fsLvlStartLvl', fmtLvl(sLvl));
             setTxt('fsLvlStartCp', formatNum(cpStart, 0));
-            setTxt('fsLvlTargetLvl', tLvl.toFixed(1));
+            setTxt('fsLvlTargetLvl', `Level ${fmtLvl(tLvl)}`);
             setTxt('fsLvlTargetCp', formatNum(cpTarget, 0));
-            setTxt('fsLvlDeltaBadge', `+${formatNum(cpDelta, 0)} WP`);
-            setTxt('fsLvlStepsLabel', `${steps}× Power-Up`);
+            setTxt('fsLvlDeltaBadge', `+${formatNum(cpDelta, 0)}`);
+            setTxt('fsLvlStepsLabel', `(${steps}×)`);
             setTxt('fsLvlTotalDust', formatNum(totalDust, 0));
             setTxt('fsLvlTotalCandy', formatNum(totalCandy, 0));
             setTxt('fsLvlTotalXl', formatNum(totalXl, 0));
 
-            const fillEl = document.getElementById('fsLvlRangeFill');
-            if (fillEl) {
-                fillEl.style.left = `${sPct}%`;
-                fillEl.style.width = `${Math.max(1, tPct - sPct)}%`;
+            setColor('fsLvlTargetCp', accentHex);
+            setColor('fsLvlNewCpLabel', accentHex);
+            setColor('fsLvlArrowIcon', accentHex);
+            setColor('fsLvlDeltaBadge', accentHex);
+            setColor('fsLvlStepsLabel', accentHex);
+
+            const arcStartEl = document.getElementById('fsPowerUpArcStart');
+            const arcGainEl = document.getElementById('fsPowerUpArcGain');
+            const arcXlEl = document.getElementById('fsPowerUpArcXl');
+            if (arcStartEl) arcStartEl.setAttribute('d', getFsPowerUpArcSegment(1, sLvl));
+            if (arcGainEl) arcGainEl.setAttribute('d', getFsPowerUpArcSegment(sLvl, Math.min(tLvl, 40)));
+            if (arcXlEl) arcXlEl.setAttribute('d', getFsPowerUpArcSegment(Math.max(sLvl, 40), tLvl));
+
+            const pS = getFsPowerUpArcPoint(sLvl);
+            const pT = getFsPowerUpArcPoint(tLvl);
+            const kStart = document.getElementById('fsPowerUpKnobStart');
+            const kTarget = document.getElementById('fsPowerUpKnobTarget');
+            const kHalo = document.getElementById('fsPowerUpKnobHalo');
+            if (kStart) {
+                kStart.setAttribute('cx', pS.x.toFixed(1));
+                kStart.setAttribute('cy', pS.y.toFixed(1));
+            }
+            if (kTarget) {
+                kTarget.setAttribute('cx', pT.x.toFixed(1));
+                kTarget.setAttribute('cy', pT.y.toFixed(1));
+                kTarget.setAttribute('fill', accentHex);
+            }
+            if (kHalo) {
+                kHalo.setAttribute('cx', pT.x.toFixed(1));
+                kHalo.setAttribute('cy', pT.y.toFixed(1));
+                kHalo.setAttribute('fill', accentHex);
             }
 
-            const sThumb = document.getElementById('fsLvlStartThumb');
-            if (sThumb) {
-                sThumb.style.left = `${sPct}%`;
-                sThumb.style.zIndex = sLvl >= 48 ? '5' : '3';
-            }
-            const tThumb = document.getElementById('fsLvlTargetThumb');
-            if (tThumb) {
-                tThumb.style.left = `${tPct}%`;
-            }
+            const sMinus = document.getElementById('fsLvlStartMinusBtn');
+            const sPlus = document.getElementById('fsLvlStartPlusBtn');
+            const tMinus = document.getElementById('fsLvlTargetMinusBtn');
+            const tPlus = document.getElementById('fsLvlTargetPlusBtn');
+            if (sMinus) sMinus.disabled = sLvl <= 1;
+            if (sPlus) sPlus.disabled = sLvl >= 50;
+            if (tMinus) tMinus.disabled = tLvl <= sLvl;
+            if (tPlus) tPlus.disabled = tLvl >= 50;
 
-            document.querySelectorAll('.fs-lvl-preset-btn').forEach(btn => {
-                const ps = parseFloat(btn.getAttribute('data-ps'));
-                const pt = parseFloat(btn.getAttribute('data-pt'));
-                const active = Math.abs(ps - sLvl) < 0.01 && Math.abs(pt - tLvl) < 0.01;
+            document.querySelectorAll('.fs-lvl-start-preset-btn').forEach(btn => {
+                const ps = parseFloat(btn.getAttribute('data-sbtn'));
+                const active = Math.abs(ps - sLvl) < 0.01;
                 btn.className = active
-                    ? 'fs-lvl-preset-btn px-2.5 py-1 rounded-xl text-[11px] font-black bg-emerald-500 text-white shadow-sm cursor-pointer transition'
-                    : 'fs-lvl-preset-btn px-2.5 py-1 rounded-xl text-[11px] font-black themed-card border hover:border-emerald-500/60 cursor-pointer transition';
+                    ? 'fs-lvl-start-preset-btn px-2 py-1 rounded-lg text-[11px] font-black border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 cursor-pointer transition'
+                    : 'fs-lvl-start-preset-btn px-2 py-1 rounded-lg text-[11px] font-extrabold border themed-card opacity-80 hover:opacity-100 hover:border-emerald-500/60 cursor-pointer transition';
+                if (active) btn.style.removeProperty('border-color');
+                else btn.style.borderColor = 'var(--border-color)';
             });
         }
 
-        function startFsDualLevelDrag(e, trackEl) {
-            if (!trackEl) return;
+        function startFsPowerUpArcDrag(e, svgEl) {
+            if (!svgEl) return;
             e.preventDefault();
             e.stopPropagation();
 
-            const rect = trackEl.getBoundingClientRect();
-            if (!rect.width) return;
+            const rect = svgEl.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
 
-            const directThumb = e.target?.closest?.('[data-dual-thumb]')?.getAttribute('data-dual-thumb');
-            const pctFromClientX = (clientX) => Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-            const clickPct = pctFromClientX(e.clientX);
-            const curStartPct = (appState.lvlStart - 1) / 49;
-            const curTargetPct = (appState.lvlTarget - 1) / 49;
-
-            let activeWhich = directThumb;
-            if (!activeWhich) {
-                const dStart = Math.abs(clickPct - curStartPct);
-                const dTarget = Math.abs(clickPct - curTargetPct);
-                activeWhich = dStart <= dTarget ? 'start' : 'target';
-            }
-
-            const sThumb = document.getElementById('fsLvlStartThumb');
-            const tThumb = document.getElementById('fsLvlTargetThumb');
-            const fillEl = document.getElementById('fsLvlRangeFill');
-            const activeThumbEl = activeWhich === 'start' ? sThumb : tThumb;
-            if (activeThumbEl) activeThumbEl.classList.add('is-dragging');
-
-            try { trackEl.setPointerCapture(e.pointerId); } catch (err) {}
+            try { svgEl.setPointerCapture(e.pointerId); } catch (err) {}
 
             let rafId = 0;
-            let lastClientX = e.clientX;
-            let lastAppliedLvl = activeWhich === 'start' ? appState.lvlStart : appState.lvlTarget;
+            let lastX = e.clientX;
+            let lastY = e.clientY;
+            let lastApplied = appState.lvlTarget;
 
-            const applyAtClientX = (clientX) => {
-                const rawPct = pctFromClientX(clientX);
-                const rawLvl = 1 + rawPct * 49;
-                const snapped = Math.round(rawLvl * 2) / 2;
-
-                let nextStart = appState.lvlStart;
-                let nextTarget = appState.lvlTarget;
-                let visualStartPct = ((nextStart - 1) / 49) * 100;
-                let visualTargetPct = ((nextTarget - 1) / 49) * 100;
-
-                if (activeWhich === 'start') {
-                    const maxStart = Math.max(1, appState.lvlTarget - 0.5);
-                    nextStart = Math.max(1, Math.min(maxStart, snapped));
-                    const maxStartPct = ((maxStart - 1) / 49) * 100;
-                    visualStartPct = Math.max(0, Math.min(maxStartPct, rawPct * 100));
-                } else {
-                    const minTarget = Math.min(50, appState.lvlStart + 0.5);
-                    nextTarget = Math.max(minTarget, Math.min(50, snapped));
-                    const minTargetPct = ((minTarget - 1) / 49) * 100;
-                    visualTargetPct = Math.max(minTargetPct, Math.min(100, rawPct * 100));
-                }
-
-                // Flüssige 60/120fps visuelle Position während des Ziehens
-                if (sThumb) sThumb.style.left = `${visualStartPct}%`;
-                if (tThumb) tThumb.style.left = `${visualTargetPct}%`;
-                if (fillEl) {
-                    fillEl.style.left = `${visualStartPct}%`;
-                    fillEl.style.width = `${Math.max(1, visualTargetPct - visualStartPct)}%`;
-                }
-
-                const nextVal = activeWhich === 'start' ? nextStart : nextTarget;
-                if (nextVal !== lastAppliedLvl) {
-                    lastAppliedLvl = nextVal;
-                    appState.lvlStart = nextStart;
-                    appState.lvlTarget = nextTarget;
+            const applyPointer = (clientX, clientY) => {
+                const sx = ((clientX - rect.left) / rect.width) * 280;
+                const sy = ((clientY - rect.top) / rect.height) * 144;
+                const dx = sx - FS_POWERUP_ARC_CX;
+                const dy = Math.max(0, FS_POWERUP_ARC_CY - sy);
+                const angle = Math.atan2(dy, dx);
+                const frac = 1 - (angle / Math.PI);
+                const lvl = Math.max(appState.lvlStart || 1, fsPowerUpFracToLvl(frac));
+                if (lvl !== lastApplied) {
+                    lastApplied = lvl;
+                    appState.lvlTarget = lvl;
                     refreshFsLevelUpInPlace();
-                    // Behalte die flüssige Zeiger-Position für den aktiven Griff bei
-                    if (sThumb) sThumb.style.left = `${visualStartPct}%`;
-                    if (tThumb) tThumb.style.left = `${visualTargetPct}%`;
-                    if (fillEl) {
-                        fillEl.style.left = `${visualStartPct}%`;
-                        fillEl.style.width = `${Math.max(1, visualTargetPct - visualStartPct)}%`;
-                    }
                 }
             };
 
-            applyAtClientX(e.clientX);
+            applyPointer(e.clientX, e.clientY);
 
             const onMove = (ev) => {
-                lastClientX = ev.clientX;
+                lastX = ev.clientX;
+                lastY = ev.clientY;
                 if (!rafId) {
                     rafId = requestAnimationFrame(() => {
                         rafId = 0;
-                        applyAtClientX(lastClientX);
+                        applyPointer(lastX, lastY);
                     });
                 }
             };
@@ -13102,17 +13159,15 @@
                     cancelAnimationFrame(rafId);
                     rafId = 0;
                 }
-                if (activeThumbEl) activeThumbEl.classList.remove('is-dragging');
-                refreshFsLevelUpInPlace();
-                trackEl.removeEventListener('pointermove', onMove);
-                trackEl.removeEventListener('pointerup', onEnd);
-                trackEl.removeEventListener('pointercancel', onEnd);
-                try { trackEl.releasePointerCapture(ev.pointerId); } catch (err) {}
+                svgEl.removeEventListener('pointermove', onMove);
+                svgEl.removeEventListener('pointerup', onEnd);
+                svgEl.removeEventListener('pointercancel', onEnd);
+                try { svgEl.releasePointerCapture(ev.pointerId); } catch (err) {}
             };
 
-            trackEl.addEventListener('pointermove', onMove);
-            trackEl.addEventListener('pointerup', onEnd);
-            trackEl.addEventListener('pointercancel', onEnd);
+            svgEl.addEventListener('pointermove', onMove);
+            svgEl.addEventListener('pointerup', onEnd);
+            svgEl.addEventListener('pointercancel', onEnd);
         }
 
         function onFsLevelSlider(which, val) {
@@ -14638,132 +14693,168 @@
                 const cpStart = calculatePokemonCp(p.atk, p.def, p.hp, sLvl, 15, 15, 15);
                 const cpTarget = calculatePokemonCp(p.atk, p.def, p.hp, tLvl, 15, 15, 15);
                 const cpDelta = Math.max(0, cpTarget - cpStart);
-                const sPct = ((sLvl - 1) / 49) * 100;
-                const tPct = ((tLvl - 1) / 49) * 100;
+                const isXlTarget = tLvl > 40;
+                const arcAccentHex = isXlTarget ? '#8b5cf6' : '#10b981';
+                const fmtLvlDe = (l) => l.toFixed(1).replace('.', ',');
+                const p40Arc = getFsPowerUpArcPoint(40);
+                const pStartArc = getFsPowerUpArcPoint(sLvl);
+                const pTargetArc = getFsPowerUpArcPoint(tLvl);
+                const arcStartD = getFsPowerUpArcSegment(1, sLvl);
+                const arcGainD = getFsPowerUpArcSegment(sLvl, Math.min(tLvl, 40));
+                const arcXlD = getFsPowerUpArcSegment(Math.max(sLvl, 40), tLvl);
 
-                const presetDefs = [
-                    [20, 40, '20→40'],
-                    [25, 40, '25→40'],
-                    [20, 50, '20→50'],
-                    [40, 50, '40→50']
-                ];
-                const presetsHtml = presetDefs.map(([ps, pt, lbl]) => {
-                    const active = Math.abs(ps - sLvl) < 0.01 && Math.abs(pt - tLvl) < 0.01;
-                    return `<button type="button" data-ps="${ps}" data-pt="${pt}" onclick="setFsLevelPreset(${ps}, ${pt})" class="${active ? 'fs-lvl-preset-btn px-2.5 py-1 rounded-xl text-[11px] font-black bg-emerald-500 text-white shadow-sm cursor-pointer transition' : 'fs-lvl-preset-btn px-2.5 py-1 rounded-xl text-[11px] font-black themed-card border hover:border-emerald-500/60 cursor-pointer transition'}" style="${active ? '' : 'border-color: var(--border-color);'}">${lbl}</button>`;
+                const startPresetsHtml = [
+                    [15, 'L15 Forschung'],
+                    [20, 'L20 Raid / Ei'],
+                    [25, 'L25 Wetter-Boost']
+                ].map(([ps, lbl]) => {
+                    const active = Math.abs(ps - sLvl) < 0.01;
+                    return `<button type="button" data-sbtn="${ps}" onclick="setFsLevelStart(${ps})" class="${active ? 'fs-lvl-start-preset-btn px-2 py-1 rounded-lg text-[11px] font-black border border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 cursor-pointer transition' : 'fs-lvl-start-preset-btn px-2 py-1 rounded-lg text-[11px] font-extrabold border themed-card opacity-80 hover:opacity-100 hover:border-emerald-500/60 cursor-pointer transition'}" style="${active ? '' : 'border-color: var(--border-color);'}">${lbl}</button>`;
                 }).join('');
 
                 const levelModControlsHtml = isShadowActive
                     ? `
-                        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-purple-600/15 text-purple-500 text-xs font-extrabold border border-purple-500/30" title="Crypto-Pokémon können nicht erlöst oder Glücks sein">
-                            <span class="px-1.5 py-0.5 rounded-md bg-purple-600 text-white text-[10px] font-black uppercase leading-none">Crypto</span>
-                            <span>+20% Staub &amp; Bonbons aktiv</span>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-purple-600/15 text-purple-500 text-[11px] font-extrabold border border-purple-500/30" title="Crypto-Pokémon können nicht erlöst oder Glücks sein">
+                            <span class="px-1.5 py-0.5 rounded-md bg-purple-600 text-white text-[9px] font-black uppercase leading-none">Crypto</span>
+                            <span>+20% Kosten</span>
                         </div>
                     `
                     : `
-                        <div class="inline-flex items-center gap-1.5 flex-wrap">
+                        <div class="inline-flex items-center gap-1 flex-wrap">
                             <button
                                 type="button"
                                 onclick="onFsLevelModToggle('purified', ${!appState.lvlPurified})"
-                                class="px-3 py-1.5 rounded-full text-xs font-black border transition cursor-pointer ${appState.lvlPurified ? 'border-sky-500 bg-sky-500 text-white shadow-sm' : 'themed-card opacity-80 hover:opacity-100 hover:text-sky-500'}"
+                                class="px-2.5 py-1 rounded-xl text-[11px] font-black border transition cursor-pointer ${appState.lvlPurified ? 'border-sky-500 bg-sky-500 text-white shadow-sm' : 'themed-card opacity-80 hover:opacity-100 hover:text-sky-500'}"
                                 style="${appState.lvlPurified ? '' : 'border-color: var(--border-color);'}"
+                                title="Erlöst: -10% Sternenstaub & Bonbons"
                             >
                                 Erlöst (−10%)
                             </button>
                             <button
                                 type="button"
                                 onclick="onFsLevelModToggle('lucky', ${!appState.lvlLucky})"
-                                class="px-3 py-1.5 rounded-full text-xs font-black border transition cursor-pointer ${appState.lvlLucky ? 'border-amber-500 bg-amber-500 text-white shadow-sm' : 'themed-card opacity-80 hover:opacity-100 hover:text-amber-500'}"
+                                class="px-2.5 py-1 rounded-xl text-[11px] font-black border transition cursor-pointer ${appState.lvlLucky ? 'border-amber-500 bg-amber-500 text-white shadow-sm' : 'themed-card opacity-80 hover:opacity-100 hover:text-amber-500'}"
                                 style="${appState.lvlLucky ? '' : 'border-color: var(--border-color);'}"
+                                title="Glücks-Pokémon: -50% Sternenstaub"
                             >
-                                Glücks (−50% Staub)
+                                Glück (−50%)
                             </button>
                         </div>
                     `;
 
                 levelUpSectionHtml = `
-                    <div class="themed-sub rounded-3xl p-4 sm:p-5 space-y-3.5 border" style="border-color: var(--border-color);">
-                        <!-- Top Row: WP-Sprung Start -> Ziel + Quick-Presets -->
-                        <div class="flex flex-wrap items-center justify-between gap-2.5">
-                            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:inline-flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
-                                <div class="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 min-w-0">
-                                    <div class="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400 leading-none">Start</div>
-                                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1 text-xs sm:text-sm font-black font-mono tabular-nums mt-0.5 leading-tight">
-                                        <span class="whitespace-nowrap">Lvl <span id="fsLvlStartLvl">${sLvl.toFixed(1)}</span></span>
-                                        <span class="text-[11px] font-bold opacity-75 whitespace-nowrap"><span class="hidden sm:inline">• </span>WP <span id="fsLvlStartCp">${formatNum(cpStart, 0)}</span></span>
-                                    </div>
-                                </div>
-                                <div class="flex flex-col items-center justify-center min-w-[66px] sm:min-w-[78px] shrink-0 px-0.5 text-center">
-                                    <span class="text-emerald-500 font-black text-sm leading-none">&#8594;</span>
-                                    <span id="fsLvlDeltaBadge" class="text-[10px] font-mono font-black tabular-nums whitespace-nowrap text-emerald-600 dark:text-emerald-400">+${formatNum(cpDelta, 0)} WP</span>
-                                </div>
-                                <div class="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 min-w-0">
-                                    <div class="text-[10px] font-extrabold uppercase text-amber-600 dark:text-amber-400 leading-none">Ziel</div>
-                                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1 text-xs sm:text-sm font-black font-mono tabular-nums mt-0.5 leading-tight">
-                                        <span class="whitespace-nowrap">Lvl <span id="fsLvlTargetLvl">${tLvl.toFixed(1)}</span></span>
-                                        <span class="text-[11px] font-bold opacity-75 whitespace-nowrap"><span class="hidden sm:inline">• </span>WP <span id="fsLvlTargetCp">${formatNum(cpTarget, 0)}</span></span>
-                                    </div>
+                    <div class="themed-sub rounded-3xl p-4 sm:p-5 space-y-4 border" style="border-color: var(--border-color);">
+                        <!-- Row 1: Aktuelles Start-Level + Modifikatoren -->
+                        <div class="flex flex-wrap items-center justify-between gap-2.5 pb-3 border-b" style="border-color: var(--border-color);">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[11px] font-extrabold opacity-70 mr-0.5">Start:</span>
+                                ${startPresetsHtml}
+                                <div class="inline-flex items-center gap-1 ml-0.5">
+                                    <button id="fsLvlStartMinusBtn" type="button" onclick="stepFsLevelStart(-0.5)" ${sLvl <= 1 ? 'disabled' : ''} class="w-7 h-7 rounded-full border themed-card font-black text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed active:scale-90 transition" style="border-color: var(--border-color);" title="Start-Level −0,5">&#8722;</button>
+                                    <span id="fsLvlStartLvl" class="font-mono font-black text-xs w-9 text-center tabular-nums">${fmtLvlDe(sLvl)}</span>
+                                    <button id="fsLvlStartPlusBtn" type="button" onclick="stepFsLevelStart(0.5)" ${sLvl >= 50 ? 'disabled' : ''} class="w-7 h-7 rounded-full border themed-card font-black text-sm flex items-center justify-center cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed active:scale-90 transition" style="border-color: var(--border-color);" title="Start-Level +0,5">+</button>
                                 </div>
                             </div>
-
-                            <div class="flex flex-wrap items-center gap-1">
-                                ${presetsHtml}
-                            </div>
-                        </div>
-
-                        <!-- Einzelner Dual-Thumb Power-Up Range Slider -->
-                        <div class="themed-card rounded-2xl px-3.5 pt-2 pb-2 space-y-1 border" style="border-color: var(--border-color);">
-                            <div class="flex items-center justify-end text-[11px] font-bold">
-                                <span id="fsLvlStepsLabel" class="font-mono font-black opacity-85">${steps}× Power-Up</span>
-                            </div>
-                            <div
-                                id="fsLvlDualTrack"
-                                role="slider"
-                                aria-label="Power-Up Level-Spanne"
-                                aria-valuemin="1"
-                                aria-valuemax="50"
-                                onpointerdown="startFsDualLevelDrag(event, this)"
-                                class="pogo-dual-range-wrap"
-                            >
-                                <div class="pogo-dual-range-track">
-                                    <div id="fsLvlRangeFill" class="pogo-dual-range-fill" style="left: ${sPct}%; width: ${Math.max(1, tPct - sPct)}%;"></div>
-                                </div>
-                                <div id="fsLvlStartThumb" data-dual-thumb="start" class="pogo-dual-thumb" style="left: ${sPct}%; z-index: ${sLvl >= 48 ? 5 : 3};" title="Start-Level ziehen"></div>
-                                <div id="fsLvlTargetThumb" data-dual-thumb="target" class="pogo-dual-thumb target-thumb" style="left: ${tPct}%;" title="Ziel-Level ziehen"></div>
-                            </div>
-                            <div class="flex justify-between text-[10px] font-mono font-bold opacity-60 px-0.5">
-                                <span>L1</span>
-                                <span>L20 Raid</span>
-                                <span>L25 Wetter</span>
-                                <span>L40 Max</span>
-                                <span>L50 XL</span>
-                            </div>
-                        </div>
-
-                        <!-- Bottom Row: Modifikatoren + 3 Ressourcen-Boxen -->
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                             ${levelModControlsHtml}
+                        </div>
 
-                            <div class="grid grid-cols-3 gap-2 sm:min-w-[340px]">
-                                <div class="themed-card rounded-2xl px-2.5 py-2 border flex items-center justify-center gap-2" style="border-color: var(--border-color);" title="Sternenstaub">
-                                    ${renderStardustIconImg('h-6 w-auto shrink-0', 'Sternenstaub')}
-                                    <div class="text-left leading-tight min-w-0">
-                                        <div class="text-[10px] font-bold opacity-65">Staub</div>
-                                        <div id="fsLvlTotalDust" class="text-sm font-black font-mono tabular-nums text-emerald-600 dark:text-emerald-400 truncate">${formatNum(totalDust, 0)}</div>
+                        <!-- Row 2: Interaktiver In-Game WP-Halbkreis + zentrierter WP-Sprung -->
+                        <div class="flex flex-col items-center pt-0.5">
+                            <div class="relative w-full max-w-[330px] flex flex-col items-center">
+                                <svg
+                                    id="fsPowerUpArcSvg"
+                                    viewBox="0 0 280 144"
+                                    onpointerdown="startFsPowerUpArcDrag(event, this)"
+                                    class="w-full overflow-visible select-none cursor-pointer"
+                                    style="touch-action: none;"
+                                    role="slider"
+                                    aria-label="Power-Up Ziel-Level auf dem WP-Bogen wählen"
+                                    aria-valuemin="1"
+                                    aria-valuemax="50"
+                                >
+                                    <path d="M 22 130 A 118 118 0 0 1 258 130" fill="none" stroke="currentColor" stroke-opacity="0.14" stroke-width="9" stroke-linecap="round" />
+                                    <path id="fsPowerUpArcStart" d="${arcStartD}" fill="none" stroke="currentColor" stroke-opacity="0.42" stroke-width="9" stroke-linecap="round" />
+                                    <path id="fsPowerUpArcGain" d="${arcGainD}" fill="none" stroke="#10b981" stroke-width="9" stroke-linecap="round" />
+                                    <path id="fsPowerUpArcXl" d="${arcXlD}" fill="none" stroke="#8b5cf6" stroke-width="9" stroke-linecap="round" />
+                                    <circle cx="${p40Arc.x.toFixed(1)}" cy="${p40Arc.y.toFixed(1)}" r="3.5" fill="var(--card-bg)" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" />
+                                    <circle id="fsPowerUpKnobStart" cx="${pStartArc.x.toFixed(1)}" cy="${pStartArc.y.toFixed(1)}" r="5.5" fill="var(--card-bg)" stroke="currentColor" stroke-opacity="0.7" stroke-width="2.5" />
+                                    <circle id="fsPowerUpKnobHalo" cx="${pTargetArc.x.toFixed(1)}" cy="${pTargetArc.y.toFixed(1)}" r="13" fill="${arcAccentHex}" fill-opacity="0.18" />
+                                    <circle id="fsPowerUpKnobTarget" cx="${pTargetArc.x.toFixed(1)}" cy="${pTargetArc.y.toFixed(1)}" r="7.5" fill="${arcAccentHex}" stroke="#ffffff" stroke-width="2.5" />
+                                </svg>
+
+                                <div class="-mt-[74px] text-center space-y-1 pointer-events-none">
+                                    <div class="text-xs font-bold opacity-75">
+                                        Ziel: <span id="fsLvlTargetLvl" class="font-black opacity-100">Level ${fmtLvlDe(tLvl)}</span>
+                                        <span id="fsLvlStepsLabel" class="ml-1 font-mono font-black" style="color: ${arcAccentHex};">(${steps}×)</span>
+                                    </div>
+                                    <div class="flex items-center justify-center gap-3 pt-0.5">
+                                        <div class="text-right">
+                                            <div class="text-[10px] font-extrabold uppercase opacity-60 leading-none">WP</div>
+                                            <div id="fsLvlStartCp" class="text-2xl font-black font-mono tabular-nums opacity-65 leading-tight">${formatNum(cpStart, 0)}</div>
+                                        </div>
+                                        <div class="flex flex-col items-center">
+                                            <span id="fsLvlArrowIcon" class="text-xl font-black leading-none" style="color: ${arcAccentHex};">&#8594;</span>
+                                            <span id="fsLvlDeltaBadge" class="text-[11px] font-mono font-black tabular-nums mt-0.5" style="color: ${arcAccentHex};">+${formatNum(cpDelta, 0)}</span>
+                                        </div>
+                                        <div class="text-left">
+                                            <div id="fsLvlNewCpLabel" class="text-[10px] font-extrabold uppercase leading-none" style="color: ${arcAccentHex};">NEUE WP</div>
+                                            <div id="fsLvlTargetCp" class="text-2xl font-black font-mono tabular-nums leading-tight" style="color: ${arcAccentHex};">${formatNum(cpTarget, 0)}</div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="themed-card rounded-2xl px-2.5 py-2 border flex items-center justify-center gap-2" style="border-color: var(--border-color);" title="${p.name}-Bonbons">
-                                    ${renderPokemonCandySvg(p, { sizeClass: 'w-6 h-6 shrink-0', title: `${p.name}-Bonbon` })}
-                                    <div class="text-left leading-tight min-w-0">
-                                        <div class="text-[10px] font-bold opacity-65">Bonbon</div>
-                                        <div id="fsLvlTotalCandy" class="text-sm font-black font-mono tabular-nums text-amber-500 truncate">${formatNum(totalCandy, 0)}</div>
-                                    </div>
+
+                                <div class="w-full flex items-center justify-between text-[10px] font-mono opacity-65 px-2 pt-3">
+                                    <span>L1</span>
+                                    <span class="inline-flex items-center gap-2.5 font-sans text-[11px] font-bold">
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Power-Up</span>
+                                        <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-violet-500"></span>XL (L40–50)</span>
+                                    </span>
+                                    <span>L50</span>
                                 </div>
-                                <div class="themed-card rounded-2xl px-2.5 py-2 border flex items-center justify-center gap-2" style="border-color: var(--border-color);" title="${p.name}-XL-Bonbons">
-                                    ${renderPokemonCandySvg(p, { sizeClass: 'w-6 h-6 shrink-0', isXl: true, title: `${p.name}-XL-Bonbon` })}
-                                    <div class="text-left leading-tight min-w-0">
-                                        <div class="text-[10px] font-bold opacity-65">XL</div>
-                                        <div id="fsLvlTotalXl" class="text-sm font-black font-mono tabular-nums text-indigo-500 truncate">${formatNum(totalXl, 0)}</div>
-                                    </div>
+                            </div>
+                        </div>
+
+                        <!-- Row 3: In-Game - / + Stepper + Schnellwahl (GL, HL, L40, MAX) -->
+                        <div class="flex items-center justify-center gap-3.5 pt-0.5">
+                            <button id="fsLvlTargetMinusBtn" type="button" onclick="stepFsLevelTarget(-0.5)" ${tLvl <= sLvl ? 'disabled' : ''} class="w-11 h-11 sm:w-12 sm:h-12 rounded-full border-2 border-emerald-500/50 themed-card text-emerald-600 dark:text-emerald-400 text-2xl font-black flex items-center justify-center cursor-pointer shadow-sm disabled:opacity-35 disabled:cursor-not-allowed active:scale-90 transition" title="−1 Power-Up (−0,5 Level)">&#8722;</button>
+
+                            <div class="flex flex-col items-center gap-1.5 min-w-[162px]">
+                                <div class="inline-flex items-center gap-1.5">
+                                    <button type="button" onclick="stepFsLevelTarget(-5)" class="px-2.5 py-1 rounded-xl themed-card border text-[11px] font-mono font-black cursor-pointer hover:border-emerald-500 active:scale-95 transition" style="border-color: var(--border-color);">&#8722;5 Lvl</button>
+                                    <button type="button" onclick="stepFsLevelTarget(5)" class="px-2.5 py-1 rounded-xl themed-card border text-[11px] font-mono font-black cursor-pointer hover:border-emerald-500 active:scale-95 transition" style="border-color: var(--border-color);">+5 Lvl</button>
+                                </div>
+                                <div class="inline-flex items-center gap-1 flex-wrap justify-center">
+                                    <button type="button" onclick="setFsLevelLeaguePreset(1500)" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400 hover:bg-sky-500/25 cursor-pointer transition" title="Höchstes Level für Superliga (≤ 1.500 WP)">GL</button>
+                                    <button type="button" onclick="setFsLevelLeaguePreset(2500)" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 cursor-pointer transition" title="Höchstes Level für Hyperliga (≤ 2.500 WP)">HL</button>
+                                    <button type="button" onclick="setFsLevelTarget(40)" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 cursor-pointer transition">L40</button>
+                                    <button type="button" onclick="setFsLevelTarget(50)" class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-violet-500/15 text-violet-600 dark:text-violet-400 hover:bg-violet-500/25 cursor-pointer transition">MAX</button>
+                                </div>
+                            </div>
+
+                            <button id="fsLvlTargetPlusBtn" type="button" onclick="stepFsLevelTarget(0.5)" ${tLvl >= 50 ? 'disabled' : ''} class="w-11 h-11 sm:w-12 sm:h-12 rounded-full text-white text-2xl font-black flex items-center justify-center cursor-pointer shadow-md disabled:opacity-35 disabled:cursor-not-allowed active:scale-90 transition" style="background: var(--powerup-grad);" title="+1 Power-Up (+0,5 Level)">+</button>
+                        </div>
+
+                        <!-- Row 4: 3er-Ressourcen-Leiste (Staub, Bonbons, XL) -->
+                        <div class="themed-card rounded-2xl p-3 border grid grid-cols-3 divide-x" style="border-color: var(--border-color);">
+                            <div class="flex items-center justify-center gap-2 px-1.5" title="Sternenstaub">
+                                ${renderStardustIconImg('h-6 w-auto shrink-0', 'Sternenstaub')}
+                                <div class="text-left leading-tight min-w-0">
+                                    <div class="text-[10px] font-bold opacity-65">Staub</div>
+                                    <div id="fsLvlTotalDust" class="text-sm sm:text-base font-black font-mono tabular-nums text-emerald-600 dark:text-emerald-400 truncate">${formatNum(totalDust, 0)}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center gap-2 px-1.5" style="border-color: var(--border-color);" title="${p.name}-Bonbons">
+                                ${renderPokemonCandySvg(p, { sizeClass: 'w-6 h-6 shrink-0', title: `${p.name}-Bonbon` })}
+                                <div class="text-left leading-tight min-w-0">
+                                    <div class="text-[10px] font-bold opacity-65">Bonbons</div>
+                                    <div id="fsLvlTotalCandy" class="text-sm sm:text-base font-black font-mono tabular-nums text-amber-500 truncate">${formatNum(totalCandy, 0)}</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-center gap-2 px-1.5" style="border-color: var(--border-color);" title="${p.name}-XL-Bonbons">
+                                ${renderPokemonCandySvg(p, { sizeClass: 'w-6 h-6 shrink-0', isXl: true, title: `${p.name}-XL-Bonbon` })}
+                                <div class="text-left leading-tight min-w-0">
+                                    <div class="text-[10px] font-bold opacity-65">XL</div>
+                                    <div id="fsLvlTotalXl" class="text-sm sm:text-base font-black font-mono tabular-nums text-violet-500 truncate">${formatNum(totalXl, 0)}</div>
                                 </div>
                             </div>
                         </div>
