@@ -20635,155 +20635,149 @@
         // 8A. TOOLS: POKÉMON GO SUCHSTRING-BUILDER (VARIANTE 3: PROFI-BUILDER + KLARTEXT)
         // =========================================================================
 
-        const POGO_SEARCH_STAR_OPTIONS = [
-            { val: '0*,1*,2*',                                                                       label: '0–2★',                 text: 'alle 0–2★ Pokémon' },
-            { val: '3*,4*',                                                                          label: '3–4★',                 text: 'alle 3–4★ Pokémon' },
-            { val: '4*',                                                                             label: '4★ (100%)',            text: 'alle 4★ (100% IV) Pokémon' },
-            { val: '4angriffs-wert,4verteidigungs-wert&4angriffs-wert,4kp&4verteidigungs-wert,4kp&!4*', label: 'Silberner Kronkorken', text: 'alle Silberner-Kronkorken-Kandidaten (exakt 2×15 IV)' },
-            { val: '0-1angriffs-wert&3-4verteidigungs-wert&3-4kp',                                   label: 'PvP-IV',               text: 'alle PvP-IV-Kandidaten (0–1 Angriff, 3–4 Vert./KP)' },
-            { val: '0angriffs-wert&0verteidigungs-wert&0kp',                                         label: '0% (Nundo)',           text: 'alle 0%-IV (Nundo) Pokémon' },
-            { val: '',                                                                               label: 'Alle',                 text: 'alle Pokémon' }
+        const POGO_SEARCH_GROUPS = [
+            {
+                id: 'iv',
+                label: 'IV & Sterne',
+                items: [
+                    { key: '0*,1*,2*',                                                                       label: '0–2★',                 tri: false, groupRadio: 'stars' },
+                    { key: '3*,4*',                                                                          label: '3–4★',                 tri: false, groupRadio: 'stars' },
+                    { key: '4*',                                                                             label: '4★ (100%)',            tri: true },
+                    { key: '4angriffs-wert,4verteidigungs-wert&4angriffs-wert,4kp&4verteidigungs-wert,4kp&!4*', label: 'Silberner Kronkorken', tri: false, groupRadio: 'stars' },
+                    { key: '0-1angriffs-wert&3-4verteidigungs-wert&3-4kp',                                   label: 'PvP-IV',               tri: false, groupRadio: 'stars' },
+                    { key: '0angriffs-wert&0verteidigungs-wert&0kp',                                         label: '0% (Nundo)',           tri: false, groupRadio: 'stars' },
+                    { key: '4angriffs-wert',                                                                 label: '15 Angriff',           tri: false },
+                    { key: '4verteidigungs-wert',                                                            label: '15 Verteidigung',      tri: false },
+                    { key: '4kp',                                                                            label: '15 KP',                tri: false },
+                    { key: '3-4angriffs-wert',                                                               label: '11–15 Angriff',        tri: false },
+                    { key: '3-4verteidigungs-wert',                                                          label: '11–15 Vert.',          tri: false },
+                    { key: '3-4kp',                                                                          label: '11–15 KP',             tri: false },
+                    { key: '0angriffs-wert',                                                                 label: '0 Angriff',            tri: false },
+                    { key: '0-1angriffs-wert',                                                               label: '0–5 Angriff',          tri: false },
+                    { key: 'hypertraining',                                                                  label: 'Hypertraining',        tri: true }
+                ]
+            },
+            {
+                id: 'status',
+                label: 'Status & Schutz',
+                items: [
+                    { key: 'schillernd',  label: 'Shiny',       tri: true },
+                    { key: 'favorit',     label: 'Favorit',     tri: true },
+                    { key: 'crypto',      label: 'Crypto',      tri: true },
+                    { key: 'erlöst',      label: 'Erlöst',      tri: true },
+                    { key: 'glück',       label: 'Glück',       tri: true },
+                    { key: 'legendär',    label: 'Legendär',    tri: true },
+                    { key: 'mysteriös',   label: 'Mysteriös',   tri: true },
+                    { key: 'ultrabestie', label: 'Ultrabestie', tri: true },
+                    { key: 'kostüm',      label: 'Kostüm',      tri: true },
+                    { key: 'hintergrund', label: 'Hintergrund', tri: true },
+                    { key: 'xxl',         label: 'XXL',         tri: true },
+                    { key: 'xxs',         label: 'XXS',         tri: true },
+                    { key: 'männlich',    label: '♂ Männlich',  tri: false },
+                    { key: 'weiblich',    label: '♀ Weiblich',  tri: false }
+                ]
+            },
+            {
+                id: 'evo',
+                label: 'Entwicklung, Mega & Max',
+                items: [
+                    { key: 'entwickeln',     label: 'Entwickelbar',     tri: false },
+                    { key: 'neu entwickeln', label: 'Neu entwickeln',   tri: false },
+                    { key: 'item',           label: 'Item-Entw.',       tri: false },
+                    { key: 'megaentw',       label: 'Mega-fähig',       tri: false },
+                    { key: 'mega0',          label: 'Mega Lv.0',        tri: false },
+                    { key: 'mega1-2',        label: 'Mega Lv.1–2',      tri: false },
+                    { key: 'mega1-3',        label: 'Mega Lv.1–3',      tri: true },
+                    { key: 'mega3',          label: 'Mega Max',         tri: false },
+                    { key: 'dynamax',        label: 'D-Max',            tri: true },
+                    { key: 'gigadynamax',    label: 'G-Max',            tri: true },
+                    { key: '@spezial',       label: '@Spezial-Attacke', tri: false }
+                ]
+            },
+            {
+                id: 'time',
+                label: 'Zeitraum & Herkunft',
+                items: [
+                    { key: 'alter0',         label: 'Heute',         tri: false, groupRadio: 'age' },
+                    { key: 'alter0-7',       label: '7 Tage',        tri: false, groupRadio: 'age' },
+                    { key: 'alter0-30',      label: '30 Tage',       tri: false, groupRadio: 'age' },
+                    { key: 'jahr2016-2019',  label: '2016–2019',     tri: false, groupRadio: 'age' },
+                    { key: 'entfernung100-', label: '>100 km',       tri: false },
+                    { key: 'tausch',         label: 'Getauscht',     tri: true },
+                    { key: 'ausgebrütet',    label: 'Aus Ei',        tri: true },
+                    { key: 'raid',           label: 'Aus Raid',      tri: true },
+                    { key: 'forschung',      label: 'Forschung',     tri: true },
+                    { key: 'verteidiger',    label: 'In Arena',      tri: true },
+                    { key: 'kumpel1-5',      label: 'Kumpel',        tri: true },
+                    { key: 'kumpel5',        label: 'Bester Kumpel', tri: true },
+                    { key: '#',              label: 'Mit Tag (#)',   tri: true }
+                ]
+            }
         ];
-        const POGO_SEARCH_IV_VALUE_OPTIONS = [
-            { key: '4angriffs-wert',        label: '15 Angriff' },
-            { key: '4verteidigungs-wert',   label: '15 Verteidigung' },
-            { key: '4kp',                   label: '15 KP' },
-            { key: '3-4angriffs-wert',      label: '11–15 Angriff' },
-            { key: '3-4verteidigungs-wert', label: '11–15 Verteidigung' },
-            { key: '3-4kp',                 label: '11–15 KP' },
-            { key: '0angriffs-wert',        label: '0 Angriff' },
-            { key: '0-1angriffs-wert',      label: '0–5 Angriff' },
-            { key: 'hypertraining',         label: 'Hypertraining' }
-        ];
-        const POGO_SEARCH_AGE_OPTIONS = [
-            { val: 'alter0',         label: 'Heute',          text: ' von heute' },
-            { val: 'alter0-7',       label: '7 Tage',         text: ' der letzten 7 Tage' },
-            { val: 'alter0-30',      label: '30 Tage',        text: ' der letzten 30 Tage' },
-            { val: 'jahr2016-2019',  label: '2016–2019',      text: ' aus 2016–2019' },
-            { val: 'entfernung100-', label: '>100 km',        text: ' mit >100 km Fang-Distanz' },
-            { val: '',               label: 'Alle',           text: '' }
-        ];
-        const POGO_SEARCH_EXTRA_OPTIONS = [
-            { key: 'entwickeln',     label: 'Entwickelbar' },
-            { key: 'neu entwickeln', label: 'Neu entwickeln' },
-            { key: 'item',           label: 'Item-Entw.' },
-            { key: 'megaentw',       label: 'Mega-fähig' },
-            { key: 'mega0',          label: 'Mega Lv.0' },
-            { key: 'mega1-2',        label: 'Mega Lv.1–2' },
-            { key: 'mega3',          label: 'Mega Max' },
-            { key: 'schillernd',     label: 'Shiny' },
-            { key: 'crypto',         label: 'Crypto' },
-            { key: 'erlöst',         label: 'Erlöst' },
-            { key: 'glück',          label: 'Glück' },
-            { key: 'legendär',       label: 'Legendär' },
-            { key: 'mysteriös',      label: 'Mysteriös' },
-            { key: 'ultrabestie',    label: 'Ultrabestie' },
-            { key: 'kostüm',         label: 'Kostüm' },
-            { key: 'hintergrund',    label: 'Hintergrund' },
-            { key: 'dynamax',        label: 'D-Max' },
-            { key: 'gigadynamax',    label: 'G-Max' },
-            { key: 'tausch',         label: 'Getauscht' },
-            { key: 'ausgebrütet',    label: 'Aus Ei' },
-            { key: 'raid',           label: 'Aus Raid' },
-            { key: 'forschung',      label: 'Forschung' },
-            { key: 'verteidiger',    label: 'In Arena' },
-            { key: 'kumpel1-5',      label: 'Kumpel' },
-            { key: 'kumpel5',        label: 'Bester Kumpel' },
-            { key: 'xxl',            label: 'XXL' },
-            { key: 'xxs',            label: 'XXS' },
-            { key: 'männlich',       label: '♂ Männlich' },
-            { key: 'weiblich',       label: '♀ Weiblich' },
-            { key: '@spezial',       label: '@Spezial-Attacke' },
-            { key: '#',              label: 'Mit Tag (#)' }
-        ];
-        const POGO_SEARCH_EXCLUDE_OPTIONS = [
-            { key: 'schillernd',  label: 'Shiny' },
-            { key: '4*',          label: '4★ (100%)' },
-            { key: 'favorit',     label: 'Favorit' },
-            { key: 'crypto',      label: 'Crypto' },
-            { key: 'erlöst',      label: 'Erlöst' },
-            { key: 'glück',       label: 'Glück' },
-            { key: 'legendär',    label: 'Legendär' },
-            { key: 'mysteriös',   label: 'Mysteriös' },
-            { key: 'ultrabestie', label: 'Ultrabestie' },
-            { key: 'xxl',         label: 'XXL' },
-            { key: 'xxs',         label: 'XXS' },
-            { key: 'kostüm',      label: 'Kostüm' },
-            { key: 'hintergrund', label: 'Hintergrund' },
-            { key: 'dynamax',     label: 'D-Max' },
-            { key: 'gigadynamax', label: 'G-Max' },
-            { key: 'kumpel1-5',   label: 'Kumpel' },
-            { key: 'mega1-3',     label: 'Mega Lv.1–3' },
-            { key: '#',           label: 'Mit Tag (#)' }
-        ];
+        const POGO_SEARCH_ALL_ITEMS = POGO_SEARCH_GROUPS.flatMap(g => g.items);
 
         const pogoSearchBuilderState = {
-            stars: '0*,1*,2*',
-            age: 'alter0',
+            openGroup: 'iv',
             customQuery: '',
-            ivValues: {},
-            excludes: {
-                schillernd: true,
-                '4*': true,
-                favorit: true,
-                crypto: true,
-                'erlöst': false,
-                'glück': true,
-                'legendär': true,
-                'mysteriös': true,
-                ultrabestie: true,
-                xxl: true,
-                xxs: false,
-                'kostüm': true,
-                hintergrund: true,
-                dynamax: true,
-                gigadynamax: true,
-                'kumpel1-5': false,
-                'mega1-3': false,
-                '#': false
+            // 1 = + Einschließen, -1 = ! Ausschließen
+            selected: {
+                '0*,1*,2*': 1,
+                'alter0': 1,
+                'schillernd': -1,
+                '4*': -1,
+                'favorit': -1,
+                'crypto': -1,
+                'glück': -1,
+                'legendär': -1,
+                'mysteriös': -1,
+                'ultrabestie': -1,
+                'xxl': -1,
+                'kostüm': -1,
+                'hintergrund': -1,
+                'dynamax': -1,
+                'gigadynamax': -1
             },
-            extras: {},
             copied: false
         };
         let _pogoSearchCopyTimer = null;
 
         function resetSearchBuilderState() {
-            pogoSearchBuilderState.stars = '';
-            pogoSearchBuilderState.age = '';
             pogoSearchBuilderState.customQuery = '';
-            pogoSearchBuilderState.ivValues = {};
-            Object.keys(pogoSearchBuilderState.excludes).forEach(k => pogoSearchBuilderState.excludes[k] = false);
-            pogoSearchBuilderState.extras = {};
+            pogoSearchBuilderState.selected = {};
             pogoSearchBuilderState.copied = false;
             renderSearchStringBuilder();
         }
 
-        function setSearchBuilderField(field, val) {
-            pogoSearchBuilderState[field] = val;
-            pogoSearchBuilderState.copied = false;
+        function toggleSearchBuilderGroup(groupId) {
+            pogoSearchBuilderState.openGroup = (pogoSearchBuilderState.openGroup === groupId) ? '' : groupId;
             renderSearchStringBuilder();
         }
 
-        function toggleSearchBuilderIvValue(key) {
-            pogoSearchBuilderState.ivValues[key] = !pogoSearchBuilderState.ivValues[key];
-            pogoSearchBuilderState.copied = false;
-            renderSearchStringBuilder();
-        }
-
-        function toggleSearchBuilderExclude(key) {
-            pogoSearchBuilderState.excludes[key] = !pogoSearchBuilderState.excludes[key];
-            if (pogoSearchBuilderState.excludes[key] && pogoSearchBuilderState.extras[key]) {
-                pogoSearchBuilderState.extras[key] = false;
+        function toggleSearchBuilderChip(key) {
+            const item = POGO_SEARCH_ALL_ITEMS.find(it => it.key === key);
+            if (!item) return;
+            const cur = pogoSearchBuilderState.selected[key] || 0;
+            let next = 0;
+            if (item.tri) {
+                next = cur === 0 ? 1 : (cur === 1 ? -1 : 0);
+            } else {
+                next = cur === 0 ? 1 : 0;
             }
+            if (next !== 0 && item.groupRadio) {
+                POGO_SEARCH_ALL_ITEMS.forEach(other => {
+                    if (other.groupRadio === item.groupRadio && other.key !== key) {
+                        delete pogoSearchBuilderState.selected[other.key];
+                    }
+                });
+            }
+            if (next === 0) delete pogoSearchBuilderState.selected[key];
+            else pogoSearchBuilderState.selected[key] = next;
             pogoSearchBuilderState.copied = false;
             renderSearchStringBuilder();
         }
 
-        function toggleSearchBuilderExtra(key) {
-            pogoSearchBuilderState.extras[key] = !pogoSearchBuilderState.extras[key];
-            if (pogoSearchBuilderState.extras[key] && pogoSearchBuilderState.excludes[key]) {
-                pogoSearchBuilderState.excludes[key] = false;
-            }
+        function removeSearchBuilderChip(key) {
+            delete pogoSearchBuilderState.selected[key];
             pogoSearchBuilderState.copied = false;
             renderSearchStringBuilder();
         }
@@ -20797,34 +20791,30 @@
         function computeSearchBuilderResult() {
             const st = pogoSearchBuilderState;
             const parts = [];
+            const includes = [];
+            const excludes = [];
             const customTrim = st.customQuery.trim();
             if (customTrim) parts.push(customTrim);
-            if (st.stars) parts.push(st.stars);
 
-            const activeIvVals = POGO_SEARCH_IV_VALUE_OPTIONS.filter(o => st.ivValues[o.key]);
-            activeIvVals.forEach(o => parts.push(o.key));
+            const hasBuiltInNot4 = Object.keys(st.selected).some(k => st.selected[k] === 1 && k.includes('!4*'));
 
-            if (st.age) parts.push(st.age);
-
-            const activeExtras = POGO_SEARCH_EXTRA_OPTIONS.filter(o => st.extras[o.key]);
-            activeExtras.forEach(o => parts.push(o.key));
-
-            const alreadyHasNot4 = st.stars && st.stars.includes('!4*');
-            const activeExcludes = POGO_SEARCH_EXCLUDE_OPTIONS.filter(o => st.excludes[o.key]);
-            activeExcludes.forEach(o => {
-                if (o.key === '4*' && alreadyHasNot4) return;
-                parts.push('!' + o.key);
+            POGO_SEARCH_ALL_ITEMS.forEach(it => {
+                const v = st.selected[it.key];
+                if (v === 1) {
+                    parts.push(it.key);
+                    includes.push(it.label);
+                } else if (v === -1) {
+                    if (it.key === '4*' && hasBuiltInNot4) return;
+                    parts.push('!' + it.key);
+                    excludes.push(it.label);
+                }
             });
 
             const query = parts.join('&');
-
-            const starObj = POGO_SEARCH_STAR_OPTIONS.find(o => o.val === st.stars) || POGO_SEARCH_STAR_OPTIONS[POGO_SEARCH_STAR_OPTIONS.length - 1];
-            const ageObj = POGO_SEARCH_AGE_OPTIONS.find(o => o.val === st.age) || POGO_SEARCH_AGE_OPTIONS[POGO_SEARCH_AGE_OPTIONS.length - 1];
-            let plain = `Zeigt ${starObj.text}${ageObj.text}`;
+            let plain = 'Zeigt alle Pokémon';
+            if (includes.length) plain = `Zeigt Pokémon mit: ${includes.join(', ')}`;
             if (customTrim) plain += ` passend zu „${customTrim}“`;
-            const combinedTags = [...activeIvVals.map(o => o.label), ...activeExtras.map(o => o.label)];
-            if (combinedTags.length) plain += ` (${combinedTags.join(', ')})`;
-            if (activeExcludes.length) plain += `, außer: ${activeExcludes.map(o => o.label).join(', ')}`;
+            if (excludes.length) plain += ` — ohne: ${excludes.join(', ')}`;
             plain += '.';
 
             return { query: query || '(Keine Filter ausgewählt)', rawQuery: query, plain };
@@ -20870,14 +20860,77 @@
             const { query, plain } = computeSearchBuilderResult();
             const escVal = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-            card.innerHTML = `
-                <div class="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
-                                Pokémon GO In-Game Syntax (DE)
+            const activeItems = POGO_SEARCH_ALL_ITEMS.filter(it => st.selected[it.key]);
+            const activePillsHtml = activeItems.length ? `
+                <div class="flex flex-wrap items-center gap-1.5">
+                    ${activeItems.map(it => {
+                        const isEx = st.selected[it.key] === -1;
+                        return `
+                            <button
+                                type="button"
+                                onclick="removeSearchBuilderChip('${it.key}')"
+                                title="Filter entfernen"
+                                class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-extrabold cursor-pointer transition hover:brightness-95 ${isEx ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}"
+                            >
+                                <span>${isEx ? '!' : '+'}${it.label}</span>
+                                <span class="opacity-65">✕</span>
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            ` : '';
+
+            const accordionHtml = POGO_SEARCH_GROUPS.map(g => {
+                const activeCount = g.items.filter(it => st.selected[it.key]).length;
+                const isOpen = st.openGroup === g.id;
+                return `
+                    <div class="rounded-2xl themed-sub border overflow-hidden transition" style="border-color: var(--border-color);">
+                        <button
+                            type="button"
+                            onclick="toggleSearchBuilderGroup('${g.id}')"
+                            aria-expanded="${isOpen ? 'true' : 'false'}"
+                            class="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm font-black cursor-pointer hover:brightness-95 transition"
+                        >
+                            <span class="flex items-center gap-2">
+                                <span>${g.label}</span>
+                                ${activeCount > 0 ? `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold">${activeCount} aktiv</span>` : ''}
                             </span>
-                        </div>
+                            <span class="text-xs opacity-60">${isOpen ? '▴' : '▾'}</span>
+                        </button>
+                        ${isOpen ? `
+                            <div class="px-3.5 pb-3 pt-1 border-t space-y-2" style="border-color: var(--border-color);">
+                                <div class="text-[10px] font-bold opacity-60">Klick: <span class="text-emerald-600 dark:text-emerald-400">+ Einschließen</span> → <span class="text-rose-500">! Ausschließen</span> → Aus</div>
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${g.items.map(it => {
+                                        const v = st.selected[it.key] || 0;
+                                        const cls = v === 1
+                                            ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold'
+                                            : (v === -1
+                                                ? 'border-rose-500 bg-rose-500/15 text-rose-500 font-extrabold'
+                                                : 'themed-card opacity-80 hover:opacity-100 font-bold');
+                                        const pre = v === 1 ? '+ ' : (v === -1 ? '! ' : '');
+                                        return `
+                                            <button
+                                                type="button"
+                                                onclick="toggleSearchBuilderChip('${it.key}')"
+                                                class="px-2.5 py-1.5 rounded-xl text-xs cursor-pointer border transition ${cls}"
+                                                style="${v === 0 ? 'border-color: var(--border-color);' : ''}"
+                                            >${pre}${it.label}</button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+                            Pokémon GO In-Game Syntax (DE)
+                        </span>
                         <h2 class="text-lg sm:text-xl font-black mt-0.5">
                             Suchstring-Builder
                         </h2>
@@ -20892,97 +20945,38 @@
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                    <!-- 1. Bewertung, Zeitraum & Extra-Filter -->
-                    <div class="rounded-2xl themed-sub border p-3.5 space-y-3" style="border-color: var(--border-color);">
-                        <div class="text-[11px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                            1. Bewertung, IV-Werte &amp; Extra-Filter
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[10px] font-extrabold uppercase opacity-65">Bewertung / IV-Vorlagen</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${POGO_SEARCH_STAR_OPTIONS.map(o => {
-                                    const active = st.stars === o.val;
-                                    return `<button type="button" onclick="setSearchBuilderField('stars', '${o.val}')" class="px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer border transition ${active ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'themed-card opacity-80 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${o.label}</button>`;
-                                }).join('')}
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[10px] font-extrabold uppercase opacity-65">IV-Einzelwerte (ANG / VERT / KP)</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${POGO_SEARCH_IV_VALUE_OPTIONS.map(o => {
-                                    const active = Boolean(st.ivValues[o.key]);
-                                    return `<button type="button" onclick="toggleSearchBuilderIvValue('${o.key}')" class="px-2 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer border transition ${active ? 'border-amber-500 bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'themed-card opacity-75 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${active ? '+ ' : ''}${o.label}</button>`;
-                                }).join('')}
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[10px] font-extrabold uppercase opacity-65">Zeitraum &amp; Distanz</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${POGO_SEARCH_AGE_OPTIONS.map(o => {
-                                    const active = st.age === o.val;
-                                    return `<button type="button" onclick="setSearchBuilderField('age', '${o.val}')" class="px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer border transition ${active ? 'border-sky-500 bg-sky-500/15 text-sky-600 dark:text-sky-400' : 'themed-card opacity-80 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${o.label}</button>`;
-                                }).join('')}
-                            </div>
-                        </div>
-                        <div class="space-y-1.5">
-                            <div class="text-[10px] font-extrabold uppercase opacity-65">Extra-Filter (Einschließen)</div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${POGO_SEARCH_EXTRA_OPTIONS.map(o => {
-                                    const active = Boolean(st.extras[o.key]);
-                                    return `<button type="button" onclick="toggleSearchBuilderExtra('${o.key}')" class="px-2 py-1 rounded-xl text-[11px] font-extrabold cursor-pointer border transition ${active ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'themed-card opacity-75 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${active ? '+ ' : ''}${o.label}</button>`;
-                                }).join('')}
-                            </div>
-                        </div>
-                        <div>
-                            <input
-                                type="text"
-                                value="${escVal(st.customQuery)}"
-                                oninput="onSearchBuilderCustomInput(this.value)"
-                                placeholder="Optional: Pokémon, Familie, Typ oder Attacke (z. B. +Bisasam, drache, @psychostoß, wp-1500)"
-                                class="themed-card rounded-xl px-3 py-2 text-xs font-bold border focus:outline-none focus:border-emerald-500 w-full"
-                                style="border-color: var(--border-color);"
-                            />
-                        </div>
+                <!-- Live-Suchstring & 1-Klick-Kopieren (immer oben sichtbar) -->
+                <div class="space-y-2">
+                    <div class="rounded-2xl themed-sub border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-color: var(--border-color);">
+                        <code id="pogoSearchBuilderOutput" class="text-xs sm:text-sm font-mono font-bold break-all select-all leading-relaxed">${query}</code>
+                        <button
+                            type="button"
+                            id="pogoSearchBuilderCopyBtn"
+                            onclick="copySearchBuilderString()"
+                            class="px-4 py-2 rounded-full text-xs font-black shrink-0 cursor-pointer hover:brightness-95 active:scale-95 transition shadow-sm self-start sm:self-auto"
+                            style="background: var(--powerup-grad); color: #0b3d33;"
+                        >
+                            ${st.copied ? '✓ Kopiert!' : '⧉ Kopieren'}
+                        </button>
                     </div>
-
-                    <!-- 2. Schutz-Ausschlüsse (!) -->
-                    <div class="rounded-2xl themed-sub border p-3.5 space-y-2.5 flex flex-col justify-between" style="border-color: var(--border-color);">
-                        <div class="space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[11px] font-black uppercase tracking-wider text-rose-500">
-                                    Ausschlüsse (!)
-                                </span>
-                                <span class="text-[10px] font-bold opacity-60">Verhindert versehentliches Verschicken</span>
-                            </div>
-                            <div class="flex flex-wrap gap-1.5">
-                                ${POGO_SEARCH_EXCLUDE_OPTIONS.map(o => {
-                                    const active = Boolean(st.excludes[o.key]);
-                                    return `<button type="button" onclick="toggleSearchBuilderExclude('${o.key}')" class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer border transition ${active ? 'border-rose-500 bg-rose-500/15 text-rose-500' : 'themed-card opacity-65 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${active ? '!' : ''}${o.label}</button>`;
-                                }).join('')}
-                            </div>
-                        </div>
-
-                        <!-- Live Klartext-Übersetzung -->
-                        <div class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2.5 text-xs leading-relaxed">
-                            <span class="font-black text-emerald-600 dark:text-emerald-400">Klartext:</span>
-                            <span id="pogoSearchBuilderPlain" class="font-semibold">${plain}</span>
-                        </div>
+                    <div class="text-xs px-1 opacity-75 leading-relaxed">
+                        <strong class="text-emerald-600 dark:text-emerald-400">Klartext:</strong>
+                        <span id="pogoSearchBuilderPlain">${plain}</span>
                     </div>
+                    ${activePillsHtml}
+                    <input
+                        type="text"
+                        value="${escVal(st.customQuery)}"
+                        oninput="onSearchBuilderCustomInput(this.value)"
+                        placeholder="Optional: Pokémon, Familie, Typ oder Attacke (z. B. +Bisasam, drache, @psychostoß, wp-1500)"
+                        class="themed-sub rounded-xl px-3.5 py-2 text-xs font-bold border focus:outline-none focus:border-emerald-500 w-full"
+                        style="border-color: var(--border-color);"
+                    />
                 </div>
 
-                <!-- Live-Suchstring & 1-Klick-Kopieren -->
-                <div class="rounded-2xl themed-sub border p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5" style="border-color: var(--border-color);">
-                    <code id="pogoSearchBuilderOutput" class="text-xs sm:text-sm font-mono font-bold break-all select-all leading-relaxed">${query}</code>
-                    <button
-                        type="button"
-                        id="pogoSearchBuilderCopyBtn"
-                        onclick="copySearchBuilderString()"
-                        class="px-4 py-2 rounded-full text-xs font-black shrink-0 cursor-pointer hover:brightness-95 active:scale-95 transition shadow-sm self-start sm:self-auto"
-                        style="background: var(--powerup-grad); color: #0b3d33;"
-                    >
-                        ${st.copied ? '✓ Kopiert!' : '⧉ Kopieren'}
-                    </button>
+                <!-- 4 aufgeräumte Akkordeon-Kategorien -->
+                <div class="space-y-2">
+                    ${accordionHtml}
                 </div>
             `;
         }
