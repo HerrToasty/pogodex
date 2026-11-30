@@ -14300,15 +14300,16 @@
             })();
 
             const regionalEntry = findRegionalEntryForPokemon(p);
+            const escReg = (v) => String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
             const regionalHeroPillHtml = regionalEntry ? `
                 <button
                     type="button"
                     onclick="openRegionalFromInspector('${regionalEntry.id}')"
                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/35 hover:bg-sky-500/55 border border-sky-200/50 backdrop-blur-sm text-white text-[10px] font-black cursor-pointer transition shadow-sm"
-                    title="Regionales Pokémon: ${escapeHtml(regionalEntry.regionLabel)} (${escapeHtml(regionalEntry.source)}) – Auf Weltkarte anzeigen"
+                    title="Regionales Pokémon: ${escReg(regionalEntry.regionLabel)} (${escReg(regionalEntry.source)}) – Auf Weltkarte anzeigen"
                 >
                     <span aria-hidden="true">🌍</span>
-                    <span>Regional · ${escapeHtml(regionalEntry.zone)}</span>
+                    <span>Regional · ${escReg(regionalEntry.zone)}</span>
                     <span class="opacity-80" aria-hidden="true">↗</span>
                 </button>
             ` : '';
