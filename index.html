@@ -1446,9 +1446,6 @@
                     <div class="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                         Ziel-Boss-Typen
                     </div>
-                    <p class="text-[11px] font-semibold" style="color: var(--text-muted);">
-                        Raids: ohne G-Max • Max-Battles: nur Dynamax, Gigadynamax &amp; Spezial
-                    </p>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
                     <input type="hidden" id="cmpBossType1" value="Drache" />
@@ -2294,9 +2291,6 @@
                         <h2 class="text-lg font-black mt-1">
                             Aktuelle &amp; kommende Events (Live-Countdown, Zeitraum &amp; Boni)
                         </h2>
-                        <p class="text-xs font-semibold" style="color: var(--text-muted);">
-                            Automatisch synchronisiert über ScrapedDuck (LeekDuck) &amp; LilyDex (GO Calendar) mit Echtzeit-Restzeitberechnung.
-                        </p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
@@ -2408,9 +2402,6 @@
                         <h2 class="text-lg sm:text-xl font-black mt-0.5">
                             Regionale Pokémon
                         </h2>
-                        <p class="text-xs font-semibold mt-0.5" style="color: var(--text-muted);">
-                            Klicke auf ein Pokémon-Symbol auf der Weltkarte oder in der Liste, um sein Verbreitungsgebiet anzuzeigen und Details im Pokédex zu öffnen.
-                        </p>
                     </div>
                     <div class="flex items-center gap-2 shrink-0">
                         <button
@@ -2472,9 +2463,6 @@
                                 <span>Vollbild</span>
                             </button>
                             <div id="regionalMapFloatingCard" class="hidden absolute bottom-3 left-3 z-40 max-w-[290px] w-[calc(100%-1.5rem)] sm:w-[270px]"></div>
-                        </div>
-                        <div id="regionalSelectedInfoBar" class="themed-sub rounded-2xl p-3 text-xs font-bold flex flex-wrap items-center justify-between gap-2">
-                            <span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben und die Dex-Vorschau zu öffnen.</span>
                         </div>
                     </div>
 
@@ -9778,9 +9766,6 @@
                             +
                         </div>
                         <h3 class="text-lg font-black mt-4">Slot ${slotLetter}: Pokémon auswählen</h3>
-                        <p class="text-xs font-semibold max-w-xs mt-1" style="color: var(--text-muted);">
-                            Klicke hier, um ein Pokémon aus allen 1.025 Basis-Formen für den Direktvergleich zu laden. Crypto-, Mega- &amp; Dynamax/Gigadynamax-Formen wählst du direkt an der Karte.
-                        </p>
                     </div>
                 `;
                 return;
@@ -18682,9 +18667,6 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                         <div>
                             <h3 class="text-base font-black">Dynamisches Typen-Netzwerk (Sehr effektiv 1,6×)</h3>
-                            <p class="text-[11px] font-semibold" style="color: var(--text-muted);">
-                                Animierte Pfeile fließen vom Angreifer &rarr; Ziel (1,6×). Hover hebt Kanten hervor, Klick wählt den Typ.
-                            </p>
                         </div>
                         <div class="inline-flex items-center p-0.5 rounded-xl themed-sub border self-start sm:self-auto" style="border-color: var(--border-color);" role="tablist" aria-label="Netzwerk-Ansicht">
                             <button
@@ -18909,9 +18891,6 @@
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div>
                             <h2 class="text-lg sm:text-xl font-black">Pokémon GO Typen-Chart</h2>
-                            <p class="text-xs font-semibold" style="color: var(--text-muted);">
-                                Exakte Pokémon-GO-Multiplikatoren (1,6× / 0,625× / 0,39×) für Angreifer &amp; Doppeltypen
-                            </p>
                         </div>
 
                         <div class="inline-flex items-center p-1 rounded-2xl themed-sub border self-start sm:self-auto" style="border-color: var(--border-color);" role="tablist" aria-label="Typen-Chart Modus">
@@ -19503,7 +19482,6 @@
             const listBox = document.getElementById('regionalListContainer');
             const mapBox = document.getElementById('regionalWorldMap');
             const badgeEl = document.getElementById('regionalCountBadge');
-            const infoBar = document.getElementById('regionalSelectedInfoBar');
             if (!listBox) return;
 
             const filtered = getFilteredRegionals();
@@ -19582,13 +19560,6 @@
                 } else {
                     floatingCard.classList.add('hidden');
                     floatingCard.innerHTML = '';
-                }
-            }
-
-            if (infoBar) {
-                infoBar.classList.toggle('hidden', Boolean(selectedItem));
-                if (!selectedItem) {
-                    infoBar.innerHTML = `<span style="color: var(--text-muted);">Tipp: Klicke auf ein Pokémon-Symbol auf der Karte oder in der Liste, um die Länder hervorzuheben und die Dex-Vorschau zu öffnen.</span>`;
                 }
             }
 
