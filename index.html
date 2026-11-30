@@ -2447,6 +2447,9 @@
             <!-- Suchstring-Builder (Profi-Builder + Klartext-Übersetzung) -->
             <div id="pogoSearchBuilderCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4"></div>
 
+            <!-- Nutzbare Unicode-Symbole & Spitznamen-Baukasten (max. 12 Zeichen) -->
+            <div id="pogoUnicodeCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3.5"></div>
+
             <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
@@ -14103,9 +14106,9 @@
         }
 
         const PVP_IV_LEAGUES = [
-            { key: 'gl', short: 'SL', name: 'Superliga',   cap: 1500,     capLabel: '≤1500',  accent: '#0ea5e9' },
-            { key: 'ul', short: 'HL', name: 'Hyperliga',   cap: 2500,     capLabel: '≤2500',  accent: '#f59e0b' },
-            { key: 'ml', short: 'ML', name: 'Meisterliga', cap: Infinity, capLabel: 'Lvl 50', accent: '#a855f7' }
+            { key: 'gl', iconKey: '1500',  short: 'SL', name: 'Superliga',   cap: 1500,     capLabel: '≤1500',  accent: '#0ea5e9' },
+            { key: 'ul', iconKey: '2500',  short: 'HL', name: 'Hyperliga',   cap: 2500,     capLabel: '≤2500',  accent: '#f59e0b' },
+            { key: 'ml', iconKey: '10000', short: 'ML', name: 'Meisterliga', cap: Infinity, capLabel: 'Lvl 50', accent: '#a855f7' }
         ];
         const _pvpIvTableCache = new Map();
         let _pvpCpmByHalfLvl = null;
@@ -14243,7 +14246,7 @@
 
             const summaryInlineHtml = leagueRows.map(({ lg, rank, rankColorCls }) => `
                 <span class="inline-flex items-center gap-1">
-                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                    ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-3.5 h-3.5', title: lg.name })}
                     <span>${lg.short}</span>
                     ${rank > 0
                         ? `<strong class="${rankColorCls}">#${rank}</strong>`
@@ -14256,7 +14259,7 @@
                     ${leagueRows.map(({ lg, rank, pctStr, cp, lvlStr, best, rankColorCls, isBestSelected }) => `
                         <div class="flex items-center justify-between gap-2 text-[11px] font-mono px-2.5 py-1.5 rounded-xl themed-sub">
                             <span class="inline-flex items-center gap-1.5 min-w-0">
-                                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                                ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-4 h-4', title: lg.name })}
                                 <span class="font-bold shrink-0">${lg.short}</span>
                                 ${rank > 0 ? `
                                     <span class="font-black ${rankColorCls} shrink-0">#${rank}</span>
@@ -20633,24 +20636,24 @@
         // =========================================================================
 
         const POGO_SEARCH_STAR_OPTIONS = [
-            { val: '0*,1*,2*',                           label: '0–2★',                   text: 'alle 0–2★ Pokémon' },
-            { val: '3*,4*',                              label: '3–4★',                   text: 'alle 3–4★ Pokémon' },
-            { val: '4*',                                 label: '4★ (100%)',              text: 'alle 4★ (100% IV) Pokémon' },
-            { val: '4ang,4vert&4ang,4kp&4vert,4kp&!4*',  label: 'Silberner Kronkorken',   text: 'alle Silberner-Kronkorken-Kandidaten (exakt 2×15 IV)' },
-            { val: '0-1ang&3-4vert&3-4kp',               label: 'PvP-IV',                 text: 'alle PvP-IV-Kandidaten (0–1 ANG, 3–4 VERT/KP)' },
-            { val: '0ang&0vert&0kp',                     label: '0% (Nundo)',             text: 'alle 0%-IV (Nundo) Pokémon' },
-            { val: '',                                   label: 'Alle',                   text: 'alle Pokémon' }
+            { val: '0*,1*,2*',                                                                       label: '0–2★',                 text: 'alle 0–2★ Pokémon' },
+            { val: '3*,4*',                                                                          label: '3–4★',                 text: 'alle 3–4★ Pokémon' },
+            { val: '4*',                                                                             label: '4★ (100%)',            text: 'alle 4★ (100% IV) Pokémon' },
+            { val: '4angriffs-wert,4verteidigungs-wert&4angriffs-wert,4kp&4verteidigungs-wert,4kp&!4*', label: 'Silberner Kronkorken', text: 'alle Silberner-Kronkorken-Kandidaten (exakt 2×15 IV)' },
+            { val: '0-1angriffs-wert&3-4verteidigungs-wert&3-4kp',                                   label: 'PvP-IV',               text: 'alle PvP-IV-Kandidaten (0–1 Angriff, 3–4 Vert./KP)' },
+            { val: '0angriffs-wert&0verteidigungs-wert&0kp',                                         label: '0% (Nundo)',           text: 'alle 0%-IV (Nundo) Pokémon' },
+            { val: '',                                                                               label: 'Alle',                 text: 'alle Pokémon' }
         ];
         const POGO_SEARCH_IV_VALUE_OPTIONS = [
-            { key: '4ang',          label: '15 ANG (4ang)' },
-            { key: '4vert',         label: '15 VERT (4vert)' },
-            { key: '4kp',           label: '15 KP (4kp)' },
-            { key: '3-4ang',        label: '11–15 ANG' },
-            { key: '3-4vert',       label: '11–15 VERT' },
-            { key: '3-4kp',         label: '11–15 KP' },
-            { key: '0ang',          label: '0 ANG' },
-            { key: '0-1ang',        label: '0–5 ANG' },
-            { key: 'hypertraining', label: 'Hypertraining' }
+            { key: '4angriffs-wert',        label: '15 Angriff' },
+            { key: '4verteidigungs-wert',   label: '15 Verteidigung' },
+            { key: '4kp',                   label: '15 KP' },
+            { key: '3-4angriffs-wert',      label: '11–15 Angriff' },
+            { key: '3-4verteidigungs-wert', label: '11–15 Verteidigung' },
+            { key: '3-4kp',                 label: '11–15 KP' },
+            { key: '0angriffs-wert',        label: '0 Angriff' },
+            { key: '0-1angriffs-wert',      label: '0–5 Angriff' },
+            { key: 'hypertraining',         label: 'Hypertraining' }
         ];
         const POGO_SEARCH_AGE_OPTIONS = [
             { val: 'alter0',         label: 'Heute',          text: ' von heute' },
@@ -20948,7 +20951,7 @@
                         <div class="space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-black uppercase tracking-wider text-rose-500">
-                                    2. Schutz-Ausschlüsse (!)
+                                    Ausschlüsse (!)
                                 </span>
                                 <span class="text-[10px] font-bold opacity-60">Verhindert versehentliches Verschicken</span>
                             </div>
@@ -20980,6 +20983,235 @@
                     >
                         ${st.copied ? '✓ Kopiert!' : '⧉ Kopieren'}
                     </button>
+                </div>
+            `;
+        }
+
+        // =========================================================================
+        // 8B. TOOLS: NUTZBARE UNICODE-SYMBOLE & SPITZNAMEN-BAUKASTEN (NR. 1)
+        // =========================================================================
+
+        const POGO_UNICODE_CATEGORIES = [
+            {
+                id: 'iv_dark',
+                label: 'IV Gefüllt',
+                syms: ['⓿','❶','❷','❸','❹','❺','❻','❼','❽','❾','❿','⓫','⓬','⓭','⓮','⓯']
+            },
+            {
+                id: 'iv_light',
+                label: 'IV Offen',
+                syms: ['⓪','①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫','⑬','⑭','⑮']
+            },
+            {
+                id: 'sup',
+                label: 'Hoch / Tief',
+                syms: ['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹','₀','₁','₂','₃','₄','₅','₆','₇','₈','₉','⁺','⁻']
+            },
+            {
+                id: 'status',
+                label: 'Sterne & Rang',
+                syms: ['★','☆','✦','✧','♛','♚','♠','♣','♥','♦','†','‡','§','¶','∞','Ω','±','×','÷']
+            },
+            {
+                id: 'shapes',
+                label: 'Formen & Pfeile',
+                syms: ['●','○','◎','◆','◇','◈','▲','△','▼','▽','■','□','↑','↓','→','←','↔','↗','↘','·','•']
+            }
+        ];
+
+        const pogoUnicodeState = {
+            cat: 'iv_dark',
+            name: '',
+            directCopy: false,
+            toast: ''
+        };
+        let _pogoUnicodeToastTimer = null;
+
+        function _showUnicodeToast(msg) {
+            pogoUnicodeState.toast = msg;
+            const el = document.getElementById('pogoUnicodeToast');
+            if (el) {
+                el.textContent = msg;
+                el.classList.toggle('hidden', !msg);
+            }
+            clearTimeout(_pogoUnicodeToastTimer);
+            if (msg) {
+                _pogoUnicodeToastTimer = setTimeout(() => {
+                    pogoUnicodeState.toast = '';
+                    const t = document.getElementById('pogoUnicodeToast');
+                    if (t) {
+                        t.textContent = '';
+                        t.classList.add('hidden');
+                    }
+                }, 1600);
+            }
+        }
+
+        function _copyToClipboardText(txt) {
+            if (!txt) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(txt).catch(() => {});
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = txt;
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (e) {}
+                document.body.removeChild(ta);
+            }
+        }
+
+        function setUnicodeCategory(catId) {
+            pogoUnicodeState.cat = catId;
+            renderUnicodeSymbolsTool();
+        }
+
+        function toggleUnicodeDirectCopyMode() {
+            pogoUnicodeState.directCopy = !pogoUnicodeState.directCopy;
+            renderUnicodeSymbolsTool();
+        }
+
+        function onUnicodeNameInput(val) {
+            const chars = Array.from(String(val || '')).slice(0, 12);
+            pogoUnicodeState.name = chars.join('');
+            const counterEl = document.getElementById('pogoUnicodeCounter');
+            if (counterEl) {
+                counterEl.textContent = `${chars.length}/12 Zeichen`;
+                counterEl.className = `text-[11px] font-mono font-black ${chars.length >= 12 ? 'text-rose-500' : 'opacity-65'}`;
+            }
+        }
+
+        function clickUnicodeSymbol(sym) {
+            if (pogoUnicodeState.directCopy) {
+                _copyToClipboardText(sym);
+                _showUnicodeToast(`✓ „${sym}“ kopiert`);
+                return;
+            }
+            const chars = Array.from(pogoUnicodeState.name || '');
+            if (chars.length >= 12) {
+                _showUnicodeToast('Max. 12 Zeichen erreicht');
+                return;
+            }
+            chars.push(sym);
+            pogoUnicodeState.name = chars.join('');
+            const inp = document.getElementById('pogoUnicodeNameInput');
+            if (inp) inp.value = pogoUnicodeState.name;
+            onUnicodeNameInput(pogoUnicodeState.name);
+        }
+
+        function backspaceUnicodeName() {
+            const chars = Array.from(pogoUnicodeState.name || '');
+            chars.pop();
+            pogoUnicodeState.name = chars.join('');
+            const inp = document.getElementById('pogoUnicodeNameInput');
+            if (inp) inp.value = pogoUnicodeState.name;
+            onUnicodeNameInput(pogoUnicodeState.name);
+        }
+
+        function clearUnicodeName() {
+            pogoUnicodeState.name = '';
+            const inp = document.getElementById('pogoUnicodeNameInput');
+            if (inp) inp.value = '';
+            onUnicodeNameInput('');
+        }
+
+        function copyUnicodeBuiltName() {
+            if (!pogoUnicodeState.name) return;
+            _copyToClipboardText(pogoUnicodeState.name);
+            _showUnicodeToast('✓ Name kopiert!');
+        }
+
+        function renderUnicodeSymbolsTool() {
+            const card = document.getElementById('pogoUnicodeCard');
+            if (!card) return;
+            card.dataset.mounted = '1';
+            const st = pogoUnicodeState;
+            const curCat = POGO_UNICODE_CATEGORIES.find(c => c.id === st.cat) || POGO_UNICODE_CATEGORIES[0];
+            const charLen = Array.from(st.name || '').length;
+            const escVal = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+            card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+                                Pokémon GO Spitznamen • iOS &amp; Android
+                            </span>
+                            <span id="pogoUnicodeToast" class="${st.toast ? '' : 'hidden'} text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${st.toast}</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black mt-0.5">
+                            Nutzbare Unicode-Symbole
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onclick="toggleUnicodeDirectCopyMode()"
+                            class="px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border cursor-pointer transition ${st.directCopy ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'themed-sub opacity-80 hover:opacity-100'}"
+                            style="${st.directCopy ? '' : 'border-color: var(--border-color);'}"
+                            title="Wechseln zwischen Einfügen in den Namen und sofortiger Einzel-Kopie"
+                        >
+                            ${st.directCopy ? '✓ Direkt-Kopie aktiv' : 'Modus: In Namen einfügen'}
+                        </button>
+                        <span id="pogoUnicodeCounter" class="text-[11px] font-mono font-black ${charLen >= 12 ? 'text-rose-500' : 'opacity-65'}">${charLen}/12 Zeichen</span>
+                    </div>
+                </div>
+
+                <!-- Namens-Baukasten -->
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+                    <input
+                        id="pogoUnicodeNameInput"
+                        type="text"
+                        maxlength="12"
+                        value="${escVal(st.name)}"
+                        oninput="onUnicodeNameInput(this.value)"
+                        placeholder="Spitznamen eintippen &amp; Symbole unten anklicken (z. B. Mewtu⓯⓮⓯★)..."
+                        class="flex-1 min-w-[180px] themed-sub rounded-xl px-3.5 py-2 text-sm font-mono font-bold border focus:outline-none focus:border-emerald-500"
+                        style="border-color: var(--border-color);"
+                    />
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button
+                            type="button"
+                            onclick="backspaceUnicodeName()"
+                            class="px-2.5 py-2 rounded-xl themed-sub border hover:brightness-95 text-xs font-black cursor-pointer transition"
+                            style="border-color: var(--border-color);"
+                            title="Letztes Zeichen löschen"
+                        >⌫</button>
+                        <button
+                            type="button"
+                            onclick="clearUnicodeName()"
+                            class="px-2.5 py-2 rounded-xl themed-sub border hover:brightness-95 text-xs font-black cursor-pointer transition"
+                            style="border-color: var(--border-color);"
+                            title="Namen leeren"
+                        >✕</button>
+                        <button
+                            type="button"
+                            onclick="copyUnicodeBuiltName()"
+                            class="px-4 py-2 rounded-full text-xs font-black cursor-pointer hover:brightness-95 active:scale-95 transition shadow-sm"
+                            style="background: var(--powerup-grad); color: #0b3d33;"
+                        >⧉ Kopieren</button>
+                    </div>
+                </div>
+
+                <!-- Kategorie-Tabs -->
+                <div class="flex flex-wrap gap-1.5">
+                    ${POGO_UNICODE_CATEGORIES.map(c => {
+                        const active = c.id === st.cat;
+                        return `<button type="button" onclick="setUnicodeCategory('${c.id}')" class="px-2.5 py-1 rounded-xl text-xs font-extrabold cursor-pointer border transition ${active ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'themed-sub opacity-80 hover:opacity-100'}" style="${active ? '' : 'border-color: var(--border-color);'}">${c.label}</button>`;
+                    }).join('')}
+                </div>
+
+                <!-- Symbol-Raster -->
+                <div class="grid grid-cols-8 sm:grid-cols-11 md:grid-cols-16 gap-1.5">
+                    ${curCat.syms.map(s => `
+                        <button
+                            type="button"
+                            onclick="clickUnicodeSymbol('${s}')"
+                            title="${st.directCopy ? `Kopieren: ${s}` : `In Namen einfügen: ${s}`}"
+                            class="h-9 rounded-xl themed-sub border hover:border-emerald-500 hover:bg-emerald-500/10 text-sm sm:text-base font-bold flex items-center justify-center cursor-pointer transition active:scale-95"
+                            style="border-color: var(--border-color);"
+                        >${s}</button>
+                    `).join('')}
                 </div>
             `;
         }
@@ -21527,6 +21759,9 @@
         function renderRegionalsView(selectionOnly = false) {
             if (!document.getElementById('pogoSearchBuilderCard')?.dataset.mounted) {
                 renderSearchStringBuilder();
+            }
+            if (!document.getElementById('pogoUnicodeCard')?.dataset.mounted) {
+                renderUnicodeSymbolsTool();
             }
             const listBox = document.getElementById('regionalListContainer');
             const mapBox = document.getElementById('regionalWorldMap');
