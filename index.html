@@ -10266,7 +10266,7 @@
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="flex gap-1">${renderTypeBadges(p.types, false)}</div>
-                                <div class="text-[10px] font-bold uppercase opacity-65 mt-0.5">${p.types.join(' / ')}</div>
+                                <div class="text-[10px] font-bold uppercase opacity-65 mt-0.5">${p.types.join(' <span class="mx-1">/</span> ')}</div>
                             </div>
                             <div>
                                 <div id="slot${slotLetter}-edps" class="font-black font-mono text-emerald-600 dark:text-emerald-400">${formatNum(m.eDps, 2)}</div>
@@ -13887,7 +13887,7 @@
                             </div>
                             <div class="px-1.5 pb-2 flex flex-col items-center justify-center">
                                 <div class="flex items-center justify-center gap-1.5">${renderTypeBadges(p.types, false)}</div>
-                                <div class="text-[10px] font-extrabold uppercase opacity-70 mt-1 truncate max-w-full">${p.types.join(' / ')}</div>
+                                <div class="text-[10px] font-extrabold uppercase opacity-70 mt-1 truncate max-w-full">${p.types.join(' <span class="mx-1">/</span> ')}</div>
                             </div>
                             <div class="px-1.5 pb-2 border-l" style="border-color: var(--border-color);">
                                 <div class="text-sm sm:text-base font-black font-mono text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
