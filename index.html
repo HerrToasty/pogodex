@@ -384,6 +384,60 @@
             animation: dexSortPopIn 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
+        .pvp-league-switch {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .pvp-league-thumb {
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-radius: 0.75rem;
+            background: var(--powerup-grad);
+            box-shadow: 0 4px 12px rgba(10, 184, 164, 0.34);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 0;
+            will-change: transform, width, height;
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease, opacity 0.16s ease;
+        }
+
+        .pvp-league-switch[data-league="1500"] .pvp-league-thumb {
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.36);
+        }
+
+        .pvp-league-switch[data-league="2500"] .pvp-league-thumb {
+            background: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.36);
+        }
+
+        .pvp-league-switch[data-league="10000"] .pvp-league-thumb {
+            background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%);
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.38);
+        }
+
+        .pvp-league-switch > .pvp-league-pill {
+            position: relative;
+            z-index: 1;
+            background: transparent !important;
+            transition: color 0.12s ease-out, opacity 0.12s ease-out, transform 0.12s ease !important;
+        }
+
+        .pvp-league-switch > .pvp-league-pill:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes pvpLeagueCardIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .pvp-league-card-anim {
+            animation: pvpLeagueCardIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
         /* Kalender-Kategorie-Pills & Badges (kontrastreich im Light- & Dark-Mode via body.dark-mode) */
         .cal-pill-emerald { background: rgba(16, 185, 129, 0.14); color: #065f46; border-color: rgba(16, 185, 129, 0.42); }
         .cal-pill-rose    { background: rgba(244, 63, 94, 0.14);  color: #9f1239; border-color: rgba(244, 63, 94, 0.42); }
@@ -2179,19 +2233,20 @@
                             <path d="m21 21-4.3-4.3"/>
                         </svg>
                     </div>
-                    <div id="pvpLeagueFilterBar" class="flex flex-wrap items-center gap-1.5">
-                        <button type="button" onclick="setPvpLeagueFilter('ALL')" data-pvp-league="ALL" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer bg-emerald-500 text-white shadow-sm">
+                    <div id="pvpLeagueFilterBar" data-league="ALL" class="pvp-league-switch themed-sub inline-flex flex-wrap items-center gap-1 p-1 rounded-2xl border" style="border-color: var(--border-color);">
+                        <span id="pvpLeagueThumb" class="pvp-league-thumb" aria-hidden="true"></span>
+                        <button type="button" onclick="setPvpLeagueFilter('ALL')" data-pvp-league="ALL" aria-pressed="true" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer text-white">
                             <span>Alle 3 Ligen</span>
                         </button>
-                        <button type="button" onclick="setPvpLeagueFilter('1500')" data-pvp-league="1500" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer themed-sub">
+                        <button type="button" onclick="setPvpLeagueFilter('1500')" data-pvp-league="1500" aria-pressed="false" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100">
                             <span class="pvp-pill-icon" data-league-icon="1500"></span>
                             <span>Superliga (1500)</span>
                         </button>
-                        <button type="button" onclick="setPvpLeagueFilter('2500')" data-pvp-league="2500" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer themed-sub">
+                        <button type="button" onclick="setPvpLeagueFilter('2500')" data-pvp-league="2500" aria-pressed="false" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100">
                             <span class="pvp-pill-icon" data-league-icon="2500"></span>
                             <span>Hyperliga (2500)</span>
                         </button>
-                        <button type="button" onclick="setPvpLeagueFilter('10000')" data-pvp-league="10000" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer themed-sub">
+                        <button type="button" onclick="setPvpLeagueFilter('10000')" data-pvp-league="10000" aria-pressed="false" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100">
                             <span class="pvp-pill-icon" data-league-icon="10000"></span>
                             <span>Meisterliga (∞)</span>
                         </button>
@@ -19499,16 +19554,57 @@
             openPokemonInInspector(resolvedId, null, allowShadow, false);
         }
 
+        let _pvpLeagueThumbInit = false;
+        let _pvpLeagueResizeBound = false;
+
+        function updatePvpLeagueThumb(instant = false) {
+            const bar = document.getElementById('pvpLeagueFilterBar');
+            const thumb = document.getElementById('pvpLeagueThumb');
+            if (!bar || !thumb || bar.offsetWidth === 0) return;
+            const league = appState.pvpLeagueFilter || 'ALL';
+            bar.setAttribute('data-league', league);
+            const activeBtn = bar.querySelector(`.pvp-league-pill[data-pvp-league="${league}"]`);
+            if (!activeBtn) return;
+            const applyPos = () => {
+                thumb.style.width = `${activeBtn.offsetWidth}px`;
+                thumb.style.height = `${activeBtn.offsetHeight}px`;
+                thumb.style.transform = `translate3d(${activeBtn.offsetLeft}px, ${activeBtn.offsetTop}px, 0)`;
+                thumb.style.opacity = '1';
+            };
+            if (instant || !_pvpLeagueThumbInit) {
+                thumb.style.transition = 'none';
+                applyPos();
+                void thumb.offsetWidth;
+                thumb.style.transition = '';
+                _pvpLeagueThumbInit = true;
+            } else {
+                applyPos();
+            }
+            if (!_pvpLeagueResizeBound) {
+                _pvpLeagueResizeBound = true;
+                let rafId = null;
+                window.addEventListener('resize', () => {
+                    if (rafId) cancelAnimationFrame(rafId);
+                    rafId = requestAnimationFrame(() => updatePvpLeagueThumb(true));
+                }, { passive: true });
+            }
+        }
+
         function setPvpLeagueFilter(leagueKey) {
-            appState.pvpLeagueFilter = leagueKey || 'ALL';
+            const next = leagueKey || 'ALL';
+            const changed = appState.pvpLeagueFilter !== next;
+            appState.pvpLeagueFilter = next;
             document.querySelectorAll('.pvp-league-pill').forEach(btn => {
                 const active = btn.getAttribute('data-pvp-league') === appState.pvpLeagueFilter;
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
                 btn.className = active
-                    ? 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer bg-emerald-500 text-white shadow-sm'
-                    : 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black transition cursor-pointer themed-sub';
+                    ? 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer text-white'
+                    : 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100';
             });
+            updatePvpLeagueThumb(false);
+            if (!changed) return;
             scheduleAfterPaint('pvpLeagueFilter', () => {
-                renderPvpView();
+                renderPvpView(true);
                 markTabClean('pvp');
             });
         }
@@ -19607,7 +19703,7 @@
             }
         }
 
-        function renderPvpView() {
+        function renderPvpView(animateCards = false) {
             const heroEl = document.getElementById('pvpHeroEmblem');
             if (heroEl && !heroEl.dataset.rendered) {
                 heroEl.innerHTML = renderPvpHeroEmblemSvg();
@@ -19620,6 +19716,7 @@
                     el.dataset.rendered = '1';
                 }
             });
+            requestAnimationFrame(() => updatePvpLeagueThumb(!_pvpLeagueThumbInit));
 
             const legendEl = document.getElementById('pvpTierLegendBar');
             const gridEl = document.getElementById('pvpLeaguesGrid');
@@ -19647,7 +19744,7 @@
                 ? 'grid grid-cols-1 gap-5'
                 : 'grid grid-cols-1 xl:grid-cols-3 gap-5';
 
-            gridEl.innerHTML = visibleLeagues.map(league => {
+            gridEl.innerHTML = visibleLeagues.map((league, leagueIdx) => {
                 const rawList = (PVP_LIVE_RANKINGS[league.key] || []).slice(0, 50);
                 const resolved = rawList.map(item => {
                     const sp = resolvePvpSpeciesEntry(item.speciesId, item.speciesName, item.fallbackDex);
@@ -19744,7 +19841,7 @@
                     }).join('');
 
                 return `
-                    <div class="themed-card rounded-3xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="themed-card rounded-3xl overflow-hidden shadow-sm flex flex-col${animateCards ? ' pvp-league-card-anim' : ''}"${animateCards ? ` style="animation-delay:${leagueIdx * 45}ms;"` : ''}>
                         <div class="px-4 py-3 border-b flex items-center justify-between gap-2.5" style="background:${league.softBg}; border-color: var(--border-color); border-top: 4px solid ${league.accent};">
                             <div class="flex items-center gap-2.5 min-w-0">
                                 ${renderPvpLeagueSvg(league.key, { sizeClass: 'w-9 h-9', title: league.title })}
