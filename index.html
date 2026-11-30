@@ -2185,6 +2185,42 @@
                     </div>
                 </div>
 
+                <!-- Untertab-Navigation: Aktuelle vs. Upcoming Raidbosse -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t" style="border-color: var(--border-color);">
+                    <div
+                        id="raidBossSubTabSwitch"
+                        class="inline-flex items-center gap-1 p-1 rounded-2xl themed-sub border"
+                        style="border-color: var(--border-color);"
+                        role="tablist"
+                        aria-label="Raidbosse Zeitraum wählen"
+                    >
+                        <button
+                            type="button"
+                            id="raidSubTabCurrentBtn"
+                            data-raidtab="current"
+                            role="tab"
+                            aria-selected="true"
+                            onclick="setRaidBossTab('current')"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-500 text-white shadow-sm cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap"
+                        >
+                            <span>Aktuelle Raidbosse</span>
+                            <span id="raidCurrentCountBadge" class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black">0</span>
+                        </button>
+                        <button
+                            type="button"
+                            id="raidSubTabUpcomingBtn"
+                            data-raidtab="upcoming"
+                            role="tab"
+                            aria-selected="false"
+                            onclick="setRaidBossTab('upcoming')"
+                            class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap"
+                        >
+                            <span>Upcoming Raidbosse</span>
+                            <span id="raidUpcomingCountBadge" class="px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black">0</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Filter & Search Bar for Raids -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 border-t" style="border-color: var(--border-color);">
                     <div class="flex flex-wrap items-center gap-1.5">
@@ -6829,6 +6865,7 @@
         ];
 
         let RAID_BOSSES_DATA = [...CURATED_RAID_BOSSES_FALLBACK];
+        let UPCOMING_RAID_BOSSES_DATA = [];
 
         let EVENTS_DATA = [
             {
@@ -6948,6 +6985,7 @@
             lvlLucky: false,
             counterIncludeMega: true,
             counterIncludeShadow: true,
+            raidBossTab: 'current',
             raidTierFilter: 'ALL',
             eventFilter: 'ALL',
             eventCategoryFilter: 'ALL',
@@ -14295,14 +14333,14 @@
         }
 
         function jumpToBossCounters(bossId) {
-            const boss = RAID_BOSSES_DATA.find(b => b.id === bossId);
+            const boss = RAID_BOSSES_DATA.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
             if (!boss) return;
             const match = FULL_DEX_LIST.find(p => p.spriteId === boss.spriteId || p.name.toLowerCase() === boss.name.toLowerCase()) || FULL_DEX_LIST[0];
             openPokemonInInspector(match.id, 'counters');
         }
 
         function jumpToBossDex(bossId) {
-            const boss = RAID_BOSSES_DATA.find(b => b.id === bossId);
+            const boss = RAID_BOSSES_DATA.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
             if (!boss) return;
             const isCrypto = boss.tier === 'Crypto';
             const isMax = boss.tier === 'Max';
@@ -15227,6 +15265,36 @@
             return 150;
         }
 
+        function setRaidBossTab(tab) {
+            const nextTab = tab === 'upcoming' ? 'upcoming' : 'current';
+            appState.raidBossTab = nextTab;
+            const curBtn = document.getElementById('raidSubTabCurrentBtn');
+            const upBtn = document.getElementById('raidSubTabUpcomingBtn');
+            const curBadge = document.getElementById('raidCurrentCountBadge');
+            const upBadge = document.getElementById('raidUpcomingCountBadge');
+            const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs font-black bg-emerald-500 text-white shadow-sm cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap';
+            const inactiveCls = 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer transition inline-flex items-center gap-1.5 whitespace-nowrap';
+            if (curBtn) {
+                curBtn.setAttribute('aria-selected', nextTab === 'current' ? 'true' : 'false');
+                curBtn.className = nextTab === 'current' ? activeCls : inactiveCls;
+            }
+            if (upBtn) {
+                upBtn.setAttribute('aria-selected', nextTab === 'upcoming' ? 'true' : 'false');
+                upBtn.className = nextTab === 'upcoming' ? activeCls : inactiveCls;
+            }
+            if (curBadge) {
+                curBadge.className = nextTab === 'current'
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black';
+            }
+            if (upBadge) {
+                upBadge.className = nextTab === 'upcoming'
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black';
+            }
+            renderRaidBosses();
+        }
+
         function setRaidTierFilter(tier) {
             appState.raidTierFilter = tier;
             document.querySelectorAll('.raid-tier-btn').forEach(btn => {
@@ -15355,13 +15423,253 @@
             };
         }
 
+        function extractUpcomingRaidBossesFromEvents() {
+            const nowMs = Date.now();
+            const upcoming = [];
+            const seenKeys = new Set();
+
+            const parseTs = (val) => {
+                if (!val) return NaN;
+                if (typeof val === 'number') return val > 1e12 ? val : val * 1000;
+                const t = Date.parse(String(val));
+                return Number.isFinite(t) ? t : NaN;
+            };
+
+            const resolveWeatherString = (types) => {
+                const boosts = getPokemonWeatherBoosts(types || []);
+                if (!boosts.length) return 'Event-Rotation';
+                return [...new Set(boosts.map(w => w.label))].join(' / ');
+            };
+
+            (EVENTS_DATA || []).forEach((ev, evIdx) => {
+                if (!ev) return;
+                const startMs = parseTs(ev.startIso || ev.startDate || ev.start);
+                if (!Number.isFinite(startMs) || startMs <= nowMs) return;
+
+                const title = String(ev.title || '');
+                const category = String(ev.category || '');
+                const catTitle = `${category} ${title}`;
+
+                const isMaxEvent = /max[\s-]*montag|max[\s-]*monday|max[\s-]*kämpf|max[\s-]*battle|dynamax|gigadynamax|gigantamax|unendynamax|eternamax/i.test(catTitle);
+                const isMegaEvent = /mega[\s-]*raid|mega[\s-]*debüt|mega[\s-]*debut|proto[\s-]*raid|primal[\s-]*raid/i.test(catTitle);
+                const isCryptoEvent = /crypto[\s-]*raid|shadow[\s-]*raid/i.test(catTitle);
+                const isRaidEvent = /raid[\s-]*stunde|raid[\s-]*hour|raid[\s-]*tag|raid[\s-]*day|raid[\s-]*rotation|raid[\s-]*event|raid[\s-]*boss|raid[\s-]*weekend|raid[\s-]*battles|5★|5-star/i.test(catTitle);
+                const featuredList = Array.isArray(ev.featuredEntries) ? ev.featuredEntries : [];
+                const raidRoleEntries = featuredList.filter(fp => fp && fp.dex && /raid/i.test(String(fp.role || '')));
+
+                if (!isMaxEvent && !isMegaEvent && !isCryptoEvent && !isRaidEvent && raidRoleEntries.length === 0) return;
+
+                // Kandidaten ausschließlich aus echten Event-Daten sammeln (keine Platzhalter)
+                const rawCandidates = [];
+                const sourceEntries = raidRoleEntries.length > 0
+                    ? raidRoleEntries
+                    : ((isMaxEvent || isMegaEvent || isCryptoEvent || isRaidEvent) ? featuredList.filter(fp => fp && fp.dex) : []);
+
+                sourceEntries.forEach(fp => {
+                    rawCandidates.push({
+                        dex: Number(fp.dex),
+                        rawName: String(fp.name || ''),
+                        shiny: Boolean(fp.canBeShiny),
+                        role: String(fp.role || '')
+                    });
+                });
+
+                if (rawCandidates.length === 0 && Array.isArray(ev.featuredSprites) && ev.featuredSprites.length > 0) {
+                    ev.featuredSprites.forEach(sid => {
+                        const d = Number(sid);
+                        if (Number.isFinite(d) && d > 0) {
+                            rawCandidates.push({ dex: d, rawName: title, shiny: true, role: '' });
+                        }
+                    });
+                }
+
+                if (rawCandidates.length === 0) {
+                    const words = title.split(/[\s:,()–—-]+/).filter(w => w.length >= 3);
+                    const matchedDexes = new Set();
+                    words.forEach(w => {
+                        const low = w.toLowerCase();
+                        const enDex = EN_NAME_TO_DEX_MAP[low];
+                        if (enDex && !matchedDexes.has(enDex)) {
+                            matchedDexes.add(enDex);
+                            rawCandidates.push({ dex: enDex, rawName: title, shiny: true, role: '' });
+                            return;
+                        }
+                        const deMatch = FULL_DEX_LIST.find(p => !isSpecialNonBaseForm(p) && p.name.toLowerCase() === low);
+                        if (deMatch && !matchedDexes.has(deMatch.dex)) {
+                            matchedDexes.add(deMatch.dex);
+                            rawCandidates.push({ dex: deMatch.dex, rawName: title, shiny: true, role: '' });
+                        }
+                    });
+                }
+
+                const startDayKey = new Date(startMs).toISOString().slice(0, 10);
+
+                rawCandidates.forEach((cand, cIdx) => {
+                    const baseEntry = getBaseEntryForDex(cand.dex);
+                    if (!baseEntry) return;
+                    const combText = `${cand.rawName} ${title} ${category}`;
+
+                    let tier = '5★';
+                    let tierSubLabel = '5★ Raid';
+                    let displayEntry = baseEntry;
+                    let displayName = baseEntry.name;
+
+                    const wantsMega = isMegaEvent || /\b(mega|proto|primal)[\s-]/i.test(cand.rawName) || (/\b(mega|proto|primal)[\s-]/i.test(title) && FULL_DEX_LIST.some(x => x.dex === cand.dex && x.isMega));
+                    const wantsCrypto = isCryptoEvent || /\b(crypto|shadow)[\s-]/i.test(cand.rawName);
+                    const wantsMax = isMaxEvent || /dynamax|gigadynamax|gigantamax|unendynamax|eternamax/i.test(cand.rawName);
+
+                    if (wantsMega) {
+                        tier = 'Mega';
+                        const isPrimal = /proto|primal/i.test(combText);
+                        tierSubLabel = isPrimal ? 'Proto-Raid' : (/debüt|debut|tag|day/i.test(combText) ? 'Mega-Raid-Tag' : 'Mega-Raid');
+                        const xyzMatch = combText.match(/\b([XYZ])\b/i);
+                        const megaList = FULL_DEX_LIST.filter(x => x.dex === cand.dex && x.isMega);
+                        const matchedMega = (xyzMatch && megaList.find(m => m.id.endsWith(`-${xyzMatch[1].toLowerCase()}`))) || megaList[0];
+                        if (matchedMega) {
+                            displayEntry = matchedMega;
+                            displayName = matchedMega.name;
+                        } else {
+                            displayName = `${isPrimal ? 'Proto-' : 'Mega-'}${baseEntry.name}`;
+                        }
+                    } else if (wantsCrypto) {
+                        tier = 'Crypto';
+                        tierSubLabel = 'Crypto-Raid';
+                        displayName = baseEntry.name.startsWith('Crypto-') ? baseEntry.name : `Crypto-${baseEntry.name}`;
+                    } else if (wantsMax) {
+                        tier = 'Max';
+                        const isEternatus = cand.dex === 890;
+                        const isGmax = !isEternatus && /gigadynamax|gigantamax|g-max/i.test(combText);
+                        if (isEternatus) {
+                            tierSubLabel = 'Unendynamax 6★';
+                            displayName = 'Endynalos (Unendynamax)';
+                        } else if (isGmax) {
+                            tierSubLabel = 'G-Max 6★';
+                            const gmaxEntry = FULL_DEX_LIST.find(x => x.dex === cand.dex && x.isGmax);
+                            if (gmaxEntry) {
+                                displayEntry = gmaxEntry;
+                                displayName = gmaxEntry.name;
+                            } else {
+                                displayName = `Gigadynamax-${baseEntry.name}`;
+                            }
+                        } else {
+                            tierSubLabel = /max[\s-]*montag|max[\s-]*monday/i.test(catTitle) ? 'Max-Montag' : 'Dynamax-Kampf';
+                            displayName = `Dynamax-${baseEntry.name}`;
+                        }
+                    } else if (/3★|3-star/i.test(combText)) {
+                        tier = '3★';
+                        tierSubLabel = '3★ Raid';
+                    } else if (/1★|1-star/i.test(combText)) {
+                        tier = '1★';
+                        tierSubLabel = '1★ Raid';
+                    } else {
+                        tier = '5★';
+                        tierSubLabel = /raid[\s-]*stunde|raid[\s-]*hour/i.test(catTitle)
+                            ? 'Raid-Stunde'
+                            : (/raid[\s-]*tag|raid[\s-]*day/i.test(catTitle) ? 'Raid-Tag' : '5★ Raid');
+                    }
+
+                    const dedupKey = `${displayEntry.id}|${tier}|${startDayKey}`;
+                    if (seenKeys.has(dedupKey)) return;
+                    seenKeys.add(dedupKey);
+
+                    // Fang-WP beziehen sich bei Mega-Raids in GO auf die Basis-Form
+                    const catchStatsEntry = tier === 'Mega' ? baseEntry : displayEntry;
+                    const ivFloor = tier === 'Crypto' ? 6 : 10;
+                    const cp20Min = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 20, ivFloor, ivFloor, ivFloor);
+                    const cp20 = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 20, 15, 15, 15);
+                    const cp25Min = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 25, ivFloor, ivFloor, ivFloor);
+                    const cp25 = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 25, 15, 15, 15);
+                    const bossTypes = Array.isArray(displayEntry.types) && displayEntry.types.length ? displayEntry.types : (baseEntry.types || ['Normal']);
+
+                    upcoming.push({
+                        id: `up-boss-${evIdx}-${cIdx}-${displayEntry.id}`,
+                        enName: cand.rawName || title,
+                        name: displayName,
+                        spriteId: displayEntry.spriteId || baseEntry.dex,
+                        tier,
+                        tierSubLabel,
+                        types: bossTypes,
+                        shiny: Boolean(cand.shiny),
+                        cp20Min,
+                        cp20,
+                        cp25Min,
+                        cp25,
+                        weather: resolveWeatherString(bossTypes),
+                        startIso: ev.startIso || ev.startDate || ev.start || null,
+                        endIso: ev.endIso || ev.endDate || ev.end || null,
+                        startMs,
+                        eventTitle: title,
+                        isUpcoming: true
+                    });
+                });
+            });
+
+            upcoming.sort((a, b) => a.startMs - b.startMs || a.name.localeCompare(b.name, 'de'));
+            return upcoming;
+        }
+
+        function resolveBossUpcomingInfo(boss) {
+            const nowMs = Date.now();
+            const startMs = Number.isFinite(boss.startMs)
+                ? boss.startMs
+                : (boss.startIso ? Date.parse(String(boss.startIso)) : NaN);
+
+            if (Number.isFinite(startMs)) {
+                const d = new Date(startMs);
+                const dateStr = new Intl.DateTimeFormat('de-DE', {
+                    weekday: 'short',
+                    day: '2-digit',
+                    month: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                }).format(d);
+                const diffMs = Math.max(0, startMs - nowMs);
+                const totalMin = Math.floor(diffMs / 60000);
+                const days = Math.floor(totalMin / (60 * 24));
+                const hours = Math.floor((totalMin % (60 * 24)) / 60);
+                const mins = totalMin % 60;
+                let remainBadge = '';
+                if (days >= 1) {
+                    remainBadge = `in ${days} T ${hours} Std`;
+                } else if (hours >= 1) {
+                    remainBadge = `in ${hours} Std ${mins} Min`;
+                } else {
+                    remainBadge = `in ${Math.max(1, mins)} Min`;
+                }
+                return {
+                    hasDate: true,
+                    isUpcoming: true,
+                    label: `Ab ${dateStr} Uhr`,
+                    remainBadge,
+                    urgent: false,
+                    title: boss.eventTitle ? `Event: ${boss.eventTitle} (ab ${dateStr} Uhr)` : `Startet ab ${dateStr} Uhr`
+                };
+            }
+            return {
+                hasDate: false,
+                isUpcoming: true,
+                label: 'Kommende Rotation',
+                remainBadge: '',
+                urgent: false,
+                title: boss.eventTitle || 'Kommender Raid- oder Max-Boss'
+            };
+        }
+
         function renderRaidBosses() {
             const grid = document.getElementById('raidBossesGrid');
             if (!grid) return;
 
+            UPCOMING_RAID_BOSSES_DATA = extractUpcomingRaidBossesFromEvents();
+            const curBadge = document.getElementById('raidCurrentCountBadge');
+            const upBadge = document.getElementById('raidUpcomingCountBadge');
+            if (curBadge) curBadge.textContent = String(RAID_BOSSES_DATA.length);
+            if (upBadge) upBadge.textContent = String(UPCOMING_RAID_BOSSES_DATA.length);
+
+            const isUpcomingTab = appState.raidBossTab === 'upcoming';
+            const sourceList = isUpcomingTab ? UPCOMING_RAID_BOSSES_DATA : RAID_BOSSES_DATA;
             const searchVal = (document.getElementById('raidBossSearchInput')?.value || '').trim().toLowerCase();
 
-            const list = RAID_BOSSES_DATA.filter(b => {
+            const list = sourceList.filter(b => {
                 if (appState.raidTierFilter !== 'ALL' && b.tier !== appState.raidTierFilter) return false;
                 if (searchVal) {
                     const matchName = String(b.name || '').toLowerCase().includes(searchVal) ||
@@ -15374,9 +15682,14 @@
             });
 
             if (list.length === 0) {
+                const emptyText = isUpcomingTab
+                    ? (UPCOMING_RAID_BOSSES_DATA.length === 0
+                        ? 'Aktuell sind keine kommenden Raid- oder Max-Bosse in den Live-Event-Daten angekündigt.'
+                        : 'Keine kommenden Raidbosse für diesen Filter gefunden. Wähle „Alle“ oder passe die Suche an.')
+                    : 'Keine Raidbosse für diesen Filter gefunden. Klicke oben auf „Live-Sync“ oder wähle „Alle“.';
                 grid.innerHTML = `
                     <div class="col-span-full themed-sub rounded-2xl p-6 text-center text-xs font-bold opacity-75">
-                        Keine Raidbosse für diesen Filter gefunden. Klicke oben auf „Live-Sync“ oder wähle „Alle“.
+                        ${emptyText}
                     </div>
                 `;
                 return;
@@ -15420,7 +15733,10 @@
                     ? renderCustomSpriteImg(b.customImage, getSpriteUrlById(b.spriteId), b.name, `w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition duration-200 ${spriteFxCls}`)
                     : renderSpriteImg(b.spriteId, b.name, `w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition duration-200 ${spriteFxCls}`, b.spriteId);
 
-                const exp = resolveBossExpirationInfo(b);
+                const exp = b.isUpcoming ? resolveBossUpcomingInfo(b) : resolveBossExpirationInfo(b);
+                const badgeToneCls = exp.isUpcoming
+                    ? 'bg-sky-500/15 text-sky-600 dark:text-sky-400'
+                    : (exp.urgent ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400');
 
                 const tierBadgeIcon = isMegaBoss
                     ? renderMegaEnergySvg({ dex: b.spriteId, types: b.types }, { sizeClass: 'w-3 h-3', title: `${b.name}-Mega-Energie` })
@@ -15482,7 +15798,7 @@
                                         &#128337; ${exp.label}
                                     </span>
                                     ${exp.remainBadge
-                                        ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-black shrink-0 ${exp.urgent ? 'bg-rose-500/15 text-rose-500' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">${exp.remainBadge}</span>`
+                                        ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-black shrink-0 ${badgeToneCls}">${exp.remainBadge}</span>`
                                         : ''
                                     }
                                 </div>
