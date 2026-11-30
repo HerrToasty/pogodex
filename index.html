@@ -1655,7 +1655,9 @@
                             </select>
                             <select id="embeddedDexSort" onchange="resetAndRenderEmbeddedDex()" class="themed-sub rounded-xl px-2.5 py-2 text-xs font-extrabold cursor-pointer flex-1 min-w-[115px]">
                                 <option value="DEX">#0001 &#8593;</option>
+                                <option value="DEX_DESC">#1025 &#8595;</option>
                                 <option value="AZ">Alphabetisch (A–Z)</option>
+                                <option value="ZA">Alphabetisch (Z–A)</option>
                                 <option value="EDPS">DialgaDex eDPS (Meta)</option>
                                 <option value="TDO">DialgaDex TDO</option>
                                 <option value="CP">Höchste WP (Lvl 40)</option>
@@ -12549,8 +12551,12 @@
                 return true;
             });
 
-            if (sortMode === 'AZ') {
+            if (sortMode === 'DEX_DESC') {
+                filtered.sort((a, b) => b.dex - a.dex);
+            } else if (sortMode === 'AZ') {
                 filtered.sort((a, b) => a.name.localeCompare(b.name, 'de'));
+            } else if (sortMode === 'ZA') {
+                filtered.sort((a, b) => b.name.localeCompare(a.name, 'de'));
             } else if (sortMode === 'EDPS') {
                 filtered.sort((a, b) => (b.baseEdps || 0) - (a.baseEdps || 0));
             } else if (sortMode === 'TDO') {
