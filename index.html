@@ -2228,17 +2228,8 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <select
-                            id="raidApiSourceSelect"
-                            onchange="syncScrapedDuckRaids(true)"
-                            class="themed-sub rounded-xl px-2.5 py-1.5 text-xs font-extrabold cursor-pointer"
-                            title="Datenquelle für Live-Raids wählen"
-                        >
-                            <option value="AUTO">API: Auto-Kombi (PoGO-API DE + LeekDuck + Max)</option>
-                            <option value="POGOAPI">API: PoGO-API (Nativ Deutsch + Max-Kämpfe)</option>
-                            <option value="SCRAPEDDUCK">API: ScrapedDuck (LeekDuck Live-Scraper)</option>
-                            <option value="LILYDEX">API: LilyDex (GameMaster + GO Calendar)</option>
-                        </select>
+                        <input type="hidden" id="raidApiSourceSelect" value="AUTO" />
+                        <div data-pogo-select="raidApiSourceSelect" class="relative rounded-full themed-sub border p-0.5 transition" style="border-color: var(--border-color);"></div>
                         <button
                             type="button"
                             onclick="syncScrapedDuckRaids(true)"
@@ -2364,16 +2355,8 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <select
-                            id="eventApiSourceSelect"
-                            onchange="syncScrapedDuckEvents(true)"
-                            class="themed-sub rounded-xl px-2.5 py-2 text-xs font-extrabold cursor-pointer"
-                            title="Datenquelle für Live-Events wählen"
-                        >
-                            <option value="AUTO">API: Auto-Kombi (LeekDuck + GO Calendar)</option>
-                            <option value="SCRAPEDDUCK">API: ScrapedDuck (LeekDuck Live)</option>
-                            <option value="LILYDEX">API: LilyDex (GO Calendar ICS)</option>
-                        </select>
+                        <input type="hidden" id="eventApiSourceSelect" value="AUTO" />
+                        <div data-pogo-select="eventApiSourceSelect" class="relative rounded-full themed-sub border p-0.5 transition" style="border-color: var(--border-color);"></div>
                         <button
                             type="button"
                             onclick="syncScrapedDuckEvents(true)"
@@ -2494,22 +2477,10 @@
                         oninput="debounceUiSearch('regionals', renderRegionalsView, 90)"
                         class="themed-sub rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold focus:outline-none w-full"
                     />
-                    <select id="regionalZoneFilter" onchange="renderRegionalsView()" class="themed-sub rounded-xl px-2.5 py-2 text-xs font-extrabold cursor-pointer w-full">
-                        <option value="ALL">Alle Regionen &amp; Zonen</option>
-                        <option value="Europa">Europa</option>
-                        <option value="Nordamerika">Nordamerika</option>
-                        <option value="Südamerika">Mittel- &amp; Südamerika</option>
-                        <option value="Asien">Asien</option>
-                        <option value="Afrika">Afrika &amp; Naher Osten</option>
-                        <option value="Ozeanien">Australien &amp; Ozeanien</option>
-                        <option value="Hemisphäre">Hemisphären / Global-Split</option>
-                    </select>
-                    <select id="regionalSourceFilter" onchange="renderRegionalsView()" class="themed-sub rounded-xl px-2.5 py-2 text-xs font-extrabold cursor-pointer w-full">
-                        <option value="ALL">Alle Verfügbarkeiten</option>
-                        <option value="Wildnis">Wildnis</option>
-                        <option value="Raid">5★ Raid / Ultrabestie</option>
-                        <option value="Spezial">Eier / Formwechsel</option>
-                    </select>
+                    <input type="hidden" id="regionalZoneFilter" value="ALL" />
+                    <div data-pogo-select="regionalZoneFilter" class="relative w-full rounded-full themed-sub border p-0.5 transition" style="border-color: var(--border-color);"></div>
+                    <input type="hidden" id="regionalSourceFilter" value="ALL" />
+                    <div data-pogo-select="regionalSourceFilter" class="relative w-full rounded-full themed-sub border p-0.5 transition" style="border-color: var(--border-color);"></div>
                 </div>
 
                 <!-- Vollbreite Desktop-Weltkarte oben + 3-Spalten-Liste darunter -->
@@ -12928,6 +12899,156 @@
             resetAndRenderEmbeddedDex();
         }
 
+        const CUSTOM_POPOVER_SELECTS = {
+            raidApiSourceSelect: {
+                align: 'right',
+                widthCls: 'w-72',
+                title: 'Datenquelle für Live-Raids wählen',
+                onChange: () => syncScrapedDuckRaids(true),
+                options: [
+                    { val: 'AUTO',        badge: '⚡', label: 'Auto-Kombi',  sub: 'PoGO-API DE + LeekDuck + Max', short: 'API: Auto-Kombi' },
+                    { val: 'POGOAPI',     badge: 'DE', label: 'PoGO-API',    sub: 'Nativ Deutsch + Max-Kämpfe',   short: 'API: PoGO-API DE' },
+                    { val: 'SCRAPEDDUCK', badge: 'LD', label: 'ScrapedDuck', sub: 'LeekDuck Live-Scraper',        short: 'API: ScrapedDuck' },
+                    { val: 'LILYDEX',     badge: 'GM', label: 'LilyDex',     sub: 'GameMaster + GO Calendar',     short: 'API: LilyDex' }
+                ]
+            },
+            eventApiSourceSelect: {
+                align: 'right',
+                widthCls: 'w-72',
+                title: 'Datenquelle für Live-Events wählen',
+                onChange: () => syncScrapedDuckEvents(true),
+                options: [
+                    { val: 'AUTO',        badge: '⚡', label: 'Auto-Kombi',  sub: 'LeekDuck + GO Calendar', short: 'API: Auto-Kombi' },
+                    { val: 'SCRAPEDDUCK', badge: 'LD', label: 'ScrapedDuck', sub: 'LeekDuck Live',          short: 'API: ScrapedDuck' },
+                    { val: 'LILYDEX',     badge: 'GM', label: 'LilyDex',     sub: 'GO Calendar ICS',        short: 'API: LilyDex' }
+                ]
+            },
+            regionalZoneFilter: {
+                align: 'left',
+                widthCls: 'w-64',
+                title: 'Region / Zone filtern',
+                onChange: () => renderRegionalsView(),
+                options: [
+                    { val: 'ALL',         badge: '🌍', label: 'Alle Regionen & Zonen',     short: 'Alle Regionen & Zonen' },
+                    { val: 'Europa',      badge: 'EU', label: 'Europa',                    short: 'Europa' },
+                    { val: 'Nordamerika', badge: 'NA', label: 'Nordamerika',               short: 'Nordamerika' },
+                    { val: 'Südamerika',  badge: 'SA', label: 'Mittel- & Südamerika',      short: 'Mittel- & Südamerika' },
+                    { val: 'Asien',       badge: 'AS', label: 'Asien',                     short: 'Asien' },
+                    { val: 'Afrika',      badge: 'AF', label: 'Afrika & Naher Osten',      short: 'Afrika & Naher Osten' },
+                    { val: 'Ozeanien',    badge: 'OC', label: 'Australien & Ozeanien',     short: 'Australien & Ozeanien' },
+                    { val: 'Hemisphäre',  badge: '🌐', label: 'Hemisphären / Global-Split', short: 'Hemisphären / Global-Split' }
+                ]
+            },
+            regionalSourceFilter: {
+                align: 'left',
+                widthCls: 'w-60',
+                title: 'Verfügbarkeit filtern',
+                onChange: () => renderRegionalsView(),
+                options: [
+                    { val: 'ALL',     badge: 'All', label: 'Alle Verfügbarkeiten',   short: 'Alle Verfügbarkeiten' },
+                    { val: 'Wildnis', badge: '🌿',  label: 'Wildnis',                short: 'Wildnis' },
+                    { val: 'Raid',    badge: '⚔',   label: '5★ Raid / Ultrabestie',  short: '5★ Raid / Ultrabestie' },
+                    { val: 'Spezial', badge: '✦',   label: 'Eier / Formwechsel',     short: 'Eier / Formwechsel' }
+                ]
+            }
+        };
+        let openCustomPopoverSelectId = null;
+
+        function renderCustomPopoverSelect(id) {
+            const cfg = CUSTOM_POPOVER_SELECTS[id];
+            const host = document.querySelector(`[data-pogo-select="${id}"]`);
+            const input = document.getElementById(id);
+            if (!cfg || !host || !input) return;
+            const curVal = input.value || cfg.options[0].val;
+            const cur = cfg.options.find(o => o.val === curVal) || cfg.options[0];
+            const isOpen = openCustomPopoverSelectId === id;
+
+            host.style.borderColor = isOpen ? '#10b981' : 'var(--border-color)';
+            host.classList.toggle('ring-2', isOpen);
+            host.classList.toggle('ring-emerald-500/20', isOpen);
+
+            const menuAlignCls = cfg.align === 'right' ? 'right-0' : 'left-0';
+            host.innerHTML = `
+                <button
+                    type="button"
+                    onclick="toggleCustomPopoverSelect('${id}', event)"
+                    aria-haspopup="listbox"
+                    aria-expanded="${isOpen ? 'true' : 'false'}"
+                    title="${cfg.title || ''}"
+                    class="w-full inline-flex items-center justify-between gap-2 pl-3 pr-2.5 py-1.5 rounded-full text-xs font-extrabold cursor-pointer min-w-0"
+                >
+                    <span class="truncate">${cur.short}</span>
+                    <svg class="w-3 h-3 opacity-75 shrink-0 transition-transform duration-150" style="transform: rotate(${isOpen ? 180 : 0}deg);" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                        <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+                ${isOpen ? `
+                    <div
+                        role="listbox"
+                        aria-label="${cfg.title || id}"
+                        class="dex-sort-popover-anim absolute ${menuAlignCls} top-full mt-2 ${cfg.widthCls || 'w-64'} max-h-80 overflow-y-auto dex-scrollbox rounded-2xl themed-card border shadow-2xl p-1.5 z-50 space-y-0.5"
+                        style="border-color: var(--border-color);"
+                    >
+                        ${cfg.options.map(o => {
+                            const active = o.val === cur.val;
+                            return `
+                                <button
+                                    type="button"
+                                    role="option"
+                                    aria-selected="${active ? 'true' : 'false'}"
+                                    onclick="selectCustomPopoverOption('${id}', '${o.val}')"
+                                    class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition text-left ${active ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold' : 'hover:bg-black/5 dark:hover:bg-white/10 font-semibold'}"
+                                >
+                                    <span class="flex items-center gap-2 min-w-0">
+                                        <span class="w-6 h-5 rounded-lg flex items-center justify-center text-[10px] font-black shrink-0 ${active ? 'bg-emerald-500 text-white' : 'themed-sub opacity-80'}">${o.badge}</span>
+                                        <span class="min-w-0">
+                                            <span class="block truncate leading-tight">${o.label}</span>
+                                            ${o.sub ? `<span class="block truncate text-[10px] opacity-65 font-semibold leading-tight mt-0.5">${o.sub}</span>` : ''}
+                                        </span>
+                                    </span>
+                                    ${active ? '<span class="text-emerald-500 font-black shrink-0">✓</span>' : ''}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                ` : ''}
+            `;
+        }
+
+        function renderAllCustomPopoverSelects() {
+            Object.keys(CUSTOM_POPOVER_SELECTS).forEach(renderCustomPopoverSelect);
+        }
+
+        function closeAllCustomPopoverSelects() {
+            if (!openCustomPopoverSelectId) return;
+            const prev = openCustomPopoverSelectId;
+            openCustomPopoverSelectId = null;
+            renderCustomPopoverSelect(prev);
+        }
+
+        function toggleCustomPopoverSelect(id, ev) {
+            if (ev) ev.stopPropagation();
+            const prev = openCustomPopoverSelectId;
+            if (embeddedDexSortOpen) closeEmbeddedDexSortMenu();
+            if (embeddedDexGenOpen) closeEmbeddedDexGenMenu();
+            openCustomPopoverSelectId = (prev === id) ? null : id;
+            if (prev && prev !== id) renderCustomPopoverSelect(prev);
+            renderCustomPopoverSelect(id);
+        }
+
+        function selectCustomPopoverOption(id, val) {
+            const cfg = CUSTOM_POPOVER_SELECTS[id];
+            const input = document.getElementById(id);
+            if (!cfg || !input) return;
+            const changed = input.value !== val;
+            input.value = val;
+            openCustomPopoverSelectId = null;
+            renderCustomPopoverSelect(id);
+            if (changed && typeof cfg.onChange === 'function') {
+                cfg.onChange(val);
+            }
+        }
+
         document.addEventListener('click', (ev) => {
             if (embeddedDexSortOpen) {
                 const splitEl = document.getElementById('embeddedDexSortSplit');
@@ -12941,12 +13062,19 @@
                     closeEmbeddedDexGenMenu();
                 }
             }
+            if (openCustomPopoverSelectId) {
+                const host = document.querySelector(`[data-pogo-select="${openCustomPopoverSelectId}"]`);
+                if (host && !host.contains(ev.target)) {
+                    closeAllCustomPopoverSelects();
+                }
+            }
         });
 
         document.addEventListener('keydown', (ev) => {
             if (ev.key === 'Escape') {
                 if (embeddedDexSortOpen) closeEmbeddedDexSortMenu();
                 if (embeddedDexGenOpen) closeEmbeddedDexGenMenu();
+                if (openCustomPopoverSelectId) closeAllCustomPopoverSelects();
             }
         });
 
@@ -13965,6 +14093,223 @@
             if (document.getElementById('fsPowerUpArcSvg')) {
                 refreshFsLevelUpInPlace();
             }
+            updateFsIvPvpRankStripUi();
+        }
+
+        const PVP_IV_LEAGUES = [
+            { key: 'gl', short: 'SL', name: 'Superliga',   cap: 1500,     capLabel: '≤1500',  accent: '#0ea5e9' },
+            { key: 'ul', short: 'HL', name: 'Hyperliga',   cap: 2500,     capLabel: '≤2500',  accent: '#f59e0b' },
+            { key: 'ml', short: 'ML', name: 'Meisterliga', cap: Infinity, capLabel: 'Lvl 50', accent: '#a855f7' }
+        ];
+        const _pvpIvTableCache = new Map();
+        let _pvpCpmByHalfLvl = null;
+
+        function _getPvpCpmByHalfLvl() {
+            if (_pvpCpmByHalfLvl) return _pvpCpmByHalfLvl;
+            const arr = new Float64Array(99);
+            for (let i = 0; i < 99; i++) {
+                arr[i] = getCpmForLevel(1 + i * 0.5);
+            }
+            _pvpCpmByHalfLvl = arr;
+            return arr;
+        }
+
+        function _getPvpIvLeagueTable(baseAtk, baseDef, baseHp, cpCap) {
+            const cacheKey = `${baseAtk}|${baseDef}|${baseHp}|${cpCap === Infinity ? 'ML' : cpCap}`;
+            const cached = _pvpIvTableCache.get(cacheKey);
+            if (cached) return cached;
+
+            const cpms = _getPvpCpmByHalfLvl();
+            const isUnlimited = cpCap === Infinity;
+            const sps = new Float64Array(4096);
+            const cps = new Uint16Array(4096);
+            const lvlHalfs = new Uint8Array(4096);
+            const order = new Uint16Array(4096);
+
+            for (let a = 0; a < 16; a++) {
+                const atkVal = baseAtk + a;
+                for (let d = 0; d < 16; d++) {
+                    const defVal = baseDef + d;
+                    const defSqrtBase = defVal;
+                    for (let h = 0; h < 16; h++) {
+                        const hpVal = baseHp + h;
+                        const idx = (a << 8) | (d << 4) | h;
+                        order[idx] = idx;
+
+                        let bestI = -1;
+                        let bestCp = 0;
+                        if (isUnlimited) {
+                            bestI = 98;
+                            const cpm = cpms[98];
+                            bestCp = Math.max(10, Math.floor((atkVal * Math.sqrt(defSqrtBase * hpVal) * cpm * cpm) / 10));
+                        } else {
+                            let lo = 0, hi = 98;
+                            while (lo <= hi) {
+                                const mid = (lo + hi) >> 1;
+                                const cpm = cpms[mid];
+                                const cp = Math.max(10, Math.floor((atkVal * Math.sqrt(defSqrtBase * hpVal) * cpm * cpm) / 10));
+                                if (cp <= cpCap) {
+                                    bestI = mid;
+                                    bestCp = cp;
+                                    lo = mid + 1;
+                                } else {
+                                    hi = mid - 1;
+                                }
+                            }
+                        }
+
+                        if (bestI >= 0) {
+                            const cpm = cpms[bestI];
+                            const effAtk = atkVal * cpm;
+                            const effDef = defVal * cpm;
+                            const effHp = Math.max(10, Math.floor(hpVal * cpm));
+                            sps[idx] = effAtk * effDef * effHp;
+                            cps[idx] = bestCp;
+                            lvlHalfs[idx] = bestI + 2; // lvl * 2 (2..100)
+                        } else {
+                            sps[idx] = 0;
+                            cps[idx] = 0;
+                            lvlHalfs[idx] = 0;
+                        }
+                    }
+                }
+            }
+
+            order.sort((i1, i2) => (sps[i2] - sps[i1]) || (cps[i2] - cps[i1]) || ((i2 >> 8) - (i1 >> 8)));
+
+            const maxSp = sps[order[0]] || 0;
+            const ranks = new Uint16Array(4096);
+            const pcts = new Float32Array(4096);
+            for (let r = 0; r < 4096; r++) {
+                const idx = order[r];
+                if (lvlHalfs[idx] === 0) {
+                    ranks[idx] = 0;
+                    pcts[idx] = 0;
+                } else {
+                    ranks[idx] = r + 1;
+                    pcts[idx] = maxSp > 0 ? (sps[idx] / maxSp) * 100 : 0;
+                }
+            }
+
+            const topIdx = order[0];
+            const best = lvlHalfs[topIdx] > 0 ? {
+                atk: (topIdx >> 8) & 15,
+                def: (topIdx >> 4) & 15,
+                hp: topIdx & 15,
+                lvl: lvlHalfs[topIdx] / 2,
+                cp: cps[topIdx]
+            } : null;
+
+            const result = { ranks, pcts, cps, lvlHalfs, best };
+            if (_pvpIvTableCache.size > 120) _pvpIvTableCache.clear();
+            _pvpIvTableCache.set(cacheKey, result);
+            return result;
+        }
+
+        function toggleFsIvPvpDetails() {
+            appState.fsPvpDetailsExpanded = !appState.fsPvpDetailsExpanded;
+            updateFsIvPvpRankStripUi();
+        }
+
+        function renderFsIvPvpRankStripHtml(p, ivAtk, ivDef, ivHp) {
+            if (!p || !p.atk || !p.def || !p.hp) return '';
+            const a = Math.max(0, Math.min(15, Math.round(ivAtk)));
+            const d = Math.max(0, Math.min(15, Math.round(ivDef)));
+            const h = Math.max(0, Math.min(15, Math.round(ivHp)));
+            const idx = (a << 8) | (d << 4) | h;
+            const expanded = Boolean(appState.fsPvpDetailsExpanded);
+
+            const leagueRows = PVP_IV_LEAGUES.map(lg => {
+                const tbl = _getPvpIvLeagueTable(p.atk, p.def, p.hp, lg.cap);
+                const rank = tbl.ranks[idx];
+                const pct = tbl.pcts[idx];
+                const cp = tbl.cps[idx];
+                const lvl = tbl.lvlHalfs[idx] / 2;
+                const best = tbl.best;
+                const lvlStr = Number.isInteger(lvl) ? String(lvl) : lvl.toFixed(1).replace('.', ',');
+                const pctStr = pct.toFixed(1).replace('.', ',');
+                const rankColorCls = rank > 0 && rank <= 10
+                    ? 'text-amber-500'
+                    : (rank > 0 && rank <= 100 ? 'text-emerald-500' : '');
+                const isBestSelected = best && best.atk === a && best.def === d && best.hp === h;
+                return { lg, rank, pctStr, cp, lvlStr, best, rankColorCls, isBestSelected };
+            });
+
+            const summaryInlineHtml = leagueRows.map(({ lg, rank, rankColorCls }) => `
+                <span class="inline-flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                    <span>${lg.short}</span>
+                    ${rank > 0
+                        ? `<strong class="${rankColorCls}">#${rank}</strong>`
+                        : `<span class="opacity-55">&gt;${lg.cap}</span>`}
+                </span>
+            `).join('<span class="opacity-35">·</span>');
+
+            const detailsHtml = expanded ? `
+                <div class="space-y-1 pt-1.5">
+                    ${leagueRows.map(({ lg, rank, pctStr, cp, lvlStr, best, rankColorCls, isBestSelected }) => `
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-mono px-2.5 py-1.5 rounded-xl themed-sub">
+                            <span class="inline-flex items-center gap-1.5 min-w-0">
+                                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                                <span class="font-bold shrink-0">${lg.short}</span>
+                                ${rank > 0 ? `
+                                    <span class="font-black ${rankColorCls} shrink-0">#${rank}</span>
+                                    <span class="opacity-65 shrink-0">${pctStr}%</span>
+                                    <span class="opacity-65 truncate">${formatNum(cp, 0)} WP · L${lvlStr}</span>
+                                ` : `
+                                    <span class="opacity-55 font-sans text-[10px]">Zu hohe Basis-WP (&gt;${lg.cap})</span>
+                                `}
+                            </span>
+                            ${best ? `
+                                <button
+                                    type="button"
+                                    onclick="applyBestPvpIvPreset(${best.atk}, ${best.def}, ${best.hp}, ${best.lvl})"
+                                    title="Perfekte #1 ${lg.name}-IVs (${best.atk}/${best.def}/${best.hp} auf Lvl ${best.lvl} = ${formatNum(best.cp, 0)} WP) übernehmen"
+                                    class="text-[10px] font-bold shrink-0 cursor-pointer transition ${isBestSelected ? 'text-amber-500' : 'text-emerald-600 dark:text-emerald-400 hover:underline'}"
+                                >
+                                    #1: ${best.atk}/${best.def}/${best.hp}${isBestSelected ? ' ★' : ' ↗'}
+                                </button>
+                            ` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            return `
+                <div class="pt-2 mt-1 border-t" style="border-color: var(--border-color);">
+                    <button
+                        type="button"
+                        onclick="toggleFsIvPvpDetails()"
+                        aria-expanded="${expanded ? 'true' : 'false'}"
+                        class="w-full flex items-center justify-between gap-2 text-[11px] font-mono opacity-80 hover:opacity-100 cursor-pointer transition"
+                    >
+                        <span class="flex items-center gap-2 flex-wrap">
+                            <span class="font-sans text-[10px] font-black uppercase tracking-wider opacity-65">PvP</span>
+                            ${summaryInlineHtml}
+                        </span>
+                        <span class="font-sans text-[10px] font-bold opacity-65 shrink-0">${expanded ? 'Weniger ▴' : 'Details ▾'}</span>
+                    </button>
+                    ${detailsHtml}
+                </div>
+            `;
+        }
+
+        function updateFsIvPvpRankStripUi() {
+            const strip = document.getElementById('fsIvPvpRankStrip');
+            if (!strip) return;
+            const p = getCurrentFsPokemon();
+            const ivs = getFsIvs();
+            strip.innerHTML = renderFsIvPvpRankStripHtml(p, ivs.ivAtk, ivs.ivDef, ivs.ivHp);
+        }
+
+        function applyBestPvpIvPreset(atk, def, hp, lvl) {
+            appState.fsIvAtk = Math.max(0, Math.min(15, atk));
+            appState.fsIvDef = Math.max(0, Math.min(15, def));
+            appState.fsIvHp = Math.max(0, Math.min(15, hp));
+            if (typeof lvl === 'number' && !isNaN(lvl)) {
+                appState.fsHeroLevel = Math.max(1, Math.min(50, Math.round(lvl * 2) / 2));
+            }
+            updateFsIvBarsUi();
         }
 
         function setFsIvValue(statKey, val) {
@@ -14376,6 +14721,7 @@
                         ${renderFsIvRow('Verteidigungs-Wert', 'ivDef', fsIvs.ivDef)}
                         ${renderFsIvRow('KP-Wert', 'ivHp', fsIvs.ivHp)}
                     </div>
+                    <div id="fsIvPvpRankStrip">${renderFsIvPvpRankStripHtml(p, fsIvs.ivAtk, fsIvs.ivDef, fsIvs.ivHp)}</div>
                 </div>
             `;
 
@@ -20420,6 +20766,8 @@
             if (searchEl) searchEl.value = '';
             if (zoneEl) zoneEl.value = 'ALL';
             if (sourceEl) sourceEl.value = 'ALL';
+            renderCustomPopoverSelect('regionalZoneFilter');
+            renderCustomPopoverSelect('regionalSourceFilter');
             appState.regionalSelectedId = regId;
             switchTab('regionals');
             renderRegionalsView(true);
@@ -21156,6 +21504,7 @@
             renderEmbeddedDexTypeButtons();
             renderEmbeddedDexGenPopover();
             renderEmbeddedDexSortSplit();
+            renderAllCustomPopoverSelects();
 
             // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü)
             const cmpT1 = document.getElementById('cmpBossType1');
