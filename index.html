@@ -13483,7 +13483,7 @@
                                 <circle id="fsHeroArcDot" cx="${heroDotX}" cy="${heroDotY}" r="8.5" fill="#ffffff" stroke="rgba(15,23,42,0.35)" stroke-width="1.8" class="cursor-grab active:cursor-grabbing" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));" />
                                 <circle id="fsHeroArcDotHit" cx="${heroDotX}" cy="${heroDotY}" r="24" fill="transparent" class="cursor-grab active:cursor-grabbing" />
                             </svg>
-                            <div class="pointer-events-none relative z-20 translate-y-5 sm:translate-y-6 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
+                            <div class="pointer-events-none relative z-20 translate-y-7 sm:translate-y-9 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
                                 ${activeFormAnim ? '<span class="form-switch-ring" aria-hidden="true"></span>' : ''}
                                 ${renderSpriteImg(p.spriteId, displayFormName, `w-28 h-28 sm:w-32 sm:h-32 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.42)]')}`, p.dex, isShinyActive)}
                             </div>
