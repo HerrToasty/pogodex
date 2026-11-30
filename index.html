@@ -338,6 +338,33 @@
             box-shadow: 0 4px 12px rgba(2, 132, 199, 0.36);
         }
 
+        .pogo-mode-switch[data-mode="defense"] .pogo-mode-thumb {
+            transform: translateX(calc(100% + 4px));
+            background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.36);
+        }
+
+        .pogo-mode-switch.pogo-mode-switch-4 .pogo-mode-thumb {
+            width: calc(25% - 5px);
+            border-radius: 0.65rem;
+        }
+
+        .pogo-mode-switch.pogo-mode-switch-4[data-mode="type"] .pogo-mode-thumb {
+            transform: translateX(0);
+        }
+
+        .pogo-mode-switch.pogo-mode-switch-4[data-mode="dark"] .pogo-mode-thumb {
+            transform: translateX(calc(100% + 4px));
+        }
+
+        .pogo-mode-switch.pogo-mode-switch-4[data-mode="light"] .pogo-mode-thumb {
+            transform: translateX(calc(200% + 8px));
+        }
+
+        .pogo-mode-switch.pogo-mode-switch-4[data-mode="checker"] .pogo-mode-thumb {
+            transform: translateX(calc(300% + 12px));
+        }
+
         .pogo-mode-switch > button {
             position: relative;
             z-index: 1;
@@ -12636,7 +12663,39 @@
         }
 
         function setFsSpriteBgMode(mode) {
-            appState.fsSpriteBgMode = ['type', 'dark', 'light', 'checker'].includes(mode) ? mode : 'type';
+            const next = ['type', 'dark', 'light', 'checker'].includes(mode) ? mode : 'type';
+            if (appState.fsSpriteBgMode === next) return;
+            appState.fsSpriteBgMode = next;
+            const sw = document.getElementById('fsSpriteBgSwitch');
+            const stage = document.getElementById('fsSpriteShowcaseStage');
+            if (sw && stage) {
+                sw.setAttribute('data-mode', next);
+                sw.querySelectorAll('button[data-sprite-bg]').forEach(btn => {
+                    const active = btn.getAttribute('data-sprite-bg') === next;
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    btn.className = `px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer text-center ${active ? 'text-white' : 'opacity-70 hover:opacity-100'}`;
+                });
+                const arenaBg = stage.getAttribute('data-arena-bg') || '';
+                stage.classList.toggle('pogo-sprite-checker-bg', next === 'checker');
+                if (next === 'type') {
+                    stage.style.background = arenaBg;
+                } else if (next === 'dark') {
+                    stage.style.background = 'radial-gradient(circle at 50% 40%, #1e293b 0%, #090d16 100%)';
+                } else if (next === 'light') {
+                    stage.style.background = 'radial-gradient(circle at 50% 40%, #ffffff 0%, #e2e8f0 100%)';
+                } else {
+                    stage.style.background = '';
+                }
+                const overlay = document.getElementById('fsSpriteStageTypeOverlay');
+                if (overlay) overlay.classList.toggle('hidden', next !== 'type');
+                const spot = document.getElementById('fsSpriteShowcaseSpotlight');
+                if (spot) {
+                    const isLightSpot = next === 'light' || next === 'checker';
+                    spot.classList.toggle('bg-slate-900/15', isLightSpot);
+                    spot.classList.toggle('bg-black/38', !isLightSpot);
+                }
+                return;
+            }
             renderFsDexDetail();
         }
 
@@ -14913,10 +14972,11 @@
                 const stageSpriteClass = `w-56 h-56 sm:w-72 sm:h-72 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : (isShinyActive ? 'drop-shadow-[0_18px_30px_rgba(250,204,21,0.4)]' : 'drop-shadow-[0_18px_28px_rgba(0,0,0,0.48)]'))} ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}`;
                 const stageSpriteHtml = renderSpriteImg(p.spriteId, displayFormName, stageSpriteClass, p.dex, isShinyActive);
 
+                const arenaStageBgValue = (isShinyActive && !isShadowActive && !p.isGmax && !isDmaxActive)
+                    ? 'radial-gradient(circle at 50% 34%, #f59e0bcc 0%, #7c3aedcc 55%, #0f172af0 100%)'
+                    : stageBgStyle;
                 const spriteStageBgStyle = bgMode === 'type'
-                    ? (isShinyActive && !isShadowActive && !p.isGmax && !isDmaxActive
-                        ? `background: radial-gradient(circle at 50% 34%, #f59e0bcc 0%, #7c3aedcc 55%, #0f172af0 100%);`
-                        : `background: ${stageBgStyle};`)
+                    ? `background: ${arenaStageBgValue};`
                     : (bgMode === 'dark'
                         ? 'background: radial-gradient(circle at 50% 40%, #1e293b 0%, #090d16 100%);'
                         : (bgMode === 'light'
@@ -14930,14 +14990,14 @@
                     ['checker', 'Raster']
                 ].map(([mKey, mLabel]) => {
                     const active = bgMode === mKey;
-                    return `<button type="button" onclick="setFsSpriteBgMode('${mKey}')" class="px-2.5 py-1 rounded-lg text-[11px] font-black transition cursor-pointer ${active ? 'bg-emerald-500 text-white shadow-sm' : 'opacity-70 hover:opacity-100'}">${mLabel}</button>`;
+                    return `<button type="button" data-sprite-bg="${mKey}" aria-pressed="${active ? 'true' : 'false'}" onclick="setFsSpriteBgMode('${mKey}')" class="px-2.5 py-1 rounded-lg text-[11px] font-black cursor-pointer text-center ${active ? 'text-white' : 'opacity-70 hover:opacity-100'}">${mLabel}</button>`;
                 }).join('');
 
                 const spriteStageHtml = `
                     <div class="themed-sub rounded-3xl overflow-hidden border shadow-sm" style="border-color: var(--border-color);">
                         <!-- GROSSE IN-GAME SHOWCASE STAGE -->
-                        <div class="relative z-0 h-[340px] sm:h-[420px] flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ${spriteStageBgCls}" style="${spriteStageBgStyle}">
-                            ${bgMode === 'type' ? renderHeroStageTypeOverlaySvg(p.types?.[0], `spr_${p.dex}`) : ''}
+                        <div id="fsSpriteShowcaseStage" data-arena-bg="${arenaStageBgValue}" class="relative z-0 h-[340px] sm:h-[420px] flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ${spriteStageBgCls}" style="${spriteStageBgStyle}">
+                            <div id="fsSpriteStageTypeOverlay" class="contents ${bgMode === 'type' ? '' : 'hidden'}">${renderHeroStageTypeOverlaySvg(p.types?.[0], `spr_${p.dex}`)}</div>
 
                             <!-- Top Row: #Dex links | Floating Normal / Shiny Switch rechts -->
                             <div class="absolute top-3.5 left-4 right-4 z-20 flex items-center justify-between gap-2">
@@ -14964,7 +15024,7 @@
                             </div>
 
                             <!-- Boden-Spotlight -->
-                            <div class="absolute bottom-11 w-56 sm:w-64 h-9 rounded-full ${bgMode === 'light' || bgMode === 'checker' ? 'bg-slate-900/15' : 'bg-black/38'} blur-md pointer-events-none"></div>
+                            <div id="fsSpriteShowcaseSpotlight" class="absolute bottom-11 w-56 sm:w-64 h-9 rounded-full ${bgMode === 'light' || bgMode === 'checker' ? 'bg-slate-900/15' : 'bg-black/38'} blur-md pointer-events-none"></div>
 
                             <!-- Großes Pokémon-Artwork -->
                             <div class="relative z-10 flex items-center justify-center -translate-y-2">
@@ -14986,8 +15046,9 @@
                                     </div>
                                 </div>
 
-                                <!-- Hintergrund-Switcher -->
-                                <div class="inline-flex items-center gap-0.5 p-1 rounded-xl themed-sub border shrink-0" style="border-color: var(--border-color);" title="Bühnen-Hintergrund wechseln">
+                                <!-- Hintergrund-Switcher (animierte Sliding-Pill) -->
+                                <div id="fsSpriteBgSwitch" data-mode="${bgMode}" class="pogo-mode-switch pogo-mode-switch-4 inline-grid grid-cols-4 items-center gap-1 p-1 rounded-xl themed-sub border shrink-0" style="border-color: var(--border-color);" title="Bühnen-Hintergrund wechseln">
+                                    <span class="pogo-mode-thumb" aria-hidden="true"></span>
                                     ${bgButtonsHtml}
                                 </div>
                             </div>
@@ -19211,11 +19272,15 @@
                 ? appState.typeChartDefTypes.filter(t => TYPES.includes(t)).slice(0, 2)
                 : ['Drache', 'Flug'];
 
+            const modeSw = document.getElementById('typeChartModeSwitch');
+            if (modeSw) {
+                modeSw.setAttribute('data-mode', isDefense ? 'defense' : 'attack');
+            }
             container.querySelectorAll('[data-tc-mode]').forEach(btn => {
                 const mode = btn.getAttribute('data-tc-mode');
                 const active = (mode === 'defense') === isDefense;
                 btn.setAttribute('aria-selected', active ? 'true' : 'false');
-                btn.className = `px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition ${active ? (mode === 'defense' ? 'bg-indigo-500 text-white shadow-sm' : 'bg-emerald-500 text-white shadow-sm') : 'opacity-75 hover:opacity-100'}`;
+                btn.className = `px-3.5 py-1.5 rounded-full text-xs font-black cursor-pointer text-center ${active ? 'text-white' : 'opacity-75 hover:opacity-100'}`;
             });
 
             container.querySelectorAll('[data-tc-pick]').forEach(btn => {
@@ -19669,61 +19734,67 @@
                 summaryCardsHtml = `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${defCards.join('')}</div>`;
             }
 
-            let interactivePart = document.getElementById('typeChartInteractivePart');
+            let checkerBody = document.getElementById('typeChartCheckerBody');
+            let graphPart = document.getElementById('typeChartGraphPart');
             let matrixPart = document.getElementById('typeChartMatrixPart');
-            if (!interactivePart || !matrixPart || !container.contains(matrixPart)) {
+            if (!checkerBody || !graphPart || !matrixPart || !container.contains(matrixPart)) {
                 container.innerHTML = `
-                    <div id="typeChartInteractivePart" class="space-y-4"></div>
+                    <!-- Interaktiver Typ-Checker -->
+                    <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h2 class="text-lg sm:text-xl font-black">Pokémon GO Typen-Chart</h2>
+                            </div>
+
+                            <div id="typeChartModeSwitch" data-mode="${isDefense ? 'defense' : 'attack'}" class="pogo-mode-switch inline-grid grid-cols-2 items-center gap-1 p-1 rounded-full themed-sub border self-start sm:self-auto shadow-inner" style="border-color: var(--border-color);" role="tablist" aria-label="Typen-Chart Modus">
+                                <span class="pogo-mode-thumb" aria-hidden="true"></span>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-tc-mode="attack"
+                                    aria-selected="${!isDefense ? 'true' : 'false'}"
+                                    onclick="setTypeChartMode('attack')"
+                                    class="px-3.5 py-1.5 rounded-full text-xs font-black cursor-pointer text-center ${!isDefense ? 'text-white' : 'opacity-75 hover:opacity-100'}"
+                                >
+                                    Angreifer
+                                </button>
+                                <button
+                                    type="button"
+                                    role="tab"
+                                    data-tc-mode="defense"
+                                    aria-selected="${isDefense ? 'true' : 'false'}"
+                                    onclick="setTypeChartMode('defense')"
+                                    class="px-3.5 py-1.5 rounded-full text-xs font-black cursor-pointer text-center ${isDefense ? 'text-white' : 'opacity-75 hover:opacity-100'}"
+                                >
+                                    Verteidiger
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="typeChartCheckerBody" class="space-y-4"></div>
+                    </div>
+
+                    <div id="typeChartGraphPart"></div>
                     <div id="typeChartMatrixPart"></div>
                 `;
-                interactivePart = document.getElementById('typeChartInteractivePart');
+                checkerBody = document.getElementById('typeChartCheckerBody');
+                graphPart = document.getElementById('typeChartGraphPart');
                 matrixPart = document.getElementById('typeChartMatrixPart');
+            } else {
+                syncTypeChartButtonsDom();
             }
 
-            interactivePart.innerHTML = `
-                <!-- Interaktiver Typ-Checker -->
-                <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div>
-                            <h2 class="text-lg sm:text-xl font-black">Pokémon GO Typen-Chart</h2>
-                        </div>
-
-                        <div class="inline-flex items-center p-1 rounded-2xl themed-sub border self-start sm:self-auto" style="border-color: var(--border-color);" role="tablist" aria-label="Typen-Chart Modus">
-                            <button
-                                type="button"
-                                role="tab"
-                                data-tc-mode="attack"
-                                aria-selected="${!isDefense ? 'true' : 'false'}"
-                                onclick="setTypeChartMode('attack')"
-                                class="px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition ${!isDefense ? 'bg-emerald-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
-                            >
-                                Angreifer
-                            </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                data-tc-mode="defense"
-                                aria-selected="${isDefense ? 'true' : 'false'}"
-                                onclick="setTypeChartMode('defense')"
-                                class="px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer transition ${isDefense ? 'bg-indigo-500 text-white shadow-sm' : 'opacity-75 hover:opacity-100'}"
-                            >
-                                Verteidiger
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- 18 Typ-Kacheln -->
-                    <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-1.5 sm:gap-2">
-                        ${typePickerGridHtml}
-                    </div>
-
-                    ${selectionSummaryHtml}
-                    ${summaryCardsHtml}
+            checkerBody.innerHTML = `
+                <!-- 18 Typ-Kacheln -->
+                <div class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-1.5 sm:gap-2">
+                    ${typePickerGridHtml}
                 </div>
 
-                <!-- Dynamisches Typen-Netzwerk (SVG Graph mit Pfeilen) -->
-                ${renderTypeChartGraphSection(isDefense, activeAtk, activeDefs)}
+                ${selectionSummaryHtml}
+                ${summaryCardsHtml}
             `;
+
+            graphPart.innerHTML = renderTypeChartGraphSection(isDefense, activeAtk, activeDefs);
 
             // 18x18 Matrix einmalig ins DOM mounten, danach nur noch Zeilen-/Spalten-Highlights in-place umschalten
             if (!matrixPart.dataset.mounted) {
