@@ -16181,13 +16181,15 @@
 
                         <div class="flex items-center justify-between gap-3">
                             <h3 class="text-base font-black leading-snug">${ev.title}</h3>
-                            <div class="flex items-center -space-x-2 shrink-0">
-                                ${(ev.featuredSprites || []).slice(0, 4).map(sid => `
-                                    <button type="button" onclick="openPokemonInInspector(${sid})" class="w-10 h-10 rounded-full themed-card flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition" title="Im Pokédex öffnen">
-                                        ${renderSpriteImg(sid, safeTitle, 'w-8 h-8', sid)}
-                                    </button>
-                                `).join('')}
-                            </div>
+                            ${(ev.featuredSprites && ev.featuredSprites.length > 0) ? `
+                                <div class="flex items-center -space-x-2 shrink-0">
+                                    ${ev.featuredSprites.slice(0, 4).map(sid => `
+                                        <button type="button" onclick="openPokemonInInspector(${sid})" class="w-10 h-10 rounded-full themed-card flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition" title="Im Pokédex öffnen">
+                                            ${renderSpriteImg(sid, safeTitle, 'w-8 h-8', sid)}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
                         </div>
 
                         ${featureFlags.length > 0 ? `
@@ -16925,7 +16927,6 @@
                         if (d && !featuredDexIds.includes(d)) featuredDexIds.push(d);
                     });
                 }
-                if (featuredDexIds.length === 0) featuredDexIds.push(25, 133);
 
                 // Feature-Badges automatisch ableiten
                 if (extra.generic?.hasSpawns || extra.communityday?.spawns?.length) {
@@ -16986,7 +16987,7 @@
 
                 const sprites = Array.isArray(item.pokemonDexNrs) && item.pokemonDexNrs.length > 0
                     ? item.pokemonDexNrs.slice(0, 6)
-                    : [25, 150];
+                    : [];
 
                 return {
                     id: item.id || `lily-ev-${idx}`,
