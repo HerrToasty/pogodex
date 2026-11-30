@@ -376,6 +376,14 @@
             transform: scale(0.97);
         }
 
+        @keyframes dexSortPopIn {
+            from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .dex-sort-popover-anim {
+            animation: dexSortPopIn 160ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
         /* Kalender-Kategorie-Pills & Badges (kontrastreich im Light- & Dark-Mode via body.dark-mode) */
         .cal-pill-emerald { background: rgba(16, 185, 129, 0.14); color: #065f46; border-color: rgba(16, 185, 129, 0.42); }
         .cal-pill-rose    { background: rgba(244, 63, 94, 0.14);  color: #9f1239; border-color: rgba(244, 63, 94, 0.42); }
@@ -1680,16 +1688,42 @@
                                 <option value="906-9999">Paldea &amp; Neue (#0906+)</option>
                                 <option value="FORMS">Mit Mega / G-Max / Regional-Form</option>
                             </select>
-                            <select id="embeddedDexSort" onchange="resetAndRenderEmbeddedDex()" class="themed-sub rounded-xl px-2.5 py-2 text-xs font-extrabold cursor-pointer flex-1 min-w-[115px]">
-                                <option value="DEX">#0001 &#8593;</option>
-                                <option value="DEX_DESC">#1025 &#8595;</option>
-                                <option value="AZ">Alphabetisch (A–Z)</option>
-                                <option value="ZA">Alphabetisch (Z–A)</option>
-                                <option value="EDPS">DialgaDex eDPS (Meta)</option>
-                                <option value="TDO">DialgaDex TDO</option>
-                                <option value="CP">Höchste WP (Lvl 40)</option>
-                                <option value="ATK">Höchster Angriff</option>
-                            </select>
+                            <input type="hidden" id="embeddedDexSort" value="DEX" />
+                            <div id="embeddedDexSortSplit" class="relative inline-flex items-center rounded-full themed-sub border p-0.5 shrink-0 transition" style="border-color: var(--border-color);">
+                                <button
+                                    type="button"
+                                    id="embeddedDexSortTrigger"
+                                    onclick="toggleEmbeddedDexSortMenu(event)"
+                                    aria-haspopup="listbox"
+                                    aria-expanded="false"
+                                    class="inline-flex items-center gap-1.5 pl-3 pr-2 py-1.5 rounded-full text-xs font-extrabold cursor-pointer whitespace-nowrap"
+                                >
+                                    <span id="embeddedDexSortLabel">#0001</span>
+                                    <svg id="embeddedDexSortChevron" class="w-3 h-3 opacity-75 transition-transform duration-150" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                        <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <button
+                                    type="button"
+                                    id="embeddedDexSortDirBtn"
+                                    onclick="toggleEmbeddedDexSortDirection(event)"
+                                    title="Sortierrichtung umkehren"
+                                    aria-label="Sortierrichtung umkehren"
+                                    class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer hover:brightness-95 active:scale-95 transition shrink-0 shadow-sm"
+                                    style="background: var(--powerup-grad); color: #0b3d33;"
+                                >
+                                    <svg id="embeddedDexSortDirIcon" class="w-3.5 h-3.5 transition-transform duration-200" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                                        <path d="M10 15V5M6 9l4-4 4 4" stroke-linecap="round" stroke-linejoin="round" />
+                                    </svg>
+                                </button>
+                                <div
+                                    id="embeddedDexSortMenu"
+                                    role="listbox"
+                                    aria-label="Pokédex Sortierung"
+                                    class="hidden dex-sort-popover-anim absolute right-0 top-full mt-2 w-56 rounded-2xl themed-card border shadow-2xl p-1.5 z-50 space-y-0.5"
+                                    style="border-color: var(--border-color);"
+                                ></div>
+                            </div>
                             <input type="hidden" id="embeddedDexTypeFilter" value="ALL" />
                             <input type="hidden" id="embeddedDexTypeFilter2" value="ALL" />
                             <div id="embeddedDexTypeButtonsContainer" class="flex items-center gap-1.5 shrink-0" aria-label="Typ 1 und Typ 2 Filter"></div>
@@ -12620,17 +12654,138 @@
                 filtered.sort((a, b) => b.name.localeCompare(a.name, 'de'));
             } else if (sortMode === 'EDPS') {
                 filtered.sort((a, b) => (b.baseEdps || 0) - (a.baseEdps || 0));
+            } else if (sortMode === 'EDPS_ASC') {
+                filtered.sort((a, b) => (a.baseEdps || 0) - (b.baseEdps || 0));
             } else if (sortMode === 'TDO') {
                 filtered.sort((a, b) => (b.baseTdo || 0) - (a.baseTdo || 0));
+            } else if (sortMode === 'TDO_ASC') {
+                filtered.sort((a, b) => (a.baseTdo || 0) - (b.baseTdo || 0));
             } else if (sortMode === 'CP') {
                 filtered.sort((a, b) => (b.atk * Math.sqrt(b.def * b.hp)) - (a.atk * Math.sqrt(a.def * a.hp)));
+            } else if (sortMode === 'CP_ASC') {
+                filtered.sort((a, b) => (a.atk * Math.sqrt(a.def * a.hp)) - (b.atk * Math.sqrt(b.def * b.hp)));
             } else if (sortMode === 'ATK') {
                 filtered.sort((a, b) => b.atk - a.atk);
+            } else if (sortMode === 'ATK_ASC') {
+                filtered.sort((a, b) => a.atk - b.atk);
             } else {
                 filtered.sort((a, b) => a.dex - b.dex);
             }
             return filtered;
         }
+
+        const EMBEDDED_DEX_SORT_OPTIONS = [
+            { key: 'DEX',  label: 'Pokédex-Nummer',        shortAsc: '#0001', shortDesc: '#1025', ascVal: 'DEX',      descVal: 'DEX_DESC', defaultDir: 'asc',  icon: '#' },
+            { key: 'NAME', label: 'Alphabetisch',          shortAsc: 'A–Z',   shortDesc: 'Z–A',   ascVal: 'AZ',       descVal: 'ZA',       defaultDir: 'asc',  icon: 'Az' },
+            { key: 'EDPS', label: 'DialgaDex eDPS (Meta)', shortAsc: 'eDPS',  shortDesc: 'eDPS',  ascVal: 'EDPS_ASC', descVal: 'EDPS',     defaultDir: 'desc', icon: '⚡' },
+            { key: 'TDO',  label: 'DialgaDex TDO',         shortAsc: 'TDO',   shortDesc: 'TDO',   ascVal: 'TDO_ASC',  descVal: 'TDO',      defaultDir: 'desc', icon: '🛡' },
+            { key: 'CP',   label: 'WP (Lvl 40)',           shortAsc: 'WP',    shortDesc: 'WP',    ascVal: 'CP_ASC',   descVal: 'CP',       defaultDir: 'desc', icon: '★' },
+            { key: 'ATK',  label: 'Angriff (ATK)',         shortAsc: 'ATK',   shortDesc: 'ATK',   ascVal: 'ATK_ASC',  descVal: 'ATK',      defaultDir: 'desc', icon: '⚔' }
+        ];
+        let embeddedDexSortKey = 'DEX';
+        let embeddedDexSortDir = 'asc';
+        let embeddedDexSortOpen = false;
+
+        function renderEmbeddedDexSortSplit() {
+            const cur = EMBEDDED_DEX_SORT_OPTIONS.find(o => o.key === embeddedDexSortKey) || EMBEDDED_DEX_SORT_OPTIONS[0];
+            const hiddenInput = document.getElementById('embeddedDexSort');
+            if (hiddenInput) {
+                hiddenInput.value = embeddedDexSortDir === 'asc' ? cur.ascVal : cur.descVal;
+            }
+            const labelEl = document.getElementById('embeddedDexSortLabel');
+            if (labelEl) {
+                labelEl.textContent = embeddedDexSortDir === 'asc' ? cur.shortAsc : cur.shortDesc;
+            }
+            const dirIcon = document.getElementById('embeddedDexSortDirIcon');
+            if (dirIcon) {
+                dirIcon.style.transform = embeddedDexSortDir === 'desc' ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+            const dirBtn = document.getElementById('embeddedDexSortDirBtn');
+            if (dirBtn) {
+                const dirText = embeddedDexSortDir === 'asc' ? 'Aufsteigend (klicken für absteigend)' : 'Absteigend (klicken für aufsteigend)';
+                dirBtn.title = dirText;
+                dirBtn.setAttribute('aria-label', dirText);
+            }
+            const splitEl = document.getElementById('embeddedDexSortSplit');
+            const triggerEl = document.getElementById('embeddedDexSortTrigger');
+            const chevronEl = document.getElementById('embeddedDexSortChevron');
+            const menuEl = document.getElementById('embeddedDexSortMenu');
+            if (triggerEl) triggerEl.setAttribute('aria-expanded', embeddedDexSortOpen ? 'true' : 'false');
+            if (chevronEl) chevronEl.style.transform = embeddedDexSortOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            if (splitEl) {
+                splitEl.style.borderColor = embeddedDexSortOpen ? '#10b981' : 'var(--border-color)';
+                splitEl.classList.toggle('ring-2', embeddedDexSortOpen);
+                splitEl.classList.toggle('ring-emerald-500/20', embeddedDexSortOpen);
+            }
+            if (menuEl) {
+                menuEl.classList.toggle('hidden', !embeddedDexSortOpen);
+                if (embeddedDexSortOpen) {
+                    menuEl.innerHTML = EMBEDDED_DEX_SORT_OPTIONS.map(o => {
+                        const active = o.key === embeddedDexSortKey;
+                        return `
+                            <button
+                                type="button"
+                                role="option"
+                                aria-selected="${active ? 'true' : 'false'}"
+                                onclick="selectEmbeddedDexSortKey('${o.key}')"
+                                class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition ${active ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold' : 'hover:bg-black/5 dark:hover:bg-white/10 font-semibold'}"
+                            >
+                                <span class="flex items-center gap-2 min-w-0">
+                                    <span class="w-5 h-5 rounded-lg flex items-center justify-center text-[11px] font-black shrink-0 ${active ? 'bg-emerald-500 text-white' : 'themed-sub opacity-80'}">${o.icon}</span>
+                                    <span class="truncate">${o.label}</span>
+                                </span>
+                                ${active ? '<span class="text-emerald-500 font-black shrink-0">✓</span>' : ''}
+                            </button>
+                        `;
+                    }).join('');
+                }
+            }
+        }
+
+        function closeEmbeddedDexSortMenu() {
+            if (!embeddedDexSortOpen) return;
+            embeddedDexSortOpen = false;
+            renderEmbeddedDexSortSplit();
+        }
+
+        function toggleEmbeddedDexSortMenu(ev) {
+            if (ev) ev.stopPropagation();
+            embeddedDexSortOpen = !embeddedDexSortOpen;
+            renderEmbeddedDexSortSplit();
+        }
+
+        function selectEmbeddedDexSortKey(key) {
+            const opt = EMBEDDED_DEX_SORT_OPTIONS.find(o => o.key === key);
+            if (!opt) return;
+            if (embeddedDexSortKey !== key) {
+                embeddedDexSortKey = key;
+                embeddedDexSortDir = opt.defaultDir;
+            }
+            embeddedDexSortOpen = false;
+            renderEmbeddedDexSortSplit();
+            resetAndRenderEmbeddedDex();
+        }
+
+        function toggleEmbeddedDexSortDirection(ev) {
+            if (ev) ev.stopPropagation();
+            embeddedDexSortDir = embeddedDexSortDir === 'asc' ? 'desc' : 'asc';
+            renderEmbeddedDexSortSplit();
+            resetAndRenderEmbeddedDex();
+        }
+
+        document.addEventListener('click', (ev) => {
+            if (!embeddedDexSortOpen) return;
+            const splitEl = document.getElementById('embeddedDexSortSplit');
+            if (splitEl && !splitEl.contains(ev.target)) {
+                closeEmbeddedDexSortMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Escape' && embeddedDexSortOpen) {
+                closeEmbeddedDexSortMenu();
+            }
+        });
 
         function resetAndRenderEmbeddedDex() {
             appState.embeddedDexLimit = 48;
@@ -20794,6 +20949,7 @@
             if (dexTypeSel) dexTypeSel.value = 'ALL';
             if (dexTypeSel2) dexTypeSel2.value = 'ALL';
             renderEmbeddedDexTypeButtons();
+            renderEmbeddedDexSortSplit();
 
             // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü)
             const cmpT1 = document.getElementById('cmpBossType1');
