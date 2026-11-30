@@ -14206,14 +14206,20 @@
             return result;
         }
 
+        function toggleFsIvPvpDetails() {
+            appState.fsPvpDetailsExpanded = !appState.fsPvpDetailsExpanded;
+            updateFsIvPvpRankStripUi();
+        }
+
         function renderFsIvPvpRankStripHtml(p, ivAtk, ivDef, ivHp) {
             if (!p || !p.atk || !p.def || !p.hp) return '';
             const a = Math.max(0, Math.min(15, Math.round(ivAtk)));
             const d = Math.max(0, Math.min(15, Math.round(ivDef)));
             const h = Math.max(0, Math.min(15, Math.round(ivHp)));
             const idx = (a << 8) | (d << 4) | h;
+            const expanded = Boolean(appState.fsPvpDetailsExpanded);
 
-            const cardsHtml = PVP_IV_LEAGUES.map(lg => {
+            const leagueRows = PVP_IV_LEAGUES.map(lg => {
                 const tbl = _getPvpIvLeagueTable(p.atk, p.def, p.hp, lg.cap);
                 const rank = tbl.ranks[idx];
                 const pct = tbl.pcts[idx];
@@ -14222,56 +14228,68 @@
                 const best = tbl.best;
                 const lvlStr = Number.isInteger(lvl) ? String(lvl) : lvl.toFixed(1).replace('.', ',');
                 const pctStr = pct.toFixed(1).replace('.', ',');
-
-                let rankCls = 'themed-sub opacity-80';
-                if (rank > 0 && rank <= 10) rankCls = 'bg-amber-500/20 text-amber-600 dark:text-amber-300 border border-amber-500/35';
-                else if (rank > 0 && rank <= 100) rankCls = 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30';
-                else if (rank > 0 && rank <= 500) rankCls = 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border border-sky-500/30';
-
+                const rankColorCls = rank > 0 && rank <= 10
+                    ? 'text-amber-500'
+                    : (rank > 0 && rank <= 100 ? 'text-emerald-500' : '');
                 const isBestSelected = best && best.atk === a && best.def === d && best.hp === h;
+                return { lg, rank, pctStr, cp, lvlStr, best, rankColorCls, isBestSelected };
+            });
 
-                return `
-                    <div class="rounded-xl themed-sub px-2.5 py-2 border space-y-1 min-w-0" style="border-color: var(--border-color);">
-                        <div class="flex items-center justify-between gap-1">
-                            <span class="inline-flex items-center gap-1 min-w-0">
-                                <span class="px-1.5 py-0.5 rounded-md text-[9px] font-black text-white leading-none shrink-0" style="background:${lg.accent};">${lg.short}</span>
-                                <span class="text-[10px] font-extrabold opacity-70 truncate">${lg.capLabel}</span>
+            const summaryInlineHtml = leagueRows.map(({ lg, rank, rankColorCls }) => `
+                <span class="inline-flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                    <span>${lg.short}</span>
+                    ${rank > 0
+                        ? `<strong class="${rankColorCls}">#${rank}</strong>`
+                        : `<span class="opacity-55">&gt;${lg.cap}</span>`}
+                </span>
+            `).join('<span class="opacity-35">·</span>');
+
+            const detailsHtml = expanded ? `
+                <div class="space-y-1 pt-1.5">
+                    ${leagueRows.map(({ lg, rank, pctStr, cp, lvlStr, best, rankColorCls, isBestSelected }) => `
+                        <div class="flex items-center justify-between gap-2 text-[11px] font-mono px-2.5 py-1.5 rounded-xl themed-sub">
+                            <span class="inline-flex items-center gap-1.5 min-w-0">
+                                <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${lg.accent};"></span>
+                                <span class="font-bold shrink-0">${lg.short}</span>
+                                ${rank > 0 ? `
+                                    <span class="font-black ${rankColorCls} shrink-0">#${rank}</span>
+                                    <span class="opacity-65 shrink-0">${pctStr}%</span>
+                                    <span class="opacity-65 truncate">${formatNum(cp, 0)} WP · L${lvlStr}</span>
+                                ` : `
+                                    <span class="opacity-55 font-sans text-[10px]">Zu hohe Basis-WP (&gt;${lg.cap})</span>
+                                `}
                             </span>
-                            ${rank > 0 ? `
-                                <span class="px-1.5 py-0.5 rounded-md text-[10px] font-black font-mono leading-none shrink-0 ${rankCls}">#${rank}</span>
-                            ` : `
-                                <span class="text-[10px] font-bold opacity-55 leading-none shrink-0">&gt;${lg.cap}</span>
-                            `}
+                            ${best ? `
+                                <button
+                                    type="button"
+                                    onclick="applyBestPvpIvPreset(${best.atk}, ${best.def}, ${best.hp}, ${best.lvl})"
+                                    title="Perfekte #1 ${lg.name}-IVs (${best.atk}/${best.def}/${best.hp} auf Lvl ${best.lvl} = ${formatNum(best.cp, 0)} WP) übernehmen"
+                                    class="text-[10px] font-bold shrink-0 cursor-pointer transition ${isBestSelected ? 'text-amber-500' : 'text-emerald-600 dark:text-emerald-400 hover:underline'}"
+                                >
+                                    #1: ${best.atk}/${best.def}/${best.hp}${isBestSelected ? ' ★' : ' ↗'}
+                                </button>
+                            ` : ''}
                         </div>
-                        ${rank > 0 ? `
-                            <div class="flex items-center justify-between gap-1 text-[10px] font-mono">
-                                <span class="font-black text-emerald-600 dark:text-emerald-400">${pctStr}%</span>
-                                <span class="opacity-70 truncate">${formatNum(cp, 0)} WP · L${lvlStr}</span>
-                            </div>
-                        ` : `
-                            <div class="text-[10px] opacity-55 font-semibold truncate">Zu hohe Basis-WP</div>
-                        `}
-                        ${best ? `
-                            <button
-                                type="button"
-                                onclick="applyBestPvpIvPreset(${best.atk}, ${best.def}, ${best.hp}, ${best.lvl})"
-                                title="Perfekte #1 ${lg.name}-IVs (${best.atk}/${best.def}/${best.hp} auf Lvl ${best.lvl} = ${formatNum(best.cp, 0)} WP) übernehmen"
-                                class="w-full text-left text-[10px] font-mono font-bold truncate cursor-pointer transition ${isBestSelected ? 'text-amber-500' : 'opacity-70 hover:opacity-100 hover:text-emerald-500'}"
-                            >
-                                #1: ${best.atk}/${best.def}/${best.hp}${isBestSelected ? ' ★' : ' ↗'}
-                            </button>
-                        ` : ''}
-                    </div>
-                `;
-            }).join('');
+                    `).join('')}
+                </div>
+            ` : '';
 
             return `
-                <div class="pt-2.5 mt-1 border-t space-y-1.5" style="border-color: var(--border-color);">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-black uppercase tracking-wider opacity-70">PvP-IV Rang (Stat-Produkt)</span>
-                        <span class="text-[9px] font-bold opacity-55">Klick auf #1 übernimmt IVs</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">${cardsHtml}</div>
+                <div class="pt-2 mt-1 border-t" style="border-color: var(--border-color);">
+                    <button
+                        type="button"
+                        onclick="toggleFsIvPvpDetails()"
+                        aria-expanded="${expanded ? 'true' : 'false'}"
+                        class="w-full flex items-center justify-between gap-2 text-[11px] font-mono opacity-80 hover:opacity-100 cursor-pointer transition"
+                    >
+                        <span class="flex items-center gap-2 flex-wrap">
+                            <span class="font-sans text-[10px] font-black uppercase tracking-wider opacity-65">PvP</span>
+                            ${summaryInlineHtml}
+                        </span>
+                        <span class="font-sans text-[10px] font-bold opacity-65 shrink-0">${expanded ? 'Weniger ▴' : 'Details ▾'}</span>
+                    </button>
+                    ${detailsHtml}
                 </div>
             `;
         }
