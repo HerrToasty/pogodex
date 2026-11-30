@@ -1,6 +1,6 @@
 {
-  "name": "Pokémon GO Dex",
-  "short_name": "Pokémon GO Dex",
+  "name": "GO Dex",
+  "short_name": "GO Dex",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
