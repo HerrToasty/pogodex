@@ -21021,8 +21021,6 @@
 
         const pogoUnicodeState = {
             cat: 'iv_dark',
-            name: '',
-            directCopy: false,
             toast: ''
         };
         let _pogoUnicodeToastTimer = null;
@@ -21066,59 +21064,9 @@
             renderUnicodeSymbolsTool();
         }
 
-        function toggleUnicodeDirectCopyMode() {
-            pogoUnicodeState.directCopy = !pogoUnicodeState.directCopy;
-            renderUnicodeSymbolsTool();
-        }
-
-        function onUnicodeNameInput(val) {
-            const chars = Array.from(String(val || '')).slice(0, 12);
-            pogoUnicodeState.name = chars.join('');
-            const counterEl = document.getElementById('pogoUnicodeCounter');
-            if (counterEl) {
-                counterEl.textContent = `${chars.length}/12 Zeichen`;
-                counterEl.className = `text-[11px] font-mono font-black ${chars.length >= 12 ? 'text-rose-500' : 'opacity-65'}`;
-            }
-        }
-
         function clickUnicodeSymbol(sym) {
-            if (pogoUnicodeState.directCopy) {
-                _copyToClipboardText(sym);
-                _showUnicodeToast(`✓ „${sym}“ kopiert`);
-                return;
-            }
-            const chars = Array.from(pogoUnicodeState.name || '');
-            if (chars.length >= 12) {
-                _showUnicodeToast('Max. 12 Zeichen erreicht');
-                return;
-            }
-            chars.push(sym);
-            pogoUnicodeState.name = chars.join('');
-            const inp = document.getElementById('pogoUnicodeNameInput');
-            if (inp) inp.value = pogoUnicodeState.name;
-            onUnicodeNameInput(pogoUnicodeState.name);
-        }
-
-        function backspaceUnicodeName() {
-            const chars = Array.from(pogoUnicodeState.name || '');
-            chars.pop();
-            pogoUnicodeState.name = chars.join('');
-            const inp = document.getElementById('pogoUnicodeNameInput');
-            if (inp) inp.value = pogoUnicodeState.name;
-            onUnicodeNameInput(pogoUnicodeState.name);
-        }
-
-        function clearUnicodeName() {
-            pogoUnicodeState.name = '';
-            const inp = document.getElementById('pogoUnicodeNameInput');
-            if (inp) inp.value = '';
-            onUnicodeNameInput('');
-        }
-
-        function copyUnicodeBuiltName() {
-            if (!pogoUnicodeState.name) return;
-            _copyToClipboardText(pogoUnicodeState.name);
-            _showUnicodeToast('✓ Name kopiert!');
+            _copyToClipboardText(sym);
+            _showUnicodeToast(`✓ „${sym}“ kopiert`);
         }
 
         function renderUnicodeSymbolsTool() {
@@ -21127,69 +21075,19 @@
             card.dataset.mounted = '1';
             const st = pogoUnicodeState;
             const curCat = POGO_UNICODE_CATEGORIES.find(c => c.id === st.cat) || POGO_UNICODE_CATEGORIES[0];
-            const charLen = Array.from(st.name || '').length;
-            const escVal = (v) => String(v || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
             card.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <div class="flex items-center gap-2 flex-wrap">
                             <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
-                                Pokémon GO Spitznamen • iOS &amp; Android
+                                Pokémon GO Spitznamen • 1 Klick = Kopiert
                             </span>
                             <span id="pogoUnicodeToast" class="${st.toast ? '' : 'hidden'} text-xs font-extrabold text-emerald-600 dark:text-emerald-400">${st.toast}</span>
                         </div>
                         <h2 class="text-lg sm:text-xl font-black mt-0.5">
                             Nutzbare Unicode-Symbole
                         </h2>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button
-                            type="button"
-                            onclick="toggleUnicodeDirectCopyMode()"
-                            class="px-2.5 py-1.5 rounded-full text-[11px] font-extrabold border cursor-pointer transition ${st.directCopy ? 'border-emerald-500 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' : 'themed-sub opacity-80 hover:opacity-100'}"
-                            style="${st.directCopy ? '' : 'border-color: var(--border-color);'}"
-                            title="Wechseln zwischen Einfügen in den Namen und sofortiger Einzel-Kopie"
-                        >
-                            ${st.directCopy ? '✓ Direkt-Kopie aktiv' : 'Modus: In Namen einfügen'}
-                        </button>
-                        <span id="pogoUnicodeCounter" class="text-[11px] font-mono font-black ${charLen >= 12 ? 'text-rose-500' : 'opacity-65'}">${charLen}/12 Zeichen</span>
-                    </div>
-                </div>
-
-                <!-- Namens-Baukasten -->
-                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-                    <input
-                        id="pogoUnicodeNameInput"
-                        type="text"
-                        maxlength="12"
-                        value="${escVal(st.name)}"
-                        oninput="onUnicodeNameInput(this.value)"
-                        placeholder="Spitznamen eintippen &amp; Symbole unten anklicken (z. B. Mewtu⓯⓮⓯★)..."
-                        class="flex-1 min-w-[180px] themed-sub rounded-xl px-3.5 py-2 text-sm font-mono font-bold border focus:outline-none focus:border-emerald-500"
-                        style="border-color: var(--border-color);"
-                    />
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button
-                            type="button"
-                            onclick="backspaceUnicodeName()"
-                            class="px-2.5 py-2 rounded-xl themed-sub border hover:brightness-95 text-xs font-black cursor-pointer transition"
-                            style="border-color: var(--border-color);"
-                            title="Letztes Zeichen löschen"
-                        >⌫</button>
-                        <button
-                            type="button"
-                            onclick="clearUnicodeName()"
-                            class="px-2.5 py-2 rounded-xl themed-sub border hover:brightness-95 text-xs font-black cursor-pointer transition"
-                            style="border-color: var(--border-color);"
-                            title="Namen leeren"
-                        >✕</button>
-                        <button
-                            type="button"
-                            onclick="copyUnicodeBuiltName()"
-                            class="px-4 py-2 rounded-full text-xs font-black cursor-pointer hover:brightness-95 active:scale-95 transition shadow-sm"
-                            style="background: var(--powerup-grad); color: #0b3d33;"
-                        >⧉ Kopieren</button>
                     </div>
                 </div>
 
@@ -21207,7 +21105,7 @@
                         <button
                             type="button"
                             onclick="clickUnicodeSymbol('${s}')"
-                            title="${st.directCopy ? `Kopieren: ${s}` : `In Namen einfügen: ${s}`}"
+                            title="Kopieren: ${s}"
                             class="h-9 rounded-xl themed-sub border hover:border-emerald-500 hover:bg-emerald-500/10 text-sm sm:text-base font-bold flex items-center justify-center cursor-pointer transition active:scale-95"
                             style="border-color: var(--border-color);"
                         >${s}</button>
