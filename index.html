@@ -1489,8 +1489,8 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <input type="hidden" id="cmpBossType1" value="Drache" />
-                    <input type="hidden" id="cmpBossType2" value="Flug" />
+                    <input type="hidden" id="cmpBossType1" value="Normal" />
+                    <input type="hidden" id="cmpBossType2" value="NONE" />
                     <div id="cmpBossTypeButtonsContainer" class="flex items-center gap-2.5"></div>
                 </div>
             </div>
@@ -6979,7 +6979,7 @@
             lastGlobalSyncTs: 0,
             dexSyncPromise: null,
             raidsSyncedFromLive: false,
-            fsSelectedDex: 'rayquaza',
+            fsSelectedDex: 'dex-1',
             fsIsDmax: false,
             fsIsShadow: false,
             fsIsShiny: false,
@@ -9615,7 +9615,7 @@
         function computeSlotCombatMetrics(slotState) {
             if (!slotState || !slotState.entry) return null;
             const p = slotState.entry;
-            const defT1 = document.getElementById('cmpBossType1')?.value || 'Drache';
+            const defT1 = document.getElementById('cmpBossType1')?.value || 'Normal';
             const defT2 = document.getElementById('cmpBossType2')?.value || 'NONE';
             const effMegaLevel = p.isMega ? getEffectiveMegaLevel(p, slotState.megaLevel ?? 4) : 0;
 
@@ -15931,7 +15931,7 @@
         }
 
         function openFullscreenPokedex(id) {
-            openPokemonInInspector(id || appState.fsDexSelectedId || 'rayquaza-mega');
+            openPokemonInInspector(id || appState.fsSelectedDex || 'dex-1');
         }
 
         // =========================================================================
@@ -19129,7 +19129,7 @@
         function renderCmpBossTypeButtons() {
             const container = document.getElementById('cmpBossTypeButtonsContainer');
             if (!container) return;
-            const t1 = document.getElementById('cmpBossType1')?.value || 'Drache';
+            const t1 = document.getElementById('cmpBossType1')?.value || 'Normal';
             const t2 = document.getElementById('cmpBossType2')?.value || 'NONE';
 
             container.innerHTML =
@@ -19175,7 +19175,7 @@
             const gridEl = document.getElementById('bossTypePickerGrid');
             if (!modal || !gridEl) return;
 
-            const currentVal = document.getElementById(activeBossTypePickerSlot === 2 ? 'cmpBossType2' : 'cmpBossType1')?.value || (activeBossTypePickerSlot === 2 ? 'NONE' : 'Drache');
+            const currentVal = document.getElementById(activeBossTypePickerSlot === 2 ? 'cmpBossType2' : 'cmpBossType1')?.value || (activeBossTypePickerSlot === 2 ? 'NONE' : 'Normal');
             if (titleEl) {
                 titleEl.textContent = activeBossTypePickerSlot === 2
                     ? 'Ziel-Boss Zweittyp wählen'
@@ -20786,8 +20786,8 @@
             // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü)
             const cmpT1 = document.getElementById('cmpBossType1');
             const cmpT2 = document.getElementById('cmpBossType2');
-            if (cmpT1) cmpT1.value = 'Drache';
-            if (cmpT2) cmpT2.value = 'Flug';
+            if (cmpT1) cmpT1.value = 'Normal';
+            if (cmpT2) cmpT2.value = 'NONE';
             renderCmpBossTypeButtons();
 
             // Init Ansichten: Nur den aktiven Pokédex-Tab sofort rendern (inaktive Tabs werden bei Bedarf in switchTab gerendert)
