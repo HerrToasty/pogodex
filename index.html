@@ -2345,6 +2345,9 @@
                     </div>
                 </div>
 
+                <!-- Kategorie-Filter nach Event-Typ -->
+                <div id="eventCategoryFilterRow" class="flex flex-wrap items-center gap-1.5 pt-2 border-t" style="border-color: var(--border-color);"></div>
+
                 <!-- Events List Grid -->
                 <div id="eventsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
@@ -6772,7 +6775,7 @@
                 types: ['Flug'], shiny: false, cp20Min: 1828, cp20: 1911, cp25Min: 2285, cp25: 2389, weather: 'Windig'
             },
             {
-                id: 'boss-max-eternatus', name: 'Endynalos (Unendynamax)', spriteId: 890, tier: 'Max', tierSubLabel: 'G-Max 6★',
+                id: 'boss-max-eternatus', name: 'Endynalos (Unendynamax)', spriteId: 890, tier: 'Max', tierSubLabel: 'Unendynamax 6★',
                 types: ['Gift', 'Drache'], shiny: false, cp20Min: 2436, cp20: 2539, cp25Min: 3046, cp25: 3174, weather: 'Bewölkt / Windig'
             },
             {
@@ -6911,6 +6914,7 @@
             counterIncludeShadow: true,
             raidTierFilter: 'ALL',
             eventFilter: 'ALL',
+            eventCategoryFilter: 'ALL',
             eventViewMode: 'list',
             eventCalendarView: 'month',
             eventCalendarYear: new Date().getFullYear(),
@@ -7005,9 +7009,15 @@
             return FUSION_FORM_IDS.has(id);
         }
 
+        function isEntryCrownedForm(p) {
+            if (!p) return false;
+            const id = String(p.id || '').toLowerCase();
+            return id === 'zacian-crowned' || id === 'zamazenta-crowned';
+        }
+
         function isSpecialNonBaseForm(p) {
             if (!p) return false;
-            if (p.isMega || p.isGmax || p.isRegionForm || isEntryFusionForm(p)) return true;
+            if (p.isMega || p.isGmax || p.isRegionForm || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm) return true;
             const spNum = Number(p.spriteId);
             return Number.isFinite(spNum) && spNum > 10000 && spNum !== Number(p.dex);
         }
@@ -8387,6 +8397,47 @@
                     FULL_DEX_LIST.push(entry);
                 }
             }
+
+            // Alle 4 Jahreszeiten-Formen für Sesokitz (#585) & Kronjuwild (#586) sicherstellen
+            const seasonalSpecs = [
+                { dex: 585, baseSlug: 'deerling', baseName: 'Sesokitz' },
+                { dex: 586, baseSlug: 'sawsbuck', baseName: 'Kronjuwild' }
+            ];
+            const seasons = [
+                { key: 'summer', label: 'Sommer' },
+                { key: 'autumn', label: 'Herbst' },
+                { key: 'winter', label: 'Winter' }
+            ];
+            seasonalSpecs.forEach(({ dex, baseSlug, baseName }) => {
+                const baseEntry = FULL_DEX_LIST.find(x => x.dex === dex && !x.isMega && !x.isGmax && !x.isSeasonForm);
+                if (!baseEntry) return;
+                baseEntry.seasonKey = 'spring';
+                seasons.forEach(({ key, label }) => {
+                    const formId = `${baseSlug}-${key}`;
+                    if (FULL_DEX_LIST.some(x => x.id === formId)) return;
+                    const seasonEntry = {
+                        ...baseEntry,
+                        id: formId,
+                        spriteId: `${dex}-${key}`,
+                        name: `${baseName} (${label})`,
+                        types: [...(baseEntry.types || ['Normal', 'Pflanze'])],
+                        fastMoves: [...(baseEntry.fastMoves || ['Tackle'])],
+                        chargedMoves: [...(baseEntry.chargedMoves || ['Energieball'])],
+                        isSeasonForm: true,
+                        seasonKey: key
+                    };
+                    ensurePokemonDialgaDexStats(seasonEntry);
+                    FULL_DEX_LIST.push(seasonEntry);
+                });
+            });
+            if (!EVOLUTION_CHAINS_DATA[585]) {
+                const deerlingChain = [
+                    { dex: 585, name: 'Sesokitz', cost: 'Basis' },
+                    { dex: 586, name: 'Kronjuwild', cost: '50 Bonbons' }
+                ];
+                EVOLUTION_CHAINS_DATA[585] = deerlingChain;
+                EVOLUTION_CHAINS_DATA[586] = deerlingChain;
+            }
         }
         // Synchron beim Skript-Start ausführen, damit alle 1.025 Pokémon sofort mit 100% echten GameMaster-Werten bereitstehen
         initBase1025FromEmbeddedSnapshot();
@@ -8788,25 +8839,47 @@
         }
 
         function getBaseEntryForDex(dexNum) {
-            return FULL_DEX_LIST.find(x => x.dex === dexNum && !x.isMega && !x.isGmax && !x.isRegionForm) ||
+            return FULL_DEX_LIST.find(x => x.dex === dexNum && !isSpecialNonBaseForm(x)) ||
+                   FULL_DEX_LIST.find(x => x.dex === dexNum && !x.isMega && !x.isGmax && !x.isRegionForm) ||
                    FULL_DEX_LIST.find(x => x.dex === dexNum && !x.isMega && !x.isGmax) ||
                    FULL_DEX_LIST.find(x => x.dex === dexNum);
         }
 
         function getSelectableFormsForDex(dexNum, currentBaseEntry = null) {
-            const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry))
+            const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry) && !isEntryCrownedForm(currentBaseEntry) && !currentBaseEntry.isSeasonForm)
                 ? currentBaseEntry
                 : getBaseEntryForDex(dexNum);
+            const seasonForms = FULL_DEX_LIST.filter(x => x.dex === dexNum && x.isSeasonForm);
+            const crownedForms = FULL_DEX_LIST.filter(x => x.dex === dexNum && isEntryCrownedForm(x));
             const forms = [];
             if (base) {
+                const baseLabel = seasonForms.length > 0
+                    ? 'Frühling'
+                    : ((dexNum === 888 || dexNum === 889) ? 'Heldenhafter Krieger' : 'Basis');
                 forms.push({
                     key: base.id,
-                    label: 'Basis',
-                    badge: 'Basis',
+                    label: baseLabel,
+                    badge: baseLabel,
                     entry: base,
                     isDmaxMode: false,
                     isShadowMode: false
                 });
+                if (seasonForms.length > 0) {
+                    const seasonLabelMap = { summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' };
+                    seasonForms.forEach(sf => {
+                        const sLabel = seasonLabelMap[sf.seasonKey] || sf.name;
+                        forms.push({
+                            key: sf.id,
+                            label: sLabel,
+                            fullName: sf.name,
+                            badge: sLabel,
+                            entry: sf,
+                            isSeasonMode: true,
+                            isDmaxMode: false,
+                            isShadowMode: false
+                        });
+                    });
+                }
                 forms.push({
                     key: `${base.id}__crypto`,
                     label: 'Crypto',
@@ -8859,7 +8932,20 @@
                     isShadowMode: false
                 });
             });
-            const gmaxes = FULL_DEX_LIST.filter(x => x.dex === dexNum && x.isGmax);
+            crownedForms.forEach(cf => {
+                const shortLabel = cf.id === 'zacian-crowned' ? 'König des Schwertes' : 'König des Schildes';
+                forms.push({
+                    key: cf.id,
+                    label: shortLabel,
+                    fullName: cf.name,
+                    badge: 'Formwechsel',
+                    entry: cf,
+                    isFusionMode: true,
+                    isDmaxMode: false,
+                    isShadowMode: false
+                });
+            });
+            const gmaxes = dexNum === 890 ? [] : FULL_DEX_LIST.filter(x => x.dex === dexNum && x.isGmax);
             gmaxes.forEach(g => {
                 forms.push({
                     key: g.id,
@@ -8871,7 +8957,7 @@
                     isShadowMode: false
                 });
             });
-            if (base) {
+            if (base && dexNum !== 890) {
                 forms.push({
                     key: `${base.id}__dmax`,
                     label: 'Dynamax',
@@ -9458,24 +9544,24 @@
         function getSpecialFormEnergyTransformsForDex(dexNum) {
             if (dexNum === 646) {
                 return [
-                    { id: 'kyurem-white', dex: 646, name: 'Weißes Kyurem', energyKey: 'blaze-fusion-energy', energyCost: 1000, candyCost: 30 },
-                    { id: 'kyurem-black', dex: 646, name: 'Schwarzes Kyurem', energyKey: 'volt-fusion-energy', energyCost: 1000, candyCost: 30 }
+                    { id: 'kyurem-white', dex: 646, name: 'Weißes Kyurem', energyKey: 'blaze-fusion-energy', energyCost: 1000, candyCost: 30, partnerDex: 643, partnerName: 'Reshiram', partnerCandyCost: 30 },
+                    { id: 'kyurem-black', dex: 646, name: 'Schwarzes Kyurem', energyKey: 'volt-fusion-energy', energyCost: 1000, candyCost: 30, partnerDex: 644, partnerName: 'Zekrom', partnerCandyCost: 30 }
                 ];
             }
             if (dexNum === 800) {
                 return [
-                    { id: 'necrozma-dawn', dex: 800, name: 'Abendmähne-Necrozma', energyKey: 'solar-fusion-energy', energyCost: 1000, candyCost: 30 },
-                    { id: 'necrozma-wings', dex: 800, name: 'Morgenschwingen-Necrozma', energyKey: 'lunar-fusion-energy', energyCost: 1000, candyCost: 30 }
+                    { id: 'necrozma-dawn', dex: 800, name: 'Abendmähne-Necrozma', energyKey: 'solar-fusion-energy', energyCost: 1000, candyCost: 30, partnerDex: 789, partnerName: 'Cosmog', partnerCandyCost: 30 },
+                    { id: 'necrozma-wings', dex: 800, name: 'Morgenschwingen-Necrozma', energyKey: 'lunar-fusion-energy', energyCost: 1000, candyCost: 30, partnerDex: 789, partnerName: 'Cosmog', partnerCandyCost: 30 }
                 ];
             }
             if (dexNum === 888) {
                 return [
-                    { id: 'zacian-crowned', dex: 888, name: 'Zacian (König des Schwertes)', energyKey: 'crowned-sword-energy', energyCost: 1000, candyCost: 30 }
+                    { id: 'zacian-crowned', dex: 888, name: 'Zacian (König des Schwertes)', energyKey: 'crowned-sword-energy', energyCost: 1000, candyCost: 30, extraNote: 'Eisenschädel erforderlich' }
                 ];
             }
             if (dexNum === 889) {
                 return [
-                    { id: 'zamazenta-crowned', dex: 889, name: 'Zamazenta (König des Schildes)', energyKey: 'crowned-shield-energy', energyCost: 1000, candyCost: 30 }
+                    { id: 'zamazenta-crowned', dex: 889, name: 'Zamazenta (König des Schildes)', energyKey: 'crowned-shield-energy', energyCost: 1000, candyCost: 30, extraNote: 'Eisenschädel erforderlich' }
                 ];
             }
             return [];
@@ -9517,12 +9603,33 @@
             return `${candyIcon}<span>${text}</span><span class="opacity-70">+</span>${itemIcon}`;
         }
 
-        function renderEvolutionChainHtml(dexNum) {
-            const fallbackName = getBaseEntryForDex(dexNum)?.name || `#${String(dexNum).padStart(4, '0')}`;
-            const chain = EVOLUTION_CHAINS_DATA[dexNum] || [{ dex: dexNum, name: fallbackName, cost: 'Keine weitere Entwicklung' }];
+        function renderEvolutionChainHtml(dexNum, activeEntry = null) {
+            const baseEntry = getBaseEntryForDex(dexNum);
+            const fallbackName = baseEntry?.name || `#${String(dexNum).padStart(4, '0')}`;
+            const hasEnergyTransforms = getSpecialFormEnergyTransformsForDex(dexNum).length > 0;
+            const defaultBaseCost = hasEnergyTransforms
+                ? ((dexNum === 888 || dexNum === 889) ? 'Heldenhafter Krieger' : 'Basis-Form')
+                : 'Keine weitere Entwicklung';
+            const chain = EVOLUTION_CHAINS_DATA[dexNum] || [{ dex: dexNum, name: fallbackName, cost: defaultBaseCost }];
             const familyDex = chain[0]?.dex || dexNum;
             const familyName = chain[0]?.name || fallbackName;
+            const activeSeasonKey = (activeEntry && activeEntry.seasonKey && activeEntry.seasonKey !== 'spring') ? activeEntry.seasonKey : null;
+            const seasonLabels = { summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' };
             return chain.map((step, idx) => {
+                let stepSpriteId = step.dex;
+                let stepName = step.name;
+                let stepClickArg = step.dex;
+                if (activeSeasonKey && (step.dex === 585 || step.dex === 586)) {
+                    const slug = step.dex === 585 ? 'deerling' : 'sawsbuck';
+                    const sTarget = FULL_DEX_LIST.find(x => x.id === `${slug}-${activeSeasonKey}`);
+                    if (sTarget) {
+                        stepSpriteId = sTarget.spriteId;
+                        stepName = `${step.name} (${seasonLabels[activeSeasonKey] || activeSeasonKey})`;
+                        stepClickArg = `'${sTarget.id}'`;
+                    }
+                } else if (hasEnergyTransforms && step.dex === dexNum && baseEntry) {
+                    stepClickArg = `'${baseEntry.id}'`;
+                }
                 const rawCost = String(step.cost || '');
                 const knownKey = KNOWN_EVO_ITEM_BY_TARGET_DEX[step.dex];
                 const knownLabel = knownKey ? EVOLUTION_ITEM_ICONS[knownKey]?.label : '';
@@ -9533,10 +9640,10 @@
                 return `
                     <div class="inline-flex items-center gap-1.5 shrink-0">
                         ${idx > 0 ? '<span class="text-xs font-black opacity-45 select-none">&#8594;</span>' : ''}
-                        <div onclick="openPokemonInInspector(${step.dex})" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer hover:border-emerald-500 transition" title="${step.name}: ${tooltipCost}">
-                            ${renderSpriteImg(step.dex, step.name, 'w-7 h-7', step.dex)}
+                        <div onclick="openPokemonInInspector(${stepClickArg})" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer hover:border-emerald-500 transition" title="${stepName}: ${tooltipCost}">
+                            ${renderSpriteImg(stepSpriteId, stepName, 'w-7 h-7', step.dex)}
                             <div>
-                                <div class="text-[11px] font-black leading-tight whitespace-nowrap">${step.name}</div>
+                                <div class="text-[11px] font-black leading-tight whitespace-nowrap">${stepName}</div>
                                 <div class="text-[11px] font-black font-mono text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1 whitespace-nowrap">${costInnerHtml}</div>
                             </div>
                         </div>
@@ -11625,10 +11732,11 @@
                 return !p.isRegionForm && (relatedForms || []).some(f => f.isMega);
             }
             if (term === 'dynamax' || term === 'dmax') {
-                return isEntryDmaxBaseEligible(p);
+                const pId = String(p.id || '').toLowerCase();
+                return isEntryDmaxBaseEligible(p) || SPECIAL_MAX_ELIGIBLE_IDS.has(pId);
             }
             if (term === 'gigadynamax' || term === 'gmax') {
-                return (relatedForms || []).some(f => f.isGmax);
+                return p.dex !== 890 && (relatedForms || []).some(f => f.isGmax);
             }
             if (term === 'fusion') {
                 return (relatedForms || []).some(f => isEntryFusionForm(f));
@@ -11659,6 +11767,9 @@
             }
             if (term === 'schillernd' || term === 'shiny') {
                 return isEntryReleasedInPogo(p);
+            }
+            if (term === 'unreleast' || term === 'unreleased') {
+                return !isEntryReleasedInPogo(p);
             }
 
             // 7. Standard-Textsuche (Name, Typ, Attacke, Alternativform)
@@ -11713,10 +11824,10 @@
                 return;
             }
             const familyCache = new Map();
-            const isSpecialCmd = /[&,;!+@]|^mega|^legend|^mysteri|^crypto|^nurauseiern|^alola|^galar|^hisui|^paldea|^item|^entwickeln|^(?:wp|cp|kp|hp)\d/i.test(q);
+            const isSpecialCmd = /[&,;!+@]|^mega|^legend|^mysteri|^crypto|^nurauseiern|^alola|^galar|^hisui|^paldea|^item|^entwickeln|^unreleas|^dynamax|^dmax|^(?:wp|cp|kp|hp)\d/i.test(q);
             const matches = FULL_DEX_LIST.filter(p => {
-                if (p.isMega || p.isGmax || isEntryFusionForm(p)) return false;
-                const altForms = FULL_DEX_LIST.filter(x => x.dex === p.dex && (x.isMega || x.isGmax || isEntryFusionForm(x)));
+                if (p.isMega || p.isGmax || isEntryFusionForm(p) || p.isSeasonForm) return false;
+                const altForms = FULL_DEX_LIST.filter(x => x.dex === p.dex && (x.isMega || x.isGmax || isEntryFusionForm(x) || x.isSeasonForm));
                 return matchesDexSearchQuery(p, altForms, q, familyCache);
             }).slice(0, isSpecialCmd ? 24 : 12);
 
@@ -11798,9 +11909,9 @@
             const familyCache = new Map();
 
             const filtered = FULL_DEX_LIST.filter(p => {
-                // Mega-, Fusions- (Necrozma/Kyurem) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar und kein separater Dex-Eintrag
-                if (p.isMega || p.isGmax || isEntryFusionForm(p)) return false;
-                const relatedForms = FULL_DEX_LIST.filter(x => x.dex === p.dex && (x.isMega || x.isGmax || isEntryFusionForm(x)));
+                // Mega-, Fusions- (Necrozma/Kyurem), Jahreszeiten- (Sesokitz/Kronjuwild) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar
+                if (p.isMega || p.isGmax || isEntryFusionForm(p) || p.isSeasonForm) return false;
+                const relatedForms = FULL_DEX_LIST.filter(x => x.dex === p.dex && (x.isMega || x.isGmax || isEntryFusionForm(x) || x.isSeasonForm));
                 if (onlyForms && !isSpecialNonBaseForm(p) && relatedForms.length === 0) return false;
                 if (!onlyForms && (p.dex < minDex || p.dex > maxDex)) return false;
                 if (selectedDropdownTypes.length > 0 && !entryHasAllTypes(p, relatedForms, selectedDropdownTypes)) return false;
@@ -13398,7 +13509,7 @@
                             Entwicklungsreihe &amp; Kosten
                         </div>
                         <div class="flex flex-wrap items-center gap-1.5">
-                            ${renderEvolutionChainHtml(p.dex)}
+                            ${renderEvolutionChainHtml(p.dex, p)}
                             ${(() => {
                                 const megaInfo = getMegaLevel1InfoForPokemon(p, { isShadow: isShadowActive, isDmax: isDmaxActive });
                                 if (!megaInfo) return '';
@@ -13436,14 +13547,19 @@
                                             const energyMeta = EVOLUTION_ITEM_ICONS[ef.energyKey];
                                             const energyIcon = renderEvolutionItemIconHtml(ef.energyKey, { sizeClass: 'w-4 h-4', title: energyMeta?.label || '' });
                                             const candyIcon = renderPokemonCandySvg(ef.dex, { sizeClass: 'w-4 h-4', title: `${baseName}-Bonbon` });
-                                            const tip = `${entry.name}: ${ef.candyCost} ${baseName}-Bonbons + ${ef.energyCost} ${energyMeta?.label || 'Energie'}`;
+                                            const partnerPart = ef.partnerDex && ef.partnerCandyCost
+                                                ? `<span class="opacity-70">+</span>${renderPokemonCandySvg(ef.partnerDex, { sizeClass: 'w-4 h-4', title: `${ef.partnerName}-Bonbon` })}<span>${ef.partnerCandyCost}</span>`
+                                                : '';
+                                            const partnerTip = ef.partnerName && ef.partnerCandyCost ? ` + ${ef.partnerCandyCost} ${ef.partnerName}-Bonbons` : '';
+                                            const extraTip = ef.extraNote ? ` (${ef.extraNote})` : '';
+                                            const tip = `${entry.name}: ${ef.energyCost} ${energyMeta?.label || 'Energie'} + ${ef.candyCost} ${baseName}-Bonbons${partnerTip}${extraTip}`;
                                             return `
                                                 <div onclick="openPokemonInInspector('${entry.id}')" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer hover:border-amber-500 transition shadow-sm shrink-0" style="border-left: 3px solid #f59e0b;" title="${tip}">
                                                     ${renderSpriteImg(entry.spriteId, entry.name, 'w-7 h-7', entry.dex, isShinyActive)}
                                                     <div>
                                                         <div class="text-[11px] font-black leading-tight whitespace-nowrap">${entry.name}</div>
                                                         <div class="text-[11px] font-black font-mono text-amber-500 inline-flex items-center gap-1 whitespace-nowrap">
-                                                            ${candyIcon}<span>${ef.candyCost}</span><span class="opacity-70">+</span>${energyIcon}<span>${ef.energyCost}</span>
+                                                            ${energyIcon}<span>${formatNum(ef.energyCost, 0)}</span><span class="opacity-70">+</span>${candyIcon}<span>${ef.candyCost}</span>${partnerPart}
                                                         </div>
                                                     </div>
                                                 </div>
@@ -13637,14 +13753,15 @@
                     else if (m < 0.9) resists.push(atkType);
                 });
 
-                const isMaxBossView = Boolean(isDmaxActive || p.isGmax);
+                const isMaxBossView = Boolean(isDmaxActive || p.isGmax || SPECIAL_MAX_ELIGIBLE_IDS.has(String(p.id || '').toLowerCase()));
                 const candidateCounters = [];
-                // Evaluiere alle Top-Angreifer aus FULL_DEX_LIST (bei Dynamax/G-Max ausschließlich Dynamax-fähige inkl. Gigadynamax)
+                // Evaluiere alle Top-Angreifer aus FULL_DEX_LIST (bei Dynamax/G-Max ausschließlich Dynamax-fähige inkl. Gigadynamax & Max-Sonderformen: Endynalos, Königsschwert-Zacian, Königsschild-Zamazenta)
                 FULL_DEX_LIST.forEach(cand => {
+                    const candIdLower = String(cand.id || '').toLowerCase();
+                    const isSpecialMaxCand = SPECIAL_MAX_ELIGIBLE_IDS.has(candIdLower);
                     if (isMaxBossView) {
                         if (cand.isMega || isEntryFusionForm(cand)) return;
-                        const isMaxCapable = Boolean(cand.isGmax || isEntryDmaxBaseEligible(cand));
-                        if (!isMaxCapable) return;
+                        if (!isEntryMaxBattleEligible(cand)) return;
                         if (cand.atk < 160) return;
                     } else {
                         if (cand.isGmax) return;
@@ -13653,7 +13770,7 @@
                     }
 
                     const variants = isMaxBossView
-                        ? [{ isShadow: false, isDmax: !cand.isGmax, label: cand.isGmax ? cand.name : `Dynamax-${cand.name}` }]
+                        ? [{ isShadow: false, isDmax: !cand.isGmax && !isSpecialMaxCand, label: (cand.isGmax || isSpecialMaxCand) ? cand.name : `Dynamax-${cand.name}` }]
                         : [{ isShadow: false, isDmax: false, label: cand.name }];
                     if (!isMaxBossView && cand.canShadow && appState.counterIncludeShadow) {
                         variants.push({ isShadow: true, isDmax: false, label: `Crypto-${cand.name}` });
@@ -13870,18 +13987,24 @@
                     <div class="themed-sub rounded-3xl p-4 sm:p-5 space-y-3.5 border" style="border-color: var(--border-color);">
                         <!-- Top Row: WP-Sprung Start -> Ziel + Quick-Presets -->
                         <div class="flex flex-wrap items-center justify-between gap-2.5">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <div class="px-3 py-1.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25">
+                            <div class="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] sm:inline-flex items-center gap-1.5 sm:gap-2 w-full sm:w-auto">
+                                <div class="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 min-w-0">
                                     <div class="text-[10px] font-extrabold uppercase text-emerald-600 dark:text-emerald-400 leading-none">Start</div>
-                                    <div class="text-xs sm:text-sm font-black font-mono tabular-nums mt-0.5">Lvl <span id="fsLvlStartLvl">${sLvl.toFixed(1)}</span> <span class="text-[11px] font-bold opacity-75">• WP <span id="fsLvlStartCp">${formatNum(cpStart, 0)}</span></span></div>
+                                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1 text-xs sm:text-sm font-black font-mono tabular-nums mt-0.5 leading-tight">
+                                        <span class="whitespace-nowrap">Lvl <span id="fsLvlStartLvl">${sLvl.toFixed(1)}</span></span>
+                                        <span class="text-[11px] font-bold opacity-75 whitespace-nowrap"><span class="hidden sm:inline">• </span>WP <span id="fsLvlStartCp">${formatNum(cpStart, 0)}</span></span>
+                                    </div>
                                 </div>
-                                <div class="flex flex-col items-center px-0.5">
+                                <div class="flex flex-col items-center justify-center min-w-[66px] sm:min-w-[78px] shrink-0 px-0.5 text-center">
                                     <span class="text-emerald-500 font-black text-sm leading-none">&#8594;</span>
-                                    <span id="fsLvlDeltaBadge" class="text-[10px] font-mono font-black text-emerald-600 dark:text-emerald-400">+${formatNum(cpDelta, 0)} WP</span>
+                                    <span id="fsLvlDeltaBadge" class="text-[10px] font-mono font-black tabular-nums whitespace-nowrap text-emerald-600 dark:text-emerald-400">+${formatNum(cpDelta, 0)} WP</span>
                                 </div>
-                                <div class="px-3 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/25">
+                                <div class="px-2.5 sm:px-3 py-1.5 rounded-2xl bg-amber-500/10 border border-amber-500/25 min-w-0">
                                     <div class="text-[10px] font-extrabold uppercase text-amber-600 dark:text-amber-400 leading-none">Ziel</div>
-                                    <div class="text-xs sm:text-sm font-black font-mono tabular-nums mt-0.5">Lvl <span id="fsLvlTargetLvl">${tLvl.toFixed(1)}</span> <span class="text-[11px] font-bold opacity-75">• WP <span id="fsLvlTargetCp">${formatNum(cpTarget, 0)}</span></span></div>
+                                    <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-1 text-xs sm:text-sm font-black font-mono tabular-nums mt-0.5 leading-tight">
+                                        <span class="whitespace-nowrap">Lvl <span id="fsLvlTargetLvl">${tLvl.toFixed(1)}</span></span>
+                                        <span class="text-[11px] font-bold opacity-75 whitespace-nowrap"><span class="hidden sm:inline">• </span>WP <span id="fsLvlTargetCp">${formatNum(cpTarget, 0)}</span></span>
+                                    </div>
                                 </div>
                             </div>
 
@@ -14241,7 +14364,7 @@
 
         function ensureGmaxEntryInFullDex(dexNum, customNameDe = null, customImage = null) {
             const d = Number(dexNum);
-            if (!Number.isFinite(d) || d <= 0) return false;
+            if (!Number.isFinite(d) || d <= 0 || d === 890) return false;
             const existing = FULL_DEX_LIST.find(e => e.dex === d && e.isGmax);
             if (existing) return false;
             const base = FULL_DEX_LIST.find(e => e.dex === d && !isSpecialNonBaseForm(e));
@@ -14298,8 +14421,8 @@
                     if (!Number.isFinite(dex) || dex <= 0) return;
 
                     res.bossCount++;
-                    const isGmax = Boolean(item.isGigantamax || item.gigantamax) ||
-                        /giga|g-max|eternamax|lvl6/i.test(`${enName} ${deName || ''} ${mKey} ${item.formId || ''}`);
+                    const isGmax = dex !== 890 && (Boolean(item.isGigantamax || item.gigantamax) ||
+                        /giga|g-max|lvl6/i.test(`${enName} ${deName || ''} ${mKey} ${item.formId || ''}`));
 
                     if (isGmax) {
                         res.gmaxCount++;
@@ -14358,7 +14481,7 @@
                 } else if (isMaxBoss) {
                     if (!LIVE_RELEASED_DEX_SET.has(dex)) changed = true;
                     LIVE_RELEASED_DEX_SET.add(dex);
-                    const isGmax = /gigadynamax|gigantamax|g-max|eternamax/i.test(maxMetaStr);
+                    const isGmax = dex !== 890 && /gigadynamax|gigantamax|g-max/i.test(maxMetaStr);
                     if (isGmax) {
                         if (!LIVE_RELEASED_GMAX_DEX_SET.has(dex)) {
                             LIVE_RELEASED_GMAX_DEX_SET.add(dex);
@@ -15177,7 +15300,7 @@
                 const tierBadgeIcon = isMegaBoss
                     ? renderMegaEnergySvg({ dex: b.spriteId, types: b.types }, { sizeClass: 'w-3 h-3', title: `${b.name}-Mega-Energie` })
                     : (isMaxBoss
-                        ? renderDynamaxSvg({ isGmax: /g-max|gigadynamax|eternamax/i.test(`${b.tierSubLabel || ''} ${b.name || ''}`), monochrome: true, sizeClass: 'w-3 h-3' })
+                        ? renderDynamaxSvg({ isGmax: /g-max|gigadynamax/i.test(`${b.tierSubLabel || ''} ${b.name || ''}`), monochrome: true, sizeClass: 'w-3 h-3' })
                         : (isCryptoBoss
                             ? renderShadowSvg({ monochrome: true, sizeClass: 'w-3 h-3' })
                             : ''));
@@ -15330,8 +15453,9 @@
 
                     const cpRange = Array.isArray(item.cpRange) ? item.cpRange : [];
                     const cpBoost = Array.isArray(item.cpRangeBoost) ? item.cpRangeBoost : [];
-                    const isGmax = /giga|g-max|eternamax|lvl6/i.test(enName + ' ' + mKey);
-                    const prefix = isGmax ? 'Gigadynamax-' : 'Dynamax-';
+                    const isEternatusBoss = dexGuess === 890 || /eternamax|eternatus|endynalos/i.test(enName + ' ' + mKey);
+                    const isGmax = !isEternatusBoss && /giga|g-max|lvl6/i.test(enName + ' ' + mKey);
+                    const prefix = isEternatusBoss ? '' : (isGmax ? 'Gigadynamax-' : 'Dynamax-');
                     const resolvedName = resolveGermanBossName(enName, dexGuess, deName, 'Max');
 
                     results.push({
@@ -15414,7 +15538,7 @@
             (EVENTS_DATA || []).forEach((ev, idx) => {
                 const title = String(ev.title || '');
                 if (!/dynamax|gigantamax|eternamax|max-montag|max monday|max battle/i.test(title + ' ' + ev.category)) return;
-                const isGmax = /gigantamax|g-max|eternamax/i.test(title);
+                const isGmax = /gigantamax|g-max/i.test(title);
                 let matchedDex = null;
                 const words = title.split(/[\s:,-]+/);
                 for (const w of words) {
@@ -15706,6 +15830,52 @@
                     ? 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer'
                     : 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer';
             });
+            renderEventsSection();
+        }
+
+        const EVENT_CATEGORY_FILTERS = [
+            { key: 'ALL', label: 'Alle Kategorien', dot: 'bg-emerald-500', activeCls: 'bg-emerald-500 text-white shadow-sm' },
+            { key: 'COMMUNITY_DAY', label: 'Community Day', dot: 'bg-emerald-500', activeCls: 'bg-emerald-600 text-white shadow-sm' },
+            { key: 'RAID_HOUR', label: 'Raid-Stunde', dot: 'bg-rose-500', activeCls: 'bg-rose-600 text-white shadow-sm' },
+            { key: 'SPOTLIGHT', label: 'Rampenlicht-Stunde', dot: 'bg-amber-500', activeCls: 'bg-amber-500 text-white shadow-sm' },
+            { key: 'RAIDS_MEGA', label: 'Mega- / Spezial-Raids', dot: 'bg-rose-500', activeCls: 'bg-rose-500 text-white shadow-sm' },
+            { key: 'MAX', label: 'Max-Battles', dot: 'bg-pink-500', activeCls: 'bg-pink-600 text-white shadow-sm' },
+            { key: 'SEASON_EVENTS', label: 'Saison-Events', dot: 'bg-sky-500', activeCls: 'bg-sky-600 text-white shadow-sm' },
+            { key: 'GBL', label: 'Kampfliga', dot: 'bg-indigo-500', activeCls: 'bg-indigo-600 text-white shadow-sm' }
+        ];
+
+        function matchesEventCategoryFilter(ev, catKey) {
+            if (!catKey || catKey === 'ALL') return true;
+            const cat = String(ev?.category || '').toLowerCase();
+            const title = String(ev?.title || '').toLowerCase();
+            const hay = `${cat} ${title}`;
+            if (catKey === 'COMMUNITY_DAY') {
+                return /community[\s-]*day/i.test(hay);
+            }
+            if (catKey === 'RAID_HOUR') {
+                return /raid[\s-]*stunde|raid[\s-]*hour/i.test(hay);
+            }
+            if (catKey === 'SPOTLIGHT') {
+                return /rampenlicht|spotlight/i.test(hay);
+            }
+            if (catKey === 'RAIDS_MEGA') {
+                if (/raid[\s-]*stunde|raid[\s-]*hour/i.test(hay)) return false;
+                return /mega[\s-]*raid|raid[\s-]*tag|raid[\s-]*day|raid[\s-]*rotation|raid[\s-]*event|raid[\s-]*boss|raid[\s-]*weekend|crypto[\s-]*event|team go rocket|rocket/i.test(hay);
+            }
+            if (catKey === 'MAX') {
+                return /max[\s-]*montag|max[\s-]*monday|max[\s-]*kämpf|max[\s-]*battle|dynamax|gigadynamax|gigantamax|unendynamax|eternamax/i.test(hay);
+            }
+            if (catKey === 'GBL') {
+                return /kampfliga|battle[\s-]*league|\bgbl\b|\bpvp\b/i.test(hay);
+            }
+            if (catKey === 'SEASON_EVENTS') {
+                return /saison|season|in-game event|go fest|go tour|safari|naturzone|wild area|forschung|research|go[\s-]*pass/i.test(hay);
+            }
+            return true;
+        }
+
+        function setEventCategoryFilter(catKey) {
+            appState.eventCategoryFilter = catKey || 'ALL';
             renderEventsSection();
         }
 
@@ -16445,8 +16615,30 @@
             if (elLive) elLive.textContent = liveCount;
             if (elUp) elUp.textContent = upCount;
 
-            const list = enriched.filter(ev => {
-                if (appState.eventFilter !== 'ALL' && ev.status !== appState.eventFilter) return false;
+            const statusFiltered = enriched.filter(ev => appState.eventFilter === 'ALL' || ev.status === appState.eventFilter);
+            const activeCat = appState.eventCategoryFilter || 'ALL';
+            const catRow = document.getElementById('eventCategoryFilterRow');
+            if (catRow) {
+                catRow.innerHTML = EVENT_CATEGORY_FILTERS.map(cf => {
+                    const cnt = cf.key === 'ALL'
+                        ? statusFiltered.length
+                        : statusFiltered.filter(ev => matchesEventCategoryFilter(ev, cf.key)).length;
+                    const isActive = activeCat === cf.key;
+                    const cls = isActive
+                        ? `${cf.activeCls} px-2.5 py-1 rounded-full text-[11px] font-black inline-flex items-center gap-1.5 cursor-pointer transition`
+                        : `themed-sub hover:brightness-95 px-2.5 py-1 rounded-full text-[11px] font-extrabold inline-flex items-center gap-1.5 cursor-pointer transition ${cnt === 0 && cf.key !== 'ALL' ? 'opacity-50' : 'opacity-90 hover:opacity-100'}`;
+                    return `
+                        <button type="button" onclick="setEventCategoryFilter('${cf.key}')" class="${cls}">
+                            <span class="w-1.5 h-1.5 rounded-full shrink-0 ${isActive ? 'bg-white' : cf.dot}"></span>
+                            <span>${cf.label}</span>
+                            <span class="font-mono text-[10px] ${isActive ? 'opacity-90' : 'opacity-65'}">(${cnt})</span>
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const list = statusFiltered.filter(ev => {
+                if (!matchesEventCategoryFilter(ev, activeCat)) return false;
                 if (searchVal) {
                     const hay = `${ev.title} ${ev.category} ${(ev.bonuses || []).join(' ')}`.toLowerCase();
                     if (!hay.includes(searchVal)) return false;
