@@ -1090,6 +1090,12 @@
             min-height: 112px;
         }
 
+        #dexVirtualWindow > .dex-tile-card {
+            height: var(--dex-tile-h, 132px);
+            aspect-ratio: auto;
+            min-height: 0;
+        }
+
         @keyframes pogoFloat {
             0%, 100% { transform: translateY(0px); }
             50% { transform: translateY(-5px); }
@@ -1811,15 +1817,15 @@
                         </div>
                     </div>
 
-                    <!-- Scrollable National Pokédex List on the Left -->
+                    <!-- Scrollable National Pokédex List on the Left (Virtualized) -->
                     <div
                         id="embeddedDexScrollBox"
                         onscroll="handleEmbeddedDexScroll(this)"
-                        class="dex-scrollbox dex-tile-grid grid grid-cols-3 gap-2.5 content-start auto-rows-max lg:flex-1 lg:min-h-0 max-h-[65vh] lg:max-h-none overflow-y-auto pr-1.5"
+                        class="dex-scrollbox lg:flex-1 lg:min-h-0 max-h-[65vh] lg:max-h-none overflow-y-auto pr-1.5"
                     ></div>
 
                     <div id="dexInfiniteScrollFooter" class="shrink-0 text-center pt-1 text-[11px] font-bold opacity-75">
-                        Scrolle in der Liste nach unten, um weitere Pokémon zu laden...
+                        Alle Pokémon direkt scrollbar...
                     </div>
                 </div>
 
@@ -12796,7 +12802,7 @@
 
         function updateEmbeddedDexSelectionHighlight() {
             const box = document.getElementById('embeddedDexScrollBox');
-            if (!box || box.children.length === 0) {
+            if (!box || !box.querySelector('#dexVirtualWindow')) {
                 renderEmbeddedDex(false);
                 return;
             }
@@ -13732,29 +13738,123 @@
             }
         });
 
+        const DEX_VIRT_COLS = 3;
+        const DEX_VIRT_GAP = 10; // gap-2.5 = 0.625rem
+        const DEX_VIRT_OVERSCAN = 3;
+        const _dexVirtState = {
+            items: [],
+            shiny: false,
+            startRow: -1,
+            endRow: -1,
+            tileH: 132,
+            lastFooterText: '',
+            resizeObserved: false
+        };
+        let _embeddedDexScrollTicking = false;
+
         function resetAndRenderEmbeddedDex() {
-            appState.embeddedDexLimit = 48;
             const box = document.getElementById('embeddedDexScrollBox');
             if (box) box.scrollTop = 0;
+            _dexVirtState.startRow = -1;
+            _dexVirtState.endRow = -1;
             renderEmbeddedDex(false);
         }
 
-        let _lastEmbeddedDexTotal = 0;
-        let _embeddedDexScrollTicking = false;
-
         function handleEmbeddedDexScroll(el) {
             if (!el || _embeddedDexScrollTicking) return;
-            if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
             _embeddedDexScrollTicking = true;
             requestAnimationFrame(() => {
                 _embeddedDexScrollTicking = false;
-                if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
-                if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240) {
-                    const prevLimit = appState.embeddedDexLimit;
-                    appState.embeddedDexLimit = Math.min(_lastEmbeddedDexTotal, prevLimit + 48);
-                    renderEmbeddedDex(true, prevLimit);
-                }
+                updateEmbeddedDexVirtualWindow(false);
             });
+        }
+
+        function updateEmbeddedDexVirtualWindow(forceRender = false) {
+            const box = document.getElementById('embeddedDexScrollBox');
+            if (!box) return;
+            const items = _dexVirtState.items;
+            const total = items.length;
+            const footerEl = document.getElementById('dexInfiniteScrollFooter');
+
+            if (total === 0) {
+                box.innerHTML = '<div class="py-10 text-center text-xs font-bold opacity-65">Keine passenden Pokémon gefunden.</div>';
+                _dexVirtState.startRow = -1;
+                _dexVirtState.endRow = -1;
+                if (footerEl && _dexVirtState.lastFooterText !== '0 passende Pokémon.') {
+                    footerEl.textContent = '0 passende Pokémon.';
+                    _dexVirtState.lastFooterText = '0 passende Pokémon.';
+                }
+                return;
+            }
+
+            let spacerEl = box.querySelector('#dexVirtualSpacer');
+            let windowEl = box.querySelector('#dexVirtualWindow');
+            if (!spacerEl || !windowEl) {
+                box.innerHTML = '<div id="dexVirtualSpacer" class="relative w-full"><div id="dexVirtualWindow" class="dex-tile-grid grid grid-cols-3 gap-2.5 content-start auto-rows-max absolute left-0 right-0 top-0"></div></div>';
+                spacerEl = box.querySelector('#dexVirtualSpacer');
+                windowEl = box.querySelector('#dexVirtualWindow');
+                forceRender = true;
+            }
+
+            if (!_dexVirtState.resizeObserved && typeof ResizeObserver !== 'undefined') {
+                _dexVirtState.resizeObserved = true;
+                let rzRaf = null;
+                const ro = new ResizeObserver(() => {
+                    if (rzRaf) cancelAnimationFrame(rzRaf);
+                    rzRaf = requestAnimationFrame(() => {
+                        if (appState.activeTab === 'pokedex' && _dexVirtState.items.length > 0) {
+                            updateEmbeddedDexVirtualWindow(false);
+                        }
+                    });
+                });
+                ro.observe(box);
+            }
+
+            let tileH = _dexVirtState.tileH || 132;
+            if (box.clientWidth > 0) {
+                const padRight = parseFloat(getComputedStyle(box).paddingRight) || 6;
+                const innerW = Math.max(210, box.clientWidth - padRight);
+                tileH = Math.max(114, Math.round((innerW - DEX_VIRT_GAP * (DEX_VIRT_COLS - 1)) / DEX_VIRT_COLS));
+            }
+            const rowStride = tileH + DEX_VIRT_GAP;
+            const totalRows = Math.ceil(total / DEX_VIRT_COLS);
+            const totalHeight = Math.max(0, totalRows * rowStride - DEX_VIRT_GAP);
+
+            if (spacerEl.style.height !== `${totalHeight}px`) {
+                spacerEl.style.height = `${totalHeight}px`;
+            }
+
+            const scrollTop = Math.max(0, box.scrollTop || 0);
+            const viewH = box.clientHeight || 600;
+            const firstVisRow = Math.max(0, Math.min(totalRows - 1, Math.floor(scrollTop / rowStride)));
+            const lastVisRow = Math.min(totalRows - 1, Math.floor((scrollTop + viewH) / rowStride));
+            const startRow = Math.max(0, firstVisRow - DEX_VIRT_OVERSCAN);
+            const endRow = Math.min(totalRows, lastVisRow + 1 + DEX_VIRT_OVERSCAN);
+
+            if (footerEl) {
+                const visStart = Math.min(total, firstVisRow * DEX_VIRT_COLS + 1);
+                const visEnd = Math.min(total, (lastVisRow + 1) * DEX_VIRT_COLS);
+                const nextFooter = `Zeige ${visStart}–${visEnd} von ${formatNum(total, 0)} Pokémon`;
+                if (_dexVirtState.lastFooterText !== nextFooter) {
+                    footerEl.textContent = nextFooter;
+                    _dexVirtState.lastFooterText = nextFooter;
+                }
+            }
+
+            if (!forceRender && startRow === _dexVirtState.startRow && endRow === _dexVirtState.endRow && tileH === _dexVirtState.tileH) {
+                return;
+            }
+
+            _dexVirtState.startRow = startRow;
+            _dexVirtState.endRow = endRow;
+            _dexVirtState.tileH = tileH;
+
+            windowEl.style.setProperty('--dex-tile-h', `${tileH}px`);
+            windowEl.style.transform = `translate3d(0, ${startRow * rowStride}px, 0)`;
+
+            const slice = items.slice(startRow * DEX_VIRT_COLS, endRow * DEX_VIRT_COLS);
+            const currentP = getCurrentFsPokemon();
+            windowEl.innerHTML = slice.map(p => renderEmbeddedDexCardHtml(p, currentP, _dexVirtState.shiny)).join('');
         }
 
         function renderDexTypeWatermarkBg(types, isInspector = false) {
@@ -13861,7 +13961,7 @@
             `;
         }
 
-        function renderEmbeddedDex(appendOnly = false, prevLimit = 0) {
+        function renderEmbeddedDex() {
             const box = document.getElementById('embeddedDexScrollBox');
             if (!box) return;
             const q = document.getElementById('embeddedDexSearch')?.value || '';
@@ -13871,52 +13971,16 @@
             const sort = document.getElementById('embeddedDexSort')?.value || 'DEX';
 
             const allMatching = getFilteredSortedDex(q, gen, typeFilter, sort, false, typeFilter2);
-            _lastEmbeddedDexTotal = allMatching.length;
-            const slice = allMatching.slice(0, appState.embeddedDexLimit);
-            const currentP = getCurrentFsPokemon();
-            const isShinyMode = Boolean(appState.fsIsShiny);
+            _dexVirtState.items = allMatching;
+            _dexVirtState.shiny = Boolean(appState.fsIsShiny);
 
             const statusEl = document.getElementById('dexCountStatus');
             if (statusEl) {
                 statusEl.textContent = `${formatNum(allMatching.length, 0)} Pokémon`;
             }
 
-            const footerEl = document.getElementById('dexInfiniteScrollFooter');
-            if (footerEl) {
-                footerEl.textContent = slice.length < allMatching.length
-                    ? `Zeige ${slice.length} von ${allMatching.length} Pokémon – Scrolle weiter nach unten zum Nachladen...`
-                    : `Alle ${allMatching.length} passenden Pokémon geladen.`;
-            }
-
-            if (appendOnly && prevLimit > 0 && box.children.length === prevLimit) {
-                const newItems = allMatching.slice(prevLimit, appState.embeddedDexLimit);
-                if (newItems.length > 0) {
-                    box.insertAdjacentHTML('beforeend', newItems.map(p => renderEmbeddedDexCardHtml(p, currentP, isShinyMode)).join(''));
-                }
-                return;
-            }
-
-            box.innerHTML = slice.map(p => renderEmbeddedDexCardHtml(p, currentP, isShinyMode)).join('');
+            updateEmbeddedDexVirtualWindow(true);
         }
-
-        // Window Scroll Listener für nahtloses Infinite Scrolling auf Mobilgeräten (rAF-gethrottelt & passive, ohne Layout-Thrashing)
-        let _dexWindowScrollTicking = false;
-        window.addEventListener('scroll', () => {
-            if (appState.activeTab !== 'pokedex' || _dexWindowScrollTicking) return;
-            if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
-            _dexWindowScrollTicking = true;
-            requestAnimationFrame(() => {
-                _dexWindowScrollTicking = false;
-                if (appState.activeTab !== 'pokedex') return;
-                if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
-                const docHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
-                if ((window.innerHeight + window.scrollY) >= (docHeight - 420)) {
-                    const prevLimit = appState.embeddedDexLimit;
-                    appState.embeddedDexLimit = Math.min(_lastEmbeddedDexTotal, prevLimit + 48);
-                    renderEmbeddedDex(true, prevLimit);
-                }
-            });
-        }, { passive: true });
 
         // Picker Modal (Slot A / Slot B)
         let _lastPickerModalTotal = 0;
