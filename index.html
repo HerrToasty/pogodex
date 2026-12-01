@@ -1320,6 +1320,7 @@
         .dex-tile-card {
             content-visibility: auto;
             contain-intrinsic-size: auto 136px;
+            contain: layout style paint;
         }
         #tierlistRowsContainer > div {
             content-visibility: auto;
@@ -12784,6 +12785,15 @@
         // 3. VOLLSTÄNDIGER POKÉDEX (#0001 - #1025+) & INTEGRIERTE RECHNER-SEKTION
         // =========================================================================
 
+        function _setDexTileSelected(card, selected) {
+            if (!card) return;
+            card.classList.toggle('dex-tile-selected', selected);
+            card.classList.toggle('border-emerald-500', selected);
+            card.classList.toggle('ring-2', selected);
+            card.classList.toggle('ring-emerald-500/40', selected);
+            card.classList.toggle('hover:border-emerald-500/50', !selected);
+        }
+
         function updateEmbeddedDexSelectionHighlight() {
             const box = document.getElementById('embeddedDexScrollBox');
             if (!box || box.children.length === 0) {
@@ -12792,16 +12802,22 @@
             }
             const currentP = getCurrentFsPokemon();
             const matchBase = Boolean(currentP && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm));
-            box.querySelectorAll('.dex-tile-card[data-dex-id]').forEach(card => {
-                const cid = card.getAttribute('data-dex-id');
-                const cdex = Number(card.getAttribute('data-dex-num'));
-                const isReg = card.getAttribute('data-is-region') === '1';
-                const isSelected = Boolean(currentP && (currentP.id === cid || (matchBase && currentP.dex === cdex && !isReg)));
-                card.classList.toggle('border-emerald-500', isSelected);
-                card.classList.toggle('ring-2', isSelected);
-                card.classList.toggle('ring-emerald-500/40', isSelected);
-                card.classList.toggle('hover:border-emerald-500/50', !isSelected);
+
+            let nextSelected = null;
+            if (currentP) {
+                const safeId = String(currentP.id).replace(/"/g, '\\"');
+                nextSelected = box.querySelector(`.dex-tile-card[data-dex-id="${safeId}"]`);
+                if (!nextSelected && matchBase) {
+                    nextSelected = box.querySelector(`.dex-tile-card[data-dex-num="${currentP.dex}"][data-is-region="0"]`);
+                }
+            }
+
+            box.querySelectorAll('.dex-tile-card.dex-tile-selected, .dex-tile-card.ring-2').forEach(prev => {
+                if (prev !== nextSelected) _setDexTileSelected(prev, false);
             });
+            if (nextSelected && !nextSelected.classList.contains('dex-tile-selected')) {
+                _setDexTileSelected(nextSelected, true);
+            }
         }
 
         function selectInspectorForm(formKey) {
@@ -12932,17 +12948,14 @@
             appState.fsIsShadow = Boolean(forceShadow) && !forceDmax;
             if (subTab) appState.fsSubTab = subTab;
             const wasInPokedex = appState.activeTab === 'pokedex';
-            const leftScrollBox = document.getElementById('embeddedDexScrollBox');
-            const prevScrollTop = leftScrollBox ? leftScrollBox.scrollTop : 0;
             if (!wasInPokedex) {
                 switchTab('pokedex', null, { skipInitialRender: true, skipScrollReset: true });
             }
-            updateFsSubTabButtons();
+            if (subTab || !wasInPokedex) {
+                updateFsSubTabButtons();
+            }
             syncMegaPresetFromPokemon(getCurrentFsPokemon());
             updateEmbeddedDexSelectionHighlight();
-            if (leftScrollBox) {
-                leftScrollBox.scrollTop = prevScrollTop;
-            }
             const finalizeInspectorRender = () => {
                 renderFsDexDetail();
                 markTabClean('pokedex');
@@ -13286,8 +13299,14 @@
 
         const EMPTY_FORMS_ARR = [];
 
+        const _filteredDexMemo = new Map();
+
         function getFilteredSortedDex(searchQuery, genRange, typeFilter, sortMode, hideGmaxInRaid = false, typeFilter2 = 'ALL') {
             const q = (searchQuery || '').trim();
+            const memoKey = `${_getRankingMemoStamp()}|${q}|${genRange || 'ALL'}|${typeFilter || 'ALL'}|${typeFilter2 || 'ALL'}|${sortMode || 'DEX'}|${hideGmaxInRaid ? 1 : 0}`;
+            const cached = _filteredDexMemo.get(memoKey);
+            if (cached) return cached;
+
             let minDex = 1, maxDex = 9999;
             let onlyForms = false;
 
@@ -13345,6 +13364,9 @@
             } else {
                 filtered.sort((a, b) => a.dex - b.dex);
             }
+
+            if (_filteredDexMemo.size > 40) _filteredDexMemo.clear();
+            _filteredDexMemo.set(memoKey, filtered);
             return filtered;
         }
 
@@ -13717,15 +13739,22 @@
             renderEmbeddedDex(false);
         }
 
+        let _lastEmbeddedDexTotal = 0;
+        let _embeddedDexScrollTicking = false;
+
         function handleEmbeddedDexScroll(el) {
-            if (!el) return;
-            if (el.scrollTop + el.clientHeight >= el.scrollHeight - 180) {
-                if (appState.embeddedDexLimit < FULL_DEX_LIST.length) {
+            if (!el || _embeddedDexScrollTicking) return;
+            if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
+            _embeddedDexScrollTicking = true;
+            requestAnimationFrame(() => {
+                _embeddedDexScrollTicking = false;
+                if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
+                if (el.scrollTop + el.clientHeight >= el.scrollHeight - 240) {
                     const prevLimit = appState.embeddedDexLimit;
-                    appState.embeddedDexLimit += 48;
+                    appState.embeddedDexLimit = Math.min(_lastEmbeddedDexTotal, prevLimit + 48);
                     renderEmbeddedDex(true, prevLimit);
                 }
-            }
+            });
         }
 
         function renderDexTypeWatermarkBg(types, isInspector = false) {
@@ -13736,18 +13765,20 @@
             const m2 = t2 ? (TYPE_META[t2] || null) : null;
             const bgGrad = isInspector
                 ? `linear-gradient(135deg, ${m1.color}8c 0%, ${(m2 ? m2.color : m1.color)}7a 55%, ${m1.color}66 100%)`
-                : `radial-gradient(circle at 30% 25%, ${m1.color}99 0%, transparent 72%), linear-gradient(135deg, ${m1.color}80 0%, ${(m2 ? m2.color : m1.color)}85 100%)`;
+                : `radial-gradient(circle at 30% 25%, ${m1.color}9e 0%, transparent 72%), linear-gradient(135deg, ${m1.color}88 0%, ${(m2 ? m2.color : m1.color)}8c 100%)`;
             const icon1Cls = isInspector
                 ? '-right-6 -top-6 w-48 h-48 sm:w-56 sm:h-56'
                 : (m2 ? 'left-1 top-1 w-20 h-20 sm:w-24 sm:h-24' : 'left-1/2 top-[44%] -translate-x-1/2 -translate-y-1/2 w-24 h-24 sm:w-28 sm:h-28');
             const icon2Cls = isInspector
                 ? 'right-28 -bottom-6 w-32 h-32 sm:w-36 sm:h-36'
                 : 'right-1 bottom-2 w-16 h-16 sm:w-20 sm:h-20';
+            const wrapFilter = isInspector ? ' filter: saturate(1.18);' : '';
+            const imgFilter = isInspector ? ' filter: saturate(1.25);' : '';
             return `
-                <div class="pointer-events-none absolute inset-0 overflow-hidden select-none z-0" style="background: ${bgGrad}; filter: saturate(1.18);">
-                    <img src="${getTypeIconUrl(t1)}" alt="" aria-hidden="true" draggable="false" class="absolute ${icon1Cls} rounded-full object-contain" style="opacity: ${isInspector ? '0.28' : '0.32'}; filter: saturate(1.25);" />
+                <div class="pointer-events-none absolute inset-0 overflow-hidden select-none z-0" style="background: ${bgGrad};${wrapFilter}">
+                    <img src="${getTypeIconUrl(t1)}" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" class="absolute ${icon1Cls} rounded-full object-contain" style="opacity: ${isInspector ? '0.28' : '0.32'};${imgFilter}" />
                     ${m2 ? `
-                    <img src="${getTypeIconUrl(t2)}" alt="" aria-hidden="true" draggable="false" class="absolute ${icon2Cls} rounded-full object-contain" style="opacity: ${isInspector ? '0.24' : '0.26'}; filter: saturate(1.25);" />
+                    <img src="${getTypeIconUrl(t2)}" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" class="absolute ${icon2Cls} rounded-full object-contain" style="opacity: ${isInspector ? '0.24' : '0.26'};${imgFilter}" />
                     ` : ''}
                 </div>
             `;
@@ -13813,16 +13844,16 @@
                     data-is-region="${p.isRegionForm ? '1' : '0'}"
                     onclick="openPokemonInInspector('${p.id}')"
                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPokemonInInspector('${p.id}');}"
-                    class="dex-tile-card themed-sub rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between gap-0.5 border transition relative overflow-hidden cursor-pointer group text-center ${isSelected ? 'border-emerald-500 ring-2 ring-emerald-500/40' : 'hover:border-emerald-500/50'}"
+                    class="dex-tile-card themed-sub rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between gap-0.5 border transition-colors relative overflow-hidden cursor-pointer group text-center ${isSelected ? 'dex-tile-selected border-emerald-500 ring-2 ring-emerald-500/40' : 'hover:border-emerald-500/50'}"
                     title="#${String(p.dex).padStart(4, '0')} • ${p.name}${isShinyMode ? ' (Shiny)' : ''} im Inspektor öffnen"
                 >
                     ${renderDexTypeWatermarkBg(p.types, false)}
                     ${!isReleased ? '<span class="absolute top-1.5 right-1.5 z-10 px-1 py-0.5 rounded bg-slate-700/90 text-white text-[8px] font-black leading-none" title="Noch nicht in Pokémon GO erschienen">Unreleast</span>' : ''}
                     <div class="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center">
-                        ${renderSpriteImg(p.spriteId, p.name, 'w-20 h-20 sm:w-24 sm:h-24 xl:w-[104px] xl:h-[104px] max-w-full max-h-full group-hover:scale-105 transition duration-200 drop-shadow-md', p.dex, isShinyMode)}
+                        ${renderSpriteImg(p.spriteId, p.name, 'w-20 h-20 sm:w-24 sm:h-24 xl:w-[104px] xl:h-[104px] max-w-full max-h-full group-hover:scale-105 transition-transform duration-150', p.dex, isShinyMode)}
                     </div>
                     <div class="relative z-10 shrink-0 w-full px-0.5">
-                        <div class="text-[11px] sm:text-xs font-black leading-tight text-center break-words group-hover:text-emerald-500 transition">
+                        <div class="text-[11px] sm:text-xs font-black leading-tight text-center break-words group-hover:text-emerald-500">
                             ${p.name}
                         </div>
                     </div>
@@ -13840,6 +13871,7 @@
             const sort = document.getElementById('embeddedDexSort')?.value || 'DEX';
 
             const allMatching = getFilteredSortedDex(q, gen, typeFilter, sort, false, typeFilter2);
+            _lastEmbeddedDexTotal = allMatching.length;
             const slice = allMatching.slice(0, appState.embeddedDexLimit);
             const currentP = getCurrentFsPokemon();
             const isShinyMode = Boolean(appState.fsIsShiny);
@@ -13871,22 +13903,25 @@
         let _dexWindowScrollTicking = false;
         window.addEventListener('scroll', () => {
             if (appState.activeTab !== 'pokedex' || _dexWindowScrollTicking) return;
+            if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
             _dexWindowScrollTicking = true;
             requestAnimationFrame(() => {
                 _dexWindowScrollTicking = false;
                 if (appState.activeTab !== 'pokedex') return;
+                if (appState.embeddedDexLimit >= _lastEmbeddedDexTotal) return;
                 const docHeight = document.documentElement.scrollHeight || document.body.scrollHeight;
                 if ((window.innerHeight + window.scrollY) >= (docHeight - 420)) {
-                    if (appState.embeddedDexLimit < FULL_DEX_LIST.length) {
-                        const prevLimit = appState.embeddedDexLimit;
-                        appState.embeddedDexLimit += 48;
-                        renderEmbeddedDex(true, prevLimit);
-                    }
+                    const prevLimit = appState.embeddedDexLimit;
+                    appState.embeddedDexLimit = Math.min(_lastEmbeddedDexTotal, prevLimit + 48);
+                    renderEmbeddedDex(true, prevLimit);
                 }
             });
         }, { passive: true });
 
         // Picker Modal (Slot A / Slot B)
+        let _lastPickerModalTotal = 0;
+        let _pickerScrollTicking = false;
+
         function onPickerShadowToggle(checked) {
             appState.pickerAsShadow = Boolean(checked);
             renderPickerModalList(false);
@@ -13905,6 +13940,10 @@
 
         function closePokemonPickerModal() {
             document.getElementById('pokemonPickerModal')?.classList.add('hidden');
+            const grid = document.getElementById('pickerModalGrid');
+            if (grid && grid.children.length > 96) {
+                grid.innerHTML = '';
+            }
         }
 
         function resetAndRenderPickerModal() {
@@ -13913,33 +13952,40 @@
         }
 
         function handlePickerModalScroll(el) {
-            if (el.scrollTop + el.clientHeight >= el.scrollHeight - 140) {
-                const prevLimit = appState.pickerLimit;
-                appState.pickerLimit += 48;
-                renderPickerModalList(true, prevLimit);
-            }
+            if (!el || _pickerScrollTicking) return;
+            if (appState.pickerLimit >= _lastPickerModalTotal) return;
+            _pickerScrollTicking = true;
+            requestAnimationFrame(() => {
+                _pickerScrollTicking = false;
+                if (appState.pickerLimit >= _lastPickerModalTotal) return;
+                if (el.scrollTop + el.clientHeight >= el.scrollHeight - 200) {
+                    const prevLimit = appState.pickerLimit;
+                    appState.pickerLimit = Math.min(_lastPickerModalTotal, prevLimit + 48);
+                    renderPickerModalList(true, prevLimit);
+                }
+            });
         }
 
         function renderPickerModalCardHtml(p, useShadow) {
             const displayName = useShadow ? `Crypto-${p.name}` : p.name;
             const isReleased = isEntryReleasedInPogo(p);
-            const spriteShadowClass = useShadow ? 'drop-shadow-[0_0_8px_rgba(147,51,234,0.65)]' : 'drop-shadow-md';
+            const spriteShadowClass = useShadow ? 'drop-shadow-[0_0_8px_rgba(147,51,234,0.65)]' : '';
             return `
                 <div
                     role="button"
                     tabindex="0"
                     onclick="loadEntryIntoSlot('${appState.pickerTargetSlot}', '${p.id}', ${useShadow}); closePokemonPickerModal();"
                     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();loadEntryIntoSlot('${appState.pickerTargetSlot}', '${p.id}', ${useShadow}); closePokemonPickerModal();}"
-                    class="dex-tile-card themed-sub rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between gap-0.5 border transition relative overflow-hidden cursor-pointer group text-center ${useShadow ? 'border-purple-500/75 hover:border-purple-500' : 'hover:border-emerald-500/50'}"
+                    class="dex-tile-card themed-sub rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between gap-0.5 border transition-colors relative overflow-hidden cursor-pointer group text-center ${useShadow ? 'border-purple-500/75 hover:border-purple-500' : 'hover:border-emerald-500/50'}"
                     title="#${String(p.dex).padStart(4, '0')} • ${displayName} in Slot ${appState.pickerTargetSlot} laden"
                 >
                     ${renderDexTypeWatermarkBg(p.types, false)}
                     ${!isReleased ? '<span class="absolute top-1.5 right-1.5 z-10 px-1 py-0.5 rounded bg-slate-700/90 text-white text-[8px] font-black leading-none" title="Noch nicht in Pokémon GO erschienen">Unreleast</span>' : ''}
                     <div class="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center">
-                        ${renderSpriteImg(p.spriteId, displayName, `w-20 h-20 sm:w-24 sm:h-24 xl:w-[104px] xl:h-[104px] max-w-full max-h-full group-hover:scale-105 transition duration-200 ${spriteShadowClass}`, p.dex)}
+                        ${renderSpriteImg(p.spriteId, displayName, `w-20 h-20 sm:w-24 sm:h-24 xl:w-[104px] xl:h-[104px] max-w-full max-h-full group-hover:scale-105 transition-transform duration-150 ${spriteShadowClass}`, p.dex)}
                     </div>
                     <div class="relative z-10 shrink-0 w-full px-0.5">
-                        <div class="text-[11px] sm:text-xs font-black leading-tight text-center break-words transition ${useShadow ? 'group-hover:text-purple-500' : 'group-hover:text-emerald-500'}">
+                        <div class="text-[11px] sm:text-xs font-black leading-tight text-center break-words ${useShadow ? 'group-hover:text-purple-500' : 'group-hover:text-emerald-500'}">
                             ${displayName}
                         </div>
                     </div>
@@ -13953,6 +13999,7 @@
             const q = document.getElementById('pickerModalSearch')?.value || '';
             const useShadow = Boolean(appState.pickerAsShadow);
             const allMatching = getFilteredSortedDex(q, 'ALL', 'ALL', 'DEX', true);
+            _lastPickerModalTotal = allMatching.length;
 
             if (appendOnly && prevLimit > 0 && grid.children.length === prevLimit) {
                 const newItems = allMatching.slice(prevLimit, appState.pickerLimit);
@@ -15954,6 +16001,7 @@
                 const counterMemoKey = `${_getRankingMemoStamp()}|${defT1}|${defT2}|${isMaxBossView ? 1 : 0}|${appState.counterIncludeMega ? 1 : 0}|${appState.counterIncludeShadow ? 1 : 0}|${appState.rankingMegaLevel || 4}`;
                 let top6Counters = _inspectorCounterMemo.get(counterMemoKey);
                 if (!top6Counters) {
+                    const weakTypeSet = new Set([...weak256, ...weak160]);
                     const candidateCounters = [];
                     // Evaluiere alle Top-Angreifer aus FULL_DEX_LIST (bei Dynamax/G-Max ausschließlich Dynamax-fähige inkl. Gigadynamax & Max-Sonderformen: Endynalos, Königsschwert-Zacian, Königsschild-Zamazenta)
                     FULL_DEX_LIST.forEach(cand => {
@@ -15967,6 +16015,24 @@
                             if (cand.isGmax) return;
                             if (cand.atk < 220) return;
                             if (cand.isMega && !appState.counterIncludeMega) return;
+                        }
+
+                        // Schneller Vorab-Check: Mindestens eine Sofort- oder Lade-Attacke muss effektiv (≥1.6×) sein
+                        if (weakTypeSet.size > 0) {
+                            const fPool = Array.isArray(cand.fastMoves) && cand.fastMoves.length ? cand.fastMoves : [cand.bestFast || 'Tackle'];
+                            const cPool = Array.isArray(cand.chargedMoves) && cand.chargedMoves.length ? cand.chargedMoves : [cand.bestCharged || 'Bodyslam'];
+                            let hasSuperEffMove = false;
+                            for (let i = 0; i < cPool.length; i++) {
+                                const cm = CHARGED_MOVES_DATA[String(cPool[i]).replace('*', '').trim()];
+                                if (cm && weakTypeSet.has(cm.type)) { hasSuperEffMove = true; break; }
+                            }
+                            if (!hasSuperEffMove) {
+                                for (let i = 0; i < fPool.length; i++) {
+                                    const fm = FAST_MOVES_DATA[String(fPool[i]).replace('*', '').trim()];
+                                    if (fm && weakTypeSet.has(fm.type)) { hasSuperEffMove = true; break; }
+                                }
+                            }
+                            if (!hasSuperEffMove) return;
                         }
 
                         const variants = isMaxBossView
