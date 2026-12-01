@@ -130,6 +130,8 @@
         button.bg-emerald-600,
         a.bg-emerald-600 {
             background-image: var(--powerup-grad);
+            background-origin: border-box;
+            background-clip: border-box;
             border-color: transparent;
             text-shadow: 0 1px 1px rgba(0, 60, 45, 0.22);
         }
@@ -139,6 +141,8 @@
         button.bg-rose-600,
         a.bg-rose-600 {
             background-image: var(--max-grad);
+            background-origin: border-box;
+            background-clip: border-box;
             border-color: transparent;
             text-shadow: 0 1px 1px rgba(110, 10, 45, 0.25);
         }
@@ -148,6 +152,8 @@
         button.bg-amber-600,
         a.bg-amber-600 {
             background-image: var(--mega-grad);
+            background-origin: border-box;
+            background-clip: border-box;
             border-color: transparent;
             text-shadow: 0 1px 1px rgba(120, 53, 15, 0.25);
         }
@@ -157,8 +163,15 @@
         button.bg-purple-600,
         a.bg-purple-600 {
             background-image: var(--crypto-grad);
+            background-origin: border-box;
+            background-clip: border-box;
             border-color: transparent;
             text-shadow: 0 1px 1px rgba(59, 7, 100, 0.28);
+        }
+
+        .fs-lvl-start-preset-btn {
+            background-origin: border-box !important;
+            background-clip: border-box !important;
         }
 
         .nav-tab-btn:active {
