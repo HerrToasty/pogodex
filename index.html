@@ -22657,14 +22657,12 @@
         function megaRowPointerMove(e) {
             if (!megaRowDrag.active) return;
             if (!megaRowDrag.moved && Math.abs(e.clientX - megaRowDrag.startX) < 5) return;
-            if (megaRowDrag.lv === 4) return;
             megaRowDrag.moved = true;
             setMegaPlannerDoneEvos(megaRowEvosFromX(e.clientX), false);
         }
         function megaRowPointerUp(e) {
             if (!megaRowDrag.active) return;
             megaRowDrag.active = false;
-            if (!megaRowDrag.moved && megaRowDrag.lv) setMegaPlannerTargetLvl(megaRowDrag.lv);
         }
 
         function setMegaPlannerDoneEvos(val, fullRerender = true) {
@@ -22703,12 +22701,11 @@
 
             const evN = st.doneEvos;
             const fills = [Math.min(1, evN / 1), Math.max(0, Math.min(1, (evN - 1) / 6)), Math.max(0, Math.min(1, (evN - 7) / 23)), st.targetMegaLvl === 4 ? 1 : 0];
-            [1, 2, 3, 4].forEach(lv => {
+            [1, 2, 3].forEach(lv => {
                 const el = document.getElementById(`mpMed${lv}`);
                 if (!el) return;
                 const fe = document.getElementById(`mpFill${lv}`);
                 if (fe) fe.style.width = `${fills[lv - 1] * 100}%`;
-                el.style.boxShadow = lv === st.targetMegaLvl ? '0 0 0 2.5px var(--card-bg), 0 0 0 5px #e8a95c' : '';
             });
             const curBadgeEl = document.getElementById('mpCurBadge');
             if (curBadgeEl) curBadgeEl.textContent = `Aktuell: ${curLvName} · ${st.doneEvos} / 30 Entwicklungen`;
@@ -22831,37 +22828,48 @@
                     </span>
                 </button>
 
-                <!-- 1. Mega-Level-Leiste: ziehbarer Fortschritt läuft direkt durch die Medaillons -->
-                <div class="text-center space-y-2.5 pt-0.5">
-                    <div class="text-[11px] font-extrabold uppercase tracking-widest opacity-70">
-                        Füllung ziehen = aktueller Stand · Kreis antippen = Ziel
-                    </div>
-
+                <!-- 1. Ziel-Mega-Level (antippen) -->
+                <div class="text-center space-y-3 pt-0.5">
+                    <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Ziel-Mega-Level antippen</div>
                     <div class="flex justify-center">
-                        <div
-                            class="px-7 py-1 text-xs font-black text-white tracking-wider uppercase shadow-sm select-none"
-                            style="background: ${ribbonMeta.bg}; clip-path: polygon(0% 0%, 100% 0%, 93% 50%, 100% 100%, 0% 100%, 7% 50%);"
-                        >
-                            ${ribbonMeta.label}
-                        </div>
+                        <div class="px-8 py-1.5 text-sm font-black text-white tracking-wider uppercase shadow-sm select-none" style="background: ${ribbonMeta.bg}; clip-path: polygon(0% 0%, 100% 0%, 93% 50%, 100% 100%, 0% 100%, 7% 50%);">${ribbonMeta.label}</div>
                     </div>
-
-                    <div id="mpMedRow" class="flex items-center justify-center gap-4 py-1 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
-                        ${[1, 2, 3, 4].map(lv => `
+                    <div class="flex items-start justify-center gap-5 py-1">
+                        ${[1, 2, 3, 4].map(lv => {
+                            const reached = lv <= st.targetMegaLvl;
+                            const current = lv === st.targetMegaLvl;
+                            const animCls = reached ? (lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached') : '';
+                            return `
                             <div class="flex flex-col items-center gap-1">
-                                <div id="mpMed${lv}" data-lv="${lv}" class="relative w-11 h-11 rounded-full overflow-hidden flex items-center justify-center shrink-0" style="background:#e3e3e3;" title="${lv === 4 ? 'Super Max (Lv. 4)' : `Mega-Level ${lv}`}">
-                                    <div id="mpFill${lv}" class="absolute inset-y-0 left-0 pointer-events-none" style="width:0%; background: ${lv === 4 ? 'linear-gradient(125deg, #ec4899 0%, #a855f7 55%, #f59e0b 100%)' : 'linear-gradient(130deg, #e97ba0 0%, #da5c81 45%, #b055a2 100%)'};"></div>
-                                    <span class="relative z-10 text-white pointer-events-none flex">${renderIngameMegaHelixIconSvg('w-6 h-6')}</span>
-                                </div>
-                                <span class="text-[10px] font-bold tabular-nums whitespace-nowrap ${lv === 4 ? 'text-pink-500' : 'opacity-70'}">${lv === 4 ? '+5 000 fest' : ['Lv.1 · 1×', 'Lv.2 · 7×', 'Lv.3 · 30×'][lv - 1]}</span>
-                            </div>`).join('')}
+                                <button type="button" onclick="setMegaPlannerTargetLvl(${lv})" aria-pressed="${current ? 'true' : 'false'}" title="Ziel: Mega-Level ${lv}"
+                                    class="w-14 h-14 ${animCls} rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 shrink-0"
+                                    style="${reached ? '' : 'background:#e3e3e3;color:#ffffff;'} ${current ? 'box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 6px #e8a95c;' : ''}">
+                                    ${renderIngameMegaHelixIconSvg('w-8 h-8')}
+                                </button>
+                                <span class="text-[11px] font-bold tabular-nums ${lv === 4 ? 'text-pink-500' : 'opacity-70'}">${lv === 4 ? 'Super Max' : 'Lv. ' + lv}</span>
+                            </div>`;
+                        }).join('')}
                     </div>
-
-                    <div id="mpCurBadge" class="text-xs font-extrabold tabular-nums"></div>
                     <div id="mpStatusSub" class="text-xs font-bold opacity-75 tabular-nums"></div>
                     <div class="text-[11px] font-semibold opacity-70 leading-relaxed">
-                        <span class="text-pink-500">✦</span> Lv. 3 → 4 bringt <strong>keinen</strong> Gratis-Fortschritt – nur ${'5 000'} ${meta.unit}.
+                        <span class="text-pink-500">✦</span> Lv. 3 → 4 bringt <strong>keinen</strong> Gratis-Fortschritt – nur 5&nbsp;000 ${meta.unit}.
                     </div>
+                </div>
+
+                <!-- 2. Aktueller Stand (Füllung ziehen) -->
+                <div class="text-center space-y-3 pt-3 border-t" style="border-color: var(--border-color);">
+                    <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Aktueller Stand – Füllung ziehen</div>
+                    <div id="mpMedRow" class="flex items-start justify-center gap-5 py-1 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
+                        ${[1, 2, 3].map(lv => `
+                            <div class="flex flex-col items-center gap-1">
+                                <div id="mpMed${lv}" data-lv="${lv}" class="relative w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shrink-0" style="background:#e3e3e3;" title="Mega-Level ${lv}">
+                                    <div id="mpFill${lv}" class="absolute inset-y-0 left-0 pointer-events-none" style="width:0%; background: linear-gradient(130deg, #e97ba0 0%, #da5c81 45%, #b055a2 100%);"></div>
+                                    <span class="relative z-10 text-white pointer-events-none flex">${renderIngameMegaHelixIconSvg('w-8 h-8')}</span>
+                                </div>
+                                <span class="text-[11px] font-bold tabular-nums whitespace-nowrap opacity-70">${['Lv.1 · 1×', 'Lv.2 · 7×', 'Lv.3 · 30×'][lv - 1]}</span>
+                            </div>`).join('')}
+                    </div>
+                    <div id="mpCurBadge" class="text-sm font-extrabold tabular-nums"></div>
                 </div>
 
                 <!-- 3. Ruhephasen-Nutzung (nur Lv. 1 -> 3) -->
