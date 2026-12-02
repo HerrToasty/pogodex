@@ -22785,7 +22785,7 @@
             if (walkTxt) walkTxt.innerHTML = `${renderMegaWalkIconSvg('w-3.5 h-3.5')}Laufen ${fmtSp(walkEnDay)} / Tag`;
             const raidTxt = document.getElementById('mpSrcRaidTxt');
             if (raidTxt) raidTxt.innerHTML = `${renderMegaRaidIconSvg('w-3.5 h-3.5')}Raids ${fmtSp(raidEnDay)} / Tag`;
-            setTxt('mpColDays', collectDays === null ? '–' : `${collectDays} Tage`);
+            setTxt('mpColDays', collectDays === null ? '–' : (missingMega === 0 ? 'Nicht nötig' : `${collectDays} Tage`));
             setTxt('mpFreeDays', `${plan.days} Tage`);
             setTxt('mpTotalDays', totalDays === null ? '–' : `${totalDays} Tage`);
             if (totalDays === null) {
