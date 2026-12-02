@@ -22449,50 +22449,47 @@
             };
         }
 
-        function computeMegaPlannerMath(baseCost, doneEvos, targetLvl, pace) {
+        // Schnellste Route: Gratis-Entwicklungen (Ruhephasen) laufen immer, Energie kommt parallel durch Laufen/Raids.
+        // Überschüssige Energie (über den Fixkosten) verkürzt zusätzlich Ruhephasen – günstigste Tage zuerst.
+        function computeMegaPlannerMath(baseCost, doneEvos, targetLvl, haveEnergy) {
             const targetEvosForLv3 = targetLvl === 1 ? 1 : (targetLvl === 2 ? 7 : 30);
-            const initialEnergy = (doneEvos === 0 && targetEvosForLv3 >= 1) ? baseCost : 0;
-            const startAfterInit = Math.max(doneEvos, targetEvosForLv3 >= 1 ? 1 : 0);
+            const initialEnergy = (doneEvos === 0) ? baseCost : 0;
+            const superMaxEnergy = targetLvl === 4 ? 5000 : 0;
+            const fixedEnergy = initialEnergy + superMaxEnergy;
+            const startAfterInit = Math.max(doneEvos, 1);
 
-            let evoEnergy = 0;
-            let dailyRushEnergy = 0;
-            let days = 0;
-            let freeEvos = 0;
-            let paidEvos = 0;
-
-            // Nur Stufe 1 -> 3 (max. 30 Entwicklungen) kann über Gratis-Ruhephasen voranschreiten
+            const evos = [];
+            let freeDays = 0;
             for (let e = startAfterInit; e < targetEvosForLv3; e++) {
                 const cd = e < 7 ? 7 : 5;
-                const maxRatio = e < 7 ? 0.20 : 0.10;
-                dailyRushEnergy += Math.ceil(baseCost * maxRatio * ((cd - 1) / cd));
-                if (pace === 'free') {
-                    days += cd;
-                    freeEvos++;
-                } else if (pace === 'mix3d') {
-                    const w = Math.min(3, cd);
-                    days += w;
-                    const cost = Math.ceil(baseCost * maxRatio * ((cd - w) / cd));
-                    evoEnergy += cost;
-                    if (cost === 0) freeEvos++; else paidEvos++;
-                } else {
-                    days += 1;
-                    evoEnergy += Math.ceil(baseCost * maxRatio * ((cd - 1) / cd));
-                    paidEvos++;
-                }
+                const ratio = e < 7 ? 0.20 : 0.10;
+                freeDays += cd;
+                evos.push({ capDays: cd - 1, perDay: (baseCost * ratio) / cd });
             }
 
-            // Stufe 3 -> 4 (Super Max): kein Fortschritt durch Gratis-Entwicklungen, fest 5.000 Energie
-            const superMaxEnergy = targetLvl === 4 ? 5000 : 0;
+            let surplus = Math.max(0, (Number(haveEnergy) || 0) - fixedEnergy);
+            let savedDays = 0;
+            let evoEnergy = 0;
+            evos.sort((x, y) => x.perDay - y.perDay);
+            for (const ev of evos) {
+                if (surplus <= 0) break;
+                const d = Math.min(ev.capDays, Math.floor(surplus / ev.perDay));
+                if (d <= 0) continue;
+                const cost = Math.ceil(d * ev.perDay);
+                surplus -= cost;
+                evoEnergy += cost;
+                savedDays += d;
+            }
+
             return {
                 initialEnergy,
                 evoEnergy,
                 superMaxEnergy,
-                totalEnergy: initialEnergy + evoEnergy + superMaxEnergy,
-                savedEnergy: Math.max(0, dailyRushEnergy - evoEnergy),
-                days,
+                totalEnergy: fixedEnergy,
+                savedDays,
+                days: Math.max(0, freeDays - savedDays),
                 remEvosToLv3: Math.max(0, targetEvosForLv3 - doneEvos),
-                freeEvos,
-                paidEvos
+                openEvos: evos.length
             };
         }
 
@@ -22691,7 +22688,7 @@
             if (!p) return;
             const meta = getMegaPlannerMeta(p);
             const st = pogoMegaPlannerState;
-            const plan = computeMegaPlannerMath(meta.baseCost, st.doneEvos, st.targetMegaLvl, st.pace);
+            const plan = computeMegaPlannerMath(meta.baseCost, st.doneEvos, st.targetMegaLvl, st.haveEnergy);
             const haveMega = Math.max(0, Number(st.haveEnergy) || 0);
             const missingMega = Math.max(0, plan.totalEnergy - haveMega);
 
@@ -22710,9 +22707,7 @@
             const curBadgeEl = document.getElementById('mpCurBadge');
             if (curBadgeEl) curBadgeEl.textContent = `Aktuell: ${curLvName} · ${st.doneEvos} / 30 Entwicklungen`;
 
-            const hasOpenLv3Evos = (plan.freeEvos + plan.paidEvos) > 0;
-            const paceSec = document.getElementById('mpPaceSection');
-            if (paceSec) paceSec.classList.toggle('hidden', !hasOpenLv3Evos);
+            const hasOpenLv3Evos = plan.openEvos > 0;
 
             const statusSubEl = document.getElementById('mpStatusSub');
             if (statusSubEl) {
@@ -22725,13 +22720,11 @@
                         : `${ribbonLabels[st.targetMegaLvl]} bereits erreicht ✓`);
             }
 
-            const savedEl = document.getElementById('mpSavedBadge');
-            if (savedEl) savedEl.textContent = plan.savedEnergy > 0 ? `Spart ${formatNum(plan.savedEnergy, 0)} Energie!` : '';
-
             const parts = [];
-            if (plan.initialEnergy > 0) parts.push(`Erst: ${plan.initialEnergy}`);
-            if (hasOpenLv3Evos) parts.push(`Lv.1→3: ${plan.evoEnergy === 0 ? '0 (Gratis)' : fmtSp(plan.evoEnergy)}`);
+            if (plan.initialEnergy > 0) parts.push(`Erst: ${fmtSp(plan.initialEnergy)}`);
             if (plan.superMaxEnergy > 0) parts.push(`Lv.3→4: 5\u00A0000 (fest)`);
+            if (hasOpenLv3Evos) parts.push(`Lv.1→3: Gratis-Entwicklungen`);
+            if (plan.evoEnergy > 0) parts.push(`Überschuss −${plan.savedDays} Tage (${fmtSp(plan.evoEnergy)})`);
             const breakEl = document.getElementById('mpBreakdownLine');
             if (breakEl) breakEl.textContent = parts.length ? parts.join(' · ') : 'Bereits auf Zielstufe ✓';
 
@@ -22773,7 +22766,7 @@
             if (daysSubEl) {
                 daysSubEl.textContent = plan.days === 0
                     ? (st.targetMegaLvl === 4 ? 'Lv.4 nur per Energie' : 'Ziel erreicht ✓')
-                    : (st.pace === 'free' ? `${plan.freeEvos}× Gratis-Uhr` : `${plan.paidEvos}× verkürzt`);
+                    : `${plan.openEvos}× Gratis-Uhr${plan.savedDays > 0 ? ` · −${plan.savedDays} T.` : ''}`;
             }
         }
 
@@ -22801,12 +22794,12 @@
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
             <div class="space-y-4 min-w-0">
                 <!-- Klickbare Dex-Auswahl-Leiste mit kleinem Dex-Sprite & Typ-Background -->
-                <div class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl themed-sub border text-left" style="border-color: var(--border-color);">
+                <div role="button" tabindex="0" onclick="openMegaPlannerPickerModal()" onkeydown="if(event.key==='Enter'||event.key===\' \')openMegaPlannerPickerModal()" title="Klicken, um Mega- oder Proto-Pokémon auszuwählen" class="group w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl themed-sub border text-left cursor-pointer hover:border-emerald-400 transition" style="border-color: var(--border-color);">
                     <div class="flex items-center gap-3 min-w-0">
-                        <button type="button" onclick="openMegaPlannerPickerModal()" title="Klicken, um Mega- oder Proto-Pokémon auszuwählen" aria-label="Pokémon auswählen" class="group w-14 h-14 rounded-2xl relative overflow-hidden flex items-center justify-center shrink-0 border shadow-sm cursor-pointer hover:border-emerald-400 transition" style="border-color: var(--border-color);">
+                        <div class="w-14 h-14 rounded-2xl relative overflow-hidden flex items-center justify-center shrink-0 border shadow-sm" style="border-color: var(--border-color);">
                             ${renderDexTypeWatermarkBg(p.types, false)}
                             ${renderSpriteImg(p.spriteId, p.name, 'w-12 h-12 relative z-10 drop-shadow-sm group-hover:scale-105 transition-transform duration-150', p.dex)}
-                        </button>
+                        </div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-1.5 flex-wrap">
                                 <span class="text-[11px] font-mono font-bold opacity-65 tabular-nums">#${String(p.dex).padStart(4, '0')}</span>
@@ -22865,23 +22858,8 @@
                     <div id="mpCurBadge" class="text-sm font-extrabold tabular-nums"></div>
                 </div>
 
-                <!-- 3. Ruhephasen-Nutzung (nur Lv. 1 -> 3) -->
-                <div id="mpPaceSection" class="space-y-1.5">
-                    <div class="flex items-center justify-between text-[11px]">
-                        <span class="font-extrabold uppercase tracking-wider opacity-70">Ruhephasen-Nutzung (nur Lv. 1 → 3)</span>
-                        <span id="mpSavedBadge" class="font-black text-emerald-500 tabular-nums"></span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" onclick="setMegaPlannerPace('free')" aria-pressed="${st.pace === 'free' ? 'true' : 'false'}" class="tools-ingame-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
-                            Gratis (0 Energie)
-                        </button>
-                        <button type="button" onclick="setMegaPlannerPace('mix3d')" aria-pressed="${st.pace === 'mix3d' ? 'true' : 'false'}" class="tools-ingame-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
-                            Alle 3 Tage
-                        </button>
-                        <button type="button" onclick="setMegaPlannerPace('daily')" aria-pressed="${st.pace === 'daily' ? 'true' : 'false'}" class="tools-ingame-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
-                            Täglich (24h)
-                        </button>
-                    </div>
+                <div class="rounded-2xl themed-sub border px-3.5 py-2.5 text-[11px] font-semibold leading-relaxed" style="border-color: var(--border-color);">
+                    <span class="font-black text-emerald-500">⚡ Schnellste Route:</span> Gratis-Entwicklungen laufen durchgehend, die fehlende Energie sammelst du parallel per Laufen &amp; Raids. Überschüssige Energie verkürzt zusätzlich Ruhephasen.
                 </div>
 
                 <!-- 4. Vorhandene Energie Stepper -->
