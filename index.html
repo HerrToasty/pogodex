@@ -68,8 +68,9 @@
         }
 
         .font-mono {
-            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
             font-variant-numeric: tabular-nums;
+            font-feature-settings: "zero" 0;
         }
 
         .themed-card {
@@ -1364,6 +1365,79 @@
                 animation: none !important;
             }
         }
+        /* Tools: In-Game Mega-Planer & Tauschkosten-Rechner */
+        .tools-step-ring {
+            border: 2px solid #28cbb0;
+            color: #20b89e;
+            transition: transform 0.08s ease, opacity 0.15s ease;
+        }
+        .tools-step-ring:active:not(:disabled) {
+            transform: scale(0.91);
+        }
+        .tools-step-ring:disabled {
+            opacity: 0.28;
+            cursor: not-allowed;
+        }
+        .tools-ingame-pill[aria-pressed="true"] {
+            background: var(--powerup-grad);
+            background-origin: border-box;
+            background-clip: border-box;
+            color: #08382f;
+            border-color: transparent !important;
+        }
+        .tools-mega-pill[aria-pressed="true"] {
+            background: linear-gradient(90deg, #ec4899 0%, #a855f7 100%);
+            background-origin: border-box;
+            background-clip: border-box;
+            color: #ffffff;
+            border-color: transparent !important;
+        }
+        .mega-planner-bar-range {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 26px;
+            background: transparent;
+            cursor: grab;
+            margin: 0;
+            pointer-events: none;
+        }
+        .mega-planner-bar-range::-webkit-slider-thumb { pointer-events: auto; cursor: grab; }
+        .mega-planner-bar-range::-moz-range-thumb { pointer-events: auto; cursor: grab; }
+        .mega-planner-bar-range:active { cursor: grabbing; }
+        .mega-planner-bar-range::-webkit-slider-runnable-track {
+            height: 10px;
+            background: transparent;
+            border-radius: 9999px;
+        }
+        .mega-planner-bar-range::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            margin-top: -6px;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 3px solid #ec4899;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.45);
+            transition: transform 120ms ease;
+        }
+        .mega-planner-bar-range:active::-webkit-slider-thumb {
+            transform: scale(1.12);
+        }
+        .mega-planner-bar-range::-moz-range-track {
+            height: 10px;
+            background: transparent;
+            border-radius: 9999px;
+        }
+        .mega-planner-bar-range::-moz-range-thumb {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            background: #ffffff;
+            border: 3px solid #ec4899;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.45);
+        }
     </style>
 </head>
 <body class="p-3 sm:p-5">
@@ -2522,6 +2596,12 @@
             <!-- Nutzbare Unicode-Symbole & Spitznamen-Baukasten (max. 12 Zeichen) -->
             <div id="pogoUnicodeCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3.5"></div>
 
+            <!-- In-Game Mega-Level & Energie-Planer + Tauschkosten- & Glücks-Rechner -->
+            <div class="space-y-5">
+                <div id="pogoMegaPlannerCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
+                <div id="pogoTradeCalcCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
+            </div>
+
             <div class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                     <div>
@@ -2758,6 +2838,62 @@
                 </button>
             </div>
             <div id="bossTypePickerGrid" class="p-4 overflow-y-auto grid grid-cols-6 sm:grid-cols-9 gap-2 justify-items-center"></div>
+        </div>
+    </div>
+
+    <!-- Kompaktes Dex-Auswahl-Pop-up für den Mega-Level & Energie-Planer -->
+    <div
+        id="megaPlannerPickerModal"
+        onclick="if(event.target === this) closeMegaPlannerPickerModal();"
+        class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mega- oder Proto-Pokémon auswählen"
+    >
+        <div class="themed-card rounded-3xl w-full max-w-3xl max-h-[84vh] flex flex-col overflow-hidden shadow-2xl border" style="border-color: var(--border-color);">
+            <div class="px-4 sm:px-5 py-3.5 border-b flex items-center justify-between gap-3 shrink-0" style="border-color: var(--border-color);">
+                <div>
+                    <h3 class="text-base sm:text-lg font-black">Mega- / Proto-Pokémon auswählen</h3>
+                    <p id="megaPlannerPickerCount" class="text-[11px] font-semibold" style="color: var(--text-muted);">
+                        Alle Mega- &amp; Proto-Entwicklungen aus dem Pokédex
+                    </p>
+                </div>
+                <button
+                    type="button"
+                    onclick="closeMegaPlannerPickerModal()"
+                    class="themed-sub w-9 h-9 rounded-xl font-black text-sm cursor-pointer hover:brightness-95 transition shrink-0"
+                    aria-label="Schließen"
+                >
+                    &#10005;
+                </button>
+            </div>
+
+            <div class="px-4 sm:px-5 py-3 border-b space-y-2.5 shrink-0" style="border-color: var(--border-color);">
+                <div class="flex flex-wrap items-center gap-2">
+                    <input
+                        type="text"
+                        id="megaPlannerSearchInput"
+                        placeholder="Mega-Pokémon, #Nummer oder Typ suchen..."
+                        oninput="debounceUiSearch('megaPlannerPicker', renderMegaPlannerPickerGrid, 70)"
+                        class="themed-sub rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold focus:outline-none flex-1 min-w-[180px]"
+                    />
+                    <label class="inline-flex items-center gap-2 themed-sub px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer select-none border shrink-0" style="border-color: var(--border-color);">
+                        <input
+                            type="checkbox"
+                            id="megaPlannerHideUnreleased"
+                            onchange="onMegaPlannerHideUnreleasedToggle(this.checked)"
+                            class="accent-pink-500 cursor-pointer"
+                        />
+                        <span>Unreleaste ausblenden</span>
+                    </label>
+                </div>
+                <div id="megaPlannerFilterRow" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div
+                id="megaPlannerPickerGrid"
+                class="dex-scrollbox dex-tile-grid pogo-picker-tile-grid p-4 sm:px-5 overflow-y-auto grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 flex-1 min-h-0 content-start"
+            ></div>
         </div>
     </div>
 
@@ -21094,6 +21230,10 @@
                 if (modal && !modal.classList.contains('hidden')) {
                     closeBossTypePickerModal();
                 }
+                const mpModal = document.getElementById('megaPlannerPickerModal');
+                if (mpModal && !mpModal.classList.contains('hidden')) {
+                    closeMegaPlannerPickerModal();
+                }
             }
         });
 
@@ -22261,6 +22401,878 @@
             `;
         }
 
+        // =========================================================================
+        // TOOLS: IN-GAME MEGA-LEVEL & ENERGIE-PLANER + TAUSCHKOSTEN-RECHNER
+        // =========================================================================
+        const pogoMegaPlannerState = {
+            selectedId: 'dragonite-mega',
+            targetMegaLvl: 4,
+            doneEvos: 1,
+            pace: 'free', // 'free' | 'mix3d' | 'daily'
+            haveEnergy: 0,
+            walkKm: 3,       // Kumpel-km pro Tag
+            raidsWeek: 0,    // Mega-Raids pro Woche
+            pickerFilter: 'ALL',
+            hideUnreleased: false
+        };
+
+        function getMegaPlannerEntries() {
+            const list = FULL_DEX_LIST.filter(p => p && p.isMega);
+            return list.sort((a, b) => (a.dex - b.dex) || String(a.name || '').localeCompare(String(b.name || ''), 'de'));
+        }
+
+        function getSelectedMegaPlannerEntry() {
+            const list = getMegaPlannerEntries();
+            if (!list.length) return null;
+            return list.find(p => p.id === pogoMegaPlannerState.selectedId)
+                || list.find(p => p.id === 'dragonite-mega')
+                || list[0];
+        }
+
+        function getMegaPlannerMeta(p) {
+            if (!p) return { baseCost: 200, raidEn: 200, buddyKm: 5, isPrimal: false, unit: 'Mega-Energie', hasLv4: false, plusMove: '', isReleased: true };
+            const baseCost = MEGA_ENERGY_LVL1_BY_DEX[p.dex] || 200;
+            const isPrimal = p.dex === 382 || p.dex === 383;
+            const isLegend400 = p.dex === 382 || p.dex === 383 || p.dex === 384;
+            const raidEn = isLegend400 ? 90 : (p.dex === 150 ? 250 : 200);
+            const buddyKm = getPokemonBuddyDistanceKm(p) || 5;
+            const hasLv4 = isEntrySuperMaxMega(p);
+            const plusMove = p.megaPlusMove || SUPER_MAX_MEGA_PLUS_MOVES[p.id] || '';
+            const isReleased = isEntryReleasedInPogo(p);
+            return {
+                baseCost,
+                raidEn,
+                buddyKm,
+                isPrimal,
+                unit: isPrimal ? 'Proto-Energie' : 'Mega-Energie',
+                hasLv4,
+                plusMove,
+                isReleased
+            };
+        }
+
+        // Schnellste Route: Gratis-Ruhephasen laufen immer; Energie (Laufen/Raids) fließt parallel und wird zusätzlich
+        // genutzt, um Ruhephasen zu verkürzen (günstigste Tage zuerst). Gewählt wird die Beschleunigung mit der kürzesten Gesamtzeit.
+        function computeMegaPlannerMath(baseCost, doneEvos, targetLvl, haveEnergy, incomePerDay) {
+            const targetEvosForLv3 = targetLvl === 1 ? 1 : (targetLvl === 2 ? 7 : 30);
+            const initialEnergy = (doneEvos === 0) ? baseCost : 0;
+            const superMaxEnergy = targetLvl === 4 ? 5000 : 0;
+            const fixedEnergy = initialEnergy + superMaxEnergy;
+            const startAfterInit = Math.max(doneEvos, 1);
+            const have = Math.max(0, Number(haveEnergy) || 0);
+            const income = Math.max(0, Number(incomePerDay) || 0);
+
+            const evos = [];
+            let freeDays = 0;
+            for (let e = startAfterInit; e < targetEvosForLv3; e++) {
+                const cd = e < 7 ? 7 : 5;
+                const ratio = e < 7 ? 0.20 : 0.10;
+                freeDays += cd;
+                evos.push({ capDays: cd - 1, perDay: (baseCost * ratio) / cd });
+            }
+            evos.sort((x, y) => x.perDay - y.perDay);
+            const dayCosts = [];
+            evos.forEach(ev => { for (let i = 0; i < ev.capDays; i++) dayCosts.push(ev.perDay); });
+
+            let bestD = 0, bestT = Infinity, bestS = 0, cum = 0;
+            for (let d = 0; d <= dayCosts.length; d++) {
+                if (d > 0) cum += dayCosts[d - 1];
+                const S = Math.ceil(cum);
+                const miss = Math.max(0, fixedEnergy + S - have);
+                const collect = miss === 0 ? 0 : (income > 0 ? Math.ceil(miss / income) : Infinity);
+                const T = Math.max(freeDays - d, collect);
+                if (T < bestT || (T === bestT && d < bestD)) { bestT = T; bestD = d; bestS = S; }
+            }
+
+            return {
+                initialEnergy,
+                evoEnergy: bestS,
+                superMaxEnergy,
+                totalEnergy: fixedEnergy + bestS,
+                savedDays: bestD,
+                days: Math.max(0, freeDays - bestD),
+                remEvosToLv3: Math.max(0, targetEvosForLv3 - doneEvos),
+                openEvos: evos.length
+            };
+        }
+
+        function openMegaPlannerPickerModal() {
+            const modal = document.getElementById('megaPlannerPickerModal');
+            if (!modal) return;
+            const chk = document.getElementById('megaPlannerHideUnreleased');
+            if (chk) chk.checked = Boolean(pogoMegaPlannerState.hideUnreleased);
+            modal.classList.remove('hidden');
+            renderMegaPlannerPickerFilters();
+            renderMegaPlannerPickerGrid();
+            setTimeout(() => document.getElementById('megaPlannerSearchInput')?.focus(), 40);
+        }
+
+        function closeMegaPlannerPickerModal() {
+            document.getElementById('megaPlannerPickerModal')?.classList.add('hidden');
+        }
+
+        function onMegaPlannerHideUnreleasedToggle(checked) {
+            pogoMegaPlannerState.hideUnreleased = Boolean(checked);
+            renderMegaPlannerPickerGrid();
+        }
+
+        function setMegaPlannerPickerFilter(filterKey) {
+            pogoMegaPlannerState.pickerFilter = filterKey;
+            renderMegaPlannerPickerFilters();
+            renderMegaPlannerPickerGrid();
+        }
+
+        function renderMegaPlannerPickerFilters() {
+            const row = document.getElementById('megaPlannerFilterRow');
+            if (!row) return;
+            const opts = [
+                ['ALL', 'Alle'],
+                ['LV4', '✦ Super-Max (Lv.4)'],
+                ['100', '100 Energie'],
+                ['200', '200 Energie'],
+                ['300', '300 Energie'],
+                ['400', '400 Energie']
+            ];
+            row.innerHTML = opts.map(([k, lbl]) => `
+                <button
+                    type="button"
+                    onclick="setMegaPlannerPickerFilter('${k}')"
+                    aria-pressed="${pogoMegaPlannerState.pickerFilter === k ? 'true' : 'false'}"
+                    class="tools-mega-pill px-2.5 py-1 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition"
+                    style="border-color: var(--border-color);"
+                >${lbl}</button>
+            `).join('');
+        }
+
+        function selectMegaPlannerPokemon(entryId) {
+            pogoMegaPlannerState.selectedId = entryId;
+            const p = getSelectedMegaPlannerEntry();
+            const meta = getMegaPlannerMeta(p);
+            if (!meta.hasLv4 && pogoMegaPlannerState.targetMegaLvl === 4) {
+                pogoMegaPlannerState.targetMegaLvl = 3;
+            } else if (meta.hasLv4) {
+                pogoMegaPlannerState.targetMegaLvl = 4;
+            }
+            closeMegaPlannerPickerModal();
+            renderMegaPlannerTool();
+        }
+
+        function renderMegaPlannerPickerGrid() {
+            const grid = document.getElementById('megaPlannerPickerGrid');
+            if (!grid) return;
+            const q = String(document.getElementById('megaPlannerSearchInput')?.value || '').trim().toLowerCase();
+            const hideUnrel = Boolean(pogoMegaPlannerState.hideUnreleased);
+            const fKey = pogoMegaPlannerState.pickerFilter;
+
+            const allMegas = getMegaPlannerEntries();
+            const filtered = allMegas.filter(p => {
+                const meta = getMegaPlannerMeta(p);
+                if (hideUnrel && !meta.isReleased) return false;
+                if (fKey === 'LV4' && !meta.hasLv4) return false;
+                if (['100', '200', '300', '400'].includes(fKey) && meta.baseCost !== Number(fKey)) return false;
+                if (q) {
+                    const hay = `${p.name} #${String(p.dex).padStart(4, '0')} ${p.dex} ${(p.types || []).join(' ')}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            const cntEl = document.getElementById('megaPlannerPickerCount');
+            if (cntEl) cntEl.textContent = `${filtered.length} von ${allMegas.length} Mega- & Proto-Formen`;
+
+            if (!filtered.length) {
+                grid.innerHTML = `<div class="col-span-full py-10 text-center text-xs font-bold opacity-65">Keine passenden Mega-Pokémon gefunden.</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(p => {
+                const meta = getMegaPlannerMeta(p);
+                const isSel = p.id === pogoMegaPlannerState.selectedId;
+                return `
+                    <div
+                        role="button"
+                        tabindex="0"
+                        onclick="selectMegaPlannerPokemon('${p.id}')"
+                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectMegaPlannerPokemon('${p.id}');}"
+                        class="dex-tile-card themed-sub rounded-2xl p-1.5 sm:p-2 flex flex-col items-center justify-between gap-0.5 border transition-colors relative overflow-hidden cursor-pointer group text-center ${isSel ? 'border-pink-500 ring-2 ring-pink-500/40' : 'hover:border-pink-500/60'}"
+                        style="${isSel ? '' : 'border-color: var(--border-color);'}"
+                        title="#${String(p.dex).padStart(4, '0')} • ${p.name} (${meta.baseCost} ${meta.unit}, ${meta.buddyKm} km)"
+                    >
+                        ${renderDexTypeWatermarkBg(p.types, false)}
+                        <span class="absolute top-1.5 left-1.5 z-10 px-1 py-0.5 rounded bg-black/45 text-white text-[9px] font-mono font-black leading-none">#${String(p.dex).padStart(3, '0')}</span>
+                        ${!meta.isReleased
+                            ? '<span class="absolute top-1.5 right-1.5 z-10 px-1 py-0.5 rounded bg-slate-700/90 text-white text-[8px] font-black leading-none">Unreleast</span>'
+                            : (meta.hasLv4
+                                ? `<span class="absolute top-1.5 right-1.5 z-10 w-4 h-4 rounded-full mega-medallion-lv4 inline-flex items-center justify-center shadow-sm" title="Super-Max (Lv. 4) verfügbar">${renderIngameMegaHelixIconSvg('w-2.5 h-2.5')}</span>`
+                                : '')}
+                        <div class="relative z-10 flex-1 min-h-0 w-full flex items-center justify-center pt-2">
+                            ${renderSpriteImg(p.spriteId, p.name, 'w-16 h-16 sm:w-20 sm:h-20 max-w-full max-h-full group-hover:scale-105 transition-transform duration-150 drop-shadow-sm', p.dex)}
+                        </div>
+                        <div class="relative z-10 shrink-0 w-full px-0.5">
+                            <div class="text-[11px] font-black leading-tight text-center break-words group-hover:text-pink-500">
+                                ${p.name}
+                            </div>
+                            <div class="text-[10px] font-mono font-bold opacity-75 leading-tight">
+                                ${meta.baseCost} · ${meta.buddyKm}km
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function setMegaPlannerTargetLvl(lv) {
+            pogoMegaPlannerState.targetMegaLvl = Math.max(1, Math.min(4, Number(lv) || 3));
+            renderMegaPlannerTool();
+        }
+
+        function setMegaPlannerSource(key, val) {
+            pogoMegaPlannerState[key] = Number(val) || 0;
+            updateMegaPlannerDynamicOutputs();
+        }
+
+        function setMegaPlannerPace(pace) {
+            pogoMegaPlannerState.pace = pace;
+            renderMegaPlannerTool();
+        }
+
+        const megaRowDrag = { active: false, moved: false, startX: 0, lv: 0 };
+        function megaRowEvosFromX(x) {
+            const ev = [0, 1, 7, 30];
+            const r = [1, 2, 3].map(l => document.getElementById(`mpMed${l}`).getBoundingClientRect());
+            if (x <= r[0].left) return 0;
+            if (x >= r[2].right) return 30;
+            for (let k = 0; k < 3; k++) {
+                if (x <= r[k].right) {
+                    const f = Math.max(0, Math.min(1, (x - r[k].left) / r[k].width));
+                    return Math.round(ev[k] + f * (ev[k + 1] - ev[k]));
+                }
+                if (k < 2 && x < r[k + 1].left) return ev[k + 1] === 7 && k === 0 ? 1 : (k === 1 ? 7 : ev[k + 1]);
+            }
+            return 30;
+        }
+        function megaRowPointerDown(e) {
+            const t = e.target.closest ? e.target.closest('[data-lv]') : null;
+            megaRowDrag.lv = t ? Number(t.dataset.lv) : 0;
+            megaRowDrag.active = true;
+            megaRowDrag.moved = false;
+            megaRowDrag.startX = e.clientX;
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        function megaRowPointerMove(e) {
+            if (!megaRowDrag.active) return;
+            if (!megaRowDrag.moved && Math.abs(e.clientX - megaRowDrag.startX) < 5) return;
+            megaRowDrag.moved = true;
+            setMegaPlannerDoneEvos(megaRowEvosFromX(e.clientX), false);
+        }
+        function megaRowPointerUp(e) {
+            if (!megaRowDrag.active) return;
+            megaRowDrag.active = false;
+        }
+
+        function setMegaPlannerDoneEvos(val, fullRerender = true) {
+            pogoMegaPlannerState.doneEvos = Math.max(0, Math.min(30, Math.round(Number(val) || 0)));
+            if (fullRerender) {
+                renderMegaPlannerTool();
+            } else {
+                updateMegaPlannerDynamicOutputs();
+            }
+        }
+
+        function stepMegaPlannerEnergy(delta) {
+            pogoMegaPlannerState.haveEnergy = Math.max(0, Math.min(10000, (Number(pogoMegaPlannerState.haveEnergy) || 0) + delta));
+            const inp = document.getElementById('megaPlannerEnergyInput');
+            if (inp) inp.value = pogoMegaPlannerState.haveEnergy;
+            updateMegaPlannerDynamicOutputs();
+        }
+
+        function onMegaPlannerEnergyInput(rawVal) {
+            pogoMegaPlannerState.haveEnergy = Math.max(0, Math.min(10000, Math.round(Number(rawVal) || 0)));
+            updateMegaPlannerDynamicOutputs();
+        }
+
+        function updateMegaPlannerDynamicOutputs() {
+            const p = getSelectedMegaPlannerEntry();
+            if (!p) return;
+            const meta = getMegaPlannerMeta(p);
+            const st = pogoMegaPlannerState;
+            const raidEnDay = (st.raidsWeek * meta.raidEn) / 7;
+            const walkEnDay = st.walkKm * 5;
+            const perDay = raidEnDay + walkEnDay;
+            const plan = computeMegaPlannerMath(meta.baseCost, st.doneEvos, st.targetMegaLvl, st.haveEnergy, perDay);
+            const haveMega = Math.max(0, Number(st.haveEnergy) || 0);
+            const missingMega = Math.max(0, plan.totalEnergy - haveMega);
+
+            const ribbonLabels = { 1: 'Basisstufe', 2: 'Hohe Stufe', 3: 'Maximalstufe', 4: 'Super Max Level' };
+            const curLv = st.doneEvos === 0 ? 0 : (st.doneEvos < 7 ? 1 : (st.doneEvos < 30 ? 2 : 3));
+            const curLvName = curLv === 0 ? 'Neu' : (curLv === 1 ? 'Basisstufe' : (curLv === 2 ? 'Hohe Stufe' : 'Maximalstufe'));
+
+            const evN = st.doneEvos;
+            const fills = [Math.min(1, evN / 1), Math.max(0, Math.min(1, (evN - 1) / 6)), Math.max(0, Math.min(1, (evN - 7) / 23)), st.targetMegaLvl === 4 ? 1 : 0];
+            [1, 2, 3].forEach(lv => {
+                const el = document.getElementById(`mpMed${lv}`);
+                if (!el) return;
+                const fe = document.getElementById(`mpFill${lv}`);
+                if (fe) fe.style.width = `${fills[lv - 1] * 100}%`;
+            });
+            const curBadgeEl = document.getElementById('mpCurBadge');
+            if (curBadgeEl) curBadgeEl.textContent = `Aktuell: ${curLvName} · ${st.doneEvos} / 30 Entwicklungen`;
+
+            const hasOpenLv3Evos = plan.openEvos > 0;
+
+            const statusSubEl = document.getElementById('mpStatusSub');
+            if (statusSubEl) {
+                statusSubEl.textContent = st.targetMegaLvl === 4
+                    ? (plan.remEvosToLv3 > 0
+                        ? `Noch ${plan.remEvosToLv3}× Mega-Entwickeln bis Lv. 3 + fest 5\u00A0000 ${meta.unit} für Lv. 4`
+                        : `Lv. 3 erreicht • Direkt-Upgrade auf Super Max für fest 5\u00A0000 ${meta.unit}`)
+                    : (plan.remEvosToLv3 > 0
+                        ? `Noch ${plan.remEvosToLv3}× Mega-Entwickeln bis ${ribbonLabels[st.targetMegaLvl]}`
+                        : `${ribbonLabels[st.targetMegaLvl]} bereits erreicht ✓`);
+            }
+
+            const parts = [];
+            if (plan.initialEnergy > 0) parts.push(`Erst: ${fmtSp(plan.initialEnergy)}`);
+            if (plan.superMaxEnergy > 0) parts.push(`Lv.3→4: 5\u00A0000 (fest)`);
+            if (hasOpenLv3Evos) parts.push(plan.evoEnergy > 0 ? `Lv.1→3: ${fmtSp(plan.evoEnergy)} (−${plan.savedDays} Tage)` : `Lv.1→3: 0 (Gratis)`);
+            const breakEl = document.getElementById('mpBreakdownLine');
+            if (breakEl) breakEl.textContent = parts.length ? parts.join(' · ') : 'Bereits auf Zielstufe ✓';
+
+            const missBigEl = document.getElementById('mpMissingBig');
+            if (missBigEl) missBigEl.textContent = missingMega === 0 ? 'Bereit ✓' : fmtSp(missingMega);
+            const missSubEl = document.getElementById('mpMissingSub');
+            if (missSubEl) missSubEl.textContent = fmtSp(plan.totalEnergy);
+
+            const neededMRaids = missingMega > 0 ? Math.ceil(missingMega / meta.raidEn) : 0;
+            const raidsEl = document.getElementById('mpOutRaids');
+            const raidsSubEl = document.getElementById('mpOutRaidsSub');
+            if (raidsEl) raidsEl.textContent = `${neededMRaids}×`;
+            if (raidsSubEl) raidsSubEl.textContent = `Ø ${meta.raidEn} / Raid`;
+
+            // Kumpel-Entfernung standardmäßig OHNE Knurspe (5 Energie / km), Knurspe darunter
+            const walkEl = document.getElementById('mpOutWalk');
+            const walkSubEl = document.getElementById('mpOutWalkSub');
+            const walkableEn = st.doneEvos > 0 ? missingMega : Math.max(0, missingMega - meta.baseCost);
+            if (walkEl && walkSubEl) {
+                if (missingMega === 0) {
+                    walkEl.textContent = '0 km';
+                    walkSubEl.textContent = 'Gedeckt ✓';
+                } else if (st.doneEvos === 0 && missingMega <= meta.baseCost) {
+                    walkEl.textContent = 'Erst 1× Mega';
+                    walkSubEl.textContent = 'Danach 5/km';
+                } else {
+                    const normalKm = Math.ceil(walkableEn / (meta.buddyKm * 5)) * meta.buddyKm;
+                    const excitedKm = Math.ceil(walkableEn / (meta.buddyKm * 5)) * (meta.buddyKm / 2);
+                    walkEl.textContent = `${formatNum(normalKm, 0)} km`;
+                    walkSubEl.textContent = `${formatNum(excitedKm, 0)} km m. Knurspe`;
+                }
+            }
+
+            // Energie-Quellen-Mix: Sammeln (Laufen + Raids) läuft parallel zu den Gratis-Entwicklungen
+            const collectDays = missingMega === 0 ? 0 : (perDay > 0 ? Math.ceil(missingMega / perDay) : null);
+            const totalDays = collectDays === null ? null : Math.max(collectDays, plan.days);
+            const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+            setTxt('mpKmVal', `${String(st.walkKm).replace('.', ',')} km / Tag`);
+            setTxt('mpRaidVal', `${st.raidsWeek} / Woche`);
+            const walkBar = document.getElementById('mpSrcWalkBar');
+            const raidBar = document.getElementById('mpSrcRaidBar');
+            if (walkBar && raidBar) {
+                const wp = perDay > 0 ? (walkEnDay / perDay) * 100 : 50;
+                walkBar.style.width = `${wp}%`;
+                raidBar.style.width = `${perDay > 0 ? 100 - wp : 50}%`;
+            }
+            const walkTxt = document.getElementById('mpSrcWalkTxt');
+            if (walkTxt) walkTxt.innerHTML = `${renderMegaWalkIconSvg('w-3.5 h-3.5')}Laufen ${fmtSp(walkEnDay)} / Tag`;
+            const raidTxt = document.getElementById('mpSrcRaidTxt');
+            if (raidTxt) raidTxt.innerHTML = `${renderMegaRaidIconSvg('w-3.5 h-3.5')}Raids ${fmtSp(raidEnDay)} / Tag`;
+            setTxt('mpColDays', collectDays === null ? '–' : (missingMega === 0 ? 'Nicht nötig' : `${collectDays} Tage`));
+            setTxt('mpFreeDays', `${plan.days} Tage`);
+            setTxt('mpTotalDays', totalDays === null ? '–' : `${totalDays} Tage`);
+            if (totalDays === null) {
+                setTxt('mpFinishHint', 'Stelle Laufen oder Raids ein, um das Ende zu berechnen');
+            } else {
+                const d = new Date(); d.setDate(d.getDate() + totalDays);
+                setTxt('mpFinishHint', `Fertig am ${d.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })} · ${collectDays > plan.days ? 'Energie bremst' : 'Entwicklungen bremsen'}`);
+            }
+
+            const daysLabelEl = document.getElementById('mpOutDaysLabel');
+            const daysEl = document.getElementById('mpOutDays');
+            const daysSubEl = document.getElementById('mpOutDaysSub');
+            if (daysLabelEl) daysLabelEl.textContent = st.targetMegaLvl === 4 ? 'Bis Lv. 3 (Gratis)' : `Bis Lv. ${st.targetMegaLvl}`;
+            if (daysEl) daysEl.textContent = plan.days === 0 ? 'Sofort' : `${plan.days} Tage`;
+            if (daysSubEl) {
+                daysSubEl.textContent = plan.days === 0
+                    ? (st.targetMegaLvl === 4 ? 'Lv.4 nur per Energie' : 'Ziel erreicht ✓')
+                    : `${plan.openEvos}× Gratis-Uhr${plan.savedDays > 0 ? ` · −${plan.savedDays} T.` : ''}`;
+            }
+        }
+
+        function renderMegaWalkIconSvg(cls = 'w-4 h-4') {
+            return `<svg class="${cls} shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M7.6 2.8c1.9 0 3 1.8 3 4 0 2-.9 3.1-1.3 4.5-.3 1-.1 1.8-1.7 1.8s-1.9-.8-2-2c-.2-2.5-1.2-3.1-1.2-4.9 0-2.2 1.2-3.4 3.2-3.4Z"/><ellipse cx="7.3" cy="16.2" rx="1.9" ry="1.7"/></g><g transform="translate(8.6 5.2)"><path d="M7.6 2.8c1.9 0 3 1.8 3 4 0 2-.9 3.1-1.3 4.5-.3 1-.1 1.8-1.7 1.8s-1.9-.8-2-2c-.2-2.5-1.2-3.1-1.2-4.9 0-2.2 1.2-3.4 3.2-3.4Z"/><ellipse cx="7.3" cy="16.2" rx="1.9" ry="1.7"/></g></svg>`;
+        }
+
+        function renderMegaRaidIconSvg(cls = 'w-4 h-4') {
+            return `<svg class="${cls} shrink-0" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.1 10.7 6.8 7.3 4.0 5.9 5.3 7.3 8.7 5.3 7.7 4.2 9.1 3.1 9.2 3.5 10.7 4.3 11.4 3.9 12.7 5.5 12.9 5.9 15.2Q8.6 19.9 12 20.1Q15.4 19.9 18.1 15.2L18.5 12.9 20.1 12.7 19.7 11.4 20.5 10.7 20.9 9.2 19.8 9.1 18.7 7.7 16.7 8.7 18.1 5.3 16.7 4.0 13.3 6.8 12 4.1ZM7.5 11.2Q8.2 9.1 9.5 9.6Q10.5 10.5 10.2 12.8Q8.6 12.2 7.5 11.2ZM16.5 11.2Q15.8 9.1 14.5 9.6Q13.5 10.5 13.8 12.8Q15.4 12.2 16.5 11.2ZM12 10.2Q13.3 11.6 13.1 12.8Q12 13.8 10.9 12.8Q10.7 11.6 12 10.2ZM7.7 13.6 8.5 15.5 9.6 14.3Q12 15.6 14.4 14.3L15.5 15.5 16.3 13.6Q17.0 15.2 16.1 16.3Q14.2 18.4 12 18.4Q9.8 18.4 7.9 16.3Q7.0 15.2 7.7 13.6Z"/></svg>`;
+        }
+
+        function fmtSp(n) {
+            return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
+        }
+
+        function renderMegaPlannerTool() {
+            const card = document.getElementById('pogoMegaPlannerCard');
+            if (!card) return;
+            card.dataset.mounted = '1';
+            const p = getSelectedMegaPlannerEntry();
+            if (!p) return;
+            const meta = getMegaPlannerMeta(p);
+            const st = pogoMegaPlannerState;
+
+            const ribbonMeta = {
+                1: { label: 'Basisstufe', bg: '#e8a95c', bonuses: ['7 Tage Gratis-Ruhephase', '+1 Fang-Bonbon (gleicher Typ)', '+50 Fang-EP Bonus', 'Kumpel-Energie (5/km) aktiv'] },
+                2: { label: 'Hohe Stufe', bg: '#e8a95c', bonuses: ['5 Tage Gratis-Ruhephase', '+1 Fang-Bonbon (gleicher Typ)', '+10% XL-Bonbon-Fangchance', '+100 Fang-EP Bonus'] },
+                3: { label: 'Maximalstufe', bg: '#e8a95c', bonuses: ['3 Tage Gratis-Ruhephase', '+2 Fang-Bonbons (gleicher Typ)', '+25% XL-Bonbon-Fangchance', '+250 Fang-EP Bonus'] },
+                4: { label: 'Super Max Level', bg: 'linear-gradient(90deg, #ec4899 0%, #a855f7 52%, #e8a95c 100%)', bonuses: ['24 Std. Gratis-Ruhephase (täglich!)', '+2 Level WP-Boost im Kampf', meta.plusMove ? `Exklusiv: ${meta.plusMove} (+30%)` : '+30% Schaden auf +-Attacke', 'Maximale XL- & Fang-Boni'] }
+            }[st.targetMegaLvl];
+
+            card.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
+            <div class="space-y-4 min-w-0">
+                <!-- Klickbare Dex-Auswahl-Leiste mit kleinem Dex-Sprite & Typ-Background -->
+                <div role="button" tabindex="0" onclick="openMegaPlannerPickerModal()" onkeydown="if(event.key==='Enter'||event.key===\' \')openMegaPlannerPickerModal()" title="Klicken, um Mega- oder Proto-Pokémon auszuwählen" class="group w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl themed-sub border text-left cursor-pointer hover:border-emerald-400 transition" style="border-color: var(--border-color);">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-14 h-14 rounded-2xl relative overflow-hidden flex items-center justify-center shrink-0 border shadow-sm" style="border-color: var(--border-color);">
+                            ${renderDexTypeWatermarkBg(p.types, false)}
+                            ${renderSpriteImg(p.spriteId, p.name, 'w-12 h-12 relative z-10 drop-shadow-sm group-hover:scale-105 transition-transform duration-150', p.dex)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <span class="text-[11px] font-mono font-bold opacity-65 tabular-nums">#${String(p.dex).padStart(4, '0')}</span>
+                                <span class="text-sm sm:text-base font-black truncate">${p.name}</span>
+                                ${!meta.isReleased ? '<span class="px-1.5 py-0.5 rounded bg-slate-600 text-white text-[9px] font-black uppercase leading-none">Unreleast</span>' : ''}
+                            </div>
+                            <div class="text-xs font-semibold opacity-75 tabular-nums mt-0.5">
+                                ${meta.buddyKm} km Kumpel · Erstkosten: ${meta.baseCost} ${meta.unit}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- 1. Ziel-Mega-Level (antippen) -->
+                <div class="rounded-2xl themed-sub border p-3.5 text-center space-y-3" style="border-color: var(--border-color);">
+                    <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Ziel-Mega-Level antippen</div>
+                    <div class="flex justify-center">
+                        <div class="px-8 py-1.5 text-sm font-black text-white tracking-wider uppercase shadow-sm select-none" style="background: ${ribbonMeta.bg}; clip-path: polygon(0% 0%, 100% 0%, 93% 50%, 100% 100%, 0% 100%, 7% 50%);">${ribbonMeta.label}</div>
+                    </div>
+                    <div class="flex items-start justify-center gap-5 py-1">
+                        ${[1, 2, 3, 4].map(lv => {
+                            const reached = lv <= st.targetMegaLvl;
+                            const current = lv === st.targetMegaLvl;
+                            const animCls = reached ? (lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached') : '';
+                            return `
+                            <div class="flex flex-col items-center gap-1">
+                                <button type="button" onclick="setMegaPlannerTargetLvl(${lv})" aria-pressed="${current ? 'true' : 'false'}" title="Ziel: Mega-Level ${lv}"
+                                    class="w-14 h-14 ${animCls} rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 shrink-0"
+                                    style="${reached ? '' : 'background:#e3e3e3;color:#ffffff;'} ${current ? 'box-shadow: 0 0 0 3px var(--card-bg), 0 0 0 6px #e8a95c;' : ''}">
+                                    ${renderIngameMegaHelixIconSvg('w-8 h-8')}
+                                </button>
+                                <span class="text-[11px] font-bold tabular-nums ${lv === 4 ? 'text-pink-500' : 'opacity-70'}">${lv === 4 ? 'Super Max' : 'Lv. ' + lv}</span>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                    <div id="mpStatusSub" class="text-xs font-bold opacity-75 tabular-nums"></div>
+                    <div class="text-[11px] font-semibold opacity-70 leading-relaxed">
+                        <span class="text-pink-500">✦</span> Lv. 3 → 4 bringt <strong>keinen</strong> Gratis-Fortschritt – nur 5&nbsp;000 ${meta.unit}.
+                    </div>
+                </div>
+
+                <!-- 2. Aktueller Stand (Füllung ziehen) -->
+                <div class="rounded-2xl themed-sub border p-3.5 text-center space-y-3" style="border-color: var(--border-color);">
+                    <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Aktueller Stand – Füllung ziehen</div>
+                    <div id="mpMedRow" class="flex items-start justify-center gap-5 py-1 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
+                        ${[1, 2, 3].map(lv => `
+                            <div class="flex flex-col items-center gap-1">
+                                <div id="mpMed${lv}" data-lv="${lv}" class="relative w-14 h-14 rounded-full overflow-hidden flex items-center justify-center shrink-0" style="background:#e3e3e3;" title="Mega-Level ${lv}">
+                                    <div id="mpFill${lv}" class="absolute inset-y-0 left-0 pointer-events-none" style="width:0%; background: linear-gradient(130deg, #e97ba0 0%, #da5c81 45%, #b055a2 100%);"></div>
+                                    <span class="relative z-10 text-white pointer-events-none flex">${renderIngameMegaHelixIconSvg('w-8 h-8')}</span>
+                                </div>
+                                <span class="text-[11px] font-bold tabular-nums whitespace-nowrap opacity-70">${['Lv.1 · 1×', 'Lv.2 · 7×', 'Lv.3 · 30×'][lv - 1]}</span>
+                            </div>`).join('')}
+                    </div>
+                    <div id="mpCurBadge" class="text-sm font-extrabold tabular-nums"></div>
+                </div>
+
+                <div class="rounded-2xl themed-sub border px-3.5 py-2.5 text-[11px] font-semibold leading-relaxed" style="border-color: var(--border-color);">
+                    <span class="font-black text-emerald-500">⚡ Schnellste Route:</span> Gratis-Entwicklungen laufen durchgehend, die fehlende Energie sammelst du parallel per Laufen &amp; Raids. Überschüssige Energie verkürzt zusätzlich Ruhephasen.
+                </div>
+
+                <!-- 4. Vorhandene Energie Stepper -->
+                <div class="max-w-[340px] mx-auto grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3 pt-0.5">
+                    <button type="button" onclick="stepMegaPlannerEnergy(-100)" class="tools-step-ring w-11 h-11 rounded-full themed-sub text-2xl font-light flex items-center justify-center cursor-pointer leading-none" title="−100 Energie">&#8722;</button>
+                    <div class="flex flex-col items-center">
+                        <div class="inline-flex items-center gap-2">
+                            ${renderMegaEnergySvg(p, { sizeClass: 'w-6 h-6', title: `${p.name} ${meta.unit}` })}
+                            <input
+                                id="megaPlannerEnergyInput"
+                                type="number"
+                                min="0"
+                                max="10000"
+                                step="50"
+                                value="${st.haveEnergy}"
+                                oninput="onMegaPlannerEnergyInput(this.value)"
+                                class="w-24 themed-sub border rounded-xl px-2 py-1 text-center text-base font-black font-mono tabular-nums focus:outline-none"
+                                style="border-color: var(--border-color);"
+                            />
+                        </div>
+                        <span class="text-[11px] font-semibold opacity-70 mt-1">Vorhandene ${meta.unit}</span>
+                    </div>
+                    <button type="button" onclick="stepMegaPlannerEnergy(100)" class="tools-step-ring w-11 h-11 rounded-full themed-sub text-2xl font-light flex items-center justify-center cursor-pointer leading-none" title="+100 Energie">+</button>
+                </div>
+
+            </div>
+            <div class="space-y-4 min-w-0">
+                <!-- 5. In-Game Mega Gradient Pill + 3-Spalten-Roadmap (Kumpel ohne Knurspe als Default) -->
+                <div class="space-y-4">
+                    <div class="rounded-2xl themed-sub border overflow-hidden" style="border-color: var(--border-color);">
+                        <div class="flex items-center gap-3 px-4 py-3">
+                            <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style="background: rgba(168,85,247,0.12);">
+                                ${renderMegaEnergySvg(p, { sizeClass: 'w-7 h-7', title: meta.unit })}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Fehlende ${meta.unit}</div>
+                                <div id="mpMissingBig" class="text-2xl font-black tabular-nums leading-tight"></div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-55">Ziel gesamt</div>
+                                <div id="mpMissingSub" class="text-sm font-black tabular-nums opacity-80"></div>
+                            </div>
+                        </div>
+                        <div id="mpBreakdownLine" class="px-4 py-1.5 text-[11px] font-bold opacity-75 tabular-nums border-t" style="border-color: var(--border-color); background: rgba(168,85,247,0.06);"></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="space-y-0.5">
+                            <div id="mpOutRaids" class="text-base font-black font-mono tabular-nums"></div>
+                            <div class="text-[11px] font-bold opacity-70">${meta.isPrimal ? 'Proto-Raids' : 'Mega-Raids'}</div>
+                            <div id="mpOutRaidsSub" class="text-[11px] opacity-65 tabular-nums"></div>
+                        </div>
+                        <div class="space-y-0.5 border-x px-1" style="border-color: var(--border-color);">
+                            <div id="mpOutWalk" class="text-base font-black font-mono tabular-nums"></div>
+                            <div class="text-[11px] font-bold opacity-70">Kumpel-Distanz</div>
+                            <div id="mpOutWalkSub" class="text-[11px] opacity-65 tabular-nums"></div>
+                        </div>
+                        <div class="space-y-0.5">
+                            <div id="mpOutDays" class="text-base font-black font-mono tabular-nums text-emerald-500"></div>
+                            <div id="mpOutDaysLabel" class="text-[11px] font-bold opacity-70"></div>
+                            <div id="mpOutDaysSub" class="text-[11px] opacity-65 tabular-nums"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Energie-Quellen-Mix: Laufen & Raids -> wann bin ich fertig? -->
+                <div class="rounded-2xl themed-sub border p-3.5 space-y-3" style="border-color: var(--border-color);">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Wie sammelst du Energie?</span>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-sm font-black text-emerald-500">${renderMegaWalkIconSvg('w-4 h-4')}<span style="color: var(--text-color, inherit);" class="text-[13px]">Kumpel-Strecke</span></span>
+                            <span id="mpKmVal" class="px-2.5 py-0.5 rounded-full themed-card border text-[11px] font-black tabular-nums" style="border-color: var(--border-color);"></span>
+                        </div>
+                        <input type="range" min="0" max="40" step="1" value="${st.walkKm}" oninput="setMegaPlannerSource('walkKm', this.value)" class="w-full cursor-pointer accent-emerald-500" aria-label="Kumpel-Kilometer pro Tag" />
+                    </div>
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1.5 text-pink-500">${renderMegaRaidIconSvg('w-4 h-4')}<span class="text-[13px] font-black" style="color: var(--text-color, inherit);">${meta.isPrimal ? 'Proto-Raids' : 'Mega-Raids'} <span class="font-semibold opacity-60">(optional)</span></span></span>
+                            <span id="mpRaidVal" class="px-2.5 py-0.5 rounded-full themed-card border text-[11px] font-black tabular-nums" style="border-color: var(--border-color);"></span>
+                        </div>
+                        <input type="range" min="0" max="21" step="1" value="${st.raidsWeek}" oninput="setMegaPlannerSource('raidsWeek', this.value)" class="w-full cursor-pointer accent-pink-500" aria-label="Mega-Raids pro Woche" />
+                        <div class="text-[10px] font-semibold opacity-60 leading-snug">Raids gibt es nicht dauerhaft – Standard 0. Nur eintragen, wenn der Boss gerade verfügbar ist.</div>
+                    </div>
+                    <div class="flex h-4 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.18);">
+                        <div id="mpSrcWalkBar" class="h-full transition-all duration-100" style="background:#22d493;"></div>
+                        <div id="mpSrcRaidBar" class="h-full transition-all duration-100" style="background:#da5c81;"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] font-bold opacity-75 tabular-nums">
+                        <span id="mpSrcWalkTxt" class="inline-flex items-center gap-1 text-emerald-500"></span>
+                        <span id="mpSrcRaidTxt" class="inline-flex items-center gap-1 text-pink-500"></span>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 text-center pt-2 border-t" style="border-color: var(--border-color);">
+                        <div><div id="mpColDays" class="text-base font-black tabular-nums"></div><div class="text-[11px] font-bold opacity-70">Energie sammeln</div></div>
+                        <div><div id="mpFreeDays" class="text-base font-black tabular-nums"></div><div class="text-[11px] font-bold opacity-70">Gratis-Entwicklungen</div></div>
+                        <div><div id="mpTotalDays" class="text-base font-black tabular-nums text-emerald-500"></div><div class="text-[11px] font-bold opacity-70">Gesamtdauer</div></div>
+                    </div>
+                    <div id="mpFinishHint" class="text-center text-[11px] font-bold opacity-70 tabular-nums"></div>
+                </div>
+
+                <!-- Kompakte Zielstufen-Boni -->
+                <div class="rounded-2xl themed-sub border px-3.5 py-2.5 space-y-1" style="border-color: var(--border-color);">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-extrabold uppercase tracking-wider opacity-70">Boni auf Zielstufe</span>
+                        <span class="font-black text-pink-500">${st.targetMegaLvl === 4 ? (meta.hasLv4 ? '✦ Offiziell in GO aktiv' : 'Vorrat (+5.000)') : ''}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-0.5 text-xs font-semibold">
+                        ${ribbonMeta.bonuses.map(b => `<div class="flex items-center gap-1.5"><span class="text-pink-500">✦</span><span>${b}</span></div>`).join('')}
+                    </div>
+                </div>
+            </div>
+            </div>
+            `;
+
+            updateMegaPlannerDynamicOutputs();
+        }
+
+        // ---- TAUSCHKOSTEN- & GLÜCKS-RECHNER (MIT DEN 5 OFFIZIELLEN HERZEN) ----
+        const pogoTradeCalcState = {
+            fr: 'good',      // 'good' | 'great' | 'ultra' | 'best' | 'forever'
+            cat: 'standard',  // 'standard' | 'new_reg' | 'leg_owned' | 'leg_new'
+            age: 0,          // 0 | 1 | 2 | 3 | 100
+            dist: 'near',    // 'near' | 'mid' | 'far'
+            halfDust: false,
+            seasonXl: false
+        };
+
+        const POGO_TRADE_ORDER = ['good', 'great', 'ultra', 'best', 'forever'];
+        const POGO_TRADE_META = {
+            good:    { name: 'Gute Freunde',       pts: '1 Punkt',    floor: 1 },
+            great:   { name: 'Superfreunde',       pts: '7 Punkte',   floor: 2 },
+            ultra:   { name: 'Hyperfreunde',       pts: '30 Punkte',  floor: 3 },
+            best:    { name: 'Beste Freunde',      pts: '90 Punkte',  floor: 5 },
+            forever: { name: 'Allerbeste Freunde', pts: '180 Punkte', floor: 5 }
+        };
+        const POGO_TRADE_COSTS = {
+            standard:  { good: 100,     great: 100,    ultra: 100,   best: 100,   forever: 100 },
+            new_reg:   { good: 20000,   great: 16000,  ultra: 1600,  best: 800,   forever: 800 },
+            leg_owned: { good: 20000,   great: 16000,  ultra: 1600,  best: 800,   forever: 800 },
+            leg_new:   { good: 1000000, great: 800000, ultra: 80000, best: 40000, forever: 40000 }
+        };
+
+        function renderOfficialFriendshipHeartSvg(filled, sizeClass = 'w-11 h-11') {
+            const circleFill = filled ? '#ff5a00' : '#e3e3e3';
+            const heartFill = filled ? '#fce4a0' : '#ffffff';
+            return `
+                <svg class="${sizeClass} shrink-0 select-none pointer-events-none drop-shadow-sm" viewBox="0 0 80 80" aria-hidden="true">
+                    <circle cx="40" cy="40" r="39.5" fill="${circleFill}" />
+                    <path
+                        d="M 40 23.5
+                           C 36.8 18.2, 32.5 16.8, 27.5 16.8
+                           C 19.6 16.8, 14.2 22.8, 14.2 31.2
+                           C 14.2 42.5, 25.5 51.8, 36.6 60.6
+                           C 38.6 62.2, 41.4 62.2, 43.4 60.6
+                           C 54.5 51.8, 65.8 42.5, 65.8 31.2
+                           C 65.8 22.8, 60.4 16.8, 52.5 16.8
+                           C 47.5 16.8, 43.2 18.2, 40 23.5 Z"
+                        fill="${heartFill}"
+                    />
+                </svg>
+            `;
+        }
+
+        function setTradeCalcField(field, val) {
+            pogoTradeCalcState[field] = val;
+            renderTradeCalculatorTool();
+        }
+
+        function renderTradeCalculatorTool() {
+            const card = document.getElementById('pogoTradeCalcCard');
+            if (!card) return;
+            card.dataset.mounted = '1';
+            const st = pogoTradeCalcState;
+            const frIdx = POGO_TRADE_ORDER.indexOf(st.fr);
+            const meta = POGO_TRADE_META[st.fr] || POGO_TRADE_META.best;
+
+            const isSpec = st.cat !== 'standard';
+            const mult = st.halfDust ? 0.5 : 1.0;
+            const cost = Math.round(POGO_TRADE_COSTS[st.cat][st.fr] * mult);
+            const bestCost = Math.round(POGO_TRADE_COSTS[st.cat].best * mult);
+
+            const discountText = !isSpec
+                ? (st.halfDust ? '−50% Event-Rabatt' : 'Basis-Tauschkosten')
+                : `−${Math.round((1 - POGO_TRADE_COSTS[st.cat][st.fr] / POGO_TRADE_COSTS[st.cat].good) * 100)}% Freundes-Rabatt`;
+
+            const luckyP = st.age === 100 ? 1.0 : [0.05, 0.10, 0.15, 0.20][st.age];
+            const floor = meta.floor;
+            const hundoP = luckyP * (1 / 64) + (1 - luckyP) * (1 / Math.pow(16 - floor, 3));
+
+            const cBase = st.dist === 'far' ? 3 : (st.dist === 'mid' ? 2 : 1);
+            const hasXl = st.dist === 'far' || st.seasonXl;
+            const saveTip = cost > bestCost ? `Spart ${formatNum(cost - bestCost, 0)} Staub ab 4♥!` : '';
+
+            card.innerHTML = `
+                <!-- 1. Offizielle 5 Pokémon GO Freundschafts-Herzen -->
+                <div class="text-center space-y-2.5 pt-0.5">
+                    <div class="text-[11px] font-extrabold uppercase tracking-widest opacity-70">
+                        Freundschaftslevel antippen
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2 sm:gap-2.5 py-0.5">
+                        ${POGO_TRADE_ORDER.map((k, idx) => `
+                            <button
+                                type="button"
+                                onclick="setTradeCalcField('fr', '${k}')"
+                                aria-pressed="${idx === frIdx ? 'true' : 'false'}"
+                                title="${POGO_TRADE_META[k].name} (${POGO_TRADE_META[k].pts})"
+                                class="rounded-full cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95"
+                            >
+                                ${renderOfficialFriendshipHeartSvg(idx <= frIdx, 'w-11 h-11 sm:w-12 sm:h-12')}
+                            </button>
+                        `).join('')}
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <span class="text-base font-black">${meta.name}</span>
+                        <span class="px-2 py-0.5 rounded-full themed-sub border text-[11px] font-mono font-bold opacity-80 tabular-nums" style="border-color: var(--border-color);">
+                            ${meta.pts}
+                        </span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${isSpec ? 'bg-amber-500/15 text-amber-600 dark:text-amber-400' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'}">
+                            ${isSpec ? (st.fr === 'forever' ? 'Vor-Ort: Spezial · Fern: Frei!' : 'Spezial-Tausch (1×/Tag)') : 'Standard-Tausch'}
+                        </span>
+                    </div>
+
+                    ${st.fr === 'forever' ? `
+                        <div class="text-xs font-extrabold text-emerald-600 dark:text-emerald-400">
+                            ✦ Fern-Tausch freigeschaltet (zählt NICHT als täglicher Spezial-Tausch!)
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- 2. Tausch-Kategorie, Fang-Alter & Distanz -->
+                <div class="space-y-3">
+                    <div class="grid grid-cols-2 gap-1.5">
+                        ${[
+                            ['standard',  'Standard (im Dex)'],
+                            ['new_reg',   'Normal / Regional (NEU)'],
+                            ['leg_owned', 'Shiny / Legendär / G-Max (im Dex)'],
+                            ['leg_new',   'Shiny / Legendär (NEU)']
+                        ].map(([k, lbl]) => `
+                            <button
+                                type="button"
+                                onclick="setTradeCalcField('cat', '${k}')"
+                                aria-pressed="${st.cat === k ? 'true' : 'false'}"
+                                class="tools-ingame-pill px-3 py-2 rounded-2xl border themed-sub text-xs font-extrabold cursor-pointer transition text-center"
+                                style="border-color: var(--border-color);"
+                            >${lbl}</button>
+                        `).join('')}
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Fang-Alter (addiert)</span>
+                            <div class="grid grid-cols-5 gap-1">
+                                ${[
+                                    [0, '0J', 'Aktuell (5%)'],
+                                    [1, '1J', '1 Jahr kombiniert (10%)'],
+                                    [2, '2J', '2 Jahre kombiniert (15%)'],
+                                    [3, '3J+', '3+ Jahre kombiniert (20% Cap)'],
+                                    [100, '✦100%', 'Glücks-Freunde, Glücks-Schmuckstück oder ≤2019']
+                                ].map(([v, lbl, tip]) => `
+                                    <button
+                                        type="button"
+                                        onclick="setTradeCalcField('age', ${v})"
+                                        aria-pressed="${st.age === v ? 'true' : 'false'}"
+                                        title="${tip}"
+                                        class="tools-ingame-pill py-1.5 rounded-xl border themed-sub text-xs font-extrabold cursor-pointer transition"
+                                        style="border-color: var(--border-color);"
+                                    >${lbl}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Tausch-Distanz</span>
+                            <div class="grid grid-cols-3 gap-1">
+                                ${[
+                                    ['near', '&lt;10 km'],
+                                    ['mid',  '10–100'],
+                                    ['far',  '&gt;100 km']
+                                ].map(([k, lbl]) => `
+                                    <button
+                                        type="button"
+                                        onclick="setTradeCalcField('dist', '${k}')"
+                                        aria-pressed="${st.dist === k ? 'true' : 'false'}"
+                                        class="tools-ingame-pill py-1.5 rounded-xl border themed-sub text-xs font-extrabold cursor-pointer transition"
+                                        style="border-color: var(--border-color);"
+                                    >${lbl}</button>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-2.5 flex-wrap text-xs pt-0.5">
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full themed-sub border font-bold cursor-pointer select-none" style="border-color: var(--border-color);">
+                            <input type="checkbox" ${st.halfDust ? 'checked' : ''} onchange="setTradeCalcField('halfDust', this.checked)" class="accent-emerald-500 cursor-pointer" />
+                            <span>Event: &#8722;50% Staub</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full themed-sub border font-bold cursor-pointer select-none" style="border-color: var(--border-color);">
+                            <input type="checkbox" ${st.seasonXl ? 'checked' : ''} onchange="setTradeCalcField('seasonXl', this.checked)" class="accent-emerald-500 cursor-pointer" />
+                            <span>Saison: +1 XL garantiert</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 3. Offizieller In-Game Kosten-Balken & 3-Spalten-Auswertung -->
+                <div class="pt-3 border-t space-y-4" style="border-color: var(--border-color);">
+                    <div class="rounded-2xl themed-sub border overflow-hidden" style="border-color: var(--border-color);">
+                        <div class="flex items-center gap-3 px-4 py-3">
+                            <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style="background: rgba(40,203,176,0.14);">
+                                ${renderStardustIconImg('h-6 w-auto shrink-0', 'Sternenstaub')}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Sternenstaub · je Trainer</div>
+                                <div class="text-2xl font-black tabular-nums leading-tight">${fmtSp(cost)}</div>
+                            </div>
+                        </div>
+                        <div class="px-4 py-1.5 text-[11px] font-bold opacity-75 tabular-nums border-t" style="border-color: var(--border-color); background: rgba(40,203,176,0.07);">${discountText}</div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2 text-center">
+                        <div class="space-y-0.5">
+                            <div class="text-base font-black font-mono tabular-nums">${st.age === 100 ? '12 / 12 / 12' : `${floor} / ${floor} / ${floor}`}</div>
+                            <div class="text-[11px] font-bold opacity-70">IV-Minimum</div>
+                            <div class="text-[11px] text-emerald-500 font-extrabold tabular-nums">4★: ${(hundoP * 100).toFixed(2).replace('.', ',')}% (1:${Math.round(1 / hundoP)})</div>
+                        </div>
+                        <div class="space-y-0.5 border-x px-1" style="border-color: var(--border-color);">
+                            <div class="text-base font-black font-mono tabular-nums text-amber-500">${st.age === 100 ? '100% ✦' : `${Math.round(luckyP * 100)}%`}</div>
+                            <div class="text-[11px] font-bold opacity-70">Glücks-Chance</div>
+                            <div class="text-[11px] opacity-65">Glück = 12/12/12</div>
+                        </div>
+                        <div class="space-y-0.5">
+                            <div class="text-base font-black font-mono tabular-nums">${hasXl ? `+${cBase} &amp; +1 XL` : `+${cBase} Bonbon${cBase > 1 ? 's' : ''}`}</div>
+                            <div class="text-[11px] font-bold opacity-70">Tausch-Bonbons</div>
+                            <div class="text-[11px] opacity-65">${hasXl ? '100% XL sicher' : (st.dist === 'mid' ? '~25% XL' : '~10% XL')}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Alle 5 Freundschaftsstufen im Vergleich -->
+                <div class="space-y-1.5 pt-2 border-t" style="border-color: var(--border-color);">
+                    <div class="flex items-center justify-between text-[11px]">
+                        <span class="font-extrabold uppercase tracking-wider opacity-70">Alle 5 Stufen im Vergleich</span>
+                        <span class="font-black text-emerald-500 tabular-nums">${saveTip}</span>
+                    </div>
+                    <div class="grid grid-cols-5 gap-1.5">
+                        ${POGO_TRADE_ORDER.map((k, i) => {
+                            const c = Math.round(POGO_TRADE_COSTS[st.cat][k] * mult);
+                            const active = k === st.fr;
+                            return `
+                                <button
+                                    type="button"
+                                    onclick="setTradeCalcField('fr', '${k}')"
+                                    class="rounded-2xl py-2 px-1 border text-center cursor-pointer transition flex flex-col items-center gap-1 ${active ? 'themed-card border-[#ff5a00] ring-1 ring-[#ff5a00]/40' : 'themed-sub opacity-80 hover:opacity-100'}"
+                                    style="${active ? '' : 'border-color: var(--border-color);'}"
+                                >
+                                    <div class="inline-flex items-center gap-0.5">
+                                        ${renderOfficialFriendshipHeartSvg(true, 'w-3.5 h-3.5')}
+                                        <span class="text-[11px] font-black tabular-nums">${i + 1}</span>
+                                    </div>
+                                    <div class="text-[11px] font-black font-mono tabular-nums truncate w-full">${fmtSp(c)}</div>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
         const REGIONAL_POKEMON_DATA = [
             // GEN 1
             { id: 'reg-mrmime', dex: 122, name: 'Pantimos', types: ['Psycho', 'Fee'], zone: 'Europa', regionLabel: 'Europa (inkl. UK & Skandinavien)', source: 'Wildnis', shiny: true, color: '#3b82f6', pin: [50.1, 10.5], bounds: [[36, -10], [70, 32]] },
@@ -22807,6 +23819,12 @@
             }
             if (!document.getElementById('pogoUnicodeCard')?.dataset.mounted) {
                 renderUnicodeSymbolsTool();
+            }
+            if (!document.getElementById('pogoMegaPlannerCard')?.dataset.mounted) {
+                renderMegaPlannerTool();
+            }
+            if (!document.getElementById('pogoTradeCalcCard')?.dataset.mounted) {
+                renderTradeCalculatorTool();
             }
             const listBox = document.getElementById('regionalListContainer');
             const mapBox = document.getElementById('regionalWorldMap');
