@@ -22631,6 +22631,42 @@
             renderMegaPlannerTool();
         }
 
+        const megaRowDrag = { active: false, moved: false, startX: 0, lv: 0 };
+        function megaRowEvosFromX(x) {
+            const ev = [0, 1, 7, 30];
+            const r = [1, 2, 3].map(l => document.getElementById(`mpMed${l}`).getBoundingClientRect());
+            if (x <= r[0].left) return 0;
+            if (x >= r[2].right) return 30;
+            for (let k = 0; k < 3; k++) {
+                if (x <= r[k].right) {
+                    const f = Math.max(0, Math.min(1, (x - r[k].left) / r[k].width));
+                    return Math.round(ev[k] + f * (ev[k + 1] - ev[k]));
+                }
+                if (k < 2 && x < r[k + 1].left) return ev[k + 1] === 7 && k === 0 ? 1 : (k === 1 ? 7 : ev[k + 1]);
+            }
+            return 30;
+        }
+        function megaRowPointerDown(e) {
+            const t = e.target.closest ? e.target.closest('[data-lv]') : null;
+            megaRowDrag.lv = t ? Number(t.dataset.lv) : 0;
+            megaRowDrag.active = true;
+            megaRowDrag.moved = false;
+            megaRowDrag.startX = e.clientX;
+            try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
+        }
+        function megaRowPointerMove(e) {
+            if (!megaRowDrag.active) return;
+            if (!megaRowDrag.moved && Math.abs(e.clientX - megaRowDrag.startX) < 5) return;
+            if (megaRowDrag.lv === 4) return;
+            megaRowDrag.moved = true;
+            setMegaPlannerDoneEvos(megaRowEvosFromX(e.clientX), false);
+        }
+        function megaRowPointerUp(e) {
+            if (!megaRowDrag.active) return;
+            megaRowDrag.active = false;
+            if (!megaRowDrag.moved && megaRowDrag.lv) setMegaPlannerTargetLvl(megaRowDrag.lv);
+        }
+
         function setMegaPlannerDoneEvos(val, fullRerender = true) {
             pogoMegaPlannerState.doneEvos = Math.max(0, Math.min(30, Math.round(Number(val) || 0)));
             if (fullRerender) {
@@ -22665,21 +22701,17 @@
             const curLv = st.doneEvos === 0 ? 0 : (st.doneEvos < 7 ? 1 : (st.doneEvos < 30 ? 2 : 3));
             const curLvName = curLv === 0 ? 'Neu' : (curLv === 1 ? 'Basisstufe' : (curLv === 2 ? 'Hohe Stufe' : 'Maximalstufe'));
 
+            const evN = st.doneEvos;
+            const fills = [Math.min(1, evN / 1), Math.max(0, Math.min(1, (evN - 1) / 6)), Math.max(0, Math.min(1, (evN - 7) / 23)), st.targetMegaLvl === 4 ? 1 : 0];
             [1, 2, 3, 4].forEach(lv => {
                 const el = document.getElementById(`mpMed${lv}`);
                 if (!el) return;
-                const on = lv === 4 ? st.targetMegaLvl === 4 : lv <= curLv;
-                el.classList.remove('mega-medallion-reached', 'mega-medallion-lv4');
-                if (on) el.classList.add(lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached');
-                el.style.background = on ? '' : '#e3e3e3';
-                el.style.color = on ? '' : '#ffffff';
+                const fe = document.getElementById(`mpFill${lv}`);
+                if (fe) fe.style.width = `${fills[lv - 1] * 100}%`;
                 el.style.boxShadow = lv === st.targetMegaLvl ? '0 0 0 2.5px var(--card-bg), 0 0 0 5px #e8a95c' : '';
-                el.setAttribute('aria-pressed', lv === st.targetMegaLvl ? 'true' : 'false');
             });
             const curBadgeEl = document.getElementById('mpCurBadge');
             if (curBadgeEl) curBadgeEl.textContent = `Aktuell: ${curLvName} · ${st.doneEvos} / 30 Entwicklungen`;
-            const progFillEl = document.getElementById('mpProgFill');
-            if (progFillEl) progFillEl.style.width = `calc((100% - 22px) * ${Math.max(0, st.doneEvos - 1) / 30})`;
 
             const hasOpenLv3Evos = (plan.freeEvos + plan.paidEvos) > 0;
             const paceSec = document.getElementById('mpPaceSection');
@@ -22802,7 +22834,7 @@
                 <!-- 1. Mega-Level-Leiste: ziehbarer Fortschritt läuft direkt durch die Medaillons -->
                 <div class="text-center space-y-2.5 pt-0.5">
                     <div class="text-[11px] font-extrabold uppercase tracking-widest opacity-70">
-                        Aktueller Stand ziehen · Ziel antippen
+                        Füllung ziehen = aktueller Stand · Kreis antippen = Ziel
                     </div>
 
                     <div class="flex justify-center">
@@ -22814,47 +22846,15 @@
                         </div>
                     </div>
 
-                    <div class="flex items-start gap-0 px-1 pt-1">
-                        <div class="relative flex-1 h-[68px] mx-1">
-                            <div class="absolute h-2.5 rounded-full bg-slate-500/25 pointer-events-none" style="top: 13px; left: calc(11px + (100% - 22px) * ${1 / 30}); right: 11px;"></div>
-                            <div id="mpProgFill" class="absolute h-2.5 rounded-full pointer-events-none transition-all duration-75" style="top: 13px; left: calc(11px + (100% - 22px) * ${1 / 30}); width: 0; background: linear-gradient(90deg, #e97ba0 0%, #da5c81 55%, #b055a2 100%);"></div>
-                            ${[[1, 1], [2, 7], [3, 30]].map(([lv, ev]) => {
-                                const current = lv === st.targetMegaLvl;
-                                const lbl = lv === 1 ? 'Lv.1 · 1×' : (lv === 2 ? 'Lv.2 · 7×' : 'Lv.3 · 30×');
-                                return `
-                                <div class="absolute flex flex-col items-center" style="left: calc(11px + (100% - 22px) * ${ev / 30}); top: 0; transform: translateX(-50%);">
-                                    <button type="button" id="mpMed${lv}" onclick="setMegaPlannerTargetLvl(${lv})" aria-pressed="${current ? 'true' : 'false'}" title="Ziel: Mega-Level ${lv}"
-                                        class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95"
-                                        style="background:#e3e3e3;color:#ffffff;">
-                                        ${renderIngameMegaHelixIconSvg('w-5 h-5')}
-                                    </button>
-                                    <span class="text-[10px] font-bold opacity-70 tabular-nums mt-1 whitespace-nowrap">${lbl}</span>
-                                </div>`;
-                            }).join('')}
-                            <input
-                                id="megaPlannerEvoSlider"
-                                type="range"
-                                min="0"
-                                max="30"
-                                value="${st.doneEvos}"
-                                oninput="setMegaPlannerDoneEvos(this.value, false)"
-                                aria-label="Aktueller Mega-Fortschritt (0 bis 30 Entwicklungen)"
-                                class="mega-planner-bar-range absolute left-0 right-0 z-10"
-                                style="top: 7px; width: 100%;"
-                            />
-                        </div>
-
-                        <div class="flex flex-col items-center shrink-0 w-[74px]">
-                            <div class="flex items-center w-full" style="height: 36px;">
-                                <div class="flex-1 border-t-2 border-dashed border-pink-400/70"></div>
-                                <button type="button" id="mpMed4" onclick="setMegaPlannerTargetLvl(4)" aria-pressed="${st.targetMegaLvl === 4 ? 'true' : 'false'}" title="Ziel: Super Max (Lv. 4)"
-                                    class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 shrink-0"
-                                    style="background:#e3e3e3;color:#ffffff;">
-                                    ${renderIngameMegaHelixIconSvg('w-5 h-5')}
-                                </button>
-                            </div>
-                            <span class="text-[10px] font-bold text-pink-500 tabular-nums mt-1 whitespace-nowrap">+5 000 fest</span>
-                        </div>
+                    <div id="mpMedRow" class="flex items-center justify-center gap-4 py-1 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
+                        ${[1, 2, 3, 4].map(lv => `
+                            <div class="flex flex-col items-center gap-1">
+                                <div id="mpMed${lv}" data-lv="${lv}" class="relative w-11 h-11 rounded-full overflow-hidden flex items-center justify-center shrink-0" style="background:#e3e3e3;" title="${lv === 4 ? 'Super Max (Lv. 4)' : `Mega-Level ${lv}`}">
+                                    <div id="mpFill${lv}" class="absolute inset-y-0 left-0 pointer-events-none" style="width:0%; background: ${lv === 4 ? 'linear-gradient(125deg, #ec4899 0%, #a855f7 55%, #f59e0b 100%)' : 'linear-gradient(130deg, #e97ba0 0%, #da5c81 45%, #b055a2 100%)'};"></div>
+                                    <span class="relative z-10 text-white pointer-events-none flex">${renderIngameMegaHelixIconSvg('w-6 h-6')}</span>
+                                </div>
+                                <span class="text-[10px] font-bold tabular-nums whitespace-nowrap ${lv === 4 ? 'text-pink-500' : 'opacity-70'}">${lv === 4 ? '+5 000 fest' : ['Lv.1 · 1×', 'Lv.2 · 7×', 'Lv.3 · 30×'][lv - 1]}</span>
+                            </div>`).join('')}
                     </div>
 
                     <div id="mpCurBadge" class="text-xs font-extrabold tabular-nums"></div>
