@@ -22798,6 +22798,8 @@
             }[st.targetMegaLvl];
 
             card.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-5 items-start">
+            <div class="space-y-4 min-w-0">
                 <!-- Klickbare Dex-Auswahl-Leiste mit kleinem Dex-Sprite & Typ-Background -->
                 <button
                     type="button"
@@ -22823,13 +22825,13 @@
                         </div>
                     </div>
 
-                    <span class="px-3 py-1.5 rounded-full text-white text-xs font-black shrink-0 shadow-sm group-hover:scale-105 transition" style="background: linear-gradient(90deg, #ec4899 0%, #a855f7 55%, #f59e0b 100%); background-origin: border-box; background-clip: border-box;">
+                    <span class="px-3 py-1.5 rounded-full text-xs font-black shrink-0 shadow-sm group-hover:scale-105 transition" style="background: var(--powerup-grad); background-origin: border-box; background-clip: border-box; color: #08382f;">
                         Auswählen
                     </span>
                 </button>
 
                 <!-- 1. Ziel-Mega-Level (antippen) -->
-                <div class="text-center space-y-3 pt-0.5">
+                <div class="rounded-2xl themed-sub border p-3.5 text-center space-y-3" style="border-color: var(--border-color);">
                     <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Ziel-Mega-Level antippen</div>
                     <div class="flex justify-center">
                         <div class="px-8 py-1.5 text-sm font-black text-white tracking-wider uppercase shadow-sm select-none" style="background: ${ribbonMeta.bg}; clip-path: polygon(0% 0%, 100% 0%, 93% 50%, 100% 100%, 0% 100%, 7% 50%);">${ribbonMeta.label}</div>
@@ -22857,7 +22859,7 @@
                 </div>
 
                 <!-- 2. Aktueller Stand (Füllung ziehen) -->
-                <div class="text-center space-y-3 pt-3 border-t" style="border-color: var(--border-color);">
+                <div class="rounded-2xl themed-sub border p-3.5 text-center space-y-3" style="border-color: var(--border-color);">
                     <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Aktueller Stand – Füllung ziehen</div>
                     <div id="mpMedRow" class="flex items-start justify-center gap-5 py-1 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
                         ${[1, 2, 3].map(lv => `
@@ -22879,13 +22881,13 @@
                         <span id="mpSavedBadge" class="font-black text-emerald-500 tabular-nums"></span>
                     </div>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <button type="button" onclick="setMegaPlannerPace('free')" aria-pressed="${st.pace === 'free' ? 'true' : 'false'}" class="tools-mega-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
+                        <button type="button" onclick="setMegaPlannerPace('free')" aria-pressed="${st.pace === 'free' ? 'true' : 'false'}" class="tools-ingame-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
                             Gratis (0 Energie)
                         </button>
-                        <button type="button" onclick="setMegaPlannerPace('mix3d')" aria-pressed="${st.pace === 'mix3d' ? 'true' : 'false'}" class="tools-mega-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
+                        <button type="button" onclick="setMegaPlannerPace('mix3d')" aria-pressed="${st.pace === 'mix3d' ? 'true' : 'false'}" class="tools-ingame-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
                             Alle 3 Tage
                         </button>
-                        <button type="button" onclick="setMegaPlannerPace('daily')" aria-pressed="${st.pace === 'daily' ? 'true' : 'false'}" class="tools-mega-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
+                        <button type="button" onclick="setMegaPlannerPace('daily')" aria-pressed="${st.pace === 'daily' ? 'true' : 'false'}" class="tools-ingame-pill py-2 px-2 rounded-full border themed-sub text-xs font-extrabold cursor-pointer transition text-center" style="border-color: var(--border-color);">
                             Täglich (24h)
                         </button>
                     </div>
@@ -22914,8 +22916,10 @@
                     <button type="button" onclick="stepMegaPlannerEnergy(100)" class="tools-step-ring w-11 h-11 rounded-full themed-sub text-2xl font-light flex items-center justify-center cursor-pointer leading-none" title="+100 Energie">+</button>
                 </div>
 
+            </div>
+            <div class="space-y-4 min-w-0">
                 <!-- 5. In-Game Mega Gradient Pill + 3-Spalten-Roadmap (Kumpel ohne Knurspe als Default) -->
-                <div class="pt-3 border-t space-y-4" style="border-color: var(--border-color);">
+                <div class="space-y-4">
                     <div class="rounded-2xl themed-sub border overflow-hidden" style="border-color: var(--border-color);">
                         <div class="flex items-center gap-3 px-4 py-3">
                             <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style="background: rgba(168,85,247,0.12);">
@@ -22962,6 +22966,8 @@
                         ${ribbonMeta.bonuses.map(b => `<div class="flex items-center gap-1.5"><span class="text-pink-500">✦</span><span>${b}</span></div>`).join('')}
                     </div>
                 </div>
+            </div>
+            </div>
             `;
 
             updateMegaPlannerDynamicOutputs();
