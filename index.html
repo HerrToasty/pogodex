@@ -68,8 +68,9 @@
         }
 
         .font-mono {
-            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
             font-variant-numeric: tabular-nums;
+            font-feature-settings: "zero" 0;
         }
 
         .themed-card {
@@ -1399,7 +1400,10 @@
             background: transparent;
             cursor: grab;
             margin: 0;
+            pointer-events: none;
         }
+        .mega-planner-bar-range::-webkit-slider-thumb { pointer-events: auto; cursor: grab; }
+        .mega-planner-bar-range::-moz-range-thumb { pointer-events: auto; cursor: grab; }
         .mega-planner-bar-range:active { cursor: grabbing; }
         .mega-planner-bar-range::-webkit-slider-runnable-track {
             height: 10px;
@@ -2593,7 +2597,7 @@
             <div id="pogoUnicodeCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-3.5"></div>
 
             <!-- In-Game Mega-Level & Energie-Planer + Tauschkosten- & Glücks-Rechner -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+            <div class="space-y-5">
                 <div id="pogoMegaPlannerCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
                 <div id="pogoTradeCalcCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
             </div>
@@ -22661,17 +22665,21 @@
             const curLv = st.doneEvos === 0 ? 0 : (st.doneEvos < 7 ? 1 : (st.doneEvos < 30 ? 2 : 3));
             const curLvName = curLv === 0 ? 'Neu' : (curLv === 1 ? 'Basisstufe' : (curLv === 2 ? 'Hohe Stufe' : 'Maximalstufe'));
 
-            const curMedEl = document.getElementById('mpCurMedallions');
-            if (curMedEl) {
-                curMedEl.innerHTML = [1, 2, 3].map(lv => {
-                    const on = lv <= curLv;
-                    return `<span class="w-5 h-5 rounded-full inline-flex items-center justify-center ${on ? 'mega-medallion-reached' : ''}" style="${on ? '' : 'background:#e3e3e3;color:#ffffff;'}">${renderIngameMegaHelixIconSvg('w-3 h-3')}</span>`;
-                }).join('');
-            }
+            [1, 2, 3, 4].forEach(lv => {
+                const el = document.getElementById(`mpMed${lv}`);
+                if (!el) return;
+                const on = lv === 4 ? st.targetMegaLvl === 4 : lv <= curLv;
+                el.classList.remove('mega-medallion-reached', 'mega-medallion-lv4');
+                if (on) el.classList.add(lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached');
+                el.style.background = on ? '' : '#e3e3e3';
+                el.style.color = on ? '' : '#ffffff';
+                el.style.boxShadow = lv === st.targetMegaLvl ? '0 0 0 2.5px var(--card-bg), 0 0 0 5px #e8a95c' : '';
+                el.setAttribute('aria-pressed', lv === st.targetMegaLvl ? 'true' : 'false');
+            });
             const curBadgeEl = document.getElementById('mpCurBadge');
-            if (curBadgeEl) curBadgeEl.textContent = `${curLvName} · ${st.doneEvos} / 30`;
+            if (curBadgeEl) curBadgeEl.textContent = `Aktuell: ${curLvName} · ${st.doneEvos} / 30 Entwicklungen`;
             const progFillEl = document.getElementById('mpProgFill');
-            if (progFillEl) progFillEl.style.width = `${(st.doneEvos / 30) * 100}%`;
+            if (progFillEl) progFillEl.style.width = `calc((100% - 22px) * ${Math.max(0, st.doneEvos - 1) / 30})`;
 
             const hasOpenLv3Evos = (plan.freeEvos + plan.paidEvos) > 0;
             const paceSec = document.getElementById('mpPaceSection');
@@ -22681,8 +22689,8 @@
             if (statusSubEl) {
                 statusSubEl.textContent = st.targetMegaLvl === 4
                     ? (plan.remEvosToLv3 > 0
-                        ? `Noch ${plan.remEvosToLv3}× Mega-Entwickeln bis Lv. 3 + fest 5.000 ${meta.unit} für Lv. 4`
-                        : `Lv. 3 erreicht • Direkt-Upgrade auf Super Max für fest 5.000 ${meta.unit}`)
+                        ? `Noch ${plan.remEvosToLv3}× Mega-Entwickeln bis Lv. 3 + fest 5\u00A0000 ${meta.unit} für Lv. 4`
+                        : `Lv. 3 erreicht • Direkt-Upgrade auf Super Max für fest 5\u00A0000 ${meta.unit}`)
                     : (plan.remEvosToLv3 > 0
                         ? `Noch ${plan.remEvosToLv3}× Mega-Entwickeln bis ${ribbonLabels[st.targetMegaLvl]}`
                         : `${ribbonLabels[st.targetMegaLvl]} bereits erreicht ✓`);
@@ -22693,15 +22701,15 @@
 
             const parts = [];
             if (plan.initialEnergy > 0) parts.push(`Erst: ${plan.initialEnergy}`);
-            if (hasOpenLv3Evos) parts.push(`Lv.1→3: ${plan.evoEnergy === 0 ? '0 (Gratis)' : formatNum(plan.evoEnergy, 0)}`);
-            if (plan.superMaxEnergy > 0) parts.push(`Lv.3→4: 5.000 (fest)`);
+            if (hasOpenLv3Evos) parts.push(`Lv.1→3: ${plan.evoEnergy === 0 ? '0 (Gratis)' : fmtSp(plan.evoEnergy)}`);
+            if (plan.superMaxEnergy > 0) parts.push(`Lv.3→4: 5\u00A0000 (fest)`);
             const breakEl = document.getElementById('mpBreakdownLine');
             if (breakEl) breakEl.textContent = parts.length ? parts.join(' · ') : 'Bereits auf Zielstufe ✓';
 
             const missBigEl = document.getElementById('mpMissingBig');
-            if (missBigEl) missBigEl.textContent = missingMega === 0 ? 'Bereit ✓' : formatNum(missingMega, 0);
+            if (missBigEl) missBigEl.textContent = missingMega === 0 ? 'Bereit ✓' : fmtSp(missingMega);
             const missSubEl = document.getElementById('mpMissingSub');
-            if (missSubEl) missSubEl.textContent = `Ziel gesamt: ${formatNum(plan.totalEnergy, 0)}`;
+            if (missSubEl) missSubEl.textContent = fmtSp(plan.totalEnergy);
 
             const neededMRaids = missingMega > 0 ? Math.ceil(missingMega / meta.raidEn) : 0;
             const raidsEl = document.getElementById('mpOutRaids');
@@ -22738,6 +22746,10 @@
                     ? (st.targetMegaLvl === 4 ? 'Lv.4 nur per Energie' : 'Ziel erreicht ✓')
                     : (st.pace === 'free' ? `${plan.freeEvos}× Gratis-Uhr` : `${plan.paidEvos}× verkürzt`);
             }
+        }
+
+        function fmtSp(n) {
+            return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00A0');
         }
 
         function renderMegaPlannerTool() {
@@ -22787,10 +22799,10 @@
                     </span>
                 </button>
 
-                <!-- 1. Ziel-Mega-Level (In-Game Ribbon + 4 Helix Medaillons) -->
+                <!-- 1. Mega-Level-Leiste: ziehbarer Fortschritt läuft direkt durch die Medaillons -->
                 <div class="text-center space-y-2.5 pt-0.5">
                     <div class="text-[11px] font-extrabold uppercase tracking-widest opacity-70">
-                        Ziel-Mega-Level antippen
+                        Aktueller Stand ziehen · Ziel antippen
                     </div>
 
                     <div class="flex justify-center">
@@ -22802,48 +22814,23 @@
                         </div>
                     </div>
 
-                    <div class="flex items-center justify-center gap-4 py-0.5">
-                        ${[1, 2, 3, 4].map(lv => {
-                            const reached = lv <= st.targetMegaLvl;
-                            const current = lv === st.targetMegaLvl;
-                            const animCls = reached ? (lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached') : '';
-                            const bgStyle = reached ? '' : 'background: #e3e3e3; color: #ffffff;';
-                            const ringStyle = current ? 'box-shadow: 0 0 0 2.5px var(--card-bg), 0 0 0 5px #e8a95c;' : '';
-                            return `
-                                <button
-                                    type="button"
-                                    onclick="setMegaPlannerTargetLvl(${lv})"
-                                    aria-pressed="${current ? 'true' : 'false'}"
-                                    title="Ziel: Mega-Level ${lv}"
-                                    class="w-11 h-11 ${animCls} rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 shrink-0"
-                                    style="${bgStyle} ${ringStyle}"
-                                >
-                                    ${renderIngameMegaHelixIconSvg('w-6 h-6')}
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
-
-                    <div id="mpStatusSub" class="text-xs font-bold opacity-75 tabular-nums"></div>
-                </div>
-
-                <!-- 2. Aktueller Mega-Stand (Medaillons + ziehbarer Fortschrittsbalken 0–30) -->
-                <div class="rounded-2xl themed-sub border px-4 py-3.5 space-y-3" style="border-color: var(--border-color);">
-                    <div class="flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Aktueller Stand</span>
-                            <div id="mpCurMedallions" class="inline-flex items-center gap-1"></div>
-                        </div>
-                        <span id="mpCurBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-black text-white tabular-nums" style="background: #e8a95c;"></span>
-                    </div>
-
-                    <div class="space-y-1.5">
-                        <div class="relative h-7 flex items-center">
-                            <div class="absolute inset-x-0 h-2.5 rounded-full bg-slate-500/20 overflow-hidden pointer-events-none">
-                                <div id="mpProgFill" class="h-full rounded-full transition-all duration-75" style="width: ${(st.doneEvos / 30) * 100}%; background: linear-gradient(90deg, #e97ba0 0%, #da5c81 55%, #b055a2 100%);"></div>
-                            </div>
-                            <span class="absolute top-1/2 -translate-y-1/2 w-1 h-3.5 rounded-full themed-card border pointer-events-none" style="left: 3.3%; border-color: var(--border-color);" title="Stufe 1 (1×)"></span>
-                            <span class="absolute top-1/2 -translate-y-1/2 w-1 h-3.5 rounded-full themed-card border pointer-events-none" style="left: 23.3%; border-color: var(--border-color);" title="Stufe 2 (7×)"></span>
+                    <div class="flex items-start gap-0 px-1 pt-1">
+                        <div class="relative flex-1 h-[68px] mx-1">
+                            <div class="absolute h-2.5 rounded-full bg-slate-500/25 pointer-events-none" style="top: 13px; left: calc(11px + (100% - 22px) * ${1 / 30}); right: 11px;"></div>
+                            <div id="mpProgFill" class="absolute h-2.5 rounded-full pointer-events-none transition-all duration-75" style="top: 13px; left: calc(11px + (100% - 22px) * ${1 / 30}); width: 0; background: linear-gradient(90deg, #e97ba0 0%, #da5c81 55%, #b055a2 100%);"></div>
+                            ${[[1, 1], [2, 7], [3, 30]].map(([lv, ev]) => {
+                                const current = lv === st.targetMegaLvl;
+                                const lbl = lv === 1 ? 'Lv.1 · 1×' : (lv === 2 ? 'Lv.2 · 7×' : 'Lv.3 · 30×');
+                                return `
+                                <div class="absolute flex flex-col items-center" style="left: calc(11px + (100% - 22px) * ${ev / 30}); top: 0; transform: translateX(-50%);">
+                                    <button type="button" id="mpMed${lv}" onclick="setMegaPlannerTargetLvl(${lv})" aria-pressed="${current ? 'true' : 'false'}" title="Ziel: Mega-Level ${lv}"
+                                        class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95"
+                                        style="background:#e3e3e3;color:#ffffff;">
+                                        ${renderIngameMegaHelixIconSvg('w-5 h-5')}
+                                    </button>
+                                    <span class="text-[10px] font-bold opacity-70 tabular-nums mt-1 whitespace-nowrap">${lbl}</span>
+                                </div>`;
+                            }).join('')}
                             <input
                                 id="megaPlannerEvoSlider"
                                 type="range"
@@ -22852,24 +22839,29 @@
                                 value="${st.doneEvos}"
                                 oninput="setMegaPlannerDoneEvos(this.value, false)"
                                 aria-label="Aktueller Mega-Fortschritt (0 bis 30 Entwicklungen)"
-                                class="mega-planner-bar-range relative z-10"
+                                class="mega-planner-bar-range absolute left-0 right-0 z-10"
+                                style="top: 7px; width: 100%;"
                             />
                         </div>
 
-                        <div class="flex items-center justify-between text-[11px] font-bold opacity-75 tabular-nums">
-                            <button type="button" onclick="setMegaPlannerDoneEvos(0, true)" class="hover:opacity-100 cursor-pointer transition">Neu (0)</button>
-                            <button type="button" onclick="setMegaPlannerDoneEvos(1, true)" class="hover:opacity-100 cursor-pointer transition">Lv.1 (1)</button>
-                            <button type="button" onclick="setMegaPlannerDoneEvos(7, true)" class="hover:opacity-100 cursor-pointer transition">Lv.2 (7)</button>
-                            <button type="button" onclick="setMegaPlannerDoneEvos(30, true)" class="hover:opacity-100 cursor-pointer transition">Lv.3 Max (30)</button>
+                        <div class="flex flex-col items-center shrink-0 w-[74px]">
+                            <div class="flex items-center w-full" style="height: 36px;">
+                                <div class="flex-1 border-t-2 border-dashed border-pink-400/70"></div>
+                                <button type="button" id="mpMed4" onclick="setMegaPlannerTargetLvl(4)" aria-pressed="${st.targetMegaLvl === 4 ? 'true' : 'false'}" title="Ziel: Super Max (Lv. 4)"
+                                    class="w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-transform duration-150 hover:scale-105 active:scale-95 shrink-0"
+                                    style="background:#e3e3e3;color:#ffffff;">
+                                    ${renderIngameMegaHelixIconSvg('w-5 h-5')}
+                                </button>
+                            </div>
+                            <span class="text-[10px] font-bold text-pink-500 tabular-nums mt-1 whitespace-nowrap">+5 000 fest</span>
                         </div>
                     </div>
 
-                    ${st.targetMegaLvl === 4 ? `
-                        <div class="pt-2 border-t text-[11px] font-semibold opacity-85 flex items-start gap-1.5 leading-relaxed" style="border-color: var(--border-color);">
-                            <span class="text-pink-500 shrink-0">✦</span>
-                            <span><strong>Stufe 3 → 4:</strong> Ab Maximalstufe (30/30) gibt es <strong>keinen Fortschritt durch Gratis-Entwicklungen</strong> – Super Max wird ausschließlich über <strong>5.000 ${meta.unit}</strong> freigeschaltet.</span>
-                        </div>
-                    ` : ''}
+                    <div id="mpCurBadge" class="text-xs font-extrabold tabular-nums"></div>
+                    <div id="mpStatusSub" class="text-xs font-bold opacity-75 tabular-nums"></div>
+                    <div class="text-[11px] font-semibold opacity-70 leading-relaxed">
+                        <span class="text-pink-500">✦</span> Lv. 3 → 4 bringt <strong>keinen</strong> Gratis-Fortschritt – nur ${'5 000'} ${meta.unit}.
+                    </div>
                 </div>
 
                 <!-- 3. Ruhephasen-Nutzung (nur Lv. 1 -> 3) -->
@@ -22916,15 +22908,21 @@
 
                 <!-- 5. In-Game Mega Gradient Pill + 3-Spalten-Roadmap (Kumpel ohne Knurspe als Default) -->
                 <div class="pt-3 border-t space-y-4" style="border-color: var(--border-color);">
-                    <div class="rounded-full px-5 py-3 text-white shadow-sm flex items-center justify-between gap-3" style="background: linear-gradient(90deg, #ec4899 0%, #a855f7 52%, #f59e0b 100%); background-origin: border-box; background-clip: border-box;">
-                        <div class="min-w-0">
-                            <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-90">Fehlende ${meta.unit}</div>
-                            <div id="mpBreakdownLine" class="text-xs opacity-95 truncate tabular-nums"></div>
+                    <div class="rounded-2xl themed-sub border overflow-hidden" style="border-color: var(--border-color);">
+                        <div class="flex items-center gap-3 px-4 py-3">
+                            <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style="background: rgba(168,85,247,0.12);">
+                                ${renderMegaEnergySvg(p, { sizeClass: 'w-7 h-7', title: meta.unit })}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Fehlende ${meta.unit}</div>
+                                <div id="mpMissingBig" class="text-2xl font-black tabular-nums leading-tight"></div>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-55">Ziel gesamt</div>
+                                <div id="mpMissingSub" class="text-sm font-black tabular-nums opacity-80"></div>
+                            </div>
                         </div>
-                        <div class="text-right shrink-0">
-                            <div id="mpMissingBig" class="text-lg sm:text-xl font-black font-mono tabular-nums leading-none"></div>
-                            <div id="mpMissingSub" class="text-[11px] font-bold opacity-90 mt-0.5 tabular-nums"></div>
-                        </div>
+                        <div id="mpBreakdownLine" class="px-4 py-1.5 text-[11px] font-bold opacity-75 tabular-nums border-t" style="border-color: var(--border-color); background: rgba(168,85,247,0.06);"></div>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2 text-center">
@@ -23151,15 +23149,17 @@
 
                 <!-- 3. Offizieller In-Game Kosten-Balken & 3-Spalten-Auswertung -->
                 <div class="pt-3 border-t space-y-4" style="border-color: var(--border-color);">
-                    <div class="rounded-full px-5 py-3 shadow-sm flex items-center justify-between gap-3" style="background: var(--powerup-grad); background-origin: border-box; background-clip: border-box; color: #08382f;">
-                        <div>
-                            <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-85">Sternenstaub (beide Trainer)</div>
-                            <div class="text-xs font-bold opacity-90 tabular-nums">${discountText}</div>
+                    <div class="rounded-2xl themed-sub border overflow-hidden" style="border-color: var(--border-color);">
+                        <div class="flex items-center gap-3 px-4 py-3">
+                            <div class="w-11 h-11 rounded-full flex items-center justify-center shrink-0" style="background: rgba(40,203,176,0.14);">
+                                ${renderStardustIconImg('h-6 w-auto shrink-0', 'Sternenstaub')}
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Sternenstaub · je Trainer</div>
+                                <div class="text-2xl font-black tabular-nums leading-tight">${fmtSp(cost)}</div>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                            ${renderStardustIconImg('h-5 w-auto shrink-0', 'Sternenstaub')}
-                            <span class="text-xl font-black font-mono tabular-nums">${formatNum(cost, 0)}</span>
-                        </div>
+                        <div class="px-4 py-1.5 text-[11px] font-bold opacity-75 tabular-nums border-t" style="border-color: var(--border-color); background: rgba(40,203,176,0.07);">${discountText}</div>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2 text-center">
@@ -23202,7 +23202,7 @@
                                         ${renderOfficialFriendshipHeartSvg(true, 'w-3.5 h-3.5')}
                                         <span class="text-[11px] font-black tabular-nums">${i + 1}</span>
                                     </div>
-                                    <div class="text-[11px] font-black font-mono tabular-nums truncate w-full">${c >= 100000 ? `${c / 1000}k` : formatNum(c, 0)}</div>
+                                    <div class="text-[11px] font-black font-mono tabular-nums truncate w-full">${fmtSp(c)}</div>
                                 </button>
                             `;
                         }).join('')}
