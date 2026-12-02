@@ -22792,7 +22792,7 @@
                 setTxt('mpFinishHint', 'Stelle Laufen oder Raids ein, um das Ende zu berechnen');
             } else {
                 const d = new Date(); d.setDate(d.getDate() + totalDays);
-                setTxt('mpFinishHint', `Fertig am ${d.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })} · ${collectDays > plan.days ? 'Energie bremst' : 'Entwicklungen bremsen'}`);
+                setTxt('mpFinishHint', `Fertig am ${d.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })}`);
             }
 
             const daysLabelEl = document.getElementById('mpOutDaysLabel');
