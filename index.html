@@ -22792,7 +22792,7 @@
                 setTxt('mpFinishHint', 'Stelle Laufen oder Raids ein, um das Ende zu berechnen');
             } else {
                 const d = new Date(); d.setDate(d.getDate() + totalDays);
-                setTxt('mpFinishHint', `Fertig am ${d.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })} · ${collectDays > plan.days ? 'Energie bremst' : 'Entwicklungen bremsen'}`);
+                setTxt('mpFinishHint', `Fertig am ${d.toLocaleDateString('de-DE', { day: '2-digit', month: 'short', year: 'numeric' })}`);
             }
 
             const daysLabelEl = document.getElementById('mpOutDaysLabel');
@@ -22903,9 +22903,6 @@
                     <div id="mpCurBadge" class="text-sm font-extrabold tabular-nums"></div>
                 </div>
 
-                <div class="rounded-2xl themed-sub border px-3.5 py-2.5 text-[11px] font-semibold leading-relaxed" style="border-color: var(--border-color);">
-                    <span class="font-black text-emerald-500">⚡ Schnellste Route:</span> Gratis-Entwicklungen laufen durchgehend, die fehlende Energie sammelst du parallel per Laufen &amp; Raids. Überschüssige Energie verkürzt zusätzlich Ruhephasen.
-                </div>
 
                 <!-- 4. Vorhandene Energie Stepper -->
                 <div class="max-w-[340px] mx-auto grid grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-3 pt-0.5">
@@ -22986,7 +22983,6 @@
                             <span id="mpRaidVal" class="px-2.5 py-0.5 rounded-full themed-card border text-[11px] font-black tabular-nums" style="border-color: var(--border-color);"></span>
                         </div>
                         <input type="range" min="0" max="21" step="1" value="${st.raidsWeek}" oninput="setMegaPlannerSource('raidsWeek', this.value)" class="w-full cursor-pointer accent-pink-500" aria-label="Mega-Raids pro Woche" />
-                        <div class="text-[10px] font-semibold opacity-60 leading-snug">Raids gibt es nicht dauerhaft – Standard 0. Nur eintragen, wenn der Boss gerade verfügbar ist.</div>
                     </div>
                     <div class="flex h-4 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.18);">
                         <div id="mpSrcWalkBar" class="h-full transition-all duration-100" style="background:#22d493;"></div>
