@@ -22411,7 +22411,7 @@
             pace: 'free', // 'free' | 'mix3d' | 'daily'
             haveEnergy: 400,
             walkKm: 3,       // Kumpel-km pro Tag
-            raidsWeek: 3,    // Mega-Raids pro Woche
+            raidsWeek: 0,    // Mega-Raids pro Woche
             pickerFilter: 'ALL',
             hideUnreleased: false
         };
@@ -22982,10 +22982,11 @@
                     </div>
                     <div class="space-y-1">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="inline-flex items-center gap-1.5 text-pink-500">${renderMegaRaidIconSvg('w-4 h-4')}<span class="text-[13px] font-black" style="color: var(--text-color, inherit);">${meta.isPrimal ? 'Proto-Raids' : 'Mega-Raids'}</span></span>
+                            <span class="inline-flex items-center gap-1.5 text-pink-500">${renderMegaRaidIconSvg('w-4 h-4')}<span class="text-[13px] font-black" style="color: var(--text-color, inherit);">${meta.isPrimal ? 'Proto-Raids' : 'Mega-Raids'} <span class="font-semibold opacity-60">(optional)</span></span></span>
                             <span id="mpRaidVal" class="px-2.5 py-0.5 rounded-full themed-card border text-[11px] font-black tabular-nums" style="border-color: var(--border-color);"></span>
                         </div>
                         <input type="range" min="0" max="21" step="1" value="${st.raidsWeek}" oninput="setMegaPlannerSource('raidsWeek', this.value)" class="w-full cursor-pointer accent-pink-500" aria-label="Mega-Raids pro Woche" />
+                        <div class="text-[10px] font-semibold opacity-60 leading-snug">Raids gibt es nicht dauerhaft – Standard 0. Nur eintragen, wenn der Boss gerade verfügbar ist.</div>
                     </div>
                     <div class="flex h-4 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.18);">
                         <div id="mpSrcWalkBar" class="h-full transition-all duration-100" style="background:#22d493;"></div>
@@ -22998,7 +22999,7 @@
                     <div class="grid grid-cols-3 gap-2 text-center pt-2 border-t" style="border-color: var(--border-color);">
                         <div><div id="mpColDays" class="text-base font-black tabular-nums"></div><div class="text-[11px] font-bold opacity-70">Energie sammeln</div></div>
                         <div><div id="mpFreeDays" class="text-base font-black tabular-nums"></div><div class="text-[11px] font-bold opacity-70">Gratis-Entwicklungen</div></div>
-                        <div><div id="mpTotalDays" class="text-base font-black tabular-nums text-emerald-500"></div><div class="text-[11px] font-bold opacity-70">Fertig (längerer)</div></div>
+                        <div><div id="mpTotalDays" class="text-base font-black tabular-nums text-emerald-500"></div><div class="text-[11px] font-bold opacity-70">Gesamtdauer</div></div>
                     </div>
                     <div id="mpFinishHint" class="text-center text-[11px] font-bold opacity-70 tabular-nums"></div>
                 </div>
