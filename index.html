@@ -11117,7 +11117,8 @@
         function renderPvpLeagueSvg(leagueKey, opts = {}) {
             const {
                 sizeClass = 'w-6 h-6',
-                title = ''
+                title = '',
+                mega = false
             } = opts;
             const key = String(leagueKey || '1500');
             const uid = `pogoPvp_${++candySvgUidCounter}`;
@@ -11166,7 +11167,21 @@
                 }
             };
             const cfg = cfgMap[key] || cfgMap['1500'];
-            const safeTitle = String(title || cfg.label).replace(/"/g, '&quot;');
+            const defaultLabel = mega ? `Mega-Edition: ${cfg.label}` : cfg.label;
+            const safeTitle = String(title || defaultLabel).replace(/"/g, '&quot;');
+            const megaOverlay = mega ? `
+                    <!-- Offizielles Mega-Edition Medaillon unten rechts -->
+                    <g>
+                        <circle cx="45.2" cy="39.5" r="16.2" fill="#b4b6bc" />
+                        <circle cx="45.2" cy="39.5" r="13.2" fill="#ffffff" />
+                        <circle cx="45.2" cy="39.5" r="11.4" fill="#ef4e7e" />
+                        <g transform="translate(33.4, 27.7) scale(0.37)" fill="none">
+                            <path d="M 32 7 C 18 11, 14 23, 18 35 C 22 46, 30 53, 30 58 C 44 53, 49 41, 45 29 C 41 18, 32 12, 32 7 Z" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="18.5" y1="22.5" x2="42.5" y2="31.5" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" />
+                            <line x1="19.5" y1="33.5" x2="43.5" y2="42.5" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" />
+                        </g>
+                    </g>
+            ` : '';
 
             return `
                 <svg class="${sizeClass} inline-block shrink-0 align-middle drop-shadow-sm" viewBox="0 0 64 64" role="img" aria-label="${safeTitle}">
@@ -11199,23 +11214,27 @@
                         <circle cx="21.5" cy="18.6" r="2.8" fill="${cfg.ballCut}" />
                         <circle cx="21.5" cy="18.6" r="1.65" fill="#f8fafc" />
                     </g>
+                    ${megaOverlay}
                 </svg>
             `;
         }
 
-        function renderPvpHeroEmblemSvg() {
+        function renderPvpHeroEmblemSvg(isMega = false) {
+            const glowCls = isMega
+                ? 'from-pink-500/25 via-purple-500/25 to-amber-400/25'
+                : 'from-blue-500/20 via-amber-400/20 to-purple-500/25';
             return `
                 <div class="relative w-24 h-16 flex items-center justify-center select-none" aria-hidden="true">
-                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500/20 via-amber-400/20 to-purple-500/25 blur-md"></div>
+                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-br ${glowCls} blur-md"></div>
                     <div class="relative flex items-center justify-center">
                         <span class="transform -rotate-12 -mr-3.5 translate-y-1 opacity-95">
-                            ${renderPvpLeagueSvg('1500', { sizeClass: 'w-10 h-10', title: 'Superliga' })}
+                            ${renderPvpLeagueSvg('1500', { sizeClass: 'w-10 h-10', title: isMega ? 'Mega-Edition: Superliga' : 'Superliga', mega: isMega })}
                         </span>
                         <span class="relative z-10 -translate-y-0.5 drop-shadow-md">
-                            ${renderPvpLeagueSvg('2500', { sizeClass: 'w-12 h-12', title: 'Hyperliga' })}
+                            ${renderPvpLeagueSvg('2500', { sizeClass: 'w-12 h-12', title: isMega ? 'Mega-Edition: Hyperliga' : 'Hyperliga', mega: isMega })}
                         </span>
                         <span class="transform rotate-12 -ml-3.5 translate-y-1 opacity-95">
-                            ${renderPvpLeagueSvg('10000', { sizeClass: 'w-10 h-10', title: 'Meisterliga' })}
+                            ${renderPvpLeagueSvg('10000', { sizeClass: 'w-10 h-10', title: isMega ? 'Mega-Edition: Meisterliga' : 'Meisterliga', mega: isMega })}
                         </span>
                     </div>
                 </div>
@@ -21038,15 +21057,17 @@
 
         function renderPvpView(animateCards = false) {
             const heroEl = document.getElementById('pvpHeroEmblem');
-            if (heroEl && !heroEl.dataset.rendered) {
-                heroEl.innerHTML = renderPvpHeroEmblemSvg();
-                heroEl.dataset.rendered = '1';
+            const isMega = Boolean(appState.pvpMegaEdition);
+            const iconModeKey = isMega ? 'mega' : 'std';
+            if (heroEl && heroEl.dataset.renderedMode !== iconModeKey) {
+                heroEl.innerHTML = renderPvpHeroEmblemSvg(isMega);
+                heroEl.dataset.renderedMode = iconModeKey;
             }
             document.querySelectorAll('.pvp-pill-icon[data-league-icon]').forEach(el => {
-                if (!el.dataset.rendered) {
+                if (el.dataset.renderedMode !== iconModeKey) {
                     const lk = el.getAttribute('data-league-icon');
-                    el.innerHTML = renderPvpLeagueSvg(lk, { sizeClass: 'w-4 h-4' });
-                    el.dataset.rendered = '1';
+                    el.innerHTML = renderPvpLeagueSvg(lk, { sizeClass: 'w-4 h-4', mega: isMega });
+                    el.dataset.renderedMode = iconModeKey;
                 }
             });
             updatePvpEditionUi();
@@ -21069,7 +21090,6 @@
                 `;
             }
 
-            const isMega = Boolean(appState.pvpMegaEdition);
             const activeRankings = isMega ? PVP_LIVE_RANKINGS_MEGA : PVP_LIVE_RANKINGS;
             const q = appState.pvpSearchQuery || '';
             const visibleLeagues = appState.pvpLeagueFilter === 'ALL'
@@ -21190,7 +21210,7 @@
                     <div class="themed-card rounded-3xl overflow-hidden shadow-sm flex flex-col${animateCards ? ' pvp-league-card-anim' : ''}"${animateCards ? ` style="animation-delay:${leagueIdx * 45}ms;"` : ''}>
                         <div class="px-4 py-3 border-b flex items-center justify-between gap-2.5" style="background:${league.softBg}; border-color: var(--border-color); border-top: 4px solid ${league.accent};">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                ${renderPvpLeagueSvg(league.key, { sizeClass: 'w-9 h-9', title: leagueTitle })}
+                                ${renderPvpLeagueSvg(league.key, { sizeClass: 'w-9 h-9', title: leagueTitle, mega: isMega })}
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2">
                                         <h3 class="text-base font-black tracking-tight truncate">${leagueTitle}</h3>
