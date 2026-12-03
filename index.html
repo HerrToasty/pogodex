@@ -15143,21 +15143,21 @@
             const isDual = Boolean(c1 && c2 && c1 !== c2);
             if (mode === 'shadow') {
                 return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(147, 51, 234, 0.18) 0%, rgba(28, 7, 54, 0.86) 100%), linear-gradient(to bottom right, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
+                    ? `radial-gradient(ellipse at 50% 45%, rgba(147, 51, 234, 0.18) 0%, rgba(28, 7, 54, 0.86) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
                     : `radial-gradient(ellipse at 50% 40%, ${c1}cc 0%, rgba(59, 7, 100, 0.78) 60%, rgba(19, 6, 38, 0.94) 100%)`;
             }
             if (mode === 'mega') {
                 return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.12) 0%, rgba(59, 7, 100, 0.75) 100%), linear-gradient(to bottom right, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
+                    ? `radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.12) 0%, rgba(59, 7, 100, 0.75) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
                     : `radial-gradient(ellipse at 50% 40%, ${c1}dd 0%, rgba(168, 85, 247, 0.62) 62%, rgba(59, 7, 100, 0.88) 100%)`;
             }
             if (mode === 'dmax') {
                 return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(76, 5, 25, 0.86) 100%), linear-gradient(to bottom right, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
+                    ? `radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(76, 5, 25, 0.86) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
                     : `radial-gradient(ellipse at 50% 40%, ${c1}cc 0%, rgba(159, 18, 57, 0.72) 60%, rgba(56, 6, 24, 0.92) 100%)`;
             }
             if (isDual) {
-                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(to bottom right, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(115deg, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`;
             }
             return `radial-gradient(circle at 50% 28%, ${c1}ee 0%, ${c1}cc 55%, #0f172ad9 100%)`;
         }
