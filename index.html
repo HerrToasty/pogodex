@@ -224,20 +224,22 @@
         .pogo-pill-face {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            padding: 0.34rem 0.72rem 0.34rem 0.46rem;
+            gap: 0.48rem;
+            padding: 0.3rem 0.75rem 0.3rem 0.36rem;
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 800;
             line-height: 1.1;
             border: 1.5px solid var(--border-color);
-            background: var(--bg-sub);
+            background-color: var(--bg-sub);
+            background-origin: border-box;
+            background-clip: border-box;
             color: var(--text-muted);
-            transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.12s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.12s ease;
         }
 
         .pogo-pill-toggle:active .pogo-pill-face {
-            transform: scale(0.97);
+            transform: scale(0.96);
         }
 
         .pogo-pill-switch {
@@ -246,7 +248,7 @@
             height: 1.08rem;
             border-radius: 9999px;
             background: rgba(148, 163, 184, 0.38);
-            transition: background 0.18s ease;
+            transition: background 0.2s ease;
             flex-shrink: 0;
         }
 
@@ -260,46 +262,131 @@
             border-radius: 9999px;
             background: #ffffff;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .pogo-pill-toggle > input:checked + .pogo-pill-face .pogo-pill-switch::after {
             transform: translateX(0.82rem);
         }
 
+        /* Design 4: Symbol direkt im Schiebeknopf */
+        .pogo-pill-icon-switch {
+            position: relative;
+            width: 2.35rem;
+            height: 1.35rem;
+            border-radius: 9999px;
+            background: rgba(148, 163, 184, 0.32);
+            transition: background 0.22s ease;
+            flex-shrink: 0;
+        }
+
+        .pogo-pill-icon-knob {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: calc(1.35rem - 4px);
+            height: calc(1.35rem - 4px);
+            border-radius: 9999px;
+            background: #94a3b8;
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+            transition: transform 0.26s cubic-bezier(0.22, 1.25, 0.36, 1), background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .pogo-pill-icon-knob svg {
+            width: 0.78rem;
+            height: 0.78rem;
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .pogo-pill-toggle > input:checked + .pogo-pill-face .pogo-pill-icon-switch {
+            background: rgba(255, 255, 255, 0.32);
+        }
+
+        .pogo-pill-toggle > input:checked + .pogo-pill-face .pogo-pill-icon-knob {
+            transform: translateX(1.0rem);
+            background: #ffffff;
+        }
+
+        /* Mega (offizielles Mega-Pink 3-Stufen-Verlauf, kein dunkler Rand) */
+        .pogo-pill-toggle[data-pill-tone="mega"] > input:checked + .pogo-pill-face {
+            background-color: #e84b7a;
+            background-image: linear-gradient(90deg, #ff7eb3 0%, #e84b7a 52%, #c92a76 100%);
+            background-origin: border-box;
+            background-clip: border-box;
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 3px 12px rgba(232, 75, 122, 0.34);
+        }
+        .pogo-pill-toggle[data-pill-tone="mega"] > input:checked + .pogo-pill-face .pogo-pill-icon-knob {
+            color: #e84b7a;
+        }
+        .pogo-pill-toggle[data-pill-tone="mega"] > input:checked + .pogo-pill-face .pogo-pill-icon-knob svg {
+            transform: rotate(360deg);
+        }
+
+        /* Amber (Shiny-Toggle im Dex) */
         .pogo-pill-toggle[data-pill-tone="amber"] > input:checked + .pogo-pill-face {
-            background: rgba(245, 158, 11, 0.15);
+            background-color: rgba(245, 158, 11, 0.15);
             border-color: rgba(245, 158, 11, 0.55);
             color: #f59e0b;
             box-shadow: 0 2px 8px rgba(245, 158, 11, 0.18);
         }
         .pogo-pill-toggle[data-pill-tone="amber"] > input:checked + .pogo-pill-face .pogo-pill-switch {
-            background: var(--mega-grad);
+            background-image: var(--mega-grad);
+            background-origin: border-box;
+            background-clip: border-box;
         }
 
+        /* Crypto (3-Stufen-Violett-Verlauf, kein dunkler Rand) */
         .pogo-pill-toggle[data-pill-tone="purple"] > input:checked + .pogo-pill-face {
-            background: rgba(168, 85, 247, 0.16);
-            border-color: rgba(168, 85, 247, 0.55);
-            color: #a855f7;
-            box-shadow: 0 2px 8px rgba(168, 85, 247, 0.18);
+            background-color: #9333ea;
+            background-image: linear-gradient(90deg, #c084fc 0%, #9333ea 52%, #6d28d9 100%);
+            background-origin: border-box;
+            background-clip: border-box;
+            border-color: transparent;
+            color: #ffffff;
+            box-shadow: 0 3px 12px rgba(147, 51, 234, 0.34);
         }
-        .pogo-pill-toggle[data-pill-tone="purple"] > input:checked + .pogo-pill-face .pogo-pill-switch {
-            background: var(--crypto-grad);
+        .pogo-pill-toggle[data-pill-tone="purple"] > input:checked + .pogo-pill-face .pogo-pill-icon-knob {
+            color: #9333ea;
+        }
+        .pogo-pill-toggle[data-pill-tone="purple"] > input:checked + .pogo-pill-face .pogo-pill-icon-knob svg {
+            transform: scale(1.12);
         }
 
+        /* Emerald (Grüner 3-Stufen-Seitenverlauf, kein dunkler Rand) */
         .pogo-pill-toggle[data-pill-tone="emerald"] > input:checked + .pogo-pill-face {
-            background: rgba(34, 212, 147, 0.16);
-            border-color: rgba(10, 184, 164, 0.55);
-            color: #0ab8a4;
-            box-shadow: 0 2px 8px rgba(10, 184, 164, 0.2);
+            background-color: #22d493;
+            background-image: var(--powerup-grad);
+            background-origin: border-box;
+            background-clip: border-box;
+            border-color: transparent;
+            color: #08382f;
+            box-shadow: 0 3px 12px rgba(10, 184, 164, 0.28);
         }
         .pogo-pill-toggle[data-pill-tone="emerald"] > input:checked + .pogo-pill-face .pogo-pill-switch {
-            background: var(--powerup-grad);
+            background: rgba(8, 56, 47, 0.26);
         }
 
         .pogo-pill-toggle > input:focus-visible + .pogo-pill-face {
             outline: 2px solid #22d493;
             outline-offset: 2px;
+        }
+
+        @keyframes pvpMegaPop {
+            0% { opacity: 0.45; transform: scale(0.92); }
+            60% { opacity: 1; transform: scale(1.05); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .pvp-mega-pop {
+            animation: pvpMegaPop 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .pvp-mega-pop { animation: none !important; }
         }
 
         .pogo-mode-switch {
@@ -1675,36 +1762,10 @@
                         </h3>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <label id="top6MegaLabel" data-pill-tone="amber" class="pogo-pill-toggle cursor-pointer">
-                            <input
-                                type="checkbox"
-                                id="top6ToggleMega"
-                                checked
-                                onchange="onTop6FilterToggle('mega', this.checked)"
-                            />
+                        <label id="top6MegaLabel" data-pill-tone="mega" class="pogo-pill-toggle cursor-pointer">
+                            <input type="checkbox" id="top6ToggleMega" checked onchange="onTop6FilterToggle('mega', this.checked)" />
                             <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                <svg class="w-4 h-4 shrink-0 drop-shadow-sm" viewBox="0 0 64 64" aria-hidden="true">
-                                    <defs>
-                                        <clipPath id="top6MegaClip"><path d="M 35 6 C 49 6, 58 14, 57 27 C 56 40, 44 56, 33 59 C 22 57, 8 42, 7 28 C 6 15, 19 6, 35 6 Z" /></clipPath>
-                                        <linearGradient id="top6MegaGrad" x1="15%" y1="10%" x2="88%" y2="92%">
-                                            <stop offset="0%" stop-color="#fef3c7" />
-                                            <stop offset="35%" stop-color="#f59e0b" />
-                                            <stop offset="100%" stop-color="#ec4899" />
-                                        </linearGradient>
-                                    </defs>
-                                    <g clip-path="url(#top6MegaClip)">
-                                        <rect x="0" y="0" width="64" height="64" fill="url(#top6MegaGrad)" />
-                                        <ellipse cx="24" cy="16" rx="14" ry="7" transform="rotate(-24 24 16)" fill="#ffffff" fill-opacity="0.45" />
-                                        <g transform="translate(32.5 32.5) rotate(-18) scale(0.9)" stroke="#ffffff" stroke-opacity="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M 0 -14 C 9 -10, 10 2, 0 14 C -10 2, -9 -10, 0 -14 Z" stroke-width="3.2" />
-                                            <path d="M -5.5 -4.5 C -1 -2.5, 1.5 -5.5, 5.5 -4" stroke-width="2.4" />
-                                            <path d="M -6.2 1.2 C -1.5 3.2, 1.5 -0.2, 6.2 1.5" stroke-width="2.4" />
-                                            <path d="M -4.2 6.8 C -1 8.2, 1.5 5.8, 4.2 7" stroke-width="2.3" />
-                                        </g>
-                                    </g>
-                                    <path d="M 35 6 C 49 6, 58 14, 57 27 C 56 40, 44 56, 33 59 C 22 57, 8 42, 7 28 C 6 15, 19 6, 35 6 Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" />
-                                </svg>
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 5 C 16 10, 12 23, 17 35 C 21 46, 29 53, 29 59 C 45 53, 51 40, 46 28 C 42 17, 32 11, 32 5 Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="17.5" y1="21.5" x2="43.5" y2="31.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/><line x1="18.5" y1="33.5" x2="44.5" y2="43.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></svg></span></span>
                                 <span>Mega / Proto</span>
                             </span>
                         </label>
@@ -1716,17 +1777,9 @@
                             <button type="button" data-mlvl="4" onclick="setRankingMegaLevel(4)" title="Super-Max (Stufe 4): +2 Lvl &amp; +30% +-Attacke" aria-label="Mega-Level 4 (Super-Max)" class="ranking-mega-lvl-btn mega-medallion-lv4 w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition" style="box-shadow: 0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c;"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 7 C 18 11, 14 23, 18 35 C 22 46, 30 53, 30 58 C 44 53, 49 41, 45 29 C 41 18, 32 12, 32 7 Z" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="18.5" y1="22.5" x2="42.5" y2="31.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /><line x1="19.5" y1="33.5" x2="43.5" y2="42.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /></svg></button>
                         </div>
                         <label id="top6ShadowLabel" data-pill-tone="purple" class="pogo-pill-toggle cursor-pointer">
-                            <input
-                                type="checkbox"
-                                id="top6ToggleShadow"
-                                checked
-                                onchange="onTop6FilterToggle('shadow', this.checked)"
-                            />
+                            <input type="checkbox" id="top6ToggleShadow" checked onchange="onTop6FilterToggle('shadow', this.checked)" />
                             <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <g fill="#c084fc"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></g>
-                                </svg>
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></svg></span></span>
                                 <span>Crypto</span>
                             </span>
                         </label>
@@ -2047,39 +2100,13 @@
                         </button>
                     </div>
 
-                    <label id="tierlistMegaLabel" data-pill-tone="amber" class="pogo-pill-toggle cursor-pointer">
-                        <input
-                            type="checkbox"
-                            id="tierlistToggleMega"
-                            checked
-                            onchange="onTop6FilterToggle('mega', this.checked)"
-                        />
-                        <span class="pogo-pill-face hover:brightness-95">
-                            <span class="pogo-pill-switch" aria-hidden="true"></span>
-                            <svg class="w-4 h-4 shrink-0 drop-shadow-sm" viewBox="0 0 64 64" aria-hidden="true">
-                                <defs>
-                                    <clipPath id="tlMegaClip"><path d="M 35 6 C 49 6, 58 14, 57 27 C 56 40, 44 56, 33 59 C 22 57, 8 42, 7 28 C 6 15, 19 6, 35 6 Z" /></clipPath>
-                                    <linearGradient id="tlMegaGrad" x1="15%" y1="10%" x2="88%" y2="92%">
-                                        <stop offset="0%" stop-color="#fef3c7" />
-                                        <stop offset="35%" stop-color="#f59e0b" />
-                                        <stop offset="100%" stop-color="#ec4899" />
-                                    </linearGradient>
-                                </defs>
-                                <g clip-path="url(#tlMegaClip)">
-                                    <rect x="0" y="0" width="64" height="64" fill="url(#tlMegaGrad)" />
-                                    <ellipse cx="24" cy="16" rx="14" ry="7" transform="rotate(-24 24 16)" fill="#ffffff" fill-opacity="0.45" />
-                                    <g transform="translate(32.5 32.5) rotate(-18) scale(0.9)" stroke="#ffffff" stroke-opacity="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M 0 -14 C 9 -10, 10 2, 0 14 C -10 2, -9 -10, 0 -14 Z" stroke-width="3.2" />
-                                        <path d="M -5.5 -4.5 C -1 -2.5, 1.5 -5.5, 5.5 -4" stroke-width="2.4" />
-                                        <path d="M -6.2 1.2 C -1.5 3.2, 1.5 -0.2, 6.2 1.5" stroke-width="2.4" />
-                                        <path d="M -4.2 6.8 C -1 8.2, 1.5 5.8, 4.2 7" stroke-width="2.3" />
-                                    </g>
-                                </g>
-                                <path d="M 35 6 C 49 6, 58 14, 57 27 C 56 40, 44 56, 33 59 C 22 57, 8 42, 7 28 C 6 15, 19 6, 35 6 Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" />
-                            </svg>
-                            <span>Mega / Proto</span>
-                        </span>
-                    </label>
+                    <label id="tierlistMegaLabel" data-pill-tone="mega" class="pogo-pill-toggle cursor-pointer">
+                            <input type="checkbox" id="tierlistToggleMega" checked onchange="onTop6FilterToggle('mega', this.checked)" />
+                            <span class="pogo-pill-face hover:brightness-95">
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 5 C 16 10, 12 23, 17 35 C 21 46, 29 53, 29 59 C 45 53, 51 40, 46 28 C 42 17, 32 11, 32 5 Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="17.5" y1="21.5" x2="43.5" y2="31.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/><line x1="18.5" y1="33.5" x2="44.5" y2="43.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></svg></span></span>
+                                <span>Mega / Proto</span>
+                            </span>
+                        </label>
                     <div id="tierlistMegaLevelGroup" class="themed-sub rounded-full px-1.5 py-[3px] h-[31px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-70 pl-1 pr-0.5 leading-none">Mega-Lv.</span>
                         <button type="button" data-mlvl="1" onclick="setRankingMegaLevel(1)" title="Basisstufe (Stufe 1)" aria-label="Mega-Level 1" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 7 C 18 11, 14 23, 18 35 C 22 46, 30 53, 30 58 C 44 53, 49 41, 45 29 C 41 18, 32 12, 32 7 Z" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="18.5" y1="22.5" x2="42.5" y2="31.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /><line x1="19.5" y1="33.5" x2="43.5" y2="42.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /></svg></button>
@@ -2088,20 +2115,12 @@
                         <button type="button" data-mlvl="4" onclick="setRankingMegaLevel(4)" title="Super-Max (Stufe 4): +2 Lvl &amp; +30% +-Attacke" aria-label="Mega-Level 4 (Super-Max)" class="ranking-mega-lvl-btn mega-medallion-lv4 w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition" style="box-shadow: 0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c;"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 7 C 18 11, 14 23, 18 35 C 22 46, 30 53, 30 58 C 44 53, 49 41, 45 29 C 41 18, 32 12, 32 7 Z" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="18.5" y1="22.5" x2="42.5" y2="31.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /><line x1="19.5" y1="33.5" x2="43.5" y2="42.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /></svg></button>
                     </div>
                     <label id="tierlistShadowLabel" data-pill-tone="purple" class="pogo-pill-toggle cursor-pointer">
-                        <input
-                            type="checkbox"
-                            id="tierlistToggleShadow"
-                            checked
-                            onchange="onTop6FilterToggle('shadow', this.checked)"
-                        />
-                        <span class="pogo-pill-face hover:brightness-95">
-                            <span class="pogo-pill-switch" aria-hidden="true"></span>
-                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <g fill="#c084fc"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></g>
-                            </svg>
-                            <span>Crypto</span>
-                        </span>
-                    </label>
+                            <input type="checkbox" id="tierlistToggleShadow" checked onchange="onTop6FilterToggle('shadow', this.checked)" />
+                            <span class="pogo-pill-face hover:brightness-95">
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></svg></span></span>
+                                <span>Crypto</span>
+                            </span>
+                        </label>
                     <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon ausblenden">
                         <input
                             type="checkbox"
@@ -2177,36 +2196,10 @@
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2">
-                        <label id="fullRankingMegaLabel" data-pill-tone="amber" class="pogo-pill-toggle cursor-pointer">
-                            <input
-                                type="checkbox"
-                                id="fullRankingToggleMega"
-                                checked
-                                onchange="onTop6FilterToggle('mega', this.checked)"
-                            />
+                        <label id="fullRankingMegaLabel" data-pill-tone="mega" class="pogo-pill-toggle cursor-pointer">
+                            <input type="checkbox" id="fullRankingToggleMega" checked onchange="onTop6FilterToggle('mega', this.checked)" />
                             <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                <svg class="w-4 h-4 shrink-0 drop-shadow-sm" viewBox="0 0 64 64" aria-hidden="true">
-                                    <defs>
-                                        <clipPath id="frMegaClip"><path d="M 35 6 C 49 6, 58 14, 57 27 C 56 40, 44 56, 33 59 C 22 57, 8 42, 7 28 C 6 15, 19 6, 35 6 Z" /></clipPath>
-                                        <linearGradient id="frMegaGrad" x1="15%" y1="10%" x2="88%" y2="92%">
-                                            <stop offset="0%" stop-color="#fef3c7" />
-                                            <stop offset="35%" stop-color="#f59e0b" />
-                                            <stop offset="100%" stop-color="#ec4899" />
-                                        </linearGradient>
-                                    </defs>
-                                    <g clip-path="url(#frMegaClip)">
-                                        <rect x="0" y="0" width="64" height="64" fill="url(#frMegaGrad)" />
-                                        <ellipse cx="24" cy="16" rx="14" ry="7" transform="rotate(-24 24 16)" fill="#ffffff" fill-opacity="0.45" />
-                                        <g transform="translate(32.5 32.5) rotate(-18) scale(0.9)" stroke="#ffffff" stroke-opacity="0.85" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                                            <path d="M 0 -14 C 9 -10, 10 2, 0 14 C -10 2, -9 -10, 0 -14 Z" stroke-width="3.2" />
-                                            <path d="M -5.5 -4.5 C -1 -2.5, 1.5 -5.5, 5.5 -4" stroke-width="2.4" />
-                                            <path d="M -6.2 1.2 C -1.5 3.2, 1.5 -0.2, 6.2 1.5" stroke-width="2.4" />
-                                            <path d="M -4.2 6.8 C -1 8.2, 1.5 5.8, 4.2 7" stroke-width="2.3" />
-                                        </g>
-                                    </g>
-                                    <path d="M 35 6 C 49 6, 58 14, 57 27 C 56 40, 44 56, 33 59 C 22 57, 8 42, 7 28 C 6 15, 19 6, 35 6 Z" fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="1.6" />
-                                </svg>
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 5 C 16 10, 12 23, 17 35 C 21 46, 29 53, 29 59 C 45 53, 51 40, 46 28 C 42 17, 32 11, 32 5 Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="17.5" y1="21.5" x2="43.5" y2="31.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/><line x1="18.5" y1="33.5" x2="44.5" y2="43.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></svg></span></span>
                                 <span>Mega / Proto</span>
                             </span>
                         </label>
@@ -2218,17 +2211,9 @@
                             <button type="button" data-mlvl="4" onclick="setRankingMegaLevel(4)" title="Super-Max (Stufe 4): +2 Lvl &amp; +30% +-Attacke" aria-label="Mega-Level 4 (Super-Max)" class="ranking-mega-lvl-btn mega-medallion-lv4 w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition" style="box-shadow: 0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c;"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 7 C 18 11, 14 23, 18 35 C 22 46, 30 53, 30 58 C 44 53, 49 41, 45 29 C 41 18, 32 12, 32 7 Z" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" /><line x1="18.5" y1="22.5" x2="42.5" y2="31.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /><line x1="19.5" y1="33.5" x2="43.5" y2="42.5" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" /></svg></button>
                         </div>
                         <label id="fullRankingShadowLabel" data-pill-tone="purple" class="pogo-pill-toggle cursor-pointer">
-                            <input
-                                type="checkbox"
-                                id="fullRankingToggleShadow"
-                                checked
-                                onchange="onTop6FilterToggle('shadow', this.checked)"
-                            />
+                            <input type="checkbox" id="fullRankingToggleShadow" checked onchange="onTop6FilterToggle('shadow', this.checked)" />
                             <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <g fill="#c084fc"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></g>
-                                </svg>
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></svg></span></span>
                                 <span>Crypto</span>
                             </span>
                         </label>
@@ -2283,20 +2268,27 @@
                         <div id="pvpHeroEmblem" class="shrink-0 hidden sm:flex items-center justify-center"></div>
                         <div class="min-w-0">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5">
+                                <span id="pvpModePill" class="px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5">
                                     <span id="pvpLivePulseDot" class="inline-block w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
-                                    <span>PvPoke Live-Meta • GO-Kampfliga</span>
+                                    <span id="pvpModePillText">PvPoke Live-Meta • GO-Kampfliga</span>
                                 </span>
                                 <span id="pvpDataSourceBadge" class="text-[11px] font-bold" style="color: var(--text-muted);">
                                     Lade PvPoke-Daten...
                                 </span>
                             </div>
-                            <h2 class="text-xl sm:text-2xl font-black tracking-tight mt-1">
+                            <h2 id="pvpMainHeading" class="text-xl sm:text-2xl font-black tracking-tight mt-1">
                                 PvP-Ranglisten – Top 50 aller 3 GBL-Ligen
                             </h2>
                         </div>
                     </div>
                     <div class="flex items-center gap-2 flex-wrap shrink-0">
+                        <label id="pvpMegaEditionLabel" data-pill-tone="mega" class="pogo-pill-toggle cursor-pointer" title="Zwischen Standard-Ligen und Mega-Edition (Mega-Pokémon erlaubt) wechseln">
+                            <input type="checkbox" id="pvpMegaEditionToggle" onchange="togglePvpMegaEdition(this.checked)" />
+                            <span class="pogo-pill-face hover:brightness-95">
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 5 C 16 10, 12 23, 17 35 C 21 46, 29 53, 29 59 C 45 53, 51 40, 46 28 C 42 17, 32 11, 32 5 Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="17.5" y1="21.5" x2="43.5" y2="31.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/><line x1="18.5" y1="33.5" x2="44.5" y2="43.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></svg></span></span>
+                                <span>Mega-Edition</span>
+                            </span>
+                        </label>
                         <button
                             type="button"
                             id="pvpRefreshBtn"
@@ -2331,15 +2323,15 @@
                         </button>
                         <button type="button" onclick="setPvpLeagueFilter('1500')" data-pvp-league="1500" aria-pressed="false" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100">
                             <span class="pvp-pill-icon" data-league-icon="1500"></span>
-                            <span>Superliga (1500)</span>
+                            <span id="pvpPillLabel1500">Superliga (1500)</span>
                         </button>
                         <button type="button" onclick="setPvpLeagueFilter('2500')" data-pvp-league="2500" aria-pressed="false" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100">
                             <span class="pvp-pill-icon" data-league-icon="2500"></span>
-                            <span>Hyperliga (2500)</span>
+                            <span id="pvpPillLabel2500">Hyperliga (2500)</span>
                         </button>
                         <button type="button" onclick="setPvpLeagueFilter('10000')" data-pvp-league="10000" aria-pressed="false" class="pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100">
                             <span class="pvp-pill-icon" data-league-icon="10000"></span>
-                            <span>Meisterliga (∞)</span>
+                            <span id="pvpPillLabel10000">Meisterliga (∞)</span>
                         </button>
                     </div>
                 </div>
@@ -8041,10 +8033,14 @@
             fullRankingLimit: 80,
             fullRankingHighlightKey: null,
             pvpLeagueFilter: 'ALL', // 'ALL' | '1500' | '2500' | '10000'
+            pvpMegaEdition: false,
             pvpSearchQuery: '',
             pvpSyncedFromLive: false,
             pvpSyncInFlight: false,
             pvpLastSyncTs: 0,
+            pvpMegaSyncedFromLive: false,
+            pvpMegaSyncInFlight: false,
+            pvpMegaLastSyncTs: 0,
             pickerTargetSlot: 'A',
             pickerLimit: 48,
             pickerAsShadow: false,
@@ -11096,7 +11092,8 @@
         function renderPvpLeagueSvg(leagueKey, opts = {}) {
             const {
                 sizeClass = 'w-6 h-6',
-                title = ''
+                title = '',
+                mega = false
             } = opts;
             const key = String(leagueKey || '1500');
             const uid = `pogoPvp_${++candySvgUidCounter}`;
@@ -11145,7 +11142,21 @@
                 }
             };
             const cfg = cfgMap[key] || cfgMap['1500'];
-            const safeTitle = String(title || cfg.label).replace(/"/g, '&quot;');
+            const defaultLabel = mega ? `Mega-Edition: ${cfg.label}` : cfg.label;
+            const safeTitle = String(title || defaultLabel).replace(/"/g, '&quot;');
+            const megaOverlay = mega ? `
+                    <!-- Offizielles Mega-Edition Medaillon unten rechts -->
+                    <g>
+                        <circle cx="45.2" cy="39.5" r="16.2" fill="#b4b6bc" />
+                        <circle cx="45.2" cy="39.5" r="13.2" fill="#ffffff" />
+                        <circle cx="45.2" cy="39.5" r="11.4" fill="#ef4e7e" />
+                        <g transform="translate(33.4, 27.7) scale(0.37)" fill="none">
+                            <path d="M 32 7 C 18 11, 14 23, 18 35 C 22 46, 30 53, 30 58 C 44 53, 49 41, 45 29 C 41 18, 32 12, 32 7 Z" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+                            <line x1="18.5" y1="22.5" x2="42.5" y2="31.5" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" />
+                            <line x1="19.5" y1="33.5" x2="43.5" y2="42.5" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round" />
+                        </g>
+                    </g>
+            ` : '';
 
             return `
                 <svg class="${sizeClass} inline-block shrink-0 align-middle drop-shadow-sm" viewBox="0 0 64 64" role="img" aria-label="${safeTitle}">
@@ -11178,23 +11189,27 @@
                         <circle cx="21.5" cy="18.6" r="2.8" fill="${cfg.ballCut}" />
                         <circle cx="21.5" cy="18.6" r="1.65" fill="#f8fafc" />
                     </g>
+                    ${megaOverlay}
                 </svg>
             `;
         }
 
-        function renderPvpHeroEmblemSvg() {
+        function renderPvpHeroEmblemSvg(isMega = false) {
+            const glowCls = isMega
+                ? 'from-pink-500/25 via-purple-500/25 to-amber-400/25'
+                : 'from-blue-500/20 via-amber-400/20 to-purple-500/25';
             return `
                 <div class="relative w-24 h-16 flex items-center justify-center select-none" aria-hidden="true">
-                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-500/20 via-amber-400/20 to-purple-500/25 blur-md"></div>
+                    <div class="absolute inset-0 rounded-2xl bg-gradient-to-br ${glowCls} blur-md"></div>
                     <div class="relative flex items-center justify-center">
                         <span class="transform -rotate-12 -mr-3.5 translate-y-1 opacity-95">
-                            ${renderPvpLeagueSvg('1500', { sizeClass: 'w-10 h-10', title: 'Superliga' })}
+                            ${renderPvpLeagueSvg('1500', { sizeClass: 'w-10 h-10', title: isMega ? 'Mega-Edition: Superliga' : 'Superliga', mega: isMega })}
                         </span>
                         <span class="relative z-10 -translate-y-0.5 drop-shadow-md">
-                            ${renderPvpLeagueSvg('2500', { sizeClass: 'w-12 h-12', title: 'Hyperliga' })}
+                            ${renderPvpLeagueSvg('2500', { sizeClass: 'w-12 h-12', title: isMega ? 'Mega-Edition: Hyperliga' : 'Hyperliga', mega: isMega })}
                         </span>
                         <span class="transform rotate-12 -ml-3.5 translate-y-1 opacity-95">
-                            ${renderPvpLeagueSvg('10000', { sizeClass: 'w-10 h-10', title: 'Meisterliga' })}
+                            ${renderPvpLeagueSvg('10000', { sizeClass: 'w-10 h-10', title: isMega ? 'Mega-Edition: Meisterliga' : 'Meisterliga', mega: isMega })}
                         </span>
                     </div>
                 </div>
@@ -16589,30 +16604,20 @@
                                     <span>Nur Dynamax &amp; Gigadynamax</span>
                                 </span>
                                 ` : `
-                                <label data-pill-tone="amber" class="pogo-pill-toggle cursor-pointer" title="Mega- &amp; Proto-Formen als Konter berücksichtigen">
-                                    <input type="checkbox" ${appState.counterIncludeMega ? 'checked' : ''} onchange="onFsCounterFilterToggle('mega', this.checked)"/>
-                                    <span class="pogo-pill-face hover:brightness-95">
-                                        <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                            <path d="M6.5 4.5c0 4 11 4 11 7.5s-11 3.5-11 7.5"/>
-                                            <path d="M17.5 4.5c0 4-11 4-11 7.5s11 3.5 11 7.5"/>
-                                            <line x1="8" y1="6.5" x2="16" y2="6.5"/>
-                                            <line x1="8.5" y1="12" x2="15.5" y2="12"/>
-                                            <line x1="8" y1="17.5" x2="16" y2="17.5"/>
-                                        </svg>
-                                        <span>Mega / Proto</span>
-                                    </span>
-                                </label>
+                                <label data-pill-tone="mega" class="pogo-pill-toggle cursor-pointer" title="Mega- &amp; Proto-Formen als Konter berücksichtigen">
+                            <input type="checkbox" ${appState.counterIncludeMega ? 'checked' : ''} onchange="onFsCounterFilterToggle('mega', this.checked)" />
+                            <span class="pogo-pill-face hover:brightness-95">
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M 32 5 C 16 10, 12 23, 17 35 C 21 46, 29 53, 29 59 C 45 53, 51 40, 46 28 C 42 17, 32 11, 32 5 Z" stroke="currentColor" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="17.5" y1="21.5" x2="43.5" y2="31.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/><line x1="18.5" y1="33.5" x2="44.5" y2="43.5" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"/></svg></span></span>
+                                <span>Mega / Proto</span>
+                            </span>
+                        </label>
                                 <label data-pill-tone="purple" class="pogo-pill-toggle cursor-pointer" title="Crypto-Formen als Konter berücksichtigen">
-                                    <input type="checkbox" ${appState.counterIncludeShadow ? 'checked' : ''} onchange="onFsCounterFilterToggle('shadow', this.checked)"/>
-                                    <span class="pogo-pill-face hover:brightness-95">
-                                        <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                            <g fill="#c084fc"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></g>
-                                        </svg>
-                                        <span>Crypto</span>
-                                    </span>
-                                </label>
+                            <input type="checkbox" ${appState.counterIncludeShadow ? 'checked' : ''} onchange="onFsCounterFilterToggle('shadow', this.checked)" />
+                            <span class="pogo-pill-face hover:brightness-95">
+                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></svg></span></span>
+                                <span>Crypto</span>
+                            </span>
+                        </label>
                                 `}
                             </div>
                         </div>
@@ -20275,6 +20280,10 @@
                 endpoints: [
                     'https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/all/overall/rankings-1500.json',
                     'https://cdn.jsdelivr.net/gh/pvpoke/pvpoke@master/src/data/rankings/all/overall/rankings-1500.json'
+                ],
+                megaEndpoints: [
+                    'https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mega/overall/rankings-1500.json',
+                    'https://cdn.jsdelivr.net/gh/pvpoke/pvpoke@master/src/data/rankings/mega/overall/rankings-1500.json'
                 ]
             },
             {
@@ -20287,6 +20296,10 @@
                 endpoints: [
                     'https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/all/overall/rankings-2500.json',
                     'https://cdn.jsdelivr.net/gh/pvpoke/pvpoke@master/src/data/rankings/all/overall/rankings-2500.json'
+                ],
+                megaEndpoints: [
+                    'https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mega/overall/rankings-2500.json',
+                    'https://cdn.jsdelivr.net/gh/pvpoke/pvpoke@master/src/data/rankings/mega/overall/rankings-2500.json'
                 ]
             },
             {
@@ -20299,6 +20312,10 @@
                 endpoints: [
                     'https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/all/overall/rankings-10000.json',
                     'https://cdn.jsdelivr.net/gh/pvpoke/pvpoke@master/src/data/rankings/all/overall/rankings-10000.json'
+                ],
+                megaEndpoints: [
+                    'https://raw.githubusercontent.com/pvpoke/pvpoke/master/src/data/rankings/mega/overall/rankings-10000.json',
+                    'https://cdn.jsdelivr.net/gh/pvpoke/pvpoke@master/src/data/rankings/mega/overall/rankings-10000.json'
                 ]
             }
         ];
@@ -20603,6 +20620,12 @@
             '10000': CURATED_PVP_FALLBACK['10000'].map((r, i) => ({ rank: i + 1, speciesId: r[0], fallbackDex: r[1], score: r[2], moveset: [r[3], r[4], r[5]] }))
         };
 
+        let PVP_LIVE_RANKINGS_MEGA = {
+            '1500': [],
+            '2500': [],
+            '10000': []
+        };
+
         const PVP_SPECIES_ID_OVERRIDES = {
             zacian_crowned_sword: { id: 'zacian-crowned', dex: 888, formTag: 'König des Schwertes' },
             zamazenta_crowned_shield: { id: 'zamazenta-crowned', dex: 889, formTag: 'König des Schildes' },
@@ -20647,8 +20670,13 @@
             const cleanId = isShadow ? rawId.replace(/_shadow$/, '') : rawId;
 
             let regionTag = '';
+            let megaTag = '';
             let baseSlug = cleanId;
-            if (cleanId.endsWith('_alolan')) { regionTag = 'Alola'; baseSlug = cleanId.replace(/_alolan$/, ''); }
+            if (cleanId.endsWith('_mega_x')) { megaTag = 'Mega-X'; baseSlug = cleanId.replace(/_mega_x$/, ''); }
+            else if (cleanId.endsWith('_mega_y')) { megaTag = 'Mega-Y'; baseSlug = cleanId.replace(/_mega_y$/, ''); }
+            else if (cleanId.endsWith('_mega')) { megaTag = 'Mega'; baseSlug = cleanId.replace(/_mega$/, ''); }
+            else if (cleanId.endsWith('_primal')) { megaTag = 'Proto'; baseSlug = cleanId.replace(/_primal$/, ''); }
+            else if (cleanId.endsWith('_alolan')) { regionTag = 'Alola'; baseSlug = cleanId.replace(/_alolan$/, ''); }
             else if (cleanId.endsWith('_galarian')) { regionTag = 'Galar'; baseSlug = cleanId.replace(/_galarian$/, ''); }
             else if (cleanId.endsWith('_hisuian')) { regionTag = 'Hisui'; baseSlug = cleanId.replace(/_hisuian$/, ''); }
             else if (cleanId.endsWith('_paldean')) { regionTag = 'Paldea'; baseSlug = cleanId.replace(/_paldean$/, ''); }
@@ -20675,7 +20703,17 @@
                     || EN_NAME_TO_DEX_MAP[cleanId.replace(/_/g, ' ')]
                     || EN_NAME_TO_DEX_MAP[String(speciesName || '').replace(/\s*\(.*?\)\s*/g, '').trim().toLowerCase()];
                 if (guessedDex) {
-                    dexObj = idx.nonMegaGmaxByDex.get(guessedDex) || idx.byDex.get(guessedDex)?.[0] || null;
+                    if (megaTag) {
+                        const megas = idx.megasByDex.get(guessedDex) || [];
+                        dexObj = megas.find(m =>
+                            (megaTag === 'Mega-X' && /-mega-x$/i.test(m.id)) ||
+                            (megaTag === 'Mega-Y' && /-mega-y$/i.test(m.id)) ||
+                            (megaTag === 'Proto' && /primal/i.test(m.id)) ||
+                            (megaTag === 'Mega' && /-mega$/i.test(m.id))
+                        ) || megas[0] || idx.nonMegaGmaxByDex.get(guessedDex) || idx.byDex.get(guessedDex)?.[0] || null;
+                    } else {
+                        dexObj = idx.nonMegaGmaxByDex.get(guessedDex) || idx.byDex.get(guessedDex)?.[0] || null;
+                    }
                 }
             }
             if (!dexObj) {
@@ -20686,6 +20724,11 @@
             const spriteId = dexObj ? dexObj.spriteId : dexNum;
             const types = dexObj?.types || ['Normal'];
             let displayName = dexObj ? dexObj.name : (speciesName ? speciesName.replace(/\s*\(Shadow\)/i, '').trim() : cleanId.replace(/_/g, ' '));
+            if (megaTag && !/^(mega|proto)-/i.test(displayName)) {
+                const prefix = megaTag === 'Proto' ? 'Proto-' : 'Mega-';
+                const suffix = megaTag === 'Mega-X' ? ' X' : (megaTag === 'Mega-Y' ? ' Y' : '');
+                displayName = `${prefix}${displayName}${suffix}`;
+            }
             if (regionTag && !displayName.toLowerCase().includes(regionTag.toLowerCase())) {
                 displayName = `${regionTag}-${displayName}`;
             }
@@ -20699,6 +20742,8 @@
                 types,
                 displayName,
                 isShadow,
+                isMega: Boolean(dexObj?.isMega || megaTag),
+                isPrimal: Boolean(megaTag === 'Proto' || /primal/i.test(dexObj?.id || '')),
                 regionTag,
                 targetId: dexObj ? dexObj.id : String(dexNum)
             };
@@ -20770,14 +20815,84 @@
             });
         }
 
+        function updatePvpEditionUi(animate = false) {
+            const isMega = Boolean(appState.pvpMegaEdition);
+            const chk = document.getElementById('pvpMegaEditionToggle');
+            const modePill = document.getElementById('pvpModePill');
+            const modeText = document.getElementById('pvpModePillText');
+            const heading = document.getElementById('pvpMainHeading');
+            const l1500 = document.getElementById('pvpPillLabel1500');
+            const l2500 = document.getElementById('pvpPillLabel2500');
+            const l10000 = document.getElementById('pvpPillLabel10000');
+
+            if (chk && chk.checked !== isMega) chk.checked = isMega;
+            if (modePill) {
+                modePill.className = isMega
+                    ? 'px-2.5 py-0.5 rounded-full bg-pink-500/15 text-pink-600 dark:text-pink-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 transition-colors duration-200'
+                    : 'px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 text-[10px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 transition-colors duration-200';
+            }
+            if (modeText) {
+                modeText.textContent = isMega
+                    ? 'PvPoke Live-Meta • Mega-Edition (Megas erlaubt)'
+                    : 'PvPoke Live-Meta • GO-Kampfliga';
+            }
+            if (heading) {
+                heading.textContent = isMega
+                    ? 'PvP-Ranglisten – Mega-Edition (Top 50 aller 3 Ligen)'
+                    : 'PvP-Ranglisten – Top 50 aller 3 GBL-Ligen';
+                if (animate) {
+                    heading.classList.remove('pvp-mega-pop');
+                    void heading.offsetWidth;
+                    heading.classList.add('pvp-mega-pop');
+                }
+            }
+            if (l1500) l1500.textContent = isMega ? 'Mega-Edition: Superliga' : 'Superliga (1500)';
+            if (l2500) l2500.textContent = isMega ? 'Mega-Edition: Hyperliga' : 'Hyperliga (2500)';
+            if (l10000) l10000.textContent = isMega ? 'Mega-Edition: Meisterliga' : 'Meisterliga (∞)';
+            if (animate) {
+                const heroEl = document.getElementById('pvpHeroEmblem');
+                if (heroEl) {
+                    heroEl.classList.remove('pvp-mega-pop');
+                    void heroEl.offsetWidth;
+                    heroEl.classList.add('pvp-mega-pop');
+                }
+            }
+        }
+
+        function togglePvpMegaEdition(forceVal = null) {
+            const next = forceVal === null ? !appState.pvpMegaEdition : Boolean(forceVal);
+            if (appState.pvpMegaEdition === next) return;
+            appState.pvpMegaEdition = next;
+            updatePvpEditionUi(true);
+            requestAnimationFrame(() => updatePvpLeagueThumb(false));
+            scheduleAfterPaint('pvpMegaEdition', () => {
+                renderPvpView(true);
+                markTabClean('pvp');
+            });
+            if (next && !appState.pvpMegaSyncedFromLive) {
+                syncLivePvPokeRankings(false, true);
+            } else {
+                const badge = document.getElementById('pvpDataSourceBadge');
+                const ts = next ? appState.pvpMegaLastSyncTs : appState.pvpLastSyncTs;
+                const synced = next ? appState.pvpMegaSyncedFromLive : appState.pvpSyncedFromLive;
+                if (badge && synced && ts) {
+                    const tStr = new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                    badge.textContent = next
+                        ? `Quelle: Live PvPoke Mega-Edition (3/3 Ligen • Stand ${tStr} Uhr)`
+                        : `Quelle: Live PvPoke API (3/3 Ligen • Stand ${tStr} Uhr)`;
+                }
+            }
+        }
+
         function onPvpSearchInput(val) {
             appState.pvpSearchQuery = String(val || '').trim().toLowerCase();
             renderPvpView();
             markTabClean('pvp');
         }
 
-        async function fetchPvPokeLeagueTop50(leagueMeta) {
-            for (const url of leagueMeta.endpoints) {
+        async function fetchPvPokeLeagueTop50(leagueMeta, isMega = false) {
+            const urls = (isMega && Array.isArray(leagueMeta.megaEndpoints)) ? leagueMeta.megaEndpoints : leagueMeta.endpoints;
+            for (const url of urls) {
                 const data = await fetchJsonWithTimeout(url, 8500);
                 if (Array.isArray(data) && data.length >= 25) {
                     return data.slice(0, 50).map((entry, idx) => ({
@@ -20792,10 +20907,16 @@
             return null;
         }
 
-        async function syncLivePvPokeRankings(forceRefresh = false) {
-            if (appState.pvpSyncInFlight) return;
+        async function syncLivePvPokeRankings(forceRefresh = false, megaOverride = null) {
+            const isMega = megaOverride === null ? Boolean(appState.pvpMegaEdition) : Boolean(megaOverride);
+            const inFlightKey = isMega ? 'pvpMegaSyncInFlight' : 'pvpSyncInFlight';
+            const syncedKey = isMega ? 'pvpMegaSyncedFromLive' : 'pvpSyncedFromLive';
+            const tsKey = isMega ? 'pvpMegaLastSyncTs' : 'pvpLastSyncTs';
+            if (appState[inFlightKey]) return;
+
             const badge = document.getElementById('pvpDataSourceBadge');
             const pulseDot = document.getElementById('pvpLivePulseDot');
+            const isCurrentViewMode = () => Boolean(appState.pvpMegaEdition) === isMega;
             const refreshPvpIfVisible = () => {
                 markTabsDirty(['pvp']);
                 if (appState.activeTab === 'pvp') {
@@ -20804,79 +20925,105 @@
                 }
             };
 
-            const cacheKey = 'pogoLivePvPokeRankings_v1';
+            const cacheKey = isMega ? 'pogoLivePvPokeMegaRankings_v1' : 'pogoLivePvPokeRankings_v1';
             let recentCache = null;
             try {
                 const raw = localStorage.getItem(cacheKey);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && parsed.ts && parsed.leagues && parsed.leagues['1500']?.length >= 50) {
+                    if (parsed && parsed.ts && parsed.leagues && parsed.leagues['1500']?.length >= 25) {
                         recentCache = parsed;
                     }
                 }
             } catch (e) {}
 
             if (!forceRefresh && recentCache && (Date.now() - recentCache.ts) < 60 * 60 * 1000) {
-                PVP_LIVE_RANKINGS = recentCache.leagues;
-                appState.pvpSyncedFromLive = true;
-                appState.pvpLastSyncTs = recentCache.ts;
-                if (badge) badge.textContent = 'Quelle: PvPoke Live-API (zwischengespeichert • Top 50 je Liga)';
-                if (pulseDot) pulseDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
+                if (isMega) PVP_LIVE_RANKINGS_MEGA = recentCache.leagues;
+                else PVP_LIVE_RANKINGS = recentCache.leagues;
+                appState[syncedKey] = true;
+                appState[tsKey] = recentCache.ts;
+                if (isCurrentViewMode()) {
+                    if (badge) badge.textContent = isMega
+                        ? 'Quelle: PvPoke Mega-Edition (zwischengespeichert • Top 50 je Liga)'
+                        : 'Quelle: PvPoke Live-API (zwischengespeichert • Top 50 je Liga)';
+                    if (pulseDot) pulseDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
+                }
                 refreshPvpIfVisible();
                 return;
             }
 
-            appState.pvpSyncInFlight = true;
-            if (badge) badge.textContent = 'Synchronisiere Top 50 mit PvPoke API...';
+            appState[inFlightKey] = true;
+            if (isCurrentViewMode() && badge) {
+                badge.textContent = isMega
+                    ? 'Synchronisiere Mega-Edition Top 50 mit PvPoke API...'
+                    : 'Synchronisiere Top 50 mit PvPoke API...';
+            }
             try {
-                const results = await Promise.all(PVP_LEAGUES_META.map(m => fetchPvPokeLeagueTop50(m)));
+                const results = await Promise.all(PVP_LEAGUES_META.map(m => fetchPvPokeLeagueTop50(m, isMega)));
                 let syncedCount = 0;
+                const targetStore = isMega ? PVP_LIVE_RANKINGS_MEGA : PVP_LIVE_RANKINGS;
                 PVP_LEAGUES_META.forEach((m, idx) => {
                     if (Array.isArray(results[idx]) && results[idx].length >= 25) {
-                        PVP_LIVE_RANKINGS[m.key] = results[idx];
+                        targetStore[m.key] = results[idx];
                         syncedCount += 1;
                     }
                 });
 
                 if (syncedCount > 0) {
-                    appState.pvpSyncedFromLive = true;
-                    appState.pvpLastSyncTs = Date.now();
+                    appState[syncedKey] = true;
+                    appState[tsKey] = Date.now();
                     const nowStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-                    if (badge) badge.textContent = `Quelle: Live PvPoke API (${syncedCount}/3 Ligen • Stand ${nowStr} Uhr)`;
-                    if (pulseDot) pulseDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
+                    if (isCurrentViewMode()) {
+                        if (badge) badge.textContent = isMega
+                            ? `Quelle: Live PvPoke Mega-Edition (${syncedCount}/3 Ligen • Stand ${nowStr} Uhr)`
+                            : `Quelle: Live PvPoke API (${syncedCount}/3 Ligen • Stand ${nowStr} Uhr)`;
+                        if (pulseDot) pulseDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
+                    }
                     try {
                         localStorage.setItem(cacheKey, JSON.stringify({
                             ts: Date.now(),
-                            leagues: PVP_LIVE_RANKINGS
+                            leagues: targetStore
                         }));
                     } catch (e) {}
                 } else if (recentCache) {
-                    PVP_LIVE_RANKINGS = recentCache.leagues;
-                    if (badge) badge.textContent = 'Quelle: PvPoke Offline-Cache (Top 50 je Liga)';
-                } else {
-                    if (badge) badge.textContent = 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
+                    if (isMega) PVP_LIVE_RANKINGS_MEGA = recentCache.leagues;
+                    else PVP_LIVE_RANKINGS = recentCache.leagues;
+                    if (isCurrentViewMode() && badge) badge.textContent = isMega
+                        ? 'Quelle: PvPoke Mega-Edition Offline-Cache (Top 50 je Liga)'
+                        : 'Quelle: PvPoke Offline-Cache (Top 50 je Liga)';
+                } else if (isCurrentViewMode() && badge) {
+                    badge.textContent = isMega
+                        ? 'Mega-Edition konnte nicht von PvPoke geladen werden – bitte Live-Sync versuchen'
+                        : 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
                 }
             } catch (e) {
-                if (badge) badge.textContent = 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
+                if (isCurrentViewMode() && badge) {
+                    badge.textContent = isMega
+                        ? 'Mega-Edition konnte nicht von PvPoke geladen werden – bitte Live-Sync versuchen'
+                        : 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
+                }
             } finally {
-                appState.pvpSyncInFlight = false;
+                appState[inFlightKey] = false;
                 refreshPvpIfVisible();
             }
         }
 
         function renderPvpView(animateCards = false) {
             const heroEl = document.getElementById('pvpHeroEmblem');
-            if (heroEl && !heroEl.dataset.rendered) {
-                heroEl.innerHTML = renderPvpHeroEmblemSvg();
-                heroEl.dataset.rendered = '1';
+            const isMega = Boolean(appState.pvpMegaEdition);
+            const iconModeKey = isMega ? 'mega' : 'std';
+            if (heroEl && heroEl.dataset.renderedMode !== iconModeKey) {
+                heroEl.innerHTML = renderPvpHeroEmblemSvg(isMega);
+                heroEl.dataset.renderedMode = iconModeKey;
             }
             document.querySelectorAll('.pvp-pill-icon[data-league-icon]').forEach(el => {
-                if (!el.dataset.rendered) {
+                if (el.dataset.renderedMode !== iconModeKey) {
                     const lk = el.getAttribute('data-league-icon');
-                    el.innerHTML = renderPvpLeagueSvg(lk, { sizeClass: 'w-4 h-4' });
-                    el.dataset.rendered = '1';
+                    el.innerHTML = renderPvpLeagueSvg(lk, { sizeClass: 'w-4 h-4', mega: isMega });
+                    el.dataset.renderedMode = iconModeKey;
                 }
             });
+            updatePvpEditionUi();
             requestAnimationFrame(() => updatePvpLeagueThumb(!_pvpLeagueThumbInit));
 
             const legendEl = document.getElementById('pvpTierLegendBar');
@@ -20896,6 +21043,7 @@
                 `;
             }
 
+            const activeRankings = isMega ? PVP_LIVE_RANKINGS_MEGA : PVP_LIVE_RANKINGS;
             const q = appState.pvpSearchQuery || '';
             const visibleLeagues = appState.pvpLeagueFilter === 'ALL'
                 ? PVP_LEAGUES_META
@@ -20906,7 +21054,8 @@
                 : 'grid grid-cols-1 xl:grid-cols-3 gap-5';
 
             gridEl.innerHTML = visibleLeagues.map((league, leagueIdx) => {
-                const rawList = (PVP_LIVE_RANKINGS[league.key] || []).slice(0, 50);
+                const leagueTitle = isMega ? `Mega-Edition: ${league.title}` : league.title;
+                const rawList = (activeRankings[league.key] || []).slice(0, 50);
                 const resolved = rawList.map(item => {
                     const sp = resolvePvpSpeciesEntry(item.speciesId, item.speciesName, item.fallbackDex);
                     const movesDe = (item.moveset || []).map(formatPvpMoveName).filter(Boolean);
@@ -20930,8 +21079,13 @@
 
                 const safeQ = q.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
                 let lastTierId = null;
+                const emptyMsg = (isMega && rawList.length === 0)
+                    ? (appState.pvpMegaSyncInFlight
+                        ? `<div class="p-6 text-center text-xs font-bold opacity-70">Lade ${leagueTitle} von PvPoke...</div>`
+                        : `<div class="p-6 text-center text-xs font-bold opacity-70">Keine Daten geladen – klicke auf „Live-Sync“.</div>`)
+                    : `<div class="p-6 text-center text-xs font-bold opacity-70">Keine Treffer in „${leagueTitle}“ für „${safeQ}“.</div>`;
                 const rowsHtml = filtered.length === 0
-                    ? `<div class="p-6 text-center text-xs font-bold opacity-70">Keine Treffer in der ${league.title} für „${safeQ}“.</div>`
+                    ? emptyMsg
                     : filtered.map(r => {
                         let tierHeaderHtml = '';
                         if (r.tierMeta.id !== lastTierId) {
@@ -20967,6 +21121,9 @@
                         const shadowBadge = r.sp.isShadow
                             ? '<span class="px-1.5 py-0.5 rounded bg-purple-600 text-white text-[9px] font-black uppercase">Crypto</span>'
                             : '';
+                        const megaBadge = r.sp.isMega
+                            ? `<span class="px-1.5 py-0.5 rounded text-white text-[9px] font-black uppercase" style="background: linear-gradient(90deg, #ec4899 0%, #a855f7 100%); background-origin: border-box; background-clip: border-box;">${r.sp.isPrimal ? 'Proto' : 'Mega'}</span>`
+                            : '';
                         const safeTarget = String(r.sp.targetId).replace(/'/g, "\\'");
 
                         return `
@@ -20984,6 +21141,7 @@
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
                                         <span class="text-xs sm:text-[13px] font-black truncate">${r.sp.displayName}</span>
+                                        ${megaBadge}
                                         ${shadowBadge}
                                         <span class="inline-flex items-center gap-0.5">${renderTypeBadges(r.sp.types, false)}</span>
                                     </div>
@@ -21005,14 +21163,14 @@
                     <div class="themed-card rounded-3xl overflow-hidden shadow-sm flex flex-col${animateCards ? ' pvp-league-card-anim' : ''}"${animateCards ? ` style="animation-delay:${leagueIdx * 45}ms;"` : ''}>
                         <div class="px-4 py-3 border-b flex items-center justify-between gap-2.5" style="background:${league.softBg}; border-color: var(--border-color); border-top: 4px solid ${league.accent};">
                             <div class="flex items-center gap-2.5 min-w-0">
-                                ${renderPvpLeagueSvg(league.key, { sizeClass: 'w-9 h-9', title: league.title })}
+                                ${renderPvpLeagueSvg(league.key, { sizeClass: 'w-9 h-9', title: leagueTitle, mega: isMega })}
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2">
-                                        <h3 class="text-base font-black tracking-tight truncate">${league.title}</h3>
+                                        <h3 class="text-base font-black tracking-tight truncate">${leagueTitle}</h3>
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${league.badgeClass}">${league.cpLabel}</span>
                                     </div>
                                     <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-muted);">
-                                        Top ${filtered.length} / 50 • Klick öffnet Pokédex
+                                        Top ${filtered.length} / 50 • ${isMega ? 'Mega-Pokémon erlaubt • ' : ''}Klick öffnet Pokédex
                                     </div>
                                 </div>
                             </div>
