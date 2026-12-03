@@ -15162,11 +15162,42 @@
         function renderHeroStageTypeOverlaySvg(primaryType, uid) {
             const t = primaryType || 'Normal';
             const patId = `dexTypeOverlay_${uid}`;
+            if (t === 'Feuer') {
+                return `
+                    <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="${patId}_glow" cx="50%" cy="100%" r="75%">
+                                <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.42" />
+                                <stop offset="55%" stop-color="#ff6b2b" stop-opacity="0.12" />
+                                <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0" />
+                            </radialGradient>
+                            <filter id="${patId}_blur"><feGaussianBlur stdDeviation="1.6" /></filter>
+                        </defs>
+                        <rect width="480" height="220" fill="url(#${patId}_glow)" />
+                        <g fill="#fff8d6">
+                            <circle cx="48" cy="176" r="3.2" opacity="0.7" filter="url(#${patId}_blur)" />
+                            <circle cx="96" cy="128" r="2.2" opacity="0.55" />
+                            <circle cx="132" cy="190" r="4" opacity="0.5" filter="url(#${patId}_blur)" />
+                            <circle cx="72" cy="58" r="1.8" opacity="0.45" />
+                            <circle cx="168" cy="94" r="2.5" opacity="0.42" filter="url(#${patId}_blur)" />
+                            <circle cx="215" cy="168" r="2" opacity="0.6" />
+                            <circle cx="268" cy="184" r="3.4" opacity="0.55" filter="url(#${patId}_blur)" />
+                            <circle cx="310" cy="78" r="2" opacity="0.5" />
+                            <circle cx="348" cy="148" r="3.6" opacity="0.65" filter="url(#${patId}_blur)" />
+                            <circle cx="395" cy="104" r="2.2" opacity="0.55" />
+                            <circle cx="426" cy="172" r="4.2" opacity="0.55" filter="url(#${patId}_blur)" />
+                            <circle cx="448" cy="52" r="1.8" opacity="0.4" />
+                            <circle cx="28" cy="104" r="1.6" opacity="0.4" />
+                            <circle cx="378" cy="48" r="1.5" opacity="0.4" />
+                            <ellipse cx="118" cy="154" rx="1.6" ry="3.2" transform="rotate(-14 118 154)" opacity="0.8" />
+                            <ellipse cx="364" cy="128" rx="1.5" ry="3" transform="rotate(12 364 128)" opacity="0.75" />
+                            <ellipse cx="412" cy="146" rx="1.3" ry="2.8" transform="rotate(8 412 146)" opacity="0.7" />
+                            <ellipse cx="64" cy="142" rx="1.4" ry="2.6" transform="rotate(-10 64 142)" opacity="0.7" />
+                        </g>
+                    </svg>
+                `;
+            }
             const patterns = {
-                Feuer: {
-                    w: 64, h: 64,
-                    content: '<path d="M16 56 C10 46 14 36 22 28 C20 36 24 40 28 36 C32 44 26 54 16 56 Z" fill="white" opacity="0.28"/><circle cx="48" cy="18" r="2.2" fill="white" opacity="0.55"/><circle cx="42" cy="44" r="1.6" fill="white" opacity="0.45"/><circle cx="14" cy="14" r="1.4" fill="white" opacity="0.4"/>'
-                },
                 Wasser: {
                     w: 80, h: 40,
                     content: '<path d="M0 22 Q20 10 40 22 T80 22" fill="none" stroke="white" stroke-width="1.6" opacity="0.45"/><path d="M0 34 Q20 22 40 34 T80 34" fill="none" stroke="white" stroke-width="1.1" opacity="0.28"/><circle cx="60" cy="10" r="2.2" fill="none" stroke="white" stroke-width="1.2" opacity="0.45"/><circle cx="22" cy="8" r="1.4" fill="white" opacity="0.35"/>'
