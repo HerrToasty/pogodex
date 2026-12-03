@@ -11523,7 +11523,7 @@
                         ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
                         : (s.isLucky
                             ? `radial-gradient(circle at 50% 28%, #f59e0b 0%, ${cmpT1.color}dd 58%, #78350f 100%)`
-                            : `radial-gradient(circle at 50% 28%, ${cmpT1.color}ee 0%, ${cmpT2.color}cc 55%, #0f172ad9 100%)`)));
+                            : buildDualTypeStageBg(cmpT1.color, cmpT2.color))));
 
             container.innerHTML = `
                 <div class="pogo-card-shell overflow-hidden">
@@ -12714,7 +12714,7 @@
                             ? `radial-gradient(circle at 50% 28%, ${rMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
                             : ((item.p.isGmax || item.isDmax)
                                 ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                                : `radial-gradient(circle at 50% 28%, ${rMeta1.color}ee 0%, ${rMeta2.color}cc 55%, #0f172ad9 100%)`));
+                                : buildDualTypeStageBg(rMeta1.color, rMeta2.color)));
 
                     const itemScore = isMaxTankMode
                         ? (item.tankScore || 0)
@@ -12949,7 +12949,7 @@
                             ? `radial-gradient(circle at 50% 28%, ${tMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
                             : ((item.p.isGmax || item.isDmax)
                                 ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                                : `radial-gradient(circle at 50% 28%, ${tMeta1.color}ee 0%, ${tMeta2.color}cc 55%, #0f172ad9 100%)`));
+                                : buildDualTypeStageBg(tMeta1.color, tMeta2.color)));
                     const barGradCls = isMaxTankMode
                         ? 'from-sky-400 to-indigo-400'
                         : (isMaxMode ? 'from-rose-400 to-pink-500' : 'from-emerald-400 to-teal-400');
@@ -13173,7 +13173,7 @@
                         ? `radial-gradient(circle at 50% 28%, ${tMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
                         : ((item.p.isGmax || item.isDmax)
                             ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                            : `radial-gradient(circle at 50% 28%, ${tMeta1.color}ee 0%, ${tMeta2.color}cc 55%, #0f172ad9 100%)`));
+                            : buildDualTypeStageBg(tMeta1.color, tMeta2.color)));
 
                 return `
                     <div
@@ -15159,6 +15159,13 @@
             };
         }
 
+        function buildDualTypeStageBg(c1, c2) {
+            if (c1 && c2 && c1 !== c2) {
+                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(122deg, ${c1}ee 0%, ${c1}e0 34%, ${c2}e0 66%, ${c2}ee 100%)`;
+            }
+            return `radial-gradient(circle at 50% 28%, ${c1}ee 0%, ${c1}cc 55%, #0f172ad9 100%)`;
+        }
+
         function renderHeroStageTypeOverlaySvg(primaryType, uid) {
             const t = primaryType || 'Normal';
             const patId = `dexTypeOverlay_${uid}`;
@@ -16016,7 +16023,7 @@
                     ? `radial-gradient(circle at 50% 28%, ${tMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
                     : ((p.isGmax || isDmaxActive)
                         ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                        : `radial-gradient(circle at 50% 28%, ${tMeta1.color}ee 0%, ${tMeta2.color}cc 55%, #0f172ad9 100%)`));
+                        : buildDualTypeStageBg(tMeta1.color, tMeta2.color)));
             const stageArcColor = '#ffffff';
 
             const fsIvs = getFsIvs();
@@ -24262,7 +24269,7 @@
                         : (Array.isArray(item.types) && item.types.length > 0 ? item.types : ['Normal']);
                     const rMeta1 = TYPE_META[types[0]] || TYPE_META.Normal;
                     const rMeta2 = (types[1] && TYPE_META[types[1]]) ? TYPE_META[types[1]] : rMeta1;
-                    const rStageBg = `radial-gradient(circle at 50% 28%, ${rMeta1.color}ee 0%, ${rMeta2.color}cc 55%, #0f172ad9 100%)`;
+                    const rStageBg = buildDualTypeStageBg(rMeta1.color, rMeta2.color);
                     const srcPillCls = item.source === 'Raid'
                         ? 'bg-rose-500/85 text-white'
                         : (item.source === 'Spezial' ? 'bg-indigo-500/85 text-white' : 'bg-black/35 text-white');
