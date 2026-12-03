@@ -15162,38 +15162,144 @@
         function renderHeroStageTypeOverlaySvg(primaryType, uid) {
             const t = primaryType || 'Normal';
             const patId = `dexTypeOverlay_${uid}`;
-            if (t === 'Feuer') {
+            const fullStageOverlays = {
+                Feuer: `
+                    <defs>
+                        <radialGradient id="${patId}_glow" cx="50%" cy="100%" r="75%">
+                            <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.42" />
+                            <stop offset="55%" stop-color="#ff6b2b" stop-opacity="0.12" />
+                            <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="${patId}_blur"><feGaussianBlur stdDeviation="1.6" /></filter>
+                    </defs>
+                    <rect width="480" height="220" fill="url(#${patId}_glow)" />
+                    <g fill="#fff8d6">
+                        <circle cx="48" cy="176" r="3.2" opacity="0.7" filter="url(#${patId}_blur)" />
+                        <circle cx="96" cy="128" r="2.2" opacity="0.55" />
+                        <circle cx="132" cy="190" r="4" opacity="0.5" filter="url(#${patId}_blur)" />
+                        <circle cx="72" cy="58" r="1.8" opacity="0.45" />
+                        <circle cx="168" cy="94" r="2.5" opacity="0.42" filter="url(#${patId}_blur)" />
+                        <circle cx="215" cy="168" r="2" opacity="0.6" />
+                        <circle cx="268" cy="184" r="3.4" opacity="0.55" filter="url(#${patId}_blur)" />
+                        <circle cx="310" cy="78" r="2" opacity="0.5" />
+                        <circle cx="348" cy="148" r="3.6" opacity="0.65" filter="url(#${patId}_blur)" />
+                        <circle cx="395" cy="104" r="2.2" opacity="0.55" />
+                        <circle cx="426" cy="172" r="4.2" opacity="0.55" filter="url(#${patId}_blur)" />
+                        <circle cx="448" cy="52" r="1.8" opacity="0.4" />
+                        <circle cx="28" cy="104" r="1.6" opacity="0.4" />
+                        <circle cx="378" cy="48" r="1.5" opacity="0.4" />
+                        <ellipse cx="118" cy="154" rx="1.6" ry="3.2" transform="rotate(-14 118 154)" opacity="0.8" />
+                        <ellipse cx="364" cy="128" rx="1.5" ry="3" transform="rotate(12 364 128)" opacity="0.75" />
+                        <ellipse cx="412" cy="146" rx="1.3" ry="2.8" transform="rotate(8 412 146)" opacity="0.7" />
+                        <ellipse cx="64" cy="142" rx="1.4" ry="2.6" transform="rotate(-10 64 142)" opacity="0.7" />
+                    </g>
+                `,
+                Normal: `
+                    <defs>
+                        <radialGradient id="${patId}_glow" cx="50%" cy="0%" r="75%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.35" />
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="${patId}_blur"><feGaussianBlur stdDeviation="3" /></filter>
+                    </defs>
+                    <rect width="480" height="220" fill="url(#${patId}_glow)" />
+                    <g fill="#ffffff">
+                        <circle cx="62" cy="148" r="18" opacity="0.16" filter="url(#${patId}_blur)" />
+                        <circle cx="118" cy="64" r="10" opacity="0.22" />
+                        <circle cx="164" cy="176" r="14" opacity="0.14" filter="url(#${patId}_blur)" />
+                        <circle cx="332" cy="54" r="16" opacity="0.16" filter="url(#${patId}_blur)" />
+                        <circle cx="408" cy="142" r="22" opacity="0.15" filter="url(#${patId}_blur)" />
+                        <circle cx="378" cy="84" r="7" opacity="0.28" />
+                        <circle cx="88" cy="108" r="4.5" opacity="0.35" />
+                        <circle cx="436" cy="62" r="4" opacity="0.32" />
+                        <circle cx="294" cy="178" r="5.5" opacity="0.28" />
+                    </g>
+                `,
+                Pflanze: `
+                    <defs>
+                        <radialGradient id="${patId}_glow" cx="25%" cy="0%" r="80%">
+                            <stop offset="0%" stop-color="#f6ffbe" stop-opacity="0.38" />
+                            <stop offset="100%" stop-color="#38BF4B" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="${patId}_blur"><feGaussianBlur stdDeviation="1.4" /></filter>
+                    </defs>
+                    <rect width="480" height="220" fill="url(#${patId}_glow)" />
+                    <g fill="#eaffd0">
+                        <path d="M54 156 C52 138 66 126 82 128 C80 144 68 156 54 156 Z" opacity="0.32" filter="url(#${patId}_blur)" />
+                        <path d="M108 62 C112 46 126 40 138 46 C132 58 118 64 108 62 Z" opacity="0.36" />
+                        <path d="M362 66 C368 48 386 44 398 54 C388 68 372 72 362 66 Z" opacity="0.34" />
+                        <path d="M404 162 C402 142 418 128 436 132 C432 150 418 162 404 162 Z" opacity="0.28" filter="url(#${patId}_blur)" />
+                        <path d="M158 178 C162 164 174 158 184 164 C178 176 168 180 158 178 Z" opacity="0.30" />
+                        <path d="M318 154 C324 142 336 138 344 146 C336 156 326 158 318 154 Z" opacity="0.32" />
+                    </g>
+                    <g fill="#f7ffcf">
+                        <circle cx="82" cy="102" r="2.2" opacity="0.65" />
+                        <circle cx="144" cy="128" r="3" opacity="0.45" filter="url(#${patId}_blur)" />
+                        <circle cx="342" cy="108" r="2.5" opacity="0.6" />
+                        <circle cx="428" cy="88" r="2" opacity="0.55" />
+                        <circle cx="38" cy="72" r="1.8" opacity="0.5" />
+                        <circle cx="298" cy="54" r="2.2" opacity="0.5" />
+                    </g>
+                `,
+                Geist: `
+                    <defs>
+                        <linearGradient id="${patId}_wisp" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0" />
+                            <stop offset="50%" stop-color="#e9d5ff" stop-opacity="0.22" />
+                            <stop offset="100%" stop-color="#e9d5ff" stop-opacity="0" />
+                        </linearGradient>
+                        <filter id="${patId}_blur"><feGaussianBlur stdDeviation="4" /></filter>
+                    </defs>
+                    <path d="M-20 175 C90 120 180 190 290 135 C370 95 430 140 500 110 L500 220 L-20 220 Z" fill="url(#${patId}_wisp)" filter="url(#${patId}_blur)" />
+                    <path d="M-20 135 C110 85 200 155 320 90 C400 50 450 85 500 65 L500 105 C445 125 395 92 315 130 C195 188 105 122 -20 165 Z" fill="url(#${patId}_wisp)" />
+                    <g fill="#f3e8ff">
+                        <circle cx="96" cy="68" r="2" opacity="0.55" />
+                        <circle cx="384" cy="58" r="2.2" opacity="0.55" />
+                        <circle cx="422" cy="138" r="1.8" opacity="0.45" />
+                    </g>
+                `,
+                Gestein: `
+                    <g fill="#ffffff">
+                        <polygon points="-10,220 45,115 115,175 85,220" opacity="0.16" />
+                        <polygon points="45,115 115,175 148,220 85,220" opacity="0.09" />
+                        <polygon points="490,220 432,108 365,172 396,220" opacity="0.16" />
+                        <polygon points="432,108 365,172 332,220 396,220" opacity="0.09" />
+                    </g>
+                    <g fill="none" stroke="#fff7df" stroke-width="1" opacity="0.28">
+                        <polyline points="-10,220 45,115 115,175" />
+                        <polyline points="490,220 432,108 365,172" />
+                    </g>
+                    <circle cx="104" cy="74" r="2" fill="#fff8e3" opacity="0.5" />
+                    <circle cx="378" cy="70" r="2.2" fill="#fff8e3" opacity="0.5" />
+                `,
+                Drache: `
+                    <defs>
+                        <radialGradient id="${patId}_glow" cx="50%" cy="100%" r="75%">
+                            <stop offset="0%" stop-color="#a5f3fc" stop-opacity="0.42" />
+                            <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.12" />
+                            <stop offset="100%" stop-color="#003e80" stop-opacity="0" />
+                        </radialGradient>
+                        <filter id="${patId}_blur"><feGaussianBlur stdDeviation="1.8" /></filter>
+                    </defs>
+                    <rect width="480" height="220" fill="url(#${patId}_glow)" />
+                    <g fill="#e0f7ff">
+                        <polygon points="62,166 66,154 70,166 66,178" opacity="0.7" filter="url(#${patId}_blur)" />
+                        <polygon points="116,96 119,88 122,96 119,104" opacity="0.75" />
+                        <polygon points="154,174 157,164 160,174 157,184" opacity="0.55" filter="url(#${patId}_blur)" />
+                        <polygon points="348,142 352,130 356,142 352,154" opacity="0.7" filter="url(#${patId}_blur)" />
+                        <polygon points="396,86 399,76 402,86 399,96" opacity="0.75" />
+                        <polygon points="432,164 436,152 440,164 436,176" opacity="0.6" filter="url(#${patId}_blur)" />
+                        <circle cx="88" cy="64" r="2" opacity="0.55" />
+                        <circle cx="320" cy="68" r="2.2" opacity="0.55" />
+                        <circle cx="446" cy="54" r="1.8" opacity="0.45" />
+                        <circle cx="38" cy="112" r="1.8" opacity="0.45" />
+                    </g>
+                `
+            };
+            if (fullStageOverlays[t]) {
                 return `
                     <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <defs>
-                            <radialGradient id="${patId}_glow" cx="50%" cy="100%" r="75%">
-                                <stop offset="0%" stop-color="#fff7cc" stop-opacity="0.42" />
-                                <stop offset="55%" stop-color="#ff6b2b" stop-opacity="0.12" />
-                                <stop offset="100%" stop-color="#ff6b2b" stop-opacity="0" />
-                            </radialGradient>
-                            <filter id="${patId}_blur"><feGaussianBlur stdDeviation="1.6" /></filter>
-                        </defs>
-                        <rect width="480" height="220" fill="url(#${patId}_glow)" />
-                        <g fill="#fff8d6">
-                            <circle cx="48" cy="176" r="3.2" opacity="0.7" filter="url(#${patId}_blur)" />
-                            <circle cx="96" cy="128" r="2.2" opacity="0.55" />
-                            <circle cx="132" cy="190" r="4" opacity="0.5" filter="url(#${patId}_blur)" />
-                            <circle cx="72" cy="58" r="1.8" opacity="0.45" />
-                            <circle cx="168" cy="94" r="2.5" opacity="0.42" filter="url(#${patId}_blur)" />
-                            <circle cx="215" cy="168" r="2" opacity="0.6" />
-                            <circle cx="268" cy="184" r="3.4" opacity="0.55" filter="url(#${patId}_blur)" />
-                            <circle cx="310" cy="78" r="2" opacity="0.5" />
-                            <circle cx="348" cy="148" r="3.6" opacity="0.65" filter="url(#${patId}_blur)" />
-                            <circle cx="395" cy="104" r="2.2" opacity="0.55" />
-                            <circle cx="426" cy="172" r="4.2" opacity="0.55" filter="url(#${patId}_blur)" />
-                            <circle cx="448" cy="52" r="1.8" opacity="0.4" />
-                            <circle cx="28" cy="104" r="1.6" opacity="0.4" />
-                            <circle cx="378" cy="48" r="1.5" opacity="0.4" />
-                            <ellipse cx="118" cy="154" rx="1.6" ry="3.2" transform="rotate(-14 118 154)" opacity="0.8" />
-                            <ellipse cx="364" cy="128" rx="1.5" ry="3" transform="rotate(12 364 128)" opacity="0.75" />
-                            <ellipse cx="412" cy="146" rx="1.3" ry="2.8" transform="rotate(8 412 146)" opacity="0.7" />
-                            <ellipse cx="64" cy="142" rx="1.4" ry="2.6" transform="rotate(-10 64 142)" opacity="0.7" />
-                        </g>
+                        ${fullStageOverlays[t]}
                     </svg>
                 `;
             }
@@ -15201,10 +15307,6 @@
                 Wasser: {
                     w: 80, h: 40,
                     content: '<path d="M0 22 Q20 10 40 22 T80 22" fill="none" stroke="white" stroke-width="1.6" opacity="0.45"/><path d="M0 34 Q20 22 40 34 T80 34" fill="none" stroke="white" stroke-width="1.1" opacity="0.28"/><circle cx="60" cy="10" r="2.2" fill="none" stroke="white" stroke-width="1.2" opacity="0.45"/><circle cx="22" cy="8" r="1.4" fill="white" opacity="0.35"/>'
-                },
-                Pflanze: {
-                    w: 68, h: 68,
-                    content: '<path d="M14 52 C14 28 32 14 54 14 C54 36 38 52 14 52 Z" fill="none" stroke="white" stroke-width="1.3" opacity="0.42"/><path d="M14 52 L44 24" stroke="white" stroke-width="1" opacity="0.32"/><circle cx="52" cy="50" r="1.8" fill="white" opacity="0.35"/>'
                 },
                 Elektro: {
                     w: 72, h: 72,
@@ -15218,14 +15320,6 @@
                     w: 76, h: 76,
                     content: '<circle cx="38" cy="38" r="10" fill="none" stroke="white" stroke-width="1.2" opacity="0.48"/><circle cx="38" cy="38" r="22" fill="none" stroke="white" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/><circle cx="38" cy="38" r="33" fill="none" stroke="white" stroke-width="0.9" opacity="0.22"/>'
                 },
-                Drache: {
-                    w: 60, h: 48,
-                    content: '<path d="M0 24 Q15 4 30 24 T60 24" fill="none" stroke="white" stroke-width="1.4" opacity="0.42"/><path d="M-15 48 Q0 28 15 48 T45 48 T75 48" fill="none" stroke="white" stroke-width="1.2" opacity="0.32"/>'
-                },
-                Geist: {
-                    w: 72, h: 72,
-                    content: '<circle cx="24" cy="24" r="6" fill="white" opacity="0.22"/><circle cx="24" cy="24" r="12" fill="none" stroke="white" stroke-width="1" opacity="0.28"/><path d="M46 56 C46 44 58 44 58 56 L55 53 L52 56 L49 53 Z" fill="white" opacity="0.25"/><circle cx="56" cy="18" r="2" fill="white" opacity="0.4"/>'
-                },
                 Unlicht: {
                     w: 68, h: 68,
                     content: '<path d="M40 14 A14 14 0 1 0 50 38 A11 11 0 1 1 40 14 Z" fill="white" opacity="0.32"/><polygon points="14,50 22,42 26,54" fill="white" opacity="0.22"/>'
@@ -15237,10 +15331,6 @@
                 Stahl: {
                     w: 44, h: 38,
                     content: '<polygon points="22,2 40,11 40,27 22,36 4,27 4,11" fill="none" stroke="white" stroke-width="1.2" opacity="0.5"/>'
-                },
-                Gestein: {
-                    w: 68, h: 68,
-                    content: '<polygon points="12,48 24,18 46,14 58,38 42,56 18,56" fill="none" stroke="white" stroke-width="1.3" opacity="0.4"/><polyline points="24,18 34,36 58,38" fill="none" stroke="white" stroke-width="0.9" opacity="0.28"/>'
                 },
                 Boden: {
                     w: 84, h: 48,
@@ -15261,13 +15351,16 @@
                 Kampf: {
                     w: 56, h: 56,
                     content: '<line x1="6" y1="50" x2="46" y2="10" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.42"/><line x1="22" y1="54" x2="54" y2="22" stroke="white" stroke-width="1.1" stroke-linecap="round" opacity="0.28"/><line x1="2" y1="30" x2="26" y2="6" stroke="white" stroke-width="1.1" stroke-linecap="round" opacity="0.28"/>'
-                },
-                Normal: {
-                    w: 56, h: 56,
-                    content: '<circle cx="28" cy="28" r="14" fill="none" stroke="white" stroke-width="1.1" opacity="0.32"/><circle cx="28" cy="28" r="3" fill="white" opacity="0.36"/>'
                 }
             };
-            const cfg = patterns[t] || patterns.Normal;
+            const cfg = patterns[t];
+            if (!cfg) {
+                return `
+                    <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                        ${fullStageOverlays.Normal}
+                    </svg>
+                `;
+            }
             return `
                 <svg class="pointer-events-none absolute inset-0 w-full h-full opacity-25" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                     <defs>
