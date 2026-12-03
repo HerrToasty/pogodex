@@ -15141,25 +15141,22 @@
 
         function buildDualTypeStageBg(c1, c2, mode = 'normal') {
             const isDual = Boolean(c1 && c2 && c1 !== c2);
+            const baseFill = isDual
+                ? `linear-gradient(115deg, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`
+                : `linear-gradient(115deg, ${c1}f2 0%, ${c1}dd 50%, ${c1}c2 100%)`;
+            const modeFill = isDual
+                ? `linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
+                : `linear-gradient(115deg, ${c1}e6 0%, ${c1}d2 50%, ${c1}ba 100%)`;
             if (mode === 'shadow') {
-                return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(147, 51, 234, 0.18) 0%, rgba(28, 7, 54, 0.86) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
-                    : `radial-gradient(ellipse at 50% 40%, ${c1}cc 0%, rgba(59, 7, 100, 0.78) 60%, rgba(19, 6, 38, 0.94) 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(147, 51, 234, 0.18) 0%, rgba(28, 7, 54, 0.86) 100%), ${modeFill}`;
             }
             if (mode === 'mega') {
-                return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.12) 0%, rgba(59, 7, 100, 0.75) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
-                    : `radial-gradient(ellipse at 50% 40%, ${c1}dd 0%, rgba(168, 85, 247, 0.62) 62%, rgba(59, 7, 100, 0.88) 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.12) 0%, rgba(59, 7, 100, 0.75) 100%), ${modeFill}`;
             }
             if (mode === 'dmax') {
-                return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(76, 5, 25, 0.86) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
-                    : `radial-gradient(ellipse at 50% 40%, ${c1}cc 0%, rgba(159, 18, 57, 0.72) 60%, rgba(56, 6, 24, 0.92) 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(76, 5, 25, 0.86) 100%), ${modeFill}`;
             }
-            if (isDual) {
-                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(115deg, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`;
-            }
-            return `radial-gradient(circle at 50% 28%, ${c1}ee 0%, ${c1}cc 55%, #0f172ad9 100%)`;
+            return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.48) 100%), ${baseFill}`;
         }
 
         function renderHeroStageModeWatermarkSvg(mode, uid) {
@@ -15437,6 +15434,23 @@
                         <circle cx="132" cy="84" r="2" opacity="0.55" />
                         <circle cx="432" cy="76" r="1.8" opacity="0.5" />
                     </g>
+                `,
+                Stahl: `
+                    <defs>
+                        <linearGradient id="${patId}_sh" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                            <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.30" />
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <polygon points="40,220 140,0 185,0 85,220" fill="url(#${patId}_sh)" />
+                    <polygon points="105,220 205,0 220,0 120,220" fill="url(#${patId}_sh)" opacity="0.65" />
+                    <polygon points="315,220 415,0 450,0 350,220" fill="url(#${patId}_sh)" opacity="0.8" />
+                    <g fill="#f0f9ff">
+                        <path d="M108 58 L110.5 65 L117 67.5 L110.5 70 L108 77 L105.5 70 L99 67.5 L105.5 65 Z" opacity="0.72" />
+                        <path d="M388 136 L390 142 L396 144 L390 146 L388 152 L386 146 L380 144 L386 142 Z" opacity="0.65" />
+                        <circle cx="352" cy="54" r="2" opacity="0.5" />
+                    </g>
                 `
             };
             const modeWmHtml = renderHeroStageModeWatermarkSvg(mode, uid);
@@ -15460,10 +15474,6 @@
                 Fee: {
                     w: 64, h: 64,
                     content: '<path d="M32 10 L35 24 L48 27 L35 30 L32 44 L29 30 L16 27 L29 24 Z" fill="white" opacity="0.42"/><circle cx="14" cy="50" r="2" fill="white" opacity="0.38"/><circle cx="52" cy="14" r="1.5" fill="white" opacity="0.45"/>'
-                },
-                Stahl: {
-                    w: 44, h: 38,
-                    content: '<polygon points="22,2 40,11 40,27 22,36 4,27 4,11" fill="none" stroke="white" stroke-width="1.2" opacity="0.5"/>'
                 },
                 Boden: {
                     w: 84, h: 48,
