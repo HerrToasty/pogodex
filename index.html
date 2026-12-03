@@ -15161,7 +15161,7 @@
 
         function buildDualTypeStageBg(c1, c2) {
             if (c1 && c2 && c1 !== c2) {
-                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(122deg, ${c1}ee 0%, ${c1}e0 34%, ${c2}e0 66%, ${c2}ee 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(to bottom right, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`;
             }
             return `radial-gradient(circle at 50% 28%, ${c1}ee 0%, ${c1}cc 55%, #0f172ad9 100%)`;
         }
