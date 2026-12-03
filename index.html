@@ -15141,25 +15141,22 @@
 
         function buildDualTypeStageBg(c1, c2, mode = 'normal') {
             const isDual = Boolean(c1 && c2 && c1 !== c2);
+            const baseFill = isDual
+                ? `linear-gradient(115deg, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`
+                : `linear-gradient(115deg, ${c1}f2 0%, ${c1}dd 50%, ${c1}c2 100%)`;
+            const modeFill = isDual
+                ? `linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
+                : `linear-gradient(115deg, ${c1}e6 0%, ${c1}d2 50%, ${c1}ba 100%)`;
             if (mode === 'shadow') {
-                return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(147, 51, 234, 0.18) 0%, rgba(28, 7, 54, 0.86) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
-                    : `radial-gradient(ellipse at 50% 40%, ${c1}cc 0%, rgba(59, 7, 100, 0.78) 60%, rgba(19, 6, 38, 0.94) 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(147, 51, 234, 0.18) 0%, rgba(28, 7, 54, 0.86) 100%), ${modeFill}`;
             }
             if (mode === 'mega') {
-                return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.12) 0%, rgba(59, 7, 100, 0.75) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
-                    : `radial-gradient(ellipse at 50% 40%, ${c1}dd 0%, rgba(168, 85, 247, 0.62) 62%, rgba(59, 7, 100, 0.88) 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(236, 72, 153, 0.12) 0%, rgba(59, 7, 100, 0.75) 100%), ${modeFill}`;
             }
             if (mode === 'dmax') {
-                return isDual
-                    ? `radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(76, 5, 25, 0.86) 100%), linear-gradient(115deg, ${c1}dd 0%, ${c1}cc 38%, ${c2}cc 62%, ${c2}dd 100%)`
-                    : `radial-gradient(ellipse at 50% 40%, ${c1}cc 0%, rgba(159, 18, 57, 0.72) 60%, rgba(56, 6, 24, 0.92) 100%)`;
+                return `radial-gradient(ellipse at 50% 45%, rgba(225, 29, 72, 0.16) 0%, rgba(76, 5, 25, 0.86) 100%), ${modeFill}`;
             }
-            if (isDual) {
-                return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.52) 100%), linear-gradient(115deg, ${c1}ee 0%, ${c1}e0 38%, ${c2}e0 62%, ${c2}ee 100%)`;
-            }
-            return `radial-gradient(circle at 50% 28%, ${c1}ee 0%, ${c1}cc 55%, #0f172ad9 100%)`;
+            return `radial-gradient(ellipse at 50% 45%, rgba(15, 23, 42, 0) 42%, rgba(15, 23, 42, 0.48) 100%), ${baseFill}`;
         }
 
         function renderHeroStageModeWatermarkSvg(mode, uid) {
@@ -15437,6 +15434,23 @@
                         <circle cx="132" cy="84" r="2" opacity="0.55" />
                         <circle cx="432" cy="76" r="1.8" opacity="0.5" />
                     </g>
+                `,
+                Stahl: `
+                    <defs>
+                        <linearGradient id="${patId}_sh" x1="0%" y1="0%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+                            <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.30" />
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                    <polygon points="40,220 140,0 185,0 85,220" fill="url(#${patId}_sh)" />
+                    <polygon points="105,220 205,0 220,0 120,220" fill="url(#${patId}_sh)" opacity="0.65" />
+                    <polygon points="315,220 415,0 450,0 350,220" fill="url(#${patId}_sh)" opacity="0.8" />
+                    <g fill="#f0f9ff">
+                        <path d="M108 58 L110.5 65 L117 67.5 L110.5 70 L108 77 L105.5 70 L99 67.5 L105.5 65 Z" opacity="0.72" />
+                        <path d="M388 136 L390 142 L396 144 L390 146 L388 152 L386 146 L380 144 L386 142 Z" opacity="0.65" />
+                        <circle cx="352" cy="54" r="2" opacity="0.5" />
+                    </g>
                 `
             };
             const modeWmHtml = renderHeroStageModeWatermarkSvg(mode, uid);
@@ -15460,10 +15474,6 @@
                 Fee: {
                     w: 64, h: 64,
                     content: '<path d="M32 10 L35 24 L48 27 L35 30 L32 44 L29 30 L16 27 L29 24 Z" fill="white" opacity="0.42"/><circle cx="14" cy="50" r="2" fill="white" opacity="0.38"/><circle cx="52" cy="14" r="1.5" fill="white" opacity="0.45"/>'
-                },
-                Stahl: {
-                    w: 44, h: 38,
-                    content: '<polygon points="22,2 40,11 40,27 22,36 4,27 4,11" fill="none" stroke="white" stroke-width="1.2" opacity="0.5"/>'
                 },
                 Boden: {
                     w: 84, h: 48,
@@ -16895,13 +16905,8 @@
                                     const cRelPct = Math.round((c.eDps / topCounterEdps) * 100);
                                     const cMeta1 = TYPE_META[c.pokemon.types?.[0]] || TYPE_META.Normal;
                                     const cMeta2 = (c.pokemon.types?.[1] && TYPE_META[c.pokemon.types[1]]) ? TYPE_META[c.pokemon.types[1]] : cMeta1;
-                                    const cStageBg = c.isShadow
-                                        ? `radial-gradient(circle at 50% 30%, #7e22ce 0%, #3b0764 55%, #0f172a 100%)`
-                                        : (c.pokemon.isMega
-                                            ? `radial-gradient(circle at 50% 28%, ${cMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
-                                            : ((c.pokemon.isGmax || c.isDmax)
-                                                ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                                                : `radial-gradient(circle at 50% 28%, ${cMeta1.color}ee 0%, ${cMeta2.color}cc 55%, #0f172ad9 100%)`));
+                                    const cStageMode = c.isShadow ? 'shadow' : (c.pokemon.isMega ? 'mega' : ((c.pokemon.isGmax || c.isDmax) ? 'dmax' : 'normal'));
+                                    const cStageBg = buildDualTypeStageBg(cMeta1.color, cMeta2.color, cStageMode);
                                     const cReleased = getFormReleaseStatus(c.pokemon, { isShadow: c.isShadow, isDmax: c.isDmax }).released;
                                     const cUnreleasedBadge = !cReleased
                                         ? '<span class="px-1.5 py-0.5 rounded-md bg-slate-600 text-white text-[9px] font-black uppercase leading-none shadow-sm" title="Noch nicht in Pokémon GO verfügbar">Unreleast</span>'
@@ -16917,7 +16922,7 @@
                                             title="#${idx + 1} ${c.displayName} • ${c.fastRaw} + ${c.chargedRaw} • ${formatNum(c.eDps, 1)} eDPS • TDO ${formatNum(c.tdo, 0)} (${c.maxEff > 2 ? '2.56×' : '1.6×'})"
                                         >
                                             <div class="relative z-0 h-[120px] sm:h-[132px] shrink-0 text-white overflow-hidden" style="background: ${cStageBg};">
-                                                ${renderHeroStageTypeOverlaySvg(c.pokemon.types?.[0], c.pokemon.dex)}
+                                                ${renderHeroStageTypeOverlaySvg(c.pokemon.types?.[0], `cnt_${idx}_${c.pokemon.dex}`, cStageMode)}
                                                 <div class="absolute top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-1.5">
                                                     <div class="flex items-center gap-1 min-w-0">
                                                         <span class="px-2 py-0.5 rounded-lg ${c.isShadow ? 'bg-purple-600' : (c.pokemon.isMega ? 'bg-amber-500' : ((c.pokemon.isGmax || c.isDmax) ? 'bg-rose-500' : 'bg-emerald-500'))} text-white text-[10px] font-black leading-none shadow-sm shrink-0">#${idx + 1}</span>
@@ -18659,13 +18664,8 @@
                 const isMaxBoss = b.tier === 'Max';
                 const bMeta1 = TYPE_META[b.types?.[0]] || TYPE_META.Normal;
                 const bMeta2 = (b.types?.[1] && TYPE_META[b.types[1]]) ? TYPE_META[b.types[1]] : bMeta1;
-                const bStageBg = isCryptoBoss
-                    ? `radial-gradient(circle at 50% 30%, #7e22ce 0%, #3b0764 55%, #0f172a 100%)`
-                    : (isMegaBoss
-                        ? `radial-gradient(circle at 50% 28%, ${bMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
-                        : (isMaxBoss
-                            ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                            : `radial-gradient(circle at 50% 28%, ${bMeta1.color}ee 0%, ${bMeta2.color}cc 55%, #0f172ad9 100%)`));
+                const bStageMode = isCryptoBoss ? 'shadow' : (isMegaBoss ? 'mega' : (isMaxBoss ? 'dmax' : 'normal'));
+                const bStageBg = buildDualTypeStageBg(bMeta1.color, bMeta2.color, bStageMode);
 
                 const tierBadgeColor = b.tier === '5★'
                     ? 'bg-purple-600/90 text-white'
@@ -18701,7 +18701,7 @@
                     <div class="filter-card-enter themed-sub rounded-3xl flex flex-col justify-between border hover:border-emerald-500/60 transition group relative overflow-hidden shadow-sm" style="border-color: var(--border-color); animation-delay: ${Math.min(idx, 11) * 24}ms;">
                         <!-- IN-GAME HERO STAGE (kompakt, feste Höhe für exakte Ausrichtung) -->
                         <div class="relative z-0 h-[120px] sm:h-[132px] shrink-0 text-white overflow-hidden" style="background: ${bStageBg};">
-                            ${renderHeroStageTypeOverlaySvg(b.types?.[0], b.spriteId)}
+                            ${renderHeroStageTypeOverlaySvg(b.types?.[0], `raid_${idx}_${b.spriteId}`, bStageMode)}
                             <div class="absolute top-2 left-2.5 right-2.5 z-30 flex items-center justify-between gap-1.5">
                                 <span class="px-1.5 py-0.5 rounded-lg backdrop-blur-sm ${tierBadgeColor} text-[9px] font-black leading-none shadow-sm inline-flex items-center gap-1 whitespace-nowrap">
                                     ${tierBadgeIcon}<span>${b.tierSubLabel || b.tier}</span>
@@ -24253,7 +24253,7 @@
                         : (Array.isArray(selectedItem.types) && selectedItem.types.length > 0 ? selectedItem.types : ['Normal']);
                     const selMeta1 = TYPE_META[selTypes[0]] || TYPE_META.Normal;
                     const selMeta2 = (selTypes[1] && TYPE_META[selTypes[1]]) ? TYPE_META[selTypes[1]] : selMeta1;
-                    const selStageBg = `radial-gradient(circle at 50% 28%, ${selMeta1.color}ee 0%, ${selMeta2.color}cc 55%, #0f172ad9 100%)`;
+                    const selStageBg = buildDualTypeStageBg(selMeta1.color, selMeta2.color);
                     const selSrcPillCls = selectedItem.source === 'Raid'
                         ? 'bg-rose-500/85 text-white'
                         : (selectedItem.source === 'Spezial' ? 'bg-indigo-500/85 text-white' : 'bg-black/35 text-white');
