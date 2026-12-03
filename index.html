@@ -16905,13 +16905,8 @@
                                     const cRelPct = Math.round((c.eDps / topCounterEdps) * 100);
                                     const cMeta1 = TYPE_META[c.pokemon.types?.[0]] || TYPE_META.Normal;
                                     const cMeta2 = (c.pokemon.types?.[1] && TYPE_META[c.pokemon.types[1]]) ? TYPE_META[c.pokemon.types[1]] : cMeta1;
-                                    const cStageBg = c.isShadow
-                                        ? `radial-gradient(circle at 50% 30%, #7e22ce 0%, #3b0764 55%, #0f172a 100%)`
-                                        : (c.pokemon.isMega
-                                            ? `radial-gradient(circle at 50% 28%, ${cMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
-                                            : ((c.pokemon.isGmax || c.isDmax)
-                                                ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                                                : `radial-gradient(circle at 50% 28%, ${cMeta1.color}ee 0%, ${cMeta2.color}cc 55%, #0f172ad9 100%)`));
+                                    const cStageMode = c.isShadow ? 'shadow' : (c.pokemon.isMega ? 'mega' : ((c.pokemon.isGmax || c.isDmax) ? 'dmax' : 'normal'));
+                                    const cStageBg = buildDualTypeStageBg(cMeta1.color, cMeta2.color, cStageMode);
                                     const cReleased = getFormReleaseStatus(c.pokemon, { isShadow: c.isShadow, isDmax: c.isDmax }).released;
                                     const cUnreleasedBadge = !cReleased
                                         ? '<span class="px-1.5 py-0.5 rounded-md bg-slate-600 text-white text-[9px] font-black uppercase leading-none shadow-sm" title="Noch nicht in Pokémon GO verfügbar">Unreleast</span>'
@@ -16927,7 +16922,7 @@
                                             title="#${idx + 1} ${c.displayName} • ${c.fastRaw} + ${c.chargedRaw} • ${formatNum(c.eDps, 1)} eDPS • TDO ${formatNum(c.tdo, 0)} (${c.maxEff > 2 ? '2.56×' : '1.6×'})"
                                         >
                                             <div class="relative z-0 h-[120px] sm:h-[132px] shrink-0 text-white overflow-hidden" style="background: ${cStageBg};">
-                                                ${renderHeroStageTypeOverlaySvg(c.pokemon.types?.[0], c.pokemon.dex)}
+                                                ${renderHeroStageTypeOverlaySvg(c.pokemon.types?.[0], `cnt_${idx}_${c.pokemon.dex}`, cStageMode)}
                                                 <div class="absolute top-2.5 left-3 right-3 z-30 flex items-center justify-between gap-1.5">
                                                     <div class="flex items-center gap-1 min-w-0">
                                                         <span class="px-2 py-0.5 rounded-lg ${c.isShadow ? 'bg-purple-600' : (c.pokemon.isMega ? 'bg-amber-500' : ((c.pokemon.isGmax || c.isDmax) ? 'bg-rose-500' : 'bg-emerald-500'))} text-white text-[10px] font-black leading-none shadow-sm shrink-0">#${idx + 1}</span>
@@ -18669,13 +18664,8 @@
                 const isMaxBoss = b.tier === 'Max';
                 const bMeta1 = TYPE_META[b.types?.[0]] || TYPE_META.Normal;
                 const bMeta2 = (b.types?.[1] && TYPE_META[b.types[1]]) ? TYPE_META[b.types[1]] : bMeta1;
-                const bStageBg = isCryptoBoss
-                    ? `radial-gradient(circle at 50% 30%, #7e22ce 0%, #3b0764 55%, #0f172a 100%)`
-                    : (isMegaBoss
-                        ? `radial-gradient(circle at 50% 28%, ${bMeta1.color}ee 0%, #d85a8a 55%, #6b215e 82%, #240c29 100%)`
-                        : (isMaxBoss
-                            ? `radial-gradient(circle at 50% 30%, #e11d48 0%, #881337 55%, #0f172a 100%)`
-                            : `radial-gradient(circle at 50% 28%, ${bMeta1.color}ee 0%, ${bMeta2.color}cc 55%, #0f172ad9 100%)`));
+                const bStageMode = isCryptoBoss ? 'shadow' : (isMegaBoss ? 'mega' : (isMaxBoss ? 'dmax' : 'normal'));
+                const bStageBg = buildDualTypeStageBg(bMeta1.color, bMeta2.color, bStageMode);
 
                 const tierBadgeColor = b.tier === '5★'
                     ? 'bg-purple-600/90 text-white'
@@ -18711,7 +18701,7 @@
                     <div class="filter-card-enter themed-sub rounded-3xl flex flex-col justify-between border hover:border-emerald-500/60 transition group relative overflow-hidden shadow-sm" style="border-color: var(--border-color); animation-delay: ${Math.min(idx, 11) * 24}ms;">
                         <!-- IN-GAME HERO STAGE (kompakt, feste Höhe für exakte Ausrichtung) -->
                         <div class="relative z-0 h-[120px] sm:h-[132px] shrink-0 text-white overflow-hidden" style="background: ${bStageBg};">
-                            ${renderHeroStageTypeOverlaySvg(b.types?.[0], b.spriteId)}
+                            ${renderHeroStageTypeOverlaySvg(b.types?.[0], `raid_${idx}_${b.spriteId}`, bStageMode)}
                             <div class="absolute top-2 left-2.5 right-2.5 z-30 flex items-center justify-between gap-1.5">
                                 <span class="px-1.5 py-0.5 rounded-lg backdrop-blur-sm ${tierBadgeColor} text-[9px] font-black leading-none shadow-sm inline-flex items-center gap-1 whitespace-nowrap">
                                     ${tierBadgeIcon}<span>${b.tierSubLabel || b.tier}</span>
@@ -24263,7 +24253,7 @@
                         : (Array.isArray(selectedItem.types) && selectedItem.types.length > 0 ? selectedItem.types : ['Normal']);
                     const selMeta1 = TYPE_META[selTypes[0]] || TYPE_META.Normal;
                     const selMeta2 = (selTypes[1] && TYPE_META[selTypes[1]]) ? TYPE_META[selTypes[1]] : selMeta1;
-                    const selStageBg = `radial-gradient(circle at 50% 28%, ${selMeta1.color}ee 0%, ${selMeta2.color}cc 55%, #0f172ad9 100%)`;
+                    const selStageBg = buildDualTypeStageBg(selMeta1.color, selMeta2.color);
                     const selSrcPillCls = selectedItem.source === 'Raid'
                         ? 'bg-rose-500/85 text-white'
                         : (selectedItem.source === 'Spezial' ? 'bg-indigo-500/85 text-white' : 'bg-black/35 text-white');
