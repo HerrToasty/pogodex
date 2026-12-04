@@ -25280,15 +25280,16 @@
 
             let dexEntry = null;
             if (dexIdx) {
+                const sameDexList = dexIdx.byDex?.get(dexGuess) || [];
                 if (formSuffix) {
                     const prefixDe = formSuffix === 'alola' ? 'alola-' : (formSuffix === 'galar' ? 'galar-' : (formSuffix === 'hisui' ? 'hisui-' : 'paldea-'));
-                    dexEntry = POKEDEX.find(p => p.dex === dexGuess && (
+                    dexEntry = sameDexList.find(p => (
                         String(p.id || '').toLowerCase().includes(formSuffix) ||
                         String(p.name || '').toLowerCase().startsWith(prefixDe)
                     )) || null;
                 }
                 if (!dexEntry) {
-                    dexEntry = dexIdx.nonMegaGmaxByDex?.get(dexGuess) || POKEDEX.find(p => p.dex === dexGuess) || null;
+                    dexEntry = dexIdx.nonMegaGmaxByDex?.get(dexGuess) || sameDexList[0] || (Array.isArray(FULL_DEX_LIST) ? FULL_DEX_LIST.find(p => p.dex === dexGuess) : null) || null;
                 }
             }
 
@@ -25479,7 +25480,8 @@
                 } else {
                     pogoRocketState.error = 'Rocket-Lineups konnten gerade nicht geladen werden.';
                 }
-            } catch (_) {
+            } catch (err) {
+                console.error('[RocketLineups]', err);
                 pogoRocketState.error = 'Verbindung zu ScrapedDuck fehlgeschlagen.';
             } finally {
                 pogoRocketState.loading = false;
