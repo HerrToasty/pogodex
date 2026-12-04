@@ -11602,7 +11602,7 @@
                             </div>
 
                             <div id="${uid}_info" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-[#e4f5ee] border border-[#cde7dc] text-xs font-semibold text-[#3a5759] leading-relaxed">
-                                <span class="font-black">${escapeHtml(ae.nameEn)}:</span> ${escapeHtml(ae.hintDe)}
+                                <span class="font-black">${escapeHtml(ae.nameEn)}:</span> ${formatEventTextWithItemIconsHtml(ae.hintDe, 'w-4 h-4')}
                             </div>
 
                             <!-- Pinker EINSETZEN-Pill-Button + Kosten-Leiste -->
@@ -11625,7 +11625,7 @@
 
                             <!-- Effekt-Beschreibung -->
                             <p class="mt-3.5 text-[13.5px] sm:text-[14.5px] leading-[1.45] font-medium text-[#476466]">
-                                ${escapeHtml(ae.descDe)}
+                                ${formatEventTextWithItemIconsHtml(ae.descDe, 'w-4 h-4')}
                             </p>
                         </div>
                     </div>
@@ -11641,6 +11641,227 @@
         function renderRaidIconSvg(sizeClass = 'w-3.5 h-3.5', title = '') {
             const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
             return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"${safeTitle}><path fill-rule="evenodd" d="M12 4.1 10.7 6.8 7.3 4.0 5.9 5.3 7.3 8.7 5.3 7.7 4.2 9.1 3.1 9.2 3.5 10.7 4.3 11.4 3.9 12.7 5.5 12.9 5.9 15.2Q8.6 19.9 12 20.1Q15.4 19.9 18.1 15.2L18.5 12.9 20.1 12.7 19.7 11.4 20.5 10.7 20.9 9.2 19.8 9.1 18.7 7.7 16.7 8.7 18.1 5.3 16.7 4.0 13.3 6.8 12 4.1ZM7.5 11.2Q8.2 9.1 9.5 9.6Q10.5 10.5 10.2 12.8Q8.6 12.2 7.5 11.2ZM16.5 11.2Q15.8 9.1 14.5 9.6Q13.5 10.5 13.8 12.8Q15.4 12.2 16.5 11.2ZM12 10.2Q13.3 11.6 13.1 12.8Q12 13.8 10.9 12.8Q10.7 11.6 12 10.2ZM7.7 13.6 8.5 15.5 9.6 14.3Q12 15.6 14.4 14.3L15.5 15.5 16.3 13.6Q17.0 15.2 16.1 16.3Q14.2 18.4 12 18.4Q9.8 18.4 7.9 16.3Q7.0 15.2 7.7 13.6Z"/></svg>`;
+        }
+
+        function renderPokemonEggSvg(distLabel = '2 km', sizeClass = 'w-4 h-4') {
+            const d = String(distLabel || '').toLowerCase();
+            let shell = '#fbf7d9';
+            let shade = '#e3d6b0';
+            let spot = '#7bc472'; // 2 km grün
+            let spotsHtml = '<ellipse cx="36" cy="46" rx="10.5" ry="9.5" transform="rotate(-18 36 46)" /><ellipse cx="44" cy="29" rx="4.6" ry="3.8" transform="rotate(-24 44 29)" />';
+
+            if (d.includes('12')) {
+                spot = '#d91b14'; // 12 km rot
+                spotsHtml = '<ellipse cx="37" cy="37" rx="10.5" ry="12.5" transform="rotate(14 37 37)" /><ellipse cx="18" cy="52" rx="11" ry="4.5" transform="rotate(38 18 52)" /><ellipse cx="46" cy="21" rx="3.4" ry="5.5" transform="rotate(-18 46 21)" /><ellipse cx="15" cy="17" rx="3.5" ry="8" transform="rotate(26 15 17)" /><ellipse cx="44" cy="8" rx="4.5" ry="7.5" transform="rotate(-44 44 8)" />';
+            } else if (d.includes('10')) {
+                spot = '#7e67a8'; // 10 km lila
+                spotsHtml = '<ellipse cx="23" cy="34" rx="11.5" ry="13.5" transform="rotate(16 23 34)" /><ellipse cx="44" cy="46" rx="7.2" ry="7.5" transform="rotate(-18 44 46)" /><ellipse cx="50" cy="15" rx="7.5" ry="12" transform="rotate(-24 50 15)" /><ellipse cx="15" cy="10" rx="3.2" ry="6.5" transform="rotate(28 15 10)" />';
+            } else if (d.includes('7')) {
+                shell = '#fef08a';
+                shade = '#eab308';
+                spot = '#ec4899'; // 7 km gelb/pink
+                spotsHtml = '<ellipse cx="22" cy="35" rx="9.5" ry="11" transform="rotate(14 22 35)" /><ellipse cx="45" cy="24" rx="6.5" ry="8.5" transform="rotate(-20 45 24)" /><ellipse cx="40" cy="51" rx="8.5" ry="5.5" transform="rotate(-28 40 51)" />';
+            } else if (d.includes('5')) {
+                spot = '#d4a124'; // 5 km gold-ocker
+                spotsHtml = '<ellipse cx="16" cy="38" rx="9" ry="12.5" transform="rotate(-8 16 38)" /><ellipse cx="52" cy="22" rx="7.5" ry="12" transform="rotate(-14 52 22)" /><ellipse cx="45" cy="55" rx="11" ry="6" transform="rotate(-34 45 55)" />';
+            }
+
+            const uid = `pogoEgg_${++candySvgUidCounter}`;
+            const safeTitle = escapeHtml(distLabel || 'Ei');
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle drop-shadow-sm" viewBox="0 0 64 64" role="img" aria-label="${safeTitle}"><defs><clipPath id="${uid}_c"><path d="M32 3C20 3 9 22 9 39c0 13.5 10 22 23 22s23-8.5 23-22C55 22 44 3 32 3Z"/></clipPath><radialGradient id="${uid}_s" cx="35%" cy="24%" r="72%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/><stop offset="45%" stop-color="${shell}" stop-opacity="0.25"/><stop offset="100%" stop-color="${shade}" stop-opacity="0.75"/></radialGradient></defs><g clip-path="url(#${uid}_c)"><path d="M32 3C20 3 9 22 9 39c0 13.5 10 22 23 22s23-8.5 23-22C55 22 44 3 32 3Z" fill="${shell}"/><g fill="${spot}" fill-opacity="0.92">${spotsHtml}</g><rect width="64" height="64" fill="url(#${uid}_s)"/></g></svg>`;
+        }
+
+        function renderWildSpawnIconSvg(sizeClass = 'w-4 h-4', title = 'Wild-Spawns') {
+            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 64 64" fill="currentColor"${safeTitle}><path fill-rule="evenodd" d="M39 7l-4.5 11.2c-1.8-.3-3.7-.3-5.6.1L20.5 8.5l2.8 11.4c-5.6 2.8-9.5 8.6-9.5 15.3 0 3 .8 5.9 2.2 8.3l-5.8-7.5 1.8 11.2-4.6-4.2 5.4 13H24v-2.4c2.4.9 5.1 1.4 7.9 1.4 2.8 0 5.5-.5 7.9-1.4V56h11.8l5.8-11.2-6.6 3.8 5.2-19.2-8.2 7.2c.2-.5.2-1 .2-1.4 0-5.4-2.5-10.2-6.4-13.4L46 13.8l-6.4 5.5L39 7Zm-7.1 15.2c7.2 0 13 5.8 13 13s-5.8 13-13 13-13-5.8-13-13 5.8-13 13-13Z"/><path d="M32 25.8c-3.1 0-5.4 1.8-5.8 4.4h3.5c.3-1.1 1.1-1.7 2.2-1.7 1.2 0 2 .7 2 1.7 0 .9-.5 1.4-1.7 2.2-1.5 1-2.1 2-2.1 3.7v.9h3.4v-.7c0-1 .4-1.5 1.6-2.3 1.7-1.1 2.6-2.2 2.6-4 0-2.6-2.2-4.2-5.7-4.2Zm-1.8 13.4a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg>`;
+        }
+
+        function renderResearchIconSvg(sizeClass = 'w-4 h-4', title = 'Forschungen') {
+            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"${safeTitle}><path d="M7.6 6.2a2.1 2.1 0 0 1 3.8-.6"/><path d="M16.4 6.2a2.1 2.1 0 0 0-3.8-.6"/><path d="M5.4 11.4 7.4 6.8a3.1 3.1 0 0 1 4.6.7 3.1 3.1 0 0 1 4.6-.7l2 4.6a4.4 4.4 0 1 1-6.6 5.6 4.4 4.4 0 1 1-6.6-5.6Z"/><line x1="12" y1="9.6" x2="12" y2="11.8"/><circle cx="8.1" cy="15.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="15.9" cy="15.3" r="2.2" fill="currentColor" stroke="none"/></svg>`;
+        }
+
+        function renderPassIconSvg(sizeClass = 'w-4 h-4', title = 'Pass / Ticket') {
+            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${safeTitle}><path d="M9.6 8.2 7.8 4.1 9.5 2.4h5l1.7 1.7-1.8 4.1"/><path d="M10.8 2.4 12 6.8l1.2-4.4"/><rect x="5" y="7.8" width="14" height="13.8" rx="2.1"/><line x1="9.8" y1="10.2" x2="14.2" y2="10.2"/><line x1="5" y1="18.6" x2="19" y2="18.6"/><circle cx="12" cy="14.4" r="2.8"/><line x1="9.2" y1="14.4" x2="11" y2="14.4"/><line x1="13" y1="14.4" x2="14.8" y2="14.4"/><circle cx="12" cy="14.4" r="1"/></svg>`;
+        }
+
+        const EVENT_ITEM_ICON_RULES = [
+            // Bonbons & Ressourcen
+            { re: /\b(sonderbonbon[\s-]*xl|rare\s*candy\s*xl)\b/i, file: 'rare-candy-xl.webp', alt: 'Sonderbonbon-XL' },
+            { re: /\b(sonderbonbon|rare\s*cand(?:y|ies))\b/i, file: 'rare-candy.webp', alt: 'Sonderbonbon' },
+            { re: /\b(sternenst[uü]ck(?:e[n]?)?|star\s*pieces?)\b/i, file: 'star-piece.webp', alt: 'Sternenstück' },
+            { re: /\b(sternenstaub|stardust)\b/i, file: 'stardust.webp', alt: 'Sternenstaub' },
+            { re: /\b(pok[eé]m[uü]nzen?|pok[eé]\s*coins?)\b/i, file: 'poke-coin.webp', alt: 'PokéMünzen' },
+            // Dynamax & Fusion / Spezial-Energien
+            { re: /\b(dyna-?pilz(?:e)?|max\s*mushrooms?)\b/i, file: 'max-mushroom.webp', alt: 'Dyna-Pilz' },
+            { re: /\b(dyna-?partikel-?packs?|max\s*particle\s*packs?)\b/i, file: 'max-particle-pack.webp', alt: 'Dyna-Partikel-Pack' },
+            { re: /\b(dyna-?partikel|max\s*particles?)\b/i, file: 'max-particles.webp', alt: 'Dyna-Partikel' },
+            { re: /\b(link-?ladungen?|link\s*charges?)\b/i, file: 'link-charges.webp', alt: 'Link-Ladungen' },
+            { re: /\b(solar-?fusions-?energie|solar\s*fusion\s*energy)\b/i, file: 'solar-fusion-energy.webp', alt: 'Solar-Fusionsenergie' },
+            { re: /\b(lunar-?fusions-?energie|lunar\s*fusion\s*energy)\b/i, file: 'lunar-fusion-energy.webp', alt: 'Lunar-Fusionsenergie' },
+            { re: /\b(flammen-?fusions-?energie|blaze\s*fusion\s*energy)\b/i, file: 'blaze-fusion-energy.webp', alt: 'Flammen-Fusionsenergie' },
+            { re: /\b(volt-?fusions-?energie|volt\s*fusion\s*energy)\b/i, file: 'volt-fusion-energy.webp', alt: 'Volt-Fusionsenergie' },
+            { re: /\b(k[oö]nigsschwert-?energie|crowned\s*sword\s*energy)\b/i, file: 'crowned-sword-energy.webp', alt: 'Königsschwert-Energie' },
+            { re: /\b(k[oö]nigsschild-?energie|crowned\s*shield\s*energy)\b/i, file: 'crowned-shield-energy.webp', alt: 'Königsschild-Energie' },
+            // Beeren
+            { re: /\b(goldene?\s*himmihbeere[n]?|golden\s*razz(?:\s*berr(?:y|ies))?)\b/i, file: 'golden-razz.webp', alt: 'Goldene Himmihbeere' },
+            { re: /\b(silberne?\s*sananabeere[n]?|silver\s*pinap(?:\s*berr(?:y|ies))?)\b/i, file: 'silver-pinap.webp', alt: 'Silberne Sananabeere' },
+            { re: /\b(himmihbeere[n]?|razz\s*berr(?:y|ies))\b/i, file: 'razz-berry.webp', alt: 'Himmihbeere' },
+            { re: /\b(sananabeere[n]?|pinap\s*berr(?:y|ies))\b/i, file: 'pinap-berry.webp', alt: 'Sananabeere' },
+            { re: /\b(nanabbeere[n]?|nanab\s*berr(?:y|ies))\b/i, file: 'nanab-berry.webp', alt: 'Nanabbeere' },
+            // Bälle
+            { re: /\b(meisterb[aä]ll(?:e)?|master\s*balls?)\b/i, file: 'master-ball.webp', alt: 'Meisterball' },
+            { re: /\b(ultrab[aä]ll(?:e)?|beast\s*balls?)\b/i, file: 'beast-ball.webp', alt: 'Ultraball' },
+            { re: /\b(safarib[aä]ll(?:e)?|safari\s*balls?)\b/i, file: 'safari-ball.webp', alt: 'Safariball' },
+            { re: /\b(premierb[aä]ll(?:e)?|premier\s*balls?)\b/i, file: 'premier-ball.webp', alt: 'Premierball' },
+            { re: /\b(hyperb[aä]ll(?:e)?|ultra\s*balls?)\b/i, file: 'ultra-ball.webp', alt: 'Hyperball' },
+            { re: /\b(superb[aä]ll(?:e)?|great\s*balls?)\b/i, file: 'great-ball.webp', alt: 'Superball' },
+            { re: /\b(pok[eé]b[aä]ll(?:e)?|pok[eé]\s*balls?)\b/i, file: 'poke-ball.webp', alt: 'Pokéball' },
+            // Lockmodule & Rauch
+            { re: /\b(gletscher-?lockmodul(?:e)?|glacial\s*lure(?:\s*modules?)?)\b/i, file: 'glacial-lure-module.webp', alt: 'Gletscher-Lockmodul' },
+            { re: /\b(moos-?lockmodul(?:e)?|mossy\s*lure(?:\s*modules?)?)\b/i, file: 'mossy-lure-module.webp', alt: 'Moos-Lockmodul' },
+            { re: /\b(magnet-?lockmodul(?:e)?|magnetic\s*lure(?:\s*modules?)?)\b/i, file: 'magnetic-lure-module.webp', alt: 'Magnet-Lockmodul' },
+            { re: /\b(regen-?lockmodul(?:e)?|rainy\s*lure(?:\s*modules?)?)\b/i, file: 'rainy-lure-module.webp', alt: 'Regen-Lockmodul' },
+            { re: /\b(gold-?lockmodul(?:e)?|goldene[sr]?\s*lockmodul(?:e)?|golden\s*lure(?:\s*modules?)?)\b/i, file: 'golden-lure-module.webp', alt: 'Gold-Lockmodul' },
+            { re: /\b(lockmodul(?:e)?|lure\s*modules?)\b/i, file: 'lure-module.webp', alt: 'Lockmodul' },
+            { re: /\b(t[aä]gliche[rnm]?\s*abenteuerrauch|daily\s*adventure\s*incense)\b/i, file: 'daily-adventure-incense.webp', alt: 'Täglicher Abenteuerrauch' },
+            { re: /\b(rauch|incense)\b/i, file: 'incense.webp', alt: 'Rauch' },
+            // Boosts, Brutmaschinen & Tickets
+            { re: /\b(gl[uü]cks-?ei(?:er[n]?)?|lucky\s*eggs?)\b/i, file: 'lucky-egg.webp', alt: 'Glücks-Ei' },
+            { re: /\b(gl[uü]cks-?klimbim|lucky\s*trinket)\b/i, file: 'lucky-trinket.webp', alt: 'Glücks-Klimbim' },
+            { re: /\b(knursp(?:e)?|poffins?)\b/i, file: 'poffin.webp', alt: 'Knursp' },
+            { re: /\b(goldkronkorken|gold\s*bottle\s*caps?)\b/i, file: 'gold-bottle-cap.webp', alt: 'Goldkronkorken' },
+            { re: /\b(silberkronkorken|silver\s*bottle\s*caps?)\b/i, file: 'silver-bottle-cap.webp', alt: 'Silberkronkorken' },
+            { re: /\b(super-?brutmaschinen?|super\s*incubators?)\b/i, file: 'super-egg-incubator.webp', alt: 'Super-Brutmaschine' },
+            { re: /\b(ei-?brutmaschinen?|brutmaschinen?|egg\s*incubators?|incubators?)\b/i, file: 'egg-incubator.webp', alt: 'Ei-Brutmaschine' },
+            { re: /\b(fern-?raid-?p[aä]ss(?:e|en)?|remote\s*raid\s*pass(?:es)?)\b/i, file: 'remote-raid-pass.webp', alt: 'Fern-Raid-Pass' },
+            { re: /\b(premium-?kampf-?p[aä]ss(?:e|en)?|premium\s*battle\s*pass(?:es)?|battle\s*pass(?:es)?)\b/i, file: 'battle-pass.webp', alt: 'Premium-Kampf-Pass' },
+            { re: /\b(raid-?p[aä]ss(?:e|en)?|raid\s*pass(?:es)?)\b/i, file: 'raid-pass.webp', alt: 'Raid-Pass' },
+            { re: /\b(event-?tickets?|tickets?)\b/i, file: 'ticket-pink.webp', alt: 'Event-Ticket' },
+            // TMs
+            { re: /\b(top-?lade-?tms?|elite\s*charged\s*tms?)\b/i, file: 'elite-charged-tm.webp', alt: 'Top-Lade-TM' },
+            { re: /\b(top-?sofort-?tms?|elite\s*fast\s*tms?)\b/i, file: 'elite-fast-tm.webp', alt: 'Top-Sofort-TM' },
+            { re: /\b(lade-?tms?|charged\s*tms?)\b/i, file: 'charged-tm.webp', alt: 'Lade-TM' },
+            { re: /\b(sofort-?tms?|fast\s*tms?)\b/i, file: 'fast-tm.webp', alt: 'Sofort-TM' },
+            // Medizin
+            { re: /\b(top-?tr[aä]nk(?:e)?|max\s*potions?)\b/i, file: 'max-potion.webp', alt: 'Top-Trank' },
+            { re: /\b(hypertr[aä]nk(?:e)?|hyper\s*potions?)\b/i, file: 'hyper-potion.webp', alt: 'Hypertrank' },
+            { re: /\b(supertr[aä]nk(?:e)?|super\s*potions?)\b/i, file: 'super-potion.webp', alt: 'Supertrank' },
+            { re: /\b(tr[aä]nk(?:e)?|potions?)\b/i, file: 'potion.webp', alt: 'Trank' },
+            { re: /\b(top-?beleber|max\s*revives?)\b/i, file: 'max-revive.webp', alt: 'Top-Beleber' },
+            { re: /\b(beleber|revives?)\b/i, file: 'revive.webp', alt: 'Beleber' },
+            // Team GO Rocket
+            { re: /\b(super[\s-]*rocket[\s-]*radars?)\b/i, file: 'super-rocket-radar.webp', alt: 'Super-Rocket-Radar' },
+            { re: /\b(rocket[\s-]*radars?)\b/i, file: 'rocket-radar.webp', alt: 'Rocket-Radar' },
+            { re: /\b(mysteri[oö]se[ns]?\s*bauteil(?:e|en)?|mysterious\s*components?)\b/i, file: 'mysterious-component.webp', alt: 'Mysteriöses Bauteil' },
+            { re: /\b(erl[oö]sungs-?edelstein(?:e)?|purified\s*gems?)\b/i, file: 'purified-gem.webp', alt: 'Erlösungs-Edelstein' },
+            { re: /\b(crypto-?scherben?|shadow\s*shards?)\b/i, file: 'shadow-shard.webp', alt: 'Crypto-Scherbe' },
+            // Entwicklungs- & Spezial-Items
+            { re: /\b(sinnoh-?stein(?:e)?|sinnoh\s*stones?)\b/i, file: 'sinnoh-stone.webp', alt: 'Sinnoh-Stein' },
+            { re: /\b(einall-?stein(?:e)?|unova\s*stones?)\b/i, file: 'unova-stone.webp', alt: 'Einall-Stein' },
+            { re: /\b(sonnenstein(?:e)?|sun\s*stones?)\b/i, file: 'sun-stone.webp', alt: 'Sonnenstein' },
+            { re: /\b(metallmantel|metal\s*coats?)\b/i, file: 'metal-coat.webp', alt: 'Metallmantel' },
+            { re: /\b(king-?stein(?:e)?|king'?s\s*rocks?)\b/i, file: 'kings-rock.webp', alt: 'King-Stein' },
+            { re: /\b(drachenhaut|dragon\s*scales?)\b/i, file: 'dragon-scale.webp', alt: 'Drachenhaut' },
+            { re: /\b(up-?grade)\b/i, file: 'upgrade.webp', alt: 'Up-Grade' },
+            { re: /\b(gierspenst-?m[uü]nzen?|gimmighoul\s*coins?)\b/i, file: 'gimmighoul-coins.webp', alt: 'Gierspenst-Münze' },
+            { re: /\b(s[uü][sß]er\s*apfel|sweet\s*apples?)\b/i, file: 'sweet-apple.webp', alt: 'Süßer Apfel' },
+            { re: /\b(saurer\s*apfel|tart\s*apples?)\b/i, file: 'tart-apple.webp', alt: 'Saurer Apfel' },
+            { re: /\b(sirupapfel|syrupy\s*apples?)\b/i, file: 'syrupy-apple.webp', alt: 'Sirupapfel' },
+            { re: /\b(meteorit(?:en)?|meteorites?)\b/i, file: 'meteorite.webp', alt: 'Meteorit' },
+            // Soziales
+            { re: /\b(geschenk(?:e|en)?|gifts?)\b/i, file: 'gift.webp', alt: 'Geschenk' },
+            { re: /\b(sticker[ns]?)\b/i, file: 'stickers.webp', alt: 'Sticker' }
+        ];
+
+        function renderEventItemIconHtml(text, sizeClass = 'w-4 h-4') {
+            const s = String(text || '');
+            for (const rule of EVENT_ITEM_ICON_RULES) {
+                if (rule.re.test(s)) {
+                    return `<img src="assets/items/${rule.file}" alt="${rule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-middle" />`;
+                }
+            }
+            return '';
+        }
+
+        const EVENT_ITEM_QTY_WORDS = {
+            one: '1', two: '2', three: '3', four: '4', five: '5',
+            six: '6', seven: '7', eight: '8', nine: '9', ten: '10',
+            ein: '1', eine: '1', einen: '1', einem: '1', einer: '1', eines: '1',
+            zwei: '2', drei: '3', vier: '4', 'fünf': '5', fuenf: '5',
+            sechs: '6', sieben: '7', acht: '8', neun: '9', zehn: '10'
+        };
+
+        function formatEventTextWithItemIconsHtml(rawText, sizeClass = 'w-4 h-4') {
+            const src = String(rawText || '');
+            if (!src) return '';
+            let out = '';
+            let pos = 0;
+
+            while (pos < src.length) {
+                const sub = src.slice(pos);
+                let bestIdx = -1;
+                let bestMatch = null;
+                let bestRule = null;
+
+                for (const rule of EVENT_ITEM_ICON_RULES) {
+                    const m = rule.re.exec(sub);
+                    if (m && (bestIdx === -1 || m.index < bestIdx)) {
+                        bestIdx = m.index;
+                        bestMatch = m;
+                        bestRule = rule;
+                        if (bestIdx === 0) break;
+                    }
+                }
+
+                if (!bestMatch) {
+                    out += escapeHtml(sub);
+                    break;
+                }
+
+                let prefix = sub.slice(0, bestIdx);
+                const matchedText = bestMatch[0];
+                let consumeEnd = pos + bestIdx + matchedText.length;
+                let qtyRaw = '';
+
+                // 1) Führende Anzahl / Multiplikator vor dem Item (z. B. "8× ", "1 ", "×25 ", "500 ", "Two ")
+                const leadNumM = prefix.match(/^(.*?)(^|[\s(])((?:\d+(?:[.,]\d+)*\s*[×x]?|[×x]\s*\d+(?:[.,]\d+)*|1\/\d+))\s+$/i);
+                const leadWordM = !leadNumM && prefix.match(/^(.*?)(^|[\s(])(one|two|three|four|five|six|seven|eight|nine|ten|ein(?:e[rnms]?)?|zwei|drei|vier|f[uü]nf|sechs|sieben|acht|neun|zehn)\s+$/i);
+                if (leadNumM) {
+                    prefix = leadNumM[1] + leadNumM[2];
+                    qtyRaw = leadNumM[3].trim();
+                } else if (leadWordM) {
+                    prefix = leadWordM[1] + leadWordM[2];
+                    qtyRaw = EVENT_ITEM_QTY_WORDS[leadWordM[3].toLowerCase()] || leadWordM[3];
+                }
+
+                // 2) Nachgestellte Anzahl (z. B. "Rare Candy ×3")
+                const restAfter = src.slice(consumeEnd);
+                const trailM = restAfter.match(/^\s*[×x]\s*(\d+(?:[.,]\d+)*|\?)/i);
+                if (trailM) {
+                    if (!qtyRaw && trailM[1] !== '?') qtyRaw = trailM[1];
+                    consumeEnd += trailM[0].length;
+                }
+
+                out += escapeHtml(prefix);
+
+                const imgHtml = `<img src="assets/items/${bestRule.file}" alt="${bestRule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
+                if (qtyRaw) {
+                    let qtyLabel = qtyRaw.replace(/^([×x])\s*/i, '').replace(/\s*[x×]$/i, '×');
+                    const isFraction = /^\d+\/\d+$/.test(qtyLabel);
+                    const numericVal = Number(qtyLabel.replace(/×$/, '').replace(/[.,]/g, ''));
+                    if (!isFraction && !qtyLabel.endsWith('×') && Number.isFinite(numericVal) && numericVal > 0 && numericVal < 100) {
+                        qtyLabel = `${qtyLabel}×`;
+                    }
+                    out += `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 align-middle font-extrabold whitespace-nowrap" title="${bestRule.alt}"><span>${escapeHtml(qtyLabel)}</span>${imgHtml}</span> <span class="align-middle">${escapeHtml(matchedText)}</span>`;
+                } else {
+                    out += `<span class="inline-flex items-center gap-1 align-middle" title="${bestRule.alt}">${imgHtml}<span>${escapeHtml(matchedText)}</span></span>`;
+                }
+
+                pos = consumeEnd;
+            }
+            return out;
         }
 
         function renderDynamaxSvg(opts = {}) {
@@ -20453,7 +20674,7 @@
             if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return '';
             const m = clean.match(/^(.+?)\s+(?:POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
             if (!m) {
-                return `<li class="flex items-start gap-1.5"><span class="text-indigo-500 font-black shrink-0">&bull;</span><span>${escapeHtml(clean)}</span></li>`;
+                return `<li class="flex items-start gap-1.5"><span class="text-indigo-500 font-black shrink-0">&bull;</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(clean, 'w-4 h-4')}</span></li>`;
             }
             const task = m[1].trim();
             let rewardRaw = m[2].trim();
@@ -20473,8 +20694,8 @@
                 <li class="flex items-start gap-1.5">
                     <span class="text-indigo-500 font-black shrink-0">&bull;</span>
                     <div class="min-w-0">
-                        <div class="font-bold leading-snug">${escapeHtml(task)}</div>
-                        <div class="text-[11px] opacity-75 leading-snug">→ ${escapeHtml(rewardRaw)}</div>
+                        <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
+                        <div class="text-[11px] opacity-85 leading-relaxed">→ ${formatEventTextWithItemIconsHtml(rewardRaw, 'w-4 h-4')}</div>
                     </div>
                 </li>
             `;
@@ -20544,16 +20765,16 @@
                         ${details.freeBonuses.length > 0 ? `
                             <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
                                 <div class="text-[11px] font-black text-emerald-600 dark:text-emerald-400">✓ Ohne Pass (Kostenlos)</div>
-                                <ul class="space-y-1 text-xs font-semibold">
-                                    ${details.freeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-black shrink-0">•</span><span>${escapeHtml(b)}</span></li>`).join('')}
+                                <ul class="space-y-1.5 text-xs font-semibold">
+                                    ${details.freeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-black shrink-0">•</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(b, 'w-4 h-4')}</span></li>`).join('')}
                                 </ul>
                             </div>
                         ` : ''}
                         ${details.deluxeBonuses.length > 0 ? `
                             <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/35 space-y-1.5">
-                                <div class="text-[11px] font-black text-amber-600 dark:text-amber-400">★ Mit Deluxe-Pass / Ticket</div>
-                                <ul class="space-y-1 text-xs font-semibold">
-                                    ${details.deluxeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-black shrink-0">•</span><span>${escapeHtml(b)}</span></li>`).join('')}
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-black text-amber-600 dark:text-amber-400">${renderPassIconSvg('w-4 h-4', 'Pass / Ticket')}<span>Mit Deluxe-Pass / Ticket</span></div>
+                                <ul class="space-y-1.5 text-xs font-semibold">
+                                    ${details.deluxeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-black shrink-0">•</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(b, 'w-4 h-4')}</span></li>`).join('')}
                                 </ul>
                             </div>
                         ` : ''}
@@ -20562,7 +20783,7 @@
 
                 ${details.spawns.length > 0 ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Wild-Spawns</div>
+                        <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-70">${renderWildSpawnIconSvg('w-4 h-4', 'Wild-Spawns')}<span>Wild-Spawns</span></div>
                         <div class="flex flex-wrap gap-2">
                             ${details.spawns.map((sp, i) => renderEventMiniStageTile(sp, `${safeDomId}_sp_${i}`)).join('')}
                         </div>
@@ -20590,11 +20811,11 @@
 
                 ${details.eggs.length > 0 ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2.5" style="border-color: var(--border-color);">
-                        <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Besondere Eierpools</div>
+                        <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-70">${renderPokemonEggSvg(details.eggs[0]?.dist || '2 km', 'w-4 h-4')}<span>Besondere Eierpools</span></div>
                         <div class="space-y-2.5">
                             ${details.eggs.map((grp, gi) => `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black min-w-[52px] text-center mt-2 shrink-0">${escapeHtml(grp.dist || 'Eier')}</span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black min-w-[60px] text-center mt-2 shrink-0">${renderPokemonEggSvg(grp.dist || '2 km', 'w-4 h-4')}<span>${escapeHtml(grp.dist || 'Eier')}</span></span>
                                     <div class="flex flex-wrap gap-2 flex-1">
                                         ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_eg_${gi}_${pi}`)).join('')}
                                     </div>
@@ -20607,12 +20828,12 @@
                 ${(researchItemsHtml || details.disclaimers.length > 0) ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
                         ${researchItemsHtml ? `
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Forschungen &amp; Aufgaben</div>
+                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">${renderResearchIconSvg('w-4 h-4', 'Forschungen')}<span>Forschungen &amp; Aufgaben</span></div>
                             <ul class="space-y-1.5 text-xs opacity-95">${researchItemsHtml}</ul>
                         ` : ''}
                         ${details.disclaimers.length > 0 ? `
-                            <div class="text-[10.5px] font-semibold opacity-70 leading-relaxed pt-1">
-                                ${details.disclaimers.map(d => escapeHtml(d)).join(' • ')}
+                            <div class="text-[10.5px] font-semibold opacity-75 leading-relaxed pt-1">
+                                ${details.disclaimers.map(d => formatEventTextWithItemIconsHtml(d, 'w-3.5 h-3.5')).join(' • ')}
                             </div>
                         ` : ''}
                     </div>
@@ -20686,11 +20907,11 @@
 
             const summaryChips = [];
             if (details.freeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">${details.freeBonuses.length} Gratis-Boni</span>`);
-            if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">★ Deluxe-Pass</span>`);
-            if (details.spawns.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black themed-card opacity-85">${details.spawns.length} Spawns</span>`);
+            if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">${renderPassIconSvg('w-3.5 h-3.5', 'Pass')}<span>Deluxe-Pass</span></span>`);
+            if (details.spawns.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black themed-card opacity-85" title="${details.spawns.length} Wild-Spawns">${renderWildSpawnIconSvg('w-3.5 h-3.5', 'Wild-Spawns')}<span>${details.spawns.length}</span></span>`);
             const raidCount = details.raids.reduce((acc, g) => acc + (g.pokemon?.length || 0), 0);
             if (raidCount > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-500" title="${raidCount} Event-Raids">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>${raidCount}</span></span>`);
-            if (details.eggs.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400">${details.eggs.length} Eierpools</span>`);
+            if (details.eggs.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400" title="${escapeHtml(details.eggs.map(g => g.dist).filter(Boolean).join(', ') || `${details.eggs.length} Eierpools`)}">${details.eggs.slice(0, 3).map(g => renderPokemonEggSvg(g.dist || '2 km', 'w-3.5 h-3.5')).join('')}<span>${details.eggs.length === 1 && details.eggs[0]?.dist ? escapeHtml(details.eggs[0].dist) : `${details.eggs.length} Eierpools`}</span></span>`);
 
             return `
                 <div data-event-id="${safeDomId}" class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden transition-shadow">
@@ -21504,13 +21725,13 @@
 
                 // Feature-Badges automatisch ableiten
                 if (extra.generic?.hasSpawns || extra.communityday?.spawns?.length) {
-                    featureFlags.push({ label: 'Wild-Spawns', cls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' });
+                    featureFlags.push({ label: `${renderWildSpawnIconSvg('w-3.5 h-3.5', '')} Wild-Spawns`, cls: 'inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' });
                 }
                 if (extra.generic?.hasFieldResearchTasks) {
-                    featureFlags.push({ label: 'Feldforschungen', cls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' });
+                    featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Feldforschungen`, cls: 'inline-flex items-center gap-1 bg-sky-500/15 text-sky-600 dark:text-sky-400' });
                 }
                 if (researchTasks.length > 0) {
-                    featureFlags.push({ label: 'Spezialforschung', cls: 'bg-indigo-500/15 text-indigo-500' });
+                    featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Spezialforschung`, cls: 'inline-flex items-center gap-1 bg-indigo-500/15 text-indigo-500' });
                 }
                 if (extra.raidbattles?.bosses?.length) {
                     const rbCount = extra.raidbattles.bosses.length;
@@ -26431,7 +26652,7 @@
                                         }
                                         <div class="min-w-0">
                                             <div class="text-base font-black leading-tight truncate">${escapeHtml(b.name)}</div>
-                                            <div class="text-[11px] font-bold opacity-90 truncate">${escapeHtml(bm.roleDe)}</div>
+                                            <div class="text-[11px] font-bold opacity-95 truncate">${formatEventTextWithItemIconsHtml(bm.roleDe, 'w-4 h-4')}</div>
                                         </div>
                                     </div>
                                     <div class="flex items-center gap-1.5 shrink-0">
