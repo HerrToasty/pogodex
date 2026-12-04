@@ -20508,7 +20508,7 @@
             if (details.eggs.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400">${details.eggs.length} Eierpools</span>`);
 
             return `
-                <div class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden">
+                <div data-event-id="${safeDomId}" class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden transition-shadow">
                     <div class="space-y-3">
                         ${bannerSrc ? `
                             <div class="w-full h-28 sm:h-32 rounded-2xl overflow-hidden relative themed-card">
@@ -20679,6 +20679,24 @@
             `;
         }
 
+        function jumpToCalendarEvent(iso, rawEventId) {
+            if (iso && typeof selectEventCalendarDay === 'function') {
+                selectEventCalendarDay(iso);
+            }
+            const safeDomId = getSafeEventDomId(rawEventId);
+            requestAnimationFrame(() => {
+                const calRoot = document.getElementById('eventsCalendarContainer');
+                const card = (calRoot && calRoot.querySelector(`[data-event-id="${safeDomId}"]`))
+                    || document.querySelector(`[data-event-id="${safeDomId}"]`);
+                if (!card) return;
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-2', 'ring-emerald-500', 'ring-offset-2');
+                setTimeout(() => {
+                    card.classList.remove('ring-2', 'ring-emerald-500', 'ring-offset-2');
+                }, 1400);
+            });
+        }
+
         function renderEventsCalendar(list) {
             const calContainer = document.getElementById('eventsCalendarContainer');
             if (!calContainer) return;
@@ -20739,6 +20757,7 @@
             }
 
             // Events auf Tage im sichtbaren Zeitraum (Monat oder Woche) mappen
+            // Saison-Events nur am Anfangs- und Enddatum anzeigen, damit sie nicht jeden Tag blockieren
             const dayMap = {};
             const periodEventSet = new Set();
 
@@ -20747,6 +20766,29 @@
                 const rawEnd = ev.endIso ? new Date(ev.endIso) : rawStart;
                 if (!rawStart || Number.isNaN(rawStart.getTime())) return;
                 const safeEnd = (rawEnd && !Number.isNaN(rawEnd.getTime())) ? rawEnd : rawStart;
+
+                const isSeasonEvent = String(ev.category || '').trim().toLowerCase() === 'saison'
+                    || String(ev.eventType || '').trim().toLowerCase() === 'season';
+
+                if (isSeasonEvent) {
+                    const startDay = new Date(rawStart.getFullYear(), rawStart.getMonth(), rawStart.getDate());
+                    const endDay = new Date(safeEnd.getFullYear(), safeEnd.getMonth(), safeEnd.getDate());
+                    const startKey = toLocalIsoDate(startDay);
+                    const endKey = toLocalIsoDate(endDay);
+                    let addedAny = false;
+                    if (startDay >= rangeStart && startDay <= rangeEnd) {
+                        if (!dayMap[startKey]) dayMap[startKey] = [];
+                        dayMap[startKey].push({ ...ev, _calSubLabel: 'Saison-Start' });
+                        addedAny = true;
+                    }
+                    if (endDay >= rangeStart && endDay <= rangeEnd && endKey !== startKey) {
+                        if (!dayMap[endKey]) dayMap[endKey] = [];
+                        dayMap[endKey].push({ ...ev, _calSubLabel: 'Saison-Ende' });
+                        addedAny = true;
+                    }
+                    if (addedAny) periodEventSet.add(idx);
+                    return;
+                }
 
                 if (safeEnd < rangeStart || rawStart > rangeEnd) return;
                 periodEventSet.add(idx);
@@ -20807,22 +20849,30 @@
                         ? dayEvents.map(ev => {
                             const st = getEventCategoryStyle(ev.category);
                             const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                            const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                             return `
-                                <div class="px-2 py-1.5 rounded-xl border text-left space-y-0.5 ${st.bg}" title="${safeTitle}">
+                                <button
+                                    type="button"
+                                    onclick="event.stopPropagation(); jumpToCalendarEvent('${iso}', '${safeRawId}')"
+                                    class="w-full px-2 py-1.5 rounded-xl border text-left space-y-0.5 cursor-pointer hover:brightness-95 transition ${st.bg}"
+                                    title="${safeTitle} – zum Event springen"
+                                >
                                     <div class="flex items-center gap-1.5">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
                                         <span class="text-[11px] font-black leading-tight line-clamp-2">${ev.title}</span>
                                     </div>
-                                    <div class="text-[9px] font-bold opacity-80 truncate pl-3">${ev.category || 'Event'}</div>
-                                </div>
+                                    <div class="text-[9px] font-bold opacity-80 truncate pl-3">${ev._calSubLabel || ev.category || 'Event'}</div>
+                                </button>
                             `;
                         }).join('')
                         : `<div class="text-[10px] font-bold opacity-45 text-center py-4">Keine Events</div>`;
 
                     return `
-                        <button
-                            type="button"
+                        <div
+                            role="button"
+                            tabindex="0"
                             onclick="selectEventCalendarDay('${iso}')"
+                            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEventCalendarDay('${iso}');}"
                             class="min-h-[120px] sm:min-h-[210px] p-2 sm:p-2.5 rounded-2xl border text-left flex flex-col justify-start gap-2 transition cursor-pointer ${
                                 isSelected
                                     ? 'themed-card border-indigo-500 ring-2 ring-indigo-500/35 shadow-sm'
@@ -20856,7 +20906,7 @@
                             <div class="space-y-1.5 w-full overflow-hidden">
                                 ${eventItemsHtml}
                             </div>
-                        </button>
+                        </div>
                     `;
                 }).join('');
 
@@ -20885,11 +20935,17 @@
                     const pillsDesktop = dayEvents.slice(0, 3).map(ev => {
                         const st = getEventCategoryStyle(ev.category);
                         const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                        const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                         return `
-                            <div class="hidden sm:flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold leading-tight truncate ${st.bg}" title="${safeTitle}">
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); jumpToCalendarEvent('${iso}', '${safeRawId}')"
+                                class="hidden sm:flex w-full items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold leading-tight truncate cursor-pointer hover:brightness-95 transition ${st.bg}"
+                                title="${safeTitle}${ev._calSubLabel ? ` (${ev._calSubLabel})` : ''} – zum Event springen"
+                            >
                                 <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
-                                <span class="truncate">${ev.title}</span>
-                            </div>
+                                <span class="truncate">${ev._calSubLabel ? `${ev._calSubLabel}: ` : ''}${ev.title}</span>
+                            </button>
                         `;
                     }).join('');
 
@@ -20910,9 +20966,8 @@
                         : '';
 
                     cellsHtml.push(`
-                        <button
-                            type="button"
-                            ${isCurrentMonth ? `onclick="selectEventCalendarDay('${iso}')"` : 'disabled'}
+                        <div
+                            ${isCurrentMonth ? `role="button" tabindex="0" onclick="selectEventCalendarDay('${iso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEventCalendarDay('${iso}');}"` : ''}
                             class="min-h-[64px] sm:min-h-[104px] p-1.5 sm:p-2 rounded-2xl border text-left flex flex-col justify-between transition ${
                                 !isCurrentMonth
                                     ? 'opacity-30 cursor-default themed-sub'
@@ -20945,7 +21000,7 @@
                                 ${moreDesktop}
                                 ${dotsMobile}
                             </div>
-                        </button>
+                        </div>
                     `);
                 }
 
