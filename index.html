@@ -2277,7 +2277,7 @@
                                 </span>
                             </div>
                             <h2 id="pvpMainHeading" class="text-xl sm:text-2xl font-black tracking-tight mt-1">
-                                PvP-Ranglisten – Top 50 aller 3 GBL-Ligen
+                                PvP-Ranglisten – Top 100 aller 3 GBL-Ligen
                             </h2>
                         </div>
                     </div>
@@ -21384,8 +21384,8 @@
             }
             if (heading) {
                 heading.textContent = isMega
-                    ? 'PvP-Ranglisten – Mega-Edition (Top 50 aller 3 Ligen)'
-                    : 'PvP-Ranglisten – Top 50 aller 3 GBL-Ligen';
+                    ? 'PvP-Ranglisten – Mega-Edition (Top 100 aller 3 Ligen)'
+                    : 'PvP-Ranglisten – Top 100 aller 3 GBL-Ligen';
                 if (animate) {
                     heading.classList.remove('pvp-mega-pop');
                     void heading.offsetWidth;
@@ -21441,7 +21441,7 @@
             for (const url of urls) {
                 const data = await fetchJsonWithTimeout(url, 8500);
                 if (Array.isArray(data) && data.length >= 25) {
-                    return data.slice(0, 50).map((entry, idx) => ({
+                    return data.slice(0, 100).map((entry, idx) => ({
                         rank: idx + 1,
                         speciesId: entry.speciesId,
                         speciesName: entry.speciesName || '',
@@ -21471,13 +21471,13 @@
                 }
             };
 
-            const cacheKey = isMega ? 'pogoLivePvPokeMegaRankings_v1' : 'pogoLivePvPokeRankings_v1';
+            const cacheKey = isMega ? 'pogoLivePvPokeMegaRankings_v2' : 'pogoLivePvPokeRankings_v2';
             let recentCache = null;
             try {
                 const raw = localStorage.getItem(cacheKey);
                 if (raw) {
                     const parsed = JSON.parse(raw);
-                    if (parsed && parsed.ts && parsed.leagues && parsed.leagues['1500']?.length >= 25) {
+                    if (parsed && parsed.ts && parsed.leagues && parsed.leagues['1500']?.length >= 60) {
                         recentCache = parsed;
                     }
                 }
@@ -21490,8 +21490,8 @@
                 appState[tsKey] = recentCache.ts;
                 if (isCurrentViewMode()) {
                     if (badge) badge.textContent = isMega
-                        ? 'Quelle: PvPoke Mega-Edition (zwischengespeichert • Top 50 je Liga)'
-                        : 'Quelle: PvPoke Live-API (zwischengespeichert • Top 50 je Liga)';
+                        ? 'Quelle: PvPoke Mega-Edition (zwischengespeichert • Top 100 je Liga)'
+                        : 'Quelle: PvPoke Live-API (zwischengespeichert • Top 100 je Liga)';
                     if (pulseDot) pulseDot.className = 'inline-block w-2 h-2 rounded-full bg-emerald-500';
                 }
                 refreshPvpIfVisible();
@@ -21501,8 +21501,8 @@
             appState[inFlightKey] = true;
             if (isCurrentViewMode() && badge) {
                 badge.textContent = isMega
-                    ? 'Synchronisiere Mega-Edition Top 50 mit PvPoke API...'
-                    : 'Synchronisiere Top 50 mit PvPoke API...';
+                    ? 'Synchronisiere Mega-Edition Top 100 mit PvPoke API...'
+                    : 'Synchronisiere Top 100 mit PvPoke API...';
             }
             try {
                 const results = await Promise.all(PVP_LEAGUES_META.map(m => fetchPvPokeLeagueTop50(m, isMega)));
@@ -21535,18 +21535,18 @@
                     if (isMega) PVP_LIVE_RANKINGS_MEGA = recentCache.leagues;
                     else PVP_LIVE_RANKINGS = recentCache.leagues;
                     if (isCurrentViewMode() && badge) badge.textContent = isMega
-                        ? 'Quelle: PvPoke Mega-Edition Offline-Cache (Top 50 je Liga)'
-                        : 'Quelle: PvPoke Offline-Cache (Top 50 je Liga)';
+                        ? 'Quelle: PvPoke Mega-Edition Offline-Cache (Top 100 je Liga)'
+                        : 'Quelle: PvPoke Offline-Cache (Top 100 je Liga)';
                 } else if (isCurrentViewMode() && badge) {
                     badge.textContent = isMega
                         ? 'Mega-Edition konnte nicht von PvPoke geladen werden – bitte Live-Sync versuchen'
-                        : 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
+                        : 'Quelle: Kuratierte PvPoke-Meta-Daten (Offline-Fallback)';
                 }
             } catch (e) {
                 if (isCurrentViewMode() && badge) {
                     badge.textContent = isMega
                         ? 'Mega-Edition konnte nicht von PvPoke geladen werden – bitte Live-Sync versuchen'
-                        : 'Quelle: Kuratierte PvPoke-Meta-Daten (Top 50 • Offline-Fallback)';
+                        : 'Quelle: Kuratierte PvPoke-Meta-Daten (Offline-Fallback)';
                 }
             } finally {
                 appState[inFlightKey] = false;
@@ -21601,7 +21601,7 @@
 
             gridEl.innerHTML = visibleLeagues.map((league, leagueIdx) => {
                 const leagueTitle = isMega ? `Mega-Edition: ${league.title}` : league.title;
-                const rawList = (activeRankings[league.key] || []).slice(0, 50);
+                const rawList = (activeRankings[league.key] || []).slice(0, 100);
                 const resolved = rawList.map(item => {
                     const sp = resolvePvpSpeciesEntry(item.speciesId, item.speciesName, item.fallbackDex);
                     const movesDe = (item.moveset || []).map(formatPvpMoveName).filter(Boolean);
@@ -21671,18 +21671,29 @@
                             ? `<span class="px-1.5 py-0.5 rounded text-white text-[9px] font-black uppercase" style="background: linear-gradient(90deg, #ec4899 0%, #a855f7 100%); background-origin: border-box; background-clip: border-box;">${r.sp.isPrimal ? 'Proto' : 'Mega'}</span>`
                             : '';
                         const safeTarget = String(r.sp.targetId).replace(/'/g, "\\'");
+                        const pvpMeta1 = TYPE_META[r.sp.types?.[0]] || TYPE_META.Normal;
+                        const pvpMeta2 = (r.sp.types?.[1] && TYPE_META[r.sp.types[1]]) ? TYPE_META[r.sp.types[1]] : pvpMeta1;
+                        const pvpStageMode = r.sp.isShadow ? 'shadow' : (r.sp.isMega ? 'mega' : 'normal');
+                        const pvpStageBg = buildDualTypeStageBg(pvpMeta1.color, pvpMeta2.color, pvpStageMode);
+                        const pvpSpriteFx = r.sp.isShadow
+                            ? 'sprite-glow-crypto'
+                            : 'drop-shadow-[0_4px_7px_rgba(0,0,0,0.45)]';
 
                         return `
                             ${tierHeaderHtml}
                             <button
                                 type="button"
                                 onclick="openPvpPokemonInDex('${safeTarget}', ${r.sp.isShadow ? 'true' : 'false'})"
-                                class="w-full text-left px-3 py-2 flex items-center gap-2.5 hover:brightness-95 transition cursor-pointer"
+                                class="w-full text-left px-3 py-2 flex items-center gap-2.5 hover:brightness-95 transition cursor-pointer group"
                                 style="background:${r.tierMeta.tint}; border-left: 4px solid ${r.tierMeta.color};"
                             >
-                                <span class="w-6 text-center font-mono text-xs font-black opacity-80 shrink-0">#${r.rank}</span>
-                                <div class="relative shrink-0">
-                                    ${renderSpriteImg(r.sp.spriteId, r.sp.displayName, 'w-10 h-10', r.sp.dex)}
+                                <span class="w-7 text-center font-mono text-xs font-black opacity-80 shrink-0">#${r.rank}</span>
+                                <div class="relative w-11 h-11 rounded-xl shrink-0 text-white overflow-hidden shadow-sm border border-white/15 flex items-center justify-center" style="background: ${pvpStageBg};">
+                                    ${renderHeroStageTypeOverlaySvg(r.sp.types?.[0], `pvp_${league.key}_${r.rank}_${r.sp.dex}`, pvpStageMode)}
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 pointer-events-none z-10"></div>
+                                    <div class="relative z-20 flex items-center justify-center pointer-events-none">
+                                        ${renderSpriteImg(r.sp.spriteId, r.sp.displayName, `w-9 h-9 group-hover:scale-110 transition duration-200 ${pvpSpriteFx}`, r.sp.dex)}
+                                    </div>
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -21716,7 +21727,7 @@
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-black ${league.badgeClass}">${league.cpLabel}</span>
                                     </div>
                                     <div class="text-[11px] font-bold mt-0.5" style="color: var(--text-muted);">
-                                        Top ${filtered.length} / 50 • ${isMega ? 'Mega-Pokémon erlaubt • ' : ''}Klick öffnet Pokédex
+                                        Top ${filtered.length} / ${rawList.length || 100} • ${isMega ? 'Mega-Pokémon erlaubt • ' : ''}Klick öffnet Pokédex
                                     </div>
                                 </div>
                             </div>
