@@ -19529,8 +19529,8 @@
                                     ${tierBadgeIcon}<span>${b.tierSubLabel || b.tier}</span>
                                 </span>
                                 ${b.shiny
-                                    ? '<span class="px-1.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-300/40 backdrop-blur-sm text-[9px] font-black leading-none whitespace-nowrap shadow-sm" title="Shiny verfügbar">\u2726 Shiny</span>'
-                                    : '<span class="px-1.5 py-0.5 rounded-full bg-black/35 text-white/80 backdrop-blur-sm text-[9px] font-bold leading-none whitespace-nowrap">Kein \u2726</span>'
+                                    ? `<span class="inline-flex items-center text-yellow-300 leading-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85)) drop-shadow(0 0 4px rgba(250,204,21,0.7));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-5 h-5', 'Als Shiny verfügbar')}</span>`
+                                    : ''
                                 }
                             </div>
                             <button
