@@ -100,16 +100,17 @@ function dedupeStrings(arr) {
 
 function parsePokemonItems(blockHtml, isRareDefault = false) {
   const items = [];
-  const liRegex = /<li[^>]*class="[^"]*pkmn-list-item[^"]*"[^>]*>([\s\S]*?)<\/li>/gi;
-  let m;
-  while ((m = liRegex.exec(blockHtml)) !== null) {
-    const inner = m[1];
-    const nameM = inner.match(/<p[^>]*class="[^"]*pkmn-name[^"]*"[^>]*>([\s\S]*?)<\/p>/i);
+  // LeekDuck renders .pkmn-list-item as <li> (and .pkmn-name as <div> or <p>)
+  const parts = String(blockHtml || '').split(/<(?:li|div)[^>]*class="[^"]*\bpkmn-list-item\b[^"]*"[^>]*>/i);
+  for (let i = 1; i < parts.length; i++) {
+    const inner = parts[i].split(/<\/li>|<ul\b|<h[234]\b/i)[0];
+    const nameM = inner.match(/<(?:div|p|span)[^>]*class="[^"]*\bpkmn-name\b[^"]*"[^>]*>([\s\S]*?)<\/(?:div|p|span)>/i);
     const name = stripTags(nameM ? nameM[1] : '');
     if (!name) continue;
-    const imgM = inner.match(/<img[^>]*class="[^"]*pkmn-img[^"]*"[^>]*src="([^"]+)"/i)
-      || inner.match(/<div[^>]*class="[^"]*pkmn-list-img[^"]*"[^>]*>[\s\S]*?<img[^>]*src="([^"]+)"/i)
-      || inner.match(/<img[^>]*src="([^"]*pokemon_icons[^"]*)"/i);
+    const imgM =
+      inner.match(/class="[^"]*\bpkmn-list-img\b[^"]*"[^>]*>[\s\S]*?<img[^>]*src="([^"]+)"/i) ||
+      inner.match(/<img[^>]*class="[^"]*\bpkmn-img\b[^"]*"[^>]*src="([^"]+)"/i) ||
+      inner.match(/<img[^>]*src="([^"]*pokemon_icons[^"]*)"/i);
     const dex = extractDexFromImage(imgM ? imgM[1] : '');
     const canBeShiny = /shiny-icon|shiny_icon/i.test(inner);
     const rare = isRareDefault || /\*/.test(name);
