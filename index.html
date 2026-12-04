@@ -11676,6 +11676,42 @@
             return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 64 64" fill="currentColor"${safeTitle}><path fill-rule="evenodd" d="M39 7l-4.5 11.2c-1.8-.3-3.7-.3-5.6.1L20.5 8.5l2.8 11.4c-5.6 2.8-9.5 8.6-9.5 15.3 0 3 .8 5.9 2.2 8.3l-5.8-7.5 1.8 11.2-4.6-4.2 5.4 13H24v-2.4c2.4.9 5.1 1.4 7.9 1.4 2.8 0 5.5-.5 7.9-1.4V56h11.8l5.8-11.2-6.6 3.8 5.2-19.2-8.2 7.2c.2-.5.2-1 .2-1.4 0-5.4-2.5-10.2-6.4-13.4L46 13.8l-6.4 5.5L39 7Zm-7.1 15.2c7.2 0 13 5.8 13 13s-5.8 13-13 13-13-5.8-13-13 5.8-13 13-13Z"/><path d="M32 25.8c-3.1 0-5.4 1.8-5.8 4.4h3.5c.3-1.1 1.1-1.7 2.2-1.7 1.2 0 2 .7 2 1.7 0 .9-.5 1.4-1.7 2.2-1.5 1-2.1 2-2.1 3.7v.9h3.4v-.7c0-1 .4-1.5 1.6-2.3 1.7-1.1 2.6-2.2 2.6-4 0-2.6-2.2-4.2-5.7-4.2Zm-1.8 13.4a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg>`;
         }
 
+        function renderResearchIconSvg(sizeClass = 'w-4 h-4', title = 'Forschungen') {
+            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"${safeTitle}><path d="M7.6 6.2a2.1 2.1 0 0 1 3.8-.6"/><path d="M16.4 6.2a2.1 2.1 0 0 0-3.8-.6"/><path d="M5.4 11.4 7.4 6.8a3.1 3.1 0 0 1 4.6.7 3.1 3.1 0 0 1 4.6-.7l2 4.6a4.4 4.4 0 1 1-6.6 5.6 4.4 4.4 0 1 1-6.6-5.6Z"/><line x1="12" y1="9.6" x2="12" y2="11.8"/><circle cx="8.1" cy="15.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="15.9" cy="15.3" r="2.2" fill="currentColor" stroke="none"/></svg>`;
+        }
+
+        function renderPassIconSvg(sizeClass = 'w-4 h-4', title = 'Pass / Ticket') {
+            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${safeTitle}><path d="M9.6 8.2 7.8 4.1 9.5 2.4h5l1.7 1.7-1.8 4.1"/><path d="M10.8 2.4 12 6.8l1.2-4.4"/><rect x="5" y="7.8" width="14" height="13.8" rx="2.1"/><line x1="9.8" y1="10.2" x2="14.2" y2="10.2"/><line x1="5" y1="18.6" x2="19" y2="18.6"/><circle cx="12" cy="14.4" r="2.8"/><line x1="9.2" y1="14.4" x2="11" y2="14.4"/><line x1="13" y1="14.4" x2="14.8" y2="14.4"/><circle cx="12" cy="14.4" r="1"/></svg>`;
+        }
+
+        const EVENT_ITEM_ICON_RULES = [
+            { re: /\b(sonderbonbon[\s-]*xl|rare\s*candy\s*xl)\b/i, file: 'rare-candy-xl.webp', alt: 'Sonderbonbon-XL' },
+            { re: /\b(sonderbonbon|rare\s*cand(?:y|ies))\b/i, file: 'rare-candy.webp', alt: 'Sonderbonbon' },
+            { re: /\b(goldene?\s*himmihbeere|golden\s*razz)\b/i, file: 'golden-razz.webp', alt: 'Goldene Himmihbeere' },
+            { re: /\b(silberne?\s*sananabeere|silver\s*pinap)\b/i, file: 'silver-pinap.webp', alt: 'Silberne Sananabeere' },
+            { re: /\b(gl[uü]cks-?ei(?:er)?|lucky\s*eggs?)\b/i, file: 'lucky-egg.webp', alt: 'Glücks-Ei' },
+            { re: /\b(sternenst[uü]ck(?:e)?|star\s*pieces?)\b/i, file: 'star-piece.webp', alt: 'Sternenstück' },
+            { re: /\b(lockmodul(?:e)?|lure\s*modules?)\b/i, file: 'lure-module.webp', alt: 'Lockmodul' },
+            { re: /\b(rauch|incense)\b/i, file: 'incense.webp', alt: 'Rauch' },
+            { re: /\b(premium-?kampf-?p[aä]ss(?:e)?|raid-?p[aä]ss(?:e)?|battle\s*pass(?:es)?|raid\s*pass(?:es)?)\b/i, file: 'battle-pass.webp', alt: 'Kampf-Pass' },
+            { re: /\b(hyperb[aä]ll(?:e)?|ultra\s*balls?)\b/i, file: 'ultra-ball.webp', alt: 'Hyperball' },
+            { re: /\b(lade-?tms?|charged\s*tms?)\b/i, file: 'charged-tm.webp', alt: 'Lade-TM' },
+            { re: /\b(top-?beleber|beleber|revives?)\b/i, file: 'revive.webp', alt: 'Beleber' },
+            { re: /\b(geschenk(?:e|en)?|gifts?)\b/i, file: 'gift.webp', alt: 'Geschenk' }
+        ];
+
+        function renderEventItemIconHtml(text, sizeClass = 'w-4 h-4') {
+            const s = String(text || '');
+            for (const rule of EVENT_ITEM_ICON_RULES) {
+                if (rule.re.test(s)) {
+                    return `<img src="assets/items/${rule.file}" alt="${rule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-middle" />`;
+                }
+            }
+            return '';
+        }
+
         function renderDynamaxSvg(opts = {}) {
             const {
                 sizeClass = 'w-4 h-4',
@@ -20486,7 +20522,8 @@
             if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return '';
             const m = clean.match(/^(.+?)\s+(?:POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
             if (!m) {
-                return `<li class="flex items-start gap-1.5"><span class="text-indigo-500 font-black shrink-0">&bull;</span><span>${escapeHtml(clean)}</span></li>`;
+                const ic = renderEventItemIconHtml(clean, 'w-4 h-4 mt-0.5');
+                return `<li class="flex items-start gap-1.5">${ic || '<span class="text-indigo-500 font-black shrink-0">&bull;</span>'}<span>${escapeHtml(clean)}</span></li>`;
             }
             const task = m[1].trim();
             let rewardRaw = m[2].trim();
@@ -20502,12 +20539,13 @@
                     rewardRaw = names.join(', ');
                 }
             }
+            const rewardIcon = renderEventItemIconHtml(rewardRaw, 'w-4 h-4');
             return `
                 <li class="flex items-start gap-1.5">
                     <span class="text-indigo-500 font-black shrink-0">&bull;</span>
                     <div class="min-w-0">
                         <div class="font-bold leading-snug">${escapeHtml(task)}</div>
-                        <div class="text-[11px] opacity-75 leading-snug">→ ${escapeHtml(rewardRaw)}</div>
+                        <div class="inline-flex items-center gap-1 text-[11px] opacity-80 leading-snug"><span>→</span>${rewardIcon}<span>${escapeHtml(rewardRaw)}</span></div>
                     </div>
                 </li>
             `;
@@ -20578,15 +20616,15 @@
                             <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
                                 <div class="text-[11px] font-black text-emerald-600 dark:text-emerald-400">✓ Ohne Pass (Kostenlos)</div>
                                 <ul class="space-y-1 text-xs font-semibold">
-                                    ${details.freeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-black shrink-0">•</span><span>${escapeHtml(b)}</span></li>`).join('')}
+                                    ${details.freeBonuses.map(b => { const ic = renderEventItemIconHtml(b, 'w-4 h-4 mt-0.5'); return `<li class="flex items-start gap-1.5">${ic || '<span class="text-emerald-500 font-black shrink-0">•</span>'}<span>${escapeHtml(b)}</span></li>`; }).join('')}
                                 </ul>
                             </div>
                         ` : ''}
                         ${details.deluxeBonuses.length > 0 ? `
                             <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/35 space-y-1.5">
-                                <div class="text-[11px] font-black text-amber-600 dark:text-amber-400">★ Mit Deluxe-Pass / Ticket</div>
+                                <div class="inline-flex items-center gap-1.5 text-[11px] font-black text-amber-600 dark:text-amber-400">${renderPassIconSvg('w-4 h-4', 'Pass / Ticket')}<span>Mit Deluxe-Pass / Ticket</span></div>
                                 <ul class="space-y-1 text-xs font-semibold">
-                                    ${details.deluxeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-black shrink-0">•</span><span>${escapeHtml(b)}</span></li>`).join('')}
+                                    ${details.deluxeBonuses.map(b => { const ic = renderEventItemIconHtml(b, 'w-4 h-4 mt-0.5'); return `<li class="flex items-start gap-1.5">${ic || '<span class="text-amber-500 font-black shrink-0">•</span>'}<span>${escapeHtml(b)}</span></li>`; }).join('')}
                                 </ul>
                             </div>
                         ` : ''}
@@ -20640,7 +20678,7 @@
                 ${(researchItemsHtml || details.disclaimers.length > 0) ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
                         ${researchItemsHtml ? `
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Forschungen &amp; Aufgaben</div>
+                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">${renderResearchIconSvg('w-4 h-4', 'Forschungen')}<span>Forschungen &amp; Aufgaben</span></div>
                             <ul class="space-y-1.5 text-xs opacity-95">${researchItemsHtml}</ul>
                         ` : ''}
                         ${details.disclaimers.length > 0 ? `
@@ -20719,7 +20757,7 @@
 
             const summaryChips = [];
             if (details.freeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">${details.freeBonuses.length} Gratis-Boni</span>`);
-            if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">★ Deluxe-Pass</span>`);
+            if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">${renderPassIconSvg('w-3.5 h-3.5', 'Pass')}<span>Deluxe-Pass</span></span>`);
             if (details.spawns.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black themed-card opacity-85" title="${details.spawns.length} Wild-Spawns">${renderWildSpawnIconSvg('w-3.5 h-3.5', 'Wild-Spawns')}<span>${details.spawns.length}</span></span>`);
             const raidCount = details.raids.reduce((acc, g) => acc + (g.pokemon?.length || 0), 0);
             if (raidCount > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-500" title="${raidCount} Event-Raids">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>${raidCount}</span></span>`);
@@ -21540,10 +21578,10 @@
                     featureFlags.push({ label: `${renderWildSpawnIconSvg('w-3.5 h-3.5', '')} Wild-Spawns`, cls: 'inline-flex items-center gap-1 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400' });
                 }
                 if (extra.generic?.hasFieldResearchTasks) {
-                    featureFlags.push({ label: 'Feldforschungen', cls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400' });
+                    featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Feldforschungen`, cls: 'inline-flex items-center gap-1 bg-sky-500/15 text-sky-600 dark:text-sky-400' });
                 }
                 if (researchTasks.length > 0) {
-                    featureFlags.push({ label: 'Spezialforschung', cls: 'bg-indigo-500/15 text-indigo-500' });
+                    featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Spezialforschung`, cls: 'inline-flex items-center gap-1 bg-indigo-500/15 text-indigo-500' });
                 }
                 if (extra.raidbattles?.bosses?.length) {
                     const rbCount = extra.raidbattles.bosses.length;
