@@ -19529,7 +19529,7 @@
                                     ${tierBadgeIcon}<span>${b.tierSubLabel || b.tier}</span>
                                 </span>
                                 ${b.shiny
-                                    ? `<span class="inline-flex items-center text-yellow-300 leading-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85)) drop-shadow(0 0 4px rgba(250,204,21,0.7));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-5 h-5', 'Als Shiny verfügbar')}</span>`
+                                    ? `<span class="inline-flex items-center text-yellow-300 leading-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85)) drop-shadow(0 0 4px rgba(250,204,21,0.75));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-6 h-6', 'Als Shiny verfügbar')}</span>`
                                     : ''
                                 }
                             </div>
@@ -25870,11 +25870,13 @@
                     class="inline-flex flex-col items-center gap-1 group cursor-pointer focus:outline-none"
                     style="width:${boxW}px;"
                     title="${escapeHtml(titleText)}">
-                    <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm transition-transform group-hover:scale-105 shrink-0"
-                        style="width:${size}px;height:${size}px;background:${stageBg};background-repeat:no-repeat;">
-                        ${overlaySvg}
-                        ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
-                        ${p.canBeShiny ? `<span class="absolute top-0.5 right-0.5 z-20 text-yellow-300 leading-none" style="filter:drop-shadow(0 1px 1.5px rgba(0,0,0,0.85)) drop-shadow(0 0 3px rgba(250,204,21,0.7));" title="Shiny möglich">${renderShinyIconSvg('w-4 h-4', 'Shiny möglich')}</span>` : ''}
+                    <span class="relative inline-flex shrink-0 transition-transform group-hover:scale-105" style="width:${size}px;height:${size}px;">
+                        <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm w-full h-full"
+                            style="background:${stageBg};background-repeat:no-repeat;">
+                            ${overlaySvg}
+                            ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
+                        </span>
+                        ${p.canBeShiny ? `<span class="absolute -top-1.5 -right-1.5 z-20 text-yellow-300 leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 4px rgba(250,204,21,0.8));" title="Shiny möglich">${renderShinyIconSvg('w-[22px] h-[22px]', 'Shiny möglich')}</span>` : ''}
                     </span>
                     ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
                 </button>
