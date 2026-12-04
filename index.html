@@ -25316,7 +25316,7 @@
 
         function computeRocketCounterTypes(pokemonList, maxTypes = 3) {
             if (!Array.isArray(pokemonList) || !pokemonList.length) return [];
-            const scored = ALL_TYPES.map(atkType => {
+            const scored = TYPES.map(atkType => {
                 let sum = 0;
                 let hitsDouble = false;
                 let hitsSuper = 0;
