@@ -1,0 +1,353 @@
+{
+  "updatedAt": "2026-12-04T21:43:42.108Z",
+  "source": "leekduck+scrapedduck",
+  "count": 13,
+  "events": {
+    "mega-slowbro-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Slowbro",
+              "dex": 80,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "regidrago-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Regidrago",
+              "dex": 895,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "pokemonspotlighthour2026-12-10": {
+      "freeBonuses": [
+        "2× Catch Stardust"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Starly",
+          "dex": 396,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "december-communityday2026": {
+      "freeBonuses": [
+        "Increased Spawns",
+        "2x XP for catching Pokémon",
+        "2x Stardust for catching Pokémon",
+        "1/2 Hatch Distance when Eggs are placed into Incubators during the event period",
+        "2x Catch Candy",
+        "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon",
+        "3-hour Incense**",
+        "1-hour Lures*",
+        "Up to two Special Trades can be made per day*",
+        "Trades made will require 50% less Stardust*"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Vulpix",
+          "dex": 37,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Vulpix",
+          "dex": 37,
+          "canBeShiny": true
+        },
+        {
+          "name": "Grookey",
+          "dex": 810,
+          "canBeShiny": true
+        },
+        {
+          "name": "Scorbunny",
+          "dex": 813,
+          "canBeShiny": true
+        },
+        {
+          "name": "Lechonk",
+          "dex": 915,
+          "canBeShiny": true
+        },
+        {
+          "name": "Tinkatink",
+          "dex": 957,
+          "canBeShiny": true
+        },
+        {
+          "name": "Piplup",
+          "dex": 393,
+          "canBeShiny": true
+        },
+        {
+          "name": "Zorua",
+          "dex": 570,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pawniard",
+          "dex": 624,
+          "canBeShiny": true
+        },
+        {
+          "name": "Sobble",
+          "dex": 816,
+          "canBeShiny": true
+        },
+        {
+          "name": "Nickit",
+          "dex": 827,
+          "canBeShiny": true
+        },
+        {
+          "name": "Frigibax",
+          "dex": 996,
+          "canBeShiny": true
+        },
+        {
+          "name": "Gible",
+          "dex": 443,
+          "canBeShiny": true
+        },
+        {
+          "name": "Deino",
+          "dex": 633,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "mega-gengar-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Gengar",
+              "dex": 94,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Latias",
+              "dex": 380,
+              "canBeShiny": true
+            },
+            {
+              "name": "Latios",
+              "dex": 381,
+              "canBeShiny": true
+            },
+            {
+              "name": "Heatran",
+              "dex": 485,
+              "canBeShiny": true
+            },
+            {
+              "name": "Cobalion",
+              "dex": 638,
+              "canBeShiny": true
+            },
+            {
+              "name": "Terrakion",
+              "dex": 639,
+              "canBeShiny": true
+            },
+            {
+              "name": "Virizion",
+              "dex": 640,
+              "canBeShiny": true
+            },
+            {
+              "name": "Regieleki",
+              "dex": 894,
+              "canBeShiny": true
+            },
+            {
+              "name": "Regidrago",
+              "dex": 895,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "pokemonspotlighthour2026-12-17": {
+      "freeBonuses": [
+        "2× Evolution XP"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Bergmite",
+          "dex": 712,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "ho-oh-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Ho-Oh",
+              "dex": 250,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "mega-skarmory-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Skarmory",
+              "dex": null,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "pokemonspotlighthour2026-12-24": {
+      "freeBonuses": [
+        "2× Catch XP"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Delibird",
+          "dex": 225,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "lugia-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Lugia",
+              "dex": 249,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "mega-glalie-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Glalie",
+              "dex": 362,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "pokemonspotlighthour2026-12-31": {
+      "freeBonuses": [
+        "2× Catch Candy"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Plusle",
+          "dex": 311,
+          "canBeShiny": true
+        },
+        {
+          "name": "Minun",
+          "dex": 312,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    }
+  }
+}
