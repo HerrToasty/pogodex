@@ -2580,8 +2580,11 @@
             </div>
         </section>
 
-        <!-- ==================== VIEW 5B: TOOLS (SUCHSTRING-BUILDER & REGIONALE POKÉMON) ==================== -->
+        <!-- ==================== VIEW 5B: TOOLS (CHANGELOG, SUCHSTRING-BUILDER & REGIONALE POKÉMON) ==================== -->
         <section id="view-regionals" class="view-section hidden space-y-5">
+            <!-- GameMaster-Changelog (Neueste Änderung immer sichtbar, Rest ausklappbar) -->
+            <div id="pogoChangelogCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
+
             <!-- Suchstring-Builder (Profi-Builder + Klartext-Übersetzung) -->
             <div id="pogoSearchBuilderCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4"></div>
 
@@ -24486,7 +24489,434 @@
             `;
         }
 
+        // =========================================================================
+        // 8B. GAMEMASTER-CHANGELOG (TOOLS-TAB, IN-GAME CL1 TIMELINE)
+        // =========================================================================
+        function escapeHtml(val) {
+            return String(val ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        const CHANGELOG_CAT_META = {
+            mega4: {
+                short: 'Mega Lv.4',
+                pillCls: 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300 border-fuchsia-500/30',
+                dotCls: 'bg-fuchsia-500',
+                icon: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="5.8" stroke-linecap="round"><path d="M32 7 C18 11,14 23,18 35 C22 46,30 53,30 58 C44 53,49 41,45 29 C41 18,32 12,32 7 Z"/><line x1="19" y1="23" x2="43" y2="32"/><line x1="20" y1="34" x2="44" y2="43"/></svg>'
+            },
+            release: {
+                short: 'Release',
+                pillCls: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30',
+                dotCls: 'bg-emerald-500',
+                icon: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2Z"/></svg>'
+            },
+            newmove: {
+                short: 'Neue Attacke',
+                pillCls: 'bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30',
+                dotCls: 'bg-sky-500',
+                icon: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+            },
+            balance: {
+                short: 'Balance',
+                pillCls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30',
+                dotCls: 'bg-amber-500',
+                icon: '<svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>'
+            }
+        };
+
+        const FALLBACK_CHANGELOG_ENTRIES = [
+            {
+                id: 'fb-mega4-slowbro',
+                date: '02.12.2026',
+                patch: 'Tropical Paradise & GBL Season 29',
+                cat: 'mega4',
+                title: 'Mega-Lahmus',
+                subtitle: '#0080 • Wasser / Psycho',
+                summary: 'Super-Max (Mega-Level 4) freigeschaltet mit exklusiver Plus-Attacke Kalte Dusche+.',
+                pokemon: { dex: 80, id: 'slowbro-mega', name: 'Mega-Lahmus', types: ['Wasser', 'Psycho'], mode: 'mega', badge: 'Lv.4' },
+                chips: [{ label: 'Kalte Dusche+', tone: 'sky' }, { label: 'Raid 160 • 3,5s', tone: 'neutral' }],
+                impacts: [{ mode: 'PvE', scope: 'Wasser-Raid', from: '#17', to: '#5', delta: 12, extra: 'eDPS +33,3%' }]
+            },
+            {
+                id: 'fb-mega4-clefable',
+                date: '02.12.2026',
+                patch: 'Tropical Paradise & GBL Season 29',
+                cat: 'balance',
+                title: 'Mondgewalt+ (Mega-Pixi)',
+                subtitle: 'Fee • Plus-Lade-Attacke',
+                summary: 'Raid-Werte im GameMaster verstärkt.',
+                pokemon: { dex: 36, id: 'clefable-mega', name: 'Mega-Pixi', types: ['Fee', 'Flug'], mode: 'mega', badge: 'Lv.4' },
+                diff: { metric: 'Raid-Stärke', from: '160', to: '192', delta: '+20%' },
+                chips: [{ label: 'Buff', tone: 'emerald' }],
+                impacts: [{ mode: 'PvE', scope: 'Fee-Raid', isNew: true, to: '#1' }]
+            }
+        ];
+
+        const pogoChangelogState = {
+            loaded: false,
+            loading: false,
+            isLive: false,
+            expanded: false,
+            query: '',
+            generatedAt: '',
+            entries: FALLBACK_CHANGELOG_ENTRIES.slice()
+        };
+
+        async function loadLiveChangelogData(force = false) {
+            if (pogoChangelogState.loading || (pogoChangelogState.loaded && !force)) return;
+            pogoChangelogState.loading = true;
+            try {
+                const data = await fetchJsonWithTimeout('./changelog.json', 6500, true);
+                if (data && Array.isArray(data.entries) && data.entries.length > 0) {
+                    pogoChangelogState.entries = data.entries;
+                    pogoChangelogState.generatedAt = data.generatedAt || '';
+                    pogoChangelogState.isLive = true;
+                }
+            } catch (_) {
+                // Offline-/Snapshot-Fallback bleibt aktiv
+            } finally {
+                pogoChangelogState.loaded = true;
+                pogoChangelogState.loading = false;
+                if (document.getElementById('pogoChangelogCard')?.dataset.mounted) {
+                    renderGameMasterChangelogTool();
+                }
+            }
+        }
+
+        function toggleChangelogExpanded() {
+            pogoChangelogState.expanded = !pogoChangelogState.expanded;
+            renderGameMasterChangelogTool();
+        }
+
+        function onChangelogSearchInput(val) {
+            pogoChangelogState.query = String(val || '');
+            renderGameMasterChangelogFeed();
+        }
+
+        function resolveChangelogDexEntry(pInfo) {
+            if (!pInfo) return null;
+            const idx = getDexIndex();
+            if (pInfo.id && idx.byId.get(pInfo.id)) return idx.byId.get(pInfo.id);
+            if (pInfo.mode === 'mega' && pInfo.dex) {
+                const m = FULL_DEX_LIST.find(e => e.isMega && e.dex === Number(pInfo.dex));
+                if (m) return m;
+            }
+            if (pInfo.dex && idx.nonMegaGmaxByDex.get(Number(pInfo.dex))) {
+                return idx.nonMegaGmaxByDex.get(Number(pInfo.dex));
+            }
+            return null;
+        }
+
+        function renderChangelogMiniHeroStage(entry, uid) {
+            if (entry.pokemon) {
+                const pInfo = entry.pokemon;
+                const dexEntry = resolveChangelogDexEntry(pInfo);
+                const types = (Array.isArray(pInfo.types) && pInfo.types.length > 0)
+                    ? pInfo.types
+                    : (dexEntry?.types || ['Normal']);
+                const meta1 = TYPE_META[types[0]] || TYPE_META.Normal;
+                const meta2 = (types[1] && TYPE_META[types[1]]) ? TYPE_META[types[1]] : meta1;
+                const mode = pInfo.mode || (dexEntry?.isMega ? 'mega' : 'normal');
+                const stageBg = buildDualTypeStageBg(meta1.color, meta2.color, mode);
+                const spriteId = dexEntry?.spriteId || pInfo.dex || 1;
+                const dexNum = dexEntry?.dex || pInfo.dex || 1;
+                const targetArg = dexEntry?.id ? `'${String(dexEntry.id).replace(/'/g, "\\'")}'` : dexNum;
+                const badgeCls = mode === 'mega'
+                    ? 'bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-500 text-white'
+                    : 'bg-black/45 backdrop-blur-sm text-white';
+                const badgeHtml = pInfo.badge
+                    ? `<span class="absolute top-1.5 left-1.5 z-30 px-1.5 py-0.5 rounded-md text-[9px] font-black leading-none shadow-sm ${badgeCls}">${escapeHtml(pInfo.badge)}</span>`
+                    : '';
+                return `
+                    <button
+                        type="button"
+                        onclick="openPokemonInInspector(${targetArg})"
+                        title="${escapeHtml(pInfo.name || entry.title)} im Pokédex öffnen"
+                        class="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-2xl shrink-0 text-white overflow-hidden shadow-sm border border-white/15 flex items-center justify-center cursor-pointer group focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                        style="background: ${stageBg};"
+                    >
+                        ${renderHeroStageTypeOverlaySvg(types[0], `cl_${uid}`, mode)}
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 pointer-events-none z-10"></div>
+                        ${badgeHtml}
+                        <div class="relative z-20 flex items-center justify-center pointer-events-none">
+                            ${renderSpriteImg(spriteId, pInfo.name || entry.title, 'w-16 h-16 sm:w-[70px] sm:h-[70px] drop-shadow-[0_6px_10px_rgba(0,0,0,0.45)] group-hover:scale-110 transition duration-200', dexNum)}
+                        </div>
+                    </button>`;
+            }
+
+            if (Array.isArray(entry.multiPokemon) && entry.multiPokemon.length > 0) {
+                return `
+                    <div class="flex sm:flex-col gap-1.5 shrink-0">
+                        ${entry.multiPokemon.slice(0, 2).map((pInfo, mi) => {
+                            const dexEntry = resolveChangelogDexEntry(pInfo);
+                            const types = (Array.isArray(pInfo.types) && pInfo.types.length > 0)
+                                ? pInfo.types
+                                : (dexEntry?.types || ['Normal']);
+                            const meta1 = TYPE_META[types[0]] || TYPE_META.Normal;
+                            const meta2 = (types[1] && TYPE_META[types[1]]) ? TYPE_META[types[1]] : meta1;
+                            const mode = pInfo.mode || (dexEntry?.isMega ? 'mega' : 'normal');
+                            const stageBg = buildDualTypeStageBg(meta1.color, meta2.color, mode);
+                            const spriteId = dexEntry?.spriteId || pInfo.dex || 1;
+                            const dexNum = dexEntry?.dex || pInfo.dex || 1;
+                            const targetArg = dexEntry?.id ? `'${String(dexEntry.id).replace(/'/g, "\\'")}'` : dexNum;
+                            return `
+                                <button
+                                    type="button"
+                                    onclick="openPokemonInInspector(${targetArg})"
+                                    title="${escapeHtml(pInfo.name || '')} im Pokédex öffnen"
+                                    class="relative w-[42px] h-[42px] sm:w-[44px] sm:h-[44px] rounded-xl text-white overflow-hidden shadow-sm border border-white/15 flex items-center justify-center cursor-pointer group"
+                                    style="background: ${stageBg};"
+                                >
+                                    ${renderHeroStageTypeOverlaySvg(types[0], `clm_${uid}_${mi}`, mode)}
+                                    <div class="relative z-20 flex items-center justify-center pointer-events-none">
+                                        ${renderSpriteImg(spriteId, pInfo.name || '', 'w-9 h-9 drop-shadow-[0_3px_6px_rgba(0,0,0,0.45)] group-hover:scale-110 transition duration-200', dexNum)}
+                                    </div>
+                                </button>`;
+                        }).join('')}
+                    </div>`;
+            }
+
+            if (entry.moveType) {
+                const meta = TYPE_META[entry.moveType] || TYPE_META.Normal;
+                const stageBg = buildDualTypeStageBg(meta.color, meta.color, 'normal');
+                return `
+                    <div class="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-2xl shrink-0 text-white overflow-hidden shadow-sm border border-white/15 flex flex-col items-center justify-center" style="background: ${stageBg};">
+                        ${renderHeroStageTypeOverlaySvg(entry.moveType, `clmv_${uid}`, 'normal')}
+                        <div class="relative z-20 w-9 h-9 rounded-xl bg-black/25 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        </div>
+                        <span class="relative z-20 text-[9px] font-black uppercase tracking-wider mt-1 drop-shadow">${escapeHtml(entry.moveType)}</span>
+                    </div>`;
+            }
+
+            return '';
+        }
+
+        function renderChangelogEntryCard(entry, uid, isLatest = false) {
+            const m = CHANGELOG_CAT_META[entry.cat] || CHANGELOG_CAT_META.balance;
+            const chipToneCls = (tone) => {
+                if (tone === 'emerald') return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+                if (tone === 'sky') return 'bg-sky-500/15 text-sky-600 dark:text-sky-400';
+                if (tone === 'amber') return 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+                if (tone === 'fuchsia') return 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300';
+                return 'themed-card text-[11px] font-bold opacity-85 border';
+            };
+
+            const diffHtml = entry.diff ? `
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl themed-card border text-[11px] font-mono" style="border-color: var(--border-color);">
+                    <span class="opacity-70">${escapeHtml(entry.diff.metric)}:</span>
+                    <span class="line-through opacity-60 text-rose-500">${escapeHtml(entry.diff.from)}</span>
+                    <span class="opacity-60">→</span>
+                    <span class="font-black text-emerald-500">${escapeHtml(entry.diff.to)}</span>
+                    <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-black">${escapeHtml(entry.diff.delta)}</span>
+                </div>` : '';
+
+            const chipsHtml = (entry.chips || []).map(ch =>
+                `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${chipToneCls(ch.tone)}" ${ch.tone === 'neutral' ? 'style="border-color: var(--border-color);"' : ''}>${escapeHtml(ch.label)}</span>`
+            ).join('');
+
+            const impactsHtml = (Array.isArray(entry.impacts) && entry.impacts.length > 0) ? `
+                <div class="mt-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
+                    <div class="flex items-center gap-1.5 text-[11px] font-extrabold opacity-75 mb-1.5">
+                        <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+                        <span>Auswirkung aufs Ranking</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        ${entry.impacts.map(imp => {
+                            const modeCls = imp.mode === 'PvE'
+                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                : 'bg-violet-500/15 text-violet-600 dark:text-violet-300';
+                            let rankHtml = '';
+                            if (imp.isNew) {
+                                rankHtml = `
+                                    <span class="px-1.5 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 font-black">NEU</span>
+                                    <span class="font-mono font-black">${escapeHtml(imp.to)}</span>`;
+                            } else {
+                                const isUp = Number(imp.delta) >= 0;
+                                const dCls = isUp
+                                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                                    : 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
+                                const arrow = isUp ? '▲' : '▼';
+                                const sign = isUp ? '+' : '';
+                                rankHtml = `
+                                    <span class="font-mono line-through opacity-60">${escapeHtml(imp.from)}</span>
+                                    <span class="opacity-60">→</span>
+                                    <span class="font-mono font-black">${escapeHtml(imp.to)}</span>
+                                    <span class="px-1.5 py-0.5 rounded-md font-mono font-black ${dCls}">${arrow} ${sign}${escapeHtml(String(imp.delta))}</span>`;
+                            }
+                            return `
+                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl themed-card border text-[11px] flex-wrap" style="border-color: var(--border-color);">
+                                    <span class="px-1.5 py-0.5 rounded-md font-black uppercase text-[10px] ${modeCls}">${escapeHtml(imp.mode)}</span>
+                                    <span class="font-extrabold">${escapeHtml(imp.scope)}:</span>
+                                    ${rankHtml}
+                                    ${imp.extra ? `<span class="opacity-70 font-semibold">(${escapeHtml(imp.extra)})</span>` : ''}
+                                </div>`;
+                        }).join('')}
+                    </div>
+                </div>` : '';
+
+            return `
+                <div class="relative rounded-2xl p-3.5 themed-sub border transition ${isLatest ? 'border-emerald-500/45 shadow-sm' : 'hover:border-emerald-500/40'}" style="${isLatest ? '' : 'border-color: var(--border-color);'}">
+                    <span class="absolute -left-[22px] top-6 w-2.5 h-2.5 rounded-full ${m.dotCls} ring-4" style="--tw-ring-color: var(--card-bg);"></span>
+                    <div class="flex flex-col sm:flex-row items-start gap-3.5">
+                        ${renderChangelogMiniHeroStage(entry, uid)}
+                        <div class="flex-1 min-w-0 w-full">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wide ${m.pillCls}">${m.icon}<span>${m.short}</span></span>
+                                    <span class="font-black text-sm leading-snug">${escapeHtml(entry.title)}</span>
+                                    ${entry.subtitle ? `<span class="text-[11px] font-bold opacity-65">${escapeHtml(entry.subtitle)}</span>` : ''}
+                                </div>
+                                ${isLatest ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider shrink-0">Neueste Änderung</span>' : ''}
+                            </div>
+                            <p class="text-xs opacity-75 mt-1 leading-relaxed">${escapeHtml(entry.summary)}</p>
+                            ${(diffHtml || chipsHtml) ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">${diffHtml}${chipsHtml}</div>` : ''}
+                            ${impactsHtml}
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        function renderGameMasterChangelogFeed() {
+            const feedEl = document.getElementById('pogoChangelogFeed');
+            if (!feedEl) return;
+            const q = String(pogoChangelogState.query || '').trim().toLowerCase();
+            const entries = Array.isArray(pogoChangelogState.entries) ? pogoChangelogState.entries : [];
+            const filtered = entries.filter(e => {
+                if (!q) return true;
+                const hay = [
+                    e.title, e.subtitle, e.summary, e.patch, e.date,
+                    ...(e.chips || []).map(c => c.label),
+                    ...(e.impacts || []).map(i => `${i.mode} ${i.scope} ${i.to} ${i.extra || ''}`)
+                ].join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (!filtered.length) {
+                feedEl.innerHTML = '<div class="text-xs opacity-65 py-4 text-center font-bold">Keine passenden Changelog-Einträge gefunden.</div>';
+                return;
+            }
+
+            const latest = filtered[0];
+            const rest = filtered.slice(1);
+            const showRest = pogoChangelogState.expanded || q.length > 0;
+
+            let html = `
+                <div class="space-y-2.5">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="px-2.5 py-0.5 rounded-lg themed-sub border text-[11px] font-mono font-black" style="border-color: var(--border-color);">${escapeHtml(latest.date)}</span>
+                        <span class="text-xs font-extrabold opacity-70">${escapeHtml(latest.patch || '')}</span>
+                    </div>
+                    <div class="border-l-2 ml-3 pl-4" style="border-color: var(--border-color);">
+                        ${renderChangelogEntryCard(latest, 'latest_0', true)}
+                    </div>
+                </div>`;
+
+            if (rest.length > 0) {
+                const catCounts = Object.keys(CHANGELOG_CAT_META)
+                    .map(k => ({ k, n: rest.filter(e => e.cat === k).length }))
+                    .filter(x => x.n > 0);
+
+                html += `
+                    <div class="pt-0.5">
+                        <button
+                            type="button"
+                            onclick="toggleChangelogExpanded()"
+                            aria-expanded="${showRest}"
+                            class="w-full px-3.5 py-2.5 rounded-2xl themed-sub border hover:border-emerald-500/50 transition flex flex-wrap items-center justify-between gap-2 text-left cursor-pointer"
+                            style="border-color: var(--border-color);"
+                        >
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="text-xs font-black">${showRest ? 'Ältere Änderungen einklappen' : `Weitere ${rest.length} Änderungen anzeigen`}</span>
+                                <div class="flex items-center gap-1 flex-wrap">
+                                    ${catCounts.map(c => `<span class="px-2 py-0.5 rounded-md text-[10px] font-black border ${CHANGELOG_CAT_META[c.k].pillCls}">${c.n}× ${CHANGELOG_CAT_META[c.k].short}</span>`).join('')}
+                                </div>
+                            </div>
+                            <span class="inline-flex items-center gap-1 text-xs font-extrabold opacity-75 shrink-0">
+                                <span>${showRest ? 'Weniger' : 'Ausklappen'}</span>
+                                <svg class="w-4 h-4 transition-transform ${showRest ? 'rotate-180' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                            </span>
+                        </button>
+                    </div>`;
+
+                if (showRest) {
+                    const byDate = {};
+                    rest.forEach(e => { (byDate[e.date] ||= []).push(e); });
+                    let idxCounter = 1;
+                    html += `
+                        <div class="space-y-4 pt-1">
+                            ${Object.entries(byDate).map(([date, list]) => `
+                                <div class="space-y-2.5">
+                                    <div class="flex items-center gap-2 flex-wrap">
+                                        <span class="px-2.5 py-0.5 rounded-lg themed-sub border text-[11px] font-mono font-black" style="border-color: var(--border-color);">${escapeHtml(date)}</span>
+                                        <span class="text-xs font-extrabold opacity-70">${escapeHtml(list[0].patch || '')}${date === latest.date ? ' (weitere)' : ''}</span>
+                                    </div>
+                                    <div class="border-l-2 ml-3 pl-4 space-y-3" style="border-color: var(--border-color);">
+                                        ${list.map(e => renderChangelogEntryCard(e, `hist_${idxCounter++}`, false)).join('')}
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>`;
+                }
+            }
+
+            feedEl.innerHTML = html;
+        }
+
+        function renderGameMasterChangelogTool() {
+            const card = document.getElementById('pogoChangelogCard');
+            if (!card) return;
+            card.dataset.mounted = '1';
+
+            let standLabel = 'Snapshot';
+            if (pogoChangelogState.isLive && pogoChangelogState.generatedAt) {
+                const d = new Date(pogoChangelogState.generatedAt);
+                if (!Number.isNaN(d.getTime())) {
+                    standLabel = `Stand: ${d.toLocaleDateString('de-DE')}`;
+                }
+            } else if (pogoChangelogState.entries[0]?.date) {
+                standLabel = `Stand: ${pogoChangelogState.entries[0].date}`;
+            }
+
+            card.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>Live GameMaster-Sync</span>
+                            </span>
+                            <span class="text-[11px] font-mono font-bold opacity-65">${escapeHtml(standLabel)}</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black mt-0.5">Pokémon GO Changelog</h2>
+                    </div>
+                    <input
+                        type="text"
+                        id="pogoChangelogSearchInput"
+                        value="${escapeHtml(pogoChangelogState.query)}"
+                        oninput="onChangelogSearchInput(this.value)"
+                        placeholder="Pokémon, Attacke oder Liga..."
+                        class="themed-sub rounded-xl px-3 py-1.5 text-xs font-bold focus:outline-none w-full sm:w-56 border"
+                        style="border-color: var(--border-color);"
+                    />
+                </div>
+                <div id="pogoChangelogFeed" class="space-y-4"></div>
+            `;
+
+            renderGameMasterChangelogFeed();
+            if (!pogoChangelogState.loaded && !pogoChangelogState.loading) {
+                loadLiveChangelogData(false);
+            }
+        }
+
         function renderRegionalsView(selectionOnly = false) {
+            if (!document.getElementById('pogoChangelogCard')?.dataset.mounted) {
+                renderGameMasterChangelogTool();
+            }
             if (!document.getElementById('pogoSearchBuilderCard')?.dataset.mounted) {
                 renderSearchStringBuilder();
             }

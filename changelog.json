@@ -1,0 +1,450 @@
+{
+  "generatedAt": "2026-12-04T10:44:51.174Z",
+  "source": "mgrann03/pokemon-resources + pvpoke",
+  "entries": [
+    {
+      "id": "640a37b-newfm-616",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:43:52Z",
+      "patch": "Pyukumuku",
+      "cat": "newmove",
+      "title": "Überflutung",
+      "subtitle": "Wasser • Sofort-Attacke",
+      "summary": "Neue Sofort-Attacke im GameMaster eingetragen.",
+      "moveType": "Wasser",
+      "chips": [
+        {
+          "label": "6 Stärke",
+          "tone": "neutral"
+        },
+        {
+          "label": "18 Energie",
+          "tone": "emerald"
+        },
+        {
+          "label": "1,0s",
+          "tone": "neutral"
+        }
+      ],
+      "impacts": []
+    },
+    {
+      "id": "4486193-mp-batch",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:42:39Z",
+      "patch": "GBL Season 29 Rebalance",
+      "cat": "balance",
+      "title": "GBL Season 29 Rebalance",
+      "subtitle": "34 Pokémon mit neuen Attacken",
+      "summary": "Movepool-Update für 34 Pokémon (u. a. Pixi +Magieflamme, Regirock +Meteorstrahl, Mega-Starmie +Dreifach-Axel).",
+      "multiPokemon": [
+        {
+          "dex": 36,
+          "id": "dex-36",
+          "name": "Pixi",
+          "types": [
+            "Fee"
+          ],
+          "mode": "normal"
+        },
+        {
+          "dex": 377,
+          "id": "dex-377",
+          "name": "Regirock",
+          "types": [
+            "Gestein"
+          ],
+          "mode": "normal"
+        }
+      ],
+      "chips": [
+        {
+          "label": "Pixi +Magieflamme",
+          "tone": "emerald"
+        },
+        {
+          "label": "Regirock +Meteorstrahl",
+          "tone": "emerald"
+        },
+        {
+          "label": "Mega-Starmie +Dreifach-Axel",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvP",
+          "scope": "Pixi • Superliga",
+          "isNew": true,
+          "to": "#3"
+        },
+        {
+          "mode": "PvE",
+          "scope": "Regirock • Gestein-Raid",
+          "from": "#37",
+          "to": "#14",
+          "delta": 23,
+          "extra": "eDPS +19,8%"
+        },
+        {
+          "mode": "PvE",
+          "scope": "Mega-Starmie • Eis-Raid",
+          "from": "#19",
+          "to": "#15",
+          "delta": 4,
+          "extra": "eDPS +4,1%"
+        }
+      ]
+    },
+    {
+      "id": "ff7bcd7-mp-462",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:41:11Z",
+      "patch": "Magnet Bomb",
+      "cat": "newmove",
+      "title": "Magnetbombe* (Magnezone)",
+      "subtitle": "#0462 • Elektro / Stahl",
+      "summary": "Magnezone erhält Magnetbombe* im Movepool.",
+      "pokemon": {
+        "dex": 462,
+        "id": "dex-462",
+        "name": "Magnezone",
+        "types": [
+          "Elektro",
+          "Stahl"
+        ],
+        "mode": "normal",
+        "badge": "#0462"
+      },
+      "chips": [
+        {
+          "label": "+ Magnetbombe*",
+          "tone": "amber"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Stahl-Raid",
+          "from": "#35",
+          "to": "#30",
+          "delta": 5,
+          "extra": "eDPS +6,4%"
+        }
+      ]
+    },
+    {
+      "id": "c8cca18-rel-705-Hisuian",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:39:55Z",
+      "patch": "Hisuian Goodra",
+      "cat": "release",
+      "title": "Hisui-Viscargot",
+      "subtitle": "#0705 • Stahl / Drache",
+      "summary": "Neu in Pokémon GO veröffentlicht.",
+      "pokemon": {
+        "dex": 705,
+        "id": "dex-705",
+        "name": "Hisui-Viscargot",
+        "types": [
+          "Stahl",
+          "Drache"
+        ],
+        "mode": "normal",
+        "badge": "NEU"
+      },
+      "chips": [
+        {
+          "label": "Release",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": []
+    },
+    {
+      "id": "c8cca18-rel-706-Hisuian",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:39:55Z",
+      "patch": "Hisuian Goodra",
+      "cat": "release",
+      "title": "Hisui-Viscogon",
+      "subtitle": "#0706 • Stahl / Drache",
+      "summary": "Neu in Pokémon GO veröffentlicht.",
+      "pokemon": {
+        "dex": 706,
+        "id": "dex-706",
+        "name": "Hisui-Viscogon",
+        "types": [
+          "Stahl",
+          "Drache"
+        ],
+        "mode": "normal",
+        "badge": "NEU"
+      },
+      "chips": [
+        {
+          "label": "Release",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Stahl-Raid",
+          "isNew": true,
+          "to": "#29"
+        }
+      ]
+    },
+    {
+      "id": "dc4289e-mp-983",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:38:41Z",
+      "patch": "Kowtow Cleave",
+      "cat": "newmove",
+      "title": "Kniefallspalter* (Gladimperio)",
+      "subtitle": "#0983 • Unlicht / Stahl",
+      "summary": "Gladimperio erhält Kniefallspalter* im Movepool.",
+      "pokemon": {
+        "dex": 983,
+        "id": "dex-983",
+        "name": "Gladimperio",
+        "types": [
+          "Unlicht",
+          "Stahl"
+        ],
+        "mode": "normal",
+        "badge": "#0983"
+      },
+      "chips": [
+        {
+          "label": "+ Kniefallspalter*",
+          "tone": "amber"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Unlicht-Raid",
+          "from": "#10",
+          "to": "#5",
+          "delta": 5,
+          "extra": "eDPS +13,2%"
+        },
+        {
+          "mode": "PvP",
+          "scope": "Meisterliga",
+          "isNew": true,
+          "to": "#53"
+        }
+      ]
+    },
+    {
+      "id": "74587f7-mega4-80-Mega",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:37:52Z",
+      "patch": "Chilling Water+",
+      "cat": "mega4",
+      "title": "Mega-Lahmus",
+      "subtitle": "#0080 • Wasser / Psycho",
+      "summary": "Super-Max (Mega-Level 4) freigeschaltet mit exklusiver Plus-Attacke Kalte Dusche+.",
+      "pokemon": {
+        "dex": 80,
+        "id": "slowbro-mega",
+        "name": "Mega-Lahmus",
+        "types": [
+          "Wasser",
+          "Psycho"
+        ],
+        "mode": "mega",
+        "badge": "Lv.4"
+      },
+      "chips": [
+        {
+          "label": "Kalte Dusche+",
+          "tone": "sky"
+        },
+        {
+          "label": "Raid 160 • 3,5s",
+          "tone": "neutral"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Wasser-Raid",
+          "from": "#17",
+          "to": "#5",
+          "delta": 12,
+          "extra": "eDPS +33,3%"
+        }
+      ]
+    },
+    {
+      "id": "ec653f5-mega4-36-Mega",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:37:03Z",
+      "patch": "Mega Clefable",
+      "cat": "mega4",
+      "title": "Mega-Pixi",
+      "subtitle": "#0036 • Fee / Flug",
+      "summary": "Super-Max (Mega-Level 4) freigeschaltet mit exklusiver Plus-Attacke Mondgewalt+.",
+      "pokemon": {
+        "dex": 36,
+        "id": "clefable-mega",
+        "name": "Mega-Pixi",
+        "types": [
+          "Fee",
+          "Flug"
+        ],
+        "mode": "mega",
+        "badge": "Lv.4"
+      },
+      "chips": [
+        {
+          "label": "Mondgewalt+",
+          "tone": "sky"
+        },
+        {
+          "label": "Raid 192 • 4,0s",
+          "tone": "neutral"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Fee-Raid",
+          "isNew": true,
+          "to": "#1"
+        }
+      ]
+    },
+    {
+      "id": "ec653f5-cm-506",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:37:03Z",
+      "patch": "Mega Clefable",
+      "cat": "balance",
+      "title": "Mondgewalt+ (Mega-Pixi)",
+      "subtitle": "Fee • Plus-Lade-Attacke",
+      "summary": "Raid-Werte im GameMaster verstärkt.",
+      "pokemon": {
+        "dex": 36,
+        "id": "clefable-mega",
+        "name": "Mega-Pixi",
+        "types": [
+          "Fee",
+          "Flug"
+        ],
+        "mode": "mega",
+        "badge": "Lv.4"
+      },
+      "diff": {
+        "metric": "Raid-Stärke",
+        "from": "160",
+        "to": "192",
+        "delta": "+20%"
+      },
+      "chips": [
+        {
+          "label": "Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Mega-Pixi • Fee-Raid",
+          "isNew": true,
+          "to": "#1"
+        }
+      ]
+    },
+    {
+      "id": "859dabb-mega4-302-Mega",
+      "date": "03.11.2026",
+      "isoDate": "2026-11-03T15:23:45Z",
+      "patch": "Maintenance (Halloween 2026)",
+      "cat": "mega4",
+      "title": "Mega-Zobiris",
+      "subtitle": "#0302 • Unlicht / Geist",
+      "summary": "Super-Max (Mega-Level 4) freigeschaltet mit exklusiver Plus-Attacke Nachtnebel+.",
+      "pokemon": {
+        "dex": 302,
+        "id": "sableye-mega",
+        "name": "Mega-Zobiris",
+        "types": [
+          "Unlicht",
+          "Geist"
+        ],
+        "mode": "mega",
+        "badge": "Lv.4"
+      },
+      "chips": [
+        {
+          "label": "Nachtnebel+",
+          "tone": "sky"
+        },
+        {
+          "label": "Raid 160 • 2,5s",
+          "tone": "neutral"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Geist-Raid",
+          "from": "#110",
+          "to": "#41",
+          "delta": 69,
+          "extra": "eDPS +71%"
+        },
+        {
+          "mode": "PvP",
+          "scope": "Superliga Mega",
+          "isNew": true,
+          "to": "#1"
+        }
+      ]
+    },
+    {
+      "id": "859dabb-mega4-609-Mega",
+      "date": "03.11.2026",
+      "isoDate": "2026-11-03T15:23:45Z",
+      "patch": "Maintenance (Halloween 2026)",
+      "cat": "mega4",
+      "title": "Mega-Skelabra",
+      "subtitle": "#0609 • Geist / Feuer",
+      "summary": "Super-Max (Mega-Level 4) freigeschaltet mit exklusiver Plus-Attacke Unheilböen+.",
+      "pokemon": {
+        "dex": 609,
+        "id": "chandelure-mega",
+        "name": "Mega-Skelabra",
+        "types": [
+          "Geist",
+          "Feuer"
+        ],
+        "mode": "mega",
+        "badge": "Lv.4"
+      },
+      "chips": [
+        {
+          "label": "Unheilböen+",
+          "tone": "sky"
+        },
+        {
+          "label": "Raid 145 • 2,5s",
+          "tone": "neutral"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvE",
+          "scope": "Geist-Raid",
+          "isNew": true,
+          "to": "#1"
+        }
+      ]
+    }
+  ]
+}
