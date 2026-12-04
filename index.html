@@ -24736,36 +24736,88 @@
             return '';
         }
 
-        const CHANGELOG_RAID_ICON_SVG = '<svg class="w-4 h-4 shrink-0 text-rose-400" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.1 10.7 6.8 7.3 4.0 5.9 5.3 7.3 8.7 5.3 7.7 4.2 9.1 3.1 9.2 3.5 10.7 4.3 11.4 3.9 12.7 5.5 12.9 5.9 15.2Q8.6 19.9 12 20.1Q15.4 19.9 18.1 15.2L18.5 12.9 20.1 12.7 19.7 11.4 20.5 10.7 20.9 9.2 19.8 9.1 18.7 7.7 16.7 8.7 18.1 5.3 16.7 4.0 13.3 6.8 12 4.1ZM7.5 11.2Q8.2 9.1 9.5 9.6Q10.5 10.5 10.2 12.8Q8.6 12.2 7.5 11.2ZM16.5 11.2Q15.8 9.1 14.5 9.6Q13.5 10.5 13.8 12.8Q15.4 12.2 16.5 11.2ZM12 10.2Q13.3 11.6 13.1 12.8Q12 13.8 10.9 12.8Q10.7 11.6 12 10.2ZM7.7 13.6 8.5 15.5 9.6 14.3Q12 15.6 14.4 14.3L15.5 15.5 16.3 13.6Q17.0 15.2 16.1 16.3Q14.2 18.4 12 18.4Q9.8 18.4 7.9 16.3Q7.0 15.2 7.7 13.6Z"/></svg>';
+        const CHANGELOG_RAID_ICON_SVG = '<svg class="w-4 h-4 shrink-0 text-rose-500" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.1 10.7 6.8 7.3 4.0 5.9 5.3 7.3 8.7 5.3 7.7 4.2 9.1 3.1 9.2 3.5 10.7 4.3 11.4 3.9 12.7 5.5 12.9 5.9 15.2Q8.6 19.9 12 20.1Q15.4 19.9 18.1 15.2L18.5 12.9 20.1 12.7 19.7 11.4 20.5 10.7 20.9 9.2 19.8 9.1 18.7 7.7 16.7 8.7 18.1 5.3 16.7 4.0 13.3 6.8 12 4.1ZM7.5 11.2Q8.2 9.1 9.5 9.6Q10.5 10.5 10.2 12.8Q8.6 12.2 7.5 11.2ZM16.5 11.2Q15.8 9.1 14.5 9.6Q13.5 10.5 13.8 12.8Q15.4 12.2 16.5 11.2ZM12 10.2Q13.3 11.6 13.1 12.8Q12 13.8 10.9 12.8Q10.7 11.6 12 10.2ZM7.7 13.6 8.5 15.5 9.6 14.3Q12 15.6 14.4 14.3L15.5 15.5 16.3 13.6Q17.0 15.2 16.1 16.3Q14.2 18.4 12 18.4Q9.8 18.4 7.9 16.3Q7.0 15.2 7.7 13.6Z"/></svg>';
+
+        function lookupMoveTypeByName(moveName) {
+            if (!moveName) return '';
+            const clean = String(moveName).replace(/^\+\s*/, '').replace(/\*/g, '').trim();
+            if (!clean) return '';
+            if (CHARGED_MOVES_DATA[clean]?.type) return CHARGED_MOVES_DATA[clean].type;
+            if (FAST_MOVES_DATA[clean]?.type) return FAST_MOVES_DATA[clean].type;
+            const noPlus = clean.replace(/\+$/, '').trim();
+            if (noPlus && CHARGED_MOVES_DATA[noPlus]?.type) return CHARGED_MOVES_DATA[noPlus].type;
+            if (noPlus && FAST_MOVES_DATA[noPlus]?.type) return FAST_MOVES_DATA[noPlus].type;
+            return '';
+        }
 
         function resolveChangelogMoveType(entry) {
             if (!entry) return '';
             if (entry.moveType && TYPE_META[entry.moveType]) return entry.moveType;
-            const rawMove = String(entry.title || '').split('(')[0].replace(/\*/g, '').trim();
-            if (rawMove && CHARGED_MOVES_DATA[rawMove]?.type) return CHARGED_MOVES_DATA[rawMove].type;
-            if (rawMove && FAST_MOVES_DATA[rawMove]?.type) return FAST_MOVES_DATA[rawMove].type;
+            const rawMove = String(entry.title || '').split('(')[0].trim();
+            const found = lookupMoveTypeByName(rawMove);
+            if (found) return found;
             const subFirst = String(entry.subtitle || '').split('•')[0].trim();
             if (subFirst && TYPE_META[subFirst]) return subFirst;
             return '';
+        }
+
+        function renderChangelogChip(ch, entry, chipToneCls) {
+            const label = String(ch?.label || '').trim();
+            if (!label) return '';
+
+            // Prüfe ob der Chip eine Attacke (z.B. "Kalte Dusche+", "+ Kniefallspalter*", "Pixi +Zauberschein") ist
+            let prefixText = '';
+            let movePart = label;
+            const multiMatch = label.match(/^(.+?)\s+\+(.+)$/);
+            if (multiMatch) {
+                prefixText = `${multiMatch[1].trim()} +`;
+                movePart = multiMatch[2].trim();
+            } else if (/^\+\s*/.test(label)) {
+                prefixText = '+';
+                movePart = label.replace(/^\+\s*/, '').trim();
+            }
+
+            let moveType = lookupMoveTypeByName(movePart);
+            if (!moveType && (label.endsWith('+') || label.endsWith('*') || prefixText === '+')) {
+                moveType = resolveChangelogMoveType(entry) || (entry?.pokemon?.types?.[0] || '');
+            }
+
+            if (moveType && TYPE_META[moveType]) {
+                const meta = TYPE_META[moveType];
+                const isElite = movePart.endsWith('*');
+                const isPlus = movePart.endsWith('+');
+                return `
+                    <span class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-full border text-[11px] font-black shadow-sm" style="background: ${meta.color}1a; border-color: ${meta.color}55;" title="Attacke (${escapeHtml(moveType)}): ${escapeHtml(movePart)}">
+                        ${renderTypeIconImg(moveType, 'w-4 h-4', 'shrink-0')}
+                        ${prefixText ? `<span class="opacity-70 font-extrabold">${escapeHtml(prefixText)}</span>` : ''}
+                        <span>${escapeHtml(movePart)}</span>
+                        ${isElite ? '<span class="px-1 py-0.2 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 text-[9px] font-black leading-none">Top-TM</span>' : ''}
+                        ${isPlus ? '<span class="px-1 py-0.2 rounded bg-fuchsia-500/20 text-fuchsia-600 dark:text-fuchsia-300 text-[9px] font-black leading-none">Plus</span>' : ''}
+                    </span>`;
+            }
+
+            return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${chipToneCls(ch.tone)}" ${ch.tone === 'neutral' ? 'style="border-color: var(--border-color);"' : ''}>${escapeHtml(label)}</span>`;
         }
 
         function renderChangelogImpactPill(imp) {
             const scopeStr = String(imp.scope || '').trim();
             const toNum = Number(String(imp.to || '').replace(/[^0-9]/g, '')) || 0;
             const isTop10 = toNum > 0 && toNum <= 10;
-            const rankNumCls = isTop10 ? 'text-amber-300' : 'text-white';
+            const rankNumCls = isTop10 ? 'text-amber-600 dark:text-amber-300' : '';
 
             let rankHtml = '';
             if (imp.isNew) {
                 rankHtml = `<span class="font-mono font-black ${rankNumCls}">${escapeHtml(imp.to)}</span>`;
             } else {
                 const isUp = Number(imp.delta) >= 0;
-                const dCls = isUp ? 'bg-emerald-500/25 text-emerald-300' : 'bg-rose-500/25 text-rose-300';
+                const dCls = isUp
+                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                    : 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
                 const arrow = isUp ? '▲' : '▼';
                 const sign = isUp ? '+' : '';
                 rankHtml = `
-                    <span class="font-mono line-through text-white/55 text-[11px]">${escapeHtml(imp.from)}</span>
-                    <span class="text-white/55 text-[11px]">→</span>
+                    <span class="font-mono line-through opacity-50 text-[11px]">${escapeHtml(imp.from)}</span>
+                    <span class="opacity-50 text-[11px]">→</span>
                     <span class="font-mono font-black ${rankNumCls}">${escapeHtml(imp.to)}</span>
                     <span class="px-1.5 py-0.5 rounded-full font-mono font-black text-[10px] leading-none ${dCls}">${arrow} ${sign}${escapeHtml(String(imp.delta))}</span>`;
             }
@@ -24782,12 +24834,12 @@
                 const hasType = Boolean(typeName && TYPE_META[typeName]);
                 const titleText = `Raid-Angreifer (${scopeStr}): ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''}`;
                 return `
-                    <div class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-slate-900/85 dark:bg-black/55 border border-white/15 text-white text-xs font-black leading-none shadow-sm flex-wrap" title="${escapeHtml(titleText)}">
+                    <div class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full themed-card border text-xs font-black leading-none shadow-sm flex-wrap" style="border-color: var(--border-color);" title="${escapeHtml(titleText)}">
                         ${CHANGELOG_RAID_ICON_SVG}
                         ${hasType ? renderTypeIconImg(typeName, 'w-5 h-5', 'shrink-0') : ''}
-                        ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold text-white/90">${escapeHtml(pokeLabel)}</span>` : ''}
+                        ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold opacity-85">${escapeHtml(pokeLabel)}</span>` : ''}
                         ${rankHtml}
-                        ${imp.extra ? `<span class="font-sans text-[10px] font-bold text-white/70">${escapeHtml(imp.extra)}</span>` : ''}
+                        ${imp.extra ? `<span class="font-sans text-[10px] font-bold opacity-65">${escapeHtml(imp.extra)}</span>` : ''}
                     </div>`;
             }
 
@@ -24804,11 +24856,11 @@
             const leagueTitle = leaguePart || (leagueKey === '2500' ? 'Hyperliga' : (leagueKey === '10000' ? 'Meisterliga' : 'Superliga'));
             const titleText = `${leagueTitle}${pokeLabel ? ` (${pokeLabel})` : ''}: ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''}`;
             return `
-                <div class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-slate-900/85 dark:bg-black/55 border border-white/15 text-white text-xs font-black leading-none shadow-sm flex-wrap" title="${escapeHtml(titleText)}">
+                <div class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full themed-card border text-xs font-black leading-none shadow-sm flex-wrap" style="border-color: var(--border-color);" title="${escapeHtml(titleText)}">
                     ${renderPvpLeagueSvg(leagueKey, { sizeClass: 'w-5 h-5', title: leagueTitle, mega: isMegaLeague })}
-                    ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold text-white/90">${escapeHtml(pokeLabel)}</span>` : ''}
+                    ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold opacity-85">${escapeHtml(pokeLabel)}</span>` : ''}
                     ${rankHtml}
-                    ${imp.extra ? `<span class="font-sans text-[10px] font-bold text-white/70">${escapeHtml(imp.extra)}</span>` : ''}
+                    ${imp.extra ? `<span class="font-sans text-[10px] font-bold opacity-65">${escapeHtml(imp.extra)}</span>` : ''}
                 </div>`;
         }
 
@@ -24836,9 +24888,7 @@
                     <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-black">${escapeHtml(entry.diff.delta)}</span>
                 </div>` : '';
 
-            const chipsHtml = (entry.chips || []).map(ch =>
-                `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${chipToneCls(ch.tone)}" ${ch.tone === 'neutral' ? 'style="border-color: var(--border-color);"' : ''}>${escapeHtml(ch.label)}</span>`
-            ).join('');
+            const chipsHtml = (entry.chips || []).map(ch => renderChangelogChip(ch, entry, chipToneCls)).join('');
 
             const impactsHtml = (Array.isArray(entry.impacts) && entry.impacts.length > 0) ? `
                 <div class="mt-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
