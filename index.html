@@ -85,6 +85,39 @@
             border: 1px solid var(--border-color);
         }
 
+        /* Team GO Rocket: Crypto-Kachel mit lila schimmerndem Rand (alle Rocket-Pokémon sind Crypto) */
+        .rocket-crypto-tile {
+            position: relative;
+            box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.35), 0 0 10px rgba(168, 85, 247, 0.45);
+        }
+        .rocket-crypto-tile::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 2px;
+            background: linear-gradient(130deg, #6d28d9, #c084fc, #581c87, #e9d5ff, #7c3aed, #6d28d9);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            animation: rocketCryptoShimmer 3.2s linear infinite;
+            pointer-events: none;
+            z-index: 25;
+        }
+        @keyframes rocketCryptoShimmer {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 300% 50%; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .rocket-crypto-tile::after { animation: none; }
+        }
+        .rocket-trainer-avatar img {
+            image-rendering: auto;
+            filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+        }
+
         .nav-tab-btn {
             display: inline-flex;
             align-items: center;
@@ -25201,6 +25234,8 @@
                 badgeBg: 'bg-rose-600',
                 borderAccent: 'border-rose-500/40',
                 letter: 'G',
+                sprite: 'assets/rocket/giovanni.webp',
+                accent: '#e11d48',
                 tauntDe: '„Ich dulde deine Einmischung nicht.“'
             },
             cliff: {
@@ -25208,6 +25243,8 @@
                 badgeBg: 'bg-amber-600',
                 borderAccent: '',
                 letter: 'C',
+                sprite: 'assets/rocket/cliff.webp',
+                accent: '#d97706',
                 tauntDe: '„Meine Stärke entspringt meiner Loyalität zu Team GO Rocket.“'
             },
             arlo: {
@@ -25215,6 +25252,8 @@
                 badgeBg: 'bg-sky-600',
                 borderAccent: '',
                 letter: 'A',
+                sprite: 'assets/rocket/arlo.webp',
+                accent: '#0284c7',
                 tauntDe: '„Es ist an der Zeit, deinen Platz in dieser Welt kennenzulernen.“'
             },
             sierra: {
@@ -25222,9 +25261,20 @@
                 badgeBg: 'bg-fuchsia-600',
                 borderAccent: '',
                 letter: 'S',
+                sprite: 'assets/rocket/sierra.webp',
+                accent: '#c026d3',
                 tauntDe: '„Ich beneide dich – du darfst gegen mich kämpfen!“'
             }
         };
+
+        // Trainer-Sprite (Boss / Rüpel) in einer dezent getönten Kachel
+        function renderRocketTrainerAvatar(src, accent, alt, sizeCls = 'w-12 h-12') {
+            const a = accent || '#64748b';
+            return `<span class="rocket-trainer-avatar ${sizeCls} rounded-2xl overflow-hidden shrink-0 inline-flex items-end justify-center"
+                style="background:linear-gradient(160deg, ${a}33, ${a}11);border:1px solid ${a}66;">
+                <img src="${src}" alt="${escapeHtml(alt || '')}" loading="lazy" decoding="async" width="212" height="212" class="w-full h-full object-contain">
+            </span>`;
+        }
 
         const ROCKET_GRUNT_TAUNTS_DE = {
             normal:   '„Normal bedeutet nicht schwach.“',
@@ -25357,11 +25407,9 @@
         function renderRocketMiniStageTile(p, uid, { size = 44, showName = true } = {}) {
             const c1 = TYPE_META[p.types[0]]?.color || '#64748b';
             const c2 = p.types[1] ? (TYPE_META[p.types[1]]?.color || c1) : c1;
-            const stageBg = buildDualTypeStageBg(c1, c2, 'shadow');
-            const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `rk-${uid}`, 'shadow');
-            const ringCls = p.isEncounter
-                ? 'ring-2 ring-purple-500 shadow-sm'
-                : 'border border-white/15';
+            // Alle Rocket-Pokémon sind Crypto → normale Hero Stage + lila schimmernder Rand (.rocket-crypto-tile)
+            const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
+            const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `rk-${uid}`, 'normal');
             const inspectorArg = p.id
                 ? `'${String(p.id).replace(/'/g, "\\'")}'`
                 : String(p.dex);
@@ -25375,14 +25423,14 @@
                     class="inline-flex flex-col items-center gap-1 group cursor-pointer focus:outline-none"
                     style="width:${boxW}px;"
                     title="${escapeHtml(titleText)}">
-                    <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden ${ringCls} transition-transform group-hover:scale-105 shrink-0"
+                    <span class="rocket-crypto-tile relative inline-flex items-center justify-center rounded-xl overflow-hidden transition-transform group-hover:scale-105 shrink-0"
                         style="width:${size}px;height:${size}px;background:${stageBg};">
                         ${overlaySvg}
                         ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
-                        ${p.canBeShiny ? '<span class="absolute top-0.5 right-0.5 z-20 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
-                        ${p.isEncounter ? '<span class="absolute bottom-0.5 left-0.5 z-20 w-2.5 h-2.5 rounded-full bg-purple-500 border border-white/85" title="Fangbar"></span>' : ''}
+                        ${p.canBeShiny ? '<span class="absolute top-0.5 right-1 z-30 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
+                        ${p.isEncounter ? '<span class="absolute bottom-1 left-1 z-30 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white shadow" title="Fangbar"></span>' : ''}
                     </span>
-                    ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-purple-600 dark:text-purple-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
+                    ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
                 </button>
             `;
         }
@@ -25570,8 +25618,8 @@
                             return `
                                 <div class="themed-sub rounded-2xl p-3.5 sm:p-4 space-y-3 border ${bm.borderAccent}" style="${bm.borderAccent ? '' : 'border-color: var(--border-color);'}">
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                                        <div class="flex items-center gap-2.5">
-                                            <span class="w-9 h-9 rounded-xl ${bm.badgeBg} text-white font-black text-sm inline-flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(bm.letter)}</span>
+                                        <div class="flex items-center gap-3">
+                                            ${bm.sprite ? renderRocketTrainerAvatar(bm.sprite, bm.accent, b.name, 'w-12 h-12') : `<span class="w-9 h-9 rounded-xl ${bm.badgeBg} text-white font-black text-sm inline-flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(bm.letter)}</span>`}
                                             <div class="min-w-0">
                                                 <div class="text-sm font-black leading-tight">${escapeHtml(b.name)} <span class="text-xs font-bold opacity-65">• ${escapeHtml(bm.roleDe)}</span></div>
                                                 ${b.tauntDe ? `<div class="text-xs italic opacity-70 truncate">${escapeHtml(b.tauntDe)}</div>` : ''}
@@ -25591,13 +25639,13 @@
                                         ].map(slot => {
                                             const isCatch = slot.list.some(p => p.isEncounter);
                                             const slotBoxCls = isCatch
-                                                ? 'bg-purple-500/10 border border-purple-500/40'
+                                                ? 'bg-emerald-500/10 border border-emerald-500/40'
                                                 : 'themed-card border';
                                             const slotStyle = isCatch ? '' : 'border-color: var(--border-color);';
                                             return `
                                                 <div class="rounded-xl ${slotBoxCls} p-2.5 space-y-2" style="${slotStyle}">
                                                     <div class="flex items-center justify-between gap-1">
-                                                        <span class="text-[11px] font-black ${isCatch ? 'text-purple-600 dark:text-purple-400' : 'opacity-70'}">Slot ${slot.num}${isCatch ? ' • Fangbar' : ''}</span>
+                                                        <span class="text-[11px] font-black ${isCatch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-70'}">Slot ${slot.num}${isCatch ? ' • Fangbar' : ''}</span>
                                                         ${slot.list.some(p => p.canBeShiny) ? '<span class="text-[10px] font-black text-amber-500">✦ Shiny</span>' : ''}
                                                     </div>
                                                     <div class="flex flex-wrap gap-1.5">
@@ -25650,6 +25698,8 @@
                                 return `
                                     <div class="themed-sub rounded-2xl p-3 sm:p-3.5 border space-y-2.5" style="border-color: var(--border-color);">
                                         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                            <div class="flex items-center gap-3 min-w-0">
+                                            ${renderRocketTrainerAvatar(g.gender === '♀' ? 'assets/rocket/female.webp' : 'assets/rocket/male.webp', typeColor, g.name, 'w-11 h-11')}
                                             <div class="space-y-1.5 min-w-0">
                                                 <div class="flex items-center gap-2 flex-wrap">
                                                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-black text-white shrink-0" style="background:${typeColor};">
@@ -25667,6 +25717,7 @@
                                                     </button>
                                                 </div>
                                             </div>
+                                            </div>
                                             <div class="flex items-center gap-1.5 flex-wrap shrink-0">
                                                 ${g.slot1.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s1-${i}`, { size: 40 })).join('')}
                                             </div>
@@ -25675,7 +25726,7 @@
                                         ${expanded ? `
                                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
                                                 <div class="themed-card rounded-xl p-2.5 border space-y-1.5" style="border-color: var(--border-color);">
-                                                    <div class="text-[11px] font-black ${slot2Catch ? 'text-purple-600 dark:text-purple-400' : 'opacity-70'}">Slot 2${slot2Catch ? ' • 15% Fangchance' : ''}</div>
+                                                    <div class="text-[11px] font-black ${slot2Catch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-70'}">Slot 2${slot2Catch ? ' • 15% Fangchance' : ''}</div>
                                                     <div class="flex flex-wrap gap-1.5">${g.slot2.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s2-${i}`, { size: 38 })).join('')}</div>
                                                 </div>
                                                 <div class="themed-card rounded-xl p-2.5 border space-y-1.5" style="border-color: var(--border-color);">
