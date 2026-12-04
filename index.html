@@ -25865,8 +25865,8 @@
                     class="inline-flex flex-col items-center gap-1 group cursor-pointer focus:outline-none"
                     style="width:${boxW}px;"
                     title="${escapeHtml(titleText)}">
-                    <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden border border-white/15 transition-transform group-hover:scale-105 shrink-0"
-                        style="width:${size}px;height:${size}px;background:${stageBg};">
+                    <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm transition-transform group-hover:scale-105 shrink-0"
+                        style="width:${size}px;height:${size}px;background:${stageBg};background-repeat:no-repeat;">
                         ${overlaySvg}
                         ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
                         ${p.canBeShiny ? '<span class="absolute top-0.5 right-1 z-20 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
