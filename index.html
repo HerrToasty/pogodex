@@ -8856,7 +8856,47 @@
             markTabClean(tabId);
         }
 
-        function renderSpriteImg(spriteId, name, sizeClass = 'w-12 h-12', fallbackDex = 1, isShiny = false) {
+        const _lazySpriteObservers = new WeakMap();
+
+        function hydrateLazySpritesIn(container, rootEl = null) {
+            if (!container) return;
+            const imgs = container.querySelectorAll('img[data-lazy-src]');
+            if (!imgs.length) return;
+            if (typeof IntersectionObserver !== 'function') {
+                imgs.forEach(img => {
+                    const s = img.getAttribute('data-lazy-src');
+                    if (s) {
+                        img.removeAttribute('data-lazy-src');
+                        img.src = s;
+                    }
+                });
+                return;
+            }
+            const key = rootEl || document;
+            let obs = _lazySpriteObservers.get(key);
+            if (!obs) {
+                obs = new IntersectionObserver((entries, observer) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) continue;
+                        const img = entry.target;
+                        const s = img.getAttribute('data-lazy-src');
+                        if (s) {
+                            img.removeAttribute('data-lazy-src');
+                            img.src = s;
+                        }
+                        observer.unobserve(img);
+                    }
+                }, {
+                    root: rootEl || null,
+                    rootMargin: rootEl ? '180px 0px' : '260px 0px',
+                    threshold: 0.01
+                });
+                _lazySpriteObservers.set(key, obs);
+            }
+            imgs.forEach(img => obs.observe(img));
+        }
+
+        function renderSpriteImg(spriteId, name, sizeClass = 'w-12 h-12', fallbackDex = 1, isShiny = false, deferLoad = false) {
             const safeAlt = String(name || 'Pokemon').replace(/"/g, '&quot;');
             const primaryUrl = getSpriteUrlById(spriteId, isShiny, fallbackDex);
             const fallbackUrl = getFallbackSpriteUrlById(spriteId, fallbackDex, isShiny);
@@ -8870,6 +8910,9 @@
                 : `if(!this.dataset.fb1){this.dataset.fb1='1';this.src='${safeFb1}';}else{this.onerror=null;this.parentElement&&this.parentElement.classList.add('is-error');}`;
             const { wrapClass, imgClass } = splitSpriteSizeClasses(sizeClass);
             const wrapLoadedCls = isWarm ? ' is-loaded' : '';
+            if (deferLoad && !isWarm) {
+                return `<span class="sprite-skeleton-wrap ${wrapClass}"><span class="sprite-skeleton-shimmer" aria-hidden="true"></span><img data-lazy-src="${src}" data-orig-src="${safeOrig}" onload="onSpriteImgLoad(this,'${safeOrig}')" onerror="${onErr}" alt="${safeAlt}" class="w-full h-full object-contain select-none ${imgClass}" decoding="async" /></span>`;
+            }
             const loadAttr = isWarm ? 'loading="eager" decoding="sync"' : 'loading="lazy" decoding="async"';
             return `<span class="sprite-skeleton-wrap${wrapLoadedCls} ${wrapClass}"><span class="sprite-skeleton-shimmer" aria-hidden="true"></span><img src="${src}" data-orig-src="${safeOrig}" onload="onSpriteImgLoad(this,'${safeOrig}')" onerror="${onErr}" alt="${safeAlt}" class="w-full h-full object-contain select-none ${imgClass}" ${loadAttr} /></span>`;
         }
@@ -12785,7 +12828,7 @@
                                     style="background: ${spriteBgStyle};"
                                     title="${item.displayName} im Pokédex-Inspektor öffnen"
                                 >
-                                    ${renderSpriteImg(item.p.spriteId, item.displayName, `w-10 h-10 ${item.isShadow ? 'sprite-glow-crypto' : ((item.p.isGmax || item.isDmax) ? 'sprite-glow-dmax' : '')}`, item.p.dex)}
+                                    ${renderSpriteImg(item.p.spriteId, item.displayName, `w-10 h-10 ${item.isShadow ? 'sprite-glow-crypto' : ((item.p.isGmax || item.isDmax) ? 'sprite-glow-dmax' : '')}`, item.p.dex, false, true)}
                                 </div>
                                 <div class="min-w-0 flex-1">
                                     <div class="flex items-center gap-1.5 flex-wrap">
@@ -12822,6 +12865,7 @@
                 }).join('');
 
                 listEl.innerHTML = legendBarHtml + rowsHtml;
+                hydrateLazySpritesIn(listEl);
             }
 
             if (footerInfo) {
@@ -12987,7 +13031,7 @@
                                 </div>
 
                                 <div class="absolute inset-x-0 bottom-6 z-20 flex items-center justify-center pointer-events-none">
-                                    ${renderSpriteImg(item.p.spriteId, item.displayName, `w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition duration-200 ${item.isShadow ? 'sprite-glow-crypto' : ((item.p.isGmax || item.isDmax) ? 'sprite-glow-dmax' : 'drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]')}`, item.p.dex)}
+                                    ${renderSpriteImg(item.p.spriteId, item.displayName, `w-16 h-16 sm:w-20 sm:h-20 group-hover:scale-110 transition duration-200 ${item.isShadow ? 'sprite-glow-crypto' : ((item.p.isGmax || item.isDmax) ? 'sprite-glow-dmax' : 'drop-shadow-[0_8px_14px_rgba(0,0,0,0.45)]')}`, item.p.dex, false, true)}
                                 </div>
                             </div>
 
@@ -13094,6 +13138,7 @@
             rowsBox.innerHTML = renderedRows.length > 0
                 ? renderedRows.join('')
                 : `<div class="themed-card rounded-3xl p-8 text-center text-sm font-black opacity-75">Keine passenden Typen oder Pokémon in der Tierlist gefunden.</div>`;
+            hydrateLazySpritesIn(rowsBox);
 
             renderFullRankingSection(q);
         }
@@ -21685,14 +21730,14 @@
                                 type="button"
                                 onclick="openPvpPokemonInDex('${safeTarget}', ${r.sp.isShadow ? 'true' : 'false'})"
                                 class="w-full text-left px-3 py-2 flex items-center gap-2.5 hover:brightness-95 transition cursor-pointer group"
-                                style="background:${r.tierMeta.tint}; border-left: 4px solid ${r.tierMeta.color};"
+                                style="background:${r.tierMeta.tint}; border-left: 4px solid ${r.tierMeta.color}; content-visibility: auto; contain-intrinsic-size: 0 60px;"
                             >
                                 <span class="w-7 text-center font-mono text-xs font-black opacity-80 shrink-0">#${r.rank}</span>
                                 <div class="relative w-11 h-11 rounded-xl shrink-0 text-white overflow-hidden shadow-sm border border-white/15 flex items-center justify-center" style="background: ${pvpStageBg};">
                                     ${renderHeroStageTypeOverlaySvg(r.sp.types?.[0], `pvp_${league.key}_${r.rank}_${r.sp.dex}`, pvpStageMode)}
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 pointer-events-none z-10"></div>
                                     <div class="relative z-20 flex items-center justify-center pointer-events-none">
-                                        ${renderSpriteImg(r.sp.spriteId, r.sp.displayName, `w-9 h-9 group-hover:scale-110 transition duration-200 ${pvpSpriteFx}`, r.sp.dex)}
+                                        ${renderSpriteImg(r.sp.spriteId, r.sp.displayName, `w-9 h-9 group-hover:scale-110 transition duration-200 ${pvpSpriteFx}`, r.sp.dex, false, true)}
                                     </div>
                                 </div>
                                 <div class="min-w-0 flex-1">
@@ -21732,12 +21777,14 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="relative max-h-[820px] overflow-y-auto dex-scrollbox divide-y" style="border-color: var(--border-color);">
+                        <div class="pvp-league-scrollbox relative max-h-[820px] overflow-y-auto dex-scrollbox divide-y" style="border-color: var(--border-color);">
                             ${rowsHtml}
                         </div>
                     </div>
                 `;
             }).join('');
+
+            gridEl.querySelectorAll('.pvp-league-scrollbox').forEach(box => hydrateLazySpritesIn(box, box));
         }
 
         async function syncAllLiveApis(forceRefresh = false) {
