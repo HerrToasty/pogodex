@@ -24725,16 +24725,91 @@
                 const meta = TYPE_META[entry.moveType] || TYPE_META.Normal;
                 const stageBg = buildDualTypeStageBg(meta.color, meta.color, 'normal');
                 return `
-                    <div class="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-2xl shrink-0 text-white overflow-hidden shadow-sm border border-white/15 flex flex-col items-center justify-center" style="background: ${stageBg};">
+                    <div class="relative w-[84px] h-[84px] sm:w-[92px] sm:h-[92px] rounded-2xl shrink-0 text-white overflow-hidden shadow-sm border border-white/15 flex flex-col items-center justify-center gap-1" style="background: ${stageBg};" title="Attackentyp: ${escapeHtml(entry.moveType)}">
                         ${renderHeroStageTypeOverlaySvg(entry.moveType, `clmv_${uid}`, 'normal')}
-                        <div class="relative z-20 w-9 h-9 rounded-xl bg-black/25 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-                        </div>
-                        <span class="relative z-20 text-[9px] font-black uppercase tracking-wider mt-1 drop-shadow">${escapeHtml(entry.moveType)}</span>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-white/10 pointer-events-none z-10"></div>
+                        ${renderTypeIconImg(entry.moveType, 'w-11 h-11', 'relative z-20 drop-shadow-[0_4px_10px_rgba(0,0,0,0.45)]')}
+                        <span class="relative z-20 text-[9px] font-black uppercase tracking-wider leading-none drop-shadow">${escapeHtml(entry.moveType)}</span>
                     </div>`;
             }
 
             return '';
+        }
+
+        const CHANGELOG_RAID_ICON_SVG = '<svg class="w-4 h-4 shrink-0 text-rose-400" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path fill-rule="evenodd" d="M12 4.1 10.7 6.8 7.3 4.0 5.9 5.3 7.3 8.7 5.3 7.7 4.2 9.1 3.1 9.2 3.5 10.7 4.3 11.4 3.9 12.7 5.5 12.9 5.9 15.2Q8.6 19.9 12 20.1Q15.4 19.9 18.1 15.2L18.5 12.9 20.1 12.7 19.7 11.4 20.5 10.7 20.9 9.2 19.8 9.1 18.7 7.7 16.7 8.7 18.1 5.3 16.7 4.0 13.3 6.8 12 4.1ZM7.5 11.2Q8.2 9.1 9.5 9.6Q10.5 10.5 10.2 12.8Q8.6 12.2 7.5 11.2ZM16.5 11.2Q15.8 9.1 14.5 9.6Q13.5 10.5 13.8 12.8Q15.4 12.2 16.5 11.2ZM12 10.2Q13.3 11.6 13.1 12.8Q12 13.8 10.9 12.8Q10.7 11.6 12 10.2ZM7.7 13.6 8.5 15.5 9.6 14.3Q12 15.6 14.4 14.3L15.5 15.5 16.3 13.6Q17.0 15.2 16.1 16.3Q14.2 18.4 12 18.4Q9.8 18.4 7.9 16.3Q7.0 15.2 7.7 13.6Z"/></svg>';
+
+        function resolveChangelogMoveType(entry) {
+            if (!entry) return '';
+            if (entry.moveType && TYPE_META[entry.moveType]) return entry.moveType;
+            const rawMove = String(entry.title || '').split('(')[0].replace(/\*/g, '').trim();
+            if (rawMove && CHARGED_MOVES_DATA[rawMove]?.type) return CHARGED_MOVES_DATA[rawMove].type;
+            if (rawMove && FAST_MOVES_DATA[rawMove]?.type) return FAST_MOVES_DATA[rawMove].type;
+            const subFirst = String(entry.subtitle || '').split('•')[0].trim();
+            if (subFirst && TYPE_META[subFirst]) return subFirst;
+            return '';
+        }
+
+        function renderChangelogImpactPill(imp) {
+            const scopeStr = String(imp.scope || '').trim();
+            const toNum = Number(String(imp.to || '').replace(/[^0-9]/g, '')) || 0;
+            const isTop10 = toNum > 0 && toNum <= 10;
+            const rankNumCls = isTop10 ? 'text-amber-300' : 'text-white';
+
+            let rankHtml = '';
+            if (imp.isNew) {
+                rankHtml = `<span class="font-mono font-black ${rankNumCls}">${escapeHtml(imp.to)}</span>`;
+            } else {
+                const isUp = Number(imp.delta) >= 0;
+                const dCls = isUp ? 'bg-emerald-500/25 text-emerald-300' : 'bg-rose-500/25 text-rose-300';
+                const arrow = isUp ? '▲' : '▼';
+                const sign = isUp ? '+' : '';
+                rankHtml = `
+                    <span class="font-mono line-through text-white/55 text-[11px]">${escapeHtml(imp.from)}</span>
+                    <span class="text-white/55 text-[11px]">→</span>
+                    <span class="font-mono font-black ${rankNumCls}">${escapeHtml(imp.to)}</span>
+                    <span class="px-1.5 py-0.5 rounded-full font-mono font-black text-[10px] leading-none ${dCls}">${arrow} ${sign}${escapeHtml(String(imp.delta))}</span>`;
+            }
+
+            if (imp.mode === 'PvE') {
+                let pokeLabel = '';
+                let typePart = scopeStr;
+                if (scopeStr.includes('•')) {
+                    const parts = scopeStr.split('•').map(s => s.trim());
+                    pokeLabel = parts[0] || '';
+                    typePart = parts[1] || '';
+                }
+                const typeName = typePart.replace(/-Raid$/i, '').trim();
+                const hasType = Boolean(typeName && TYPE_META[typeName]);
+                const titleText = `Raid-Angreifer (${scopeStr}): ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''}`;
+                return `
+                    <div class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full bg-slate-900/85 dark:bg-black/55 border border-white/15 text-white text-xs font-black leading-none shadow-sm flex-wrap" title="${escapeHtml(titleText)}">
+                        ${CHANGELOG_RAID_ICON_SVG}
+                        ${hasType ? renderTypeIconImg(typeName, 'w-5 h-5', 'shrink-0') : ''}
+                        ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold text-white/90">${escapeHtml(pokeLabel)}</span>` : ''}
+                        ${rankHtml}
+                        ${imp.extra ? `<span class="font-sans text-[10px] font-bold text-white/70">${escapeHtml(imp.extra)}</span>` : ''}
+                    </div>`;
+            }
+
+            // PvP: entsprechendes Liga-Symbol statt "PvP"-Text
+            let pokeLabel = '';
+            let leaguePart = scopeStr;
+            if (scopeStr.includes('•')) {
+                const parts = scopeStr.split('•').map(s => s.trim());
+                pokeLabel = parts[0] || '';
+                leaguePart = parts[1] || '';
+            }
+            const isMegaLeague = /mega/i.test(leaguePart);
+            const leagueKey = /hyper/i.test(leaguePart) ? '2500' : (/meister|master/i.test(leaguePart) ? '10000' : '1500');
+            const leagueTitle = leaguePart || (leagueKey === '2500' ? 'Hyperliga' : (leagueKey === '10000' ? 'Meisterliga' : 'Superliga'));
+            const titleText = `${leagueTitle}${pokeLabel ? ` (${pokeLabel})` : ''}: ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''}`;
+            return `
+                <div class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full bg-slate-900/85 dark:bg-black/55 border border-white/15 text-white text-xs font-black leading-none shadow-sm flex-wrap" title="${escapeHtml(titleText)}">
+                    ${renderPvpLeagueSvg(leagueKey, { sizeClass: 'w-5 h-5', title: leagueTitle, mega: isMegaLeague })}
+                    ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold text-white/90">${escapeHtml(pokeLabel)}</span>` : ''}
+                    ${rankHtml}
+                    ${imp.extra ? `<span class="font-sans text-[10px] font-bold text-white/70">${escapeHtml(imp.extra)}</span>` : ''}
+                </div>`;
         }
 
         function renderChangelogEntryCard(entry, uid, isLatest = false) {
@@ -24746,6 +24821,11 @@
                 if (tone === 'fuchsia') return 'bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-300';
                 return 'themed-card text-[11px] font-bold opacity-85 border';
             };
+
+            const moveTypeForTitle = (entry.cat === 'newmove' || entry.moveType || entry.diff)
+                ? resolveChangelogMoveType(entry)
+                : '';
+            const moveTypeBadgeHtml = moveTypeForTitle ? renderTypeBadges([moveTypeForTitle], false) : '';
 
             const diffHtml = entry.diff ? `
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl themed-card border text-[11px] font-mono" style="border-color: var(--border-color);">
@@ -24762,41 +24842,8 @@
 
             const impactsHtml = (Array.isArray(entry.impacts) && entry.impacts.length > 0) ? `
                 <div class="mt-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
-                    <div class="flex items-center gap-1.5 text-[11px] font-extrabold opacity-75 mb-1.5">
-                        <svg class="w-3.5 h-3.5 text-emerald-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
-                        <span>Auswirkung aufs Ranking</span>
-                    </div>
-                    <div class="flex flex-wrap gap-1.5">
-                        ${entry.impacts.map(imp => {
-                            const modeCls = imp.mode === 'PvE'
-                                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                                : 'bg-violet-500/15 text-violet-600 dark:text-violet-300';
-                            let rankHtml = '';
-                            if (imp.isNew) {
-                                rankHtml = `
-                                    <span class="px-1.5 py-0.5 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 font-black">NEU</span>
-                                    <span class="font-mono font-black">${escapeHtml(imp.to)}</span>`;
-                            } else {
-                                const isUp = Number(imp.delta) >= 0;
-                                const dCls = isUp
-                                    ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                                    : 'bg-rose-500/15 text-rose-600 dark:text-rose-400';
-                                const arrow = isUp ? '▲' : '▼';
-                                const sign = isUp ? '+' : '';
-                                rankHtml = `
-                                    <span class="font-mono line-through opacity-60">${escapeHtml(imp.from)}</span>
-                                    <span class="opacity-60">→</span>
-                                    <span class="font-mono font-black">${escapeHtml(imp.to)}</span>
-                                    <span class="px-1.5 py-0.5 rounded-md font-mono font-black ${dCls}">${arrow} ${sign}${escapeHtml(String(imp.delta))}</span>`;
-                            }
-                            return `
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl themed-card border text-[11px] flex-wrap" style="border-color: var(--border-color);">
-                                    <span class="px-1.5 py-0.5 rounded-md font-black uppercase text-[10px] ${modeCls}">${escapeHtml(imp.mode)}</span>
-                                    <span class="font-extrabold">${escapeHtml(imp.scope)}:</span>
-                                    ${rankHtml}
-                                    ${imp.extra ? `<span class="opacity-70 font-semibold">(${escapeHtml(imp.extra)})</span>` : ''}
-                                </div>`;
-                        }).join('')}
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        ${entry.impacts.map(renderChangelogImpactPill).join('')}
                     </div>
                 </div>` : '';
 
@@ -24807,8 +24854,9 @@
                         ${renderChangelogMiniHeroStage(entry, uid)}
                         <div class="flex-1 min-w-0 w-full">
                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                <div class="flex items-center gap-2 flex-wrap min-w-0">
+                                <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wide ${m.pillCls}">${m.icon}<span>${m.short}</span></span>
+                                    ${moveTypeBadgeHtml}
                                     <span class="font-black text-sm leading-snug">${escapeHtml(entry.title)}</span>
                                     ${entry.subtitle ? `<span class="text-[11px] font-bold opacity-65">${escapeHtml(entry.subtitle)}</span>` : ''}
                                 </div>
