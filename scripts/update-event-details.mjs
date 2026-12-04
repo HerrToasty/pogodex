@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const SCRAPEDDUCK_EVENTS_URL = 'https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/events.min.json';
 const OUT_PATH = path.resolve(process.cwd(), 'data/event-details.json');
-const MAX_EVENTS = 36;
+const MAX_EVENTS = 80;
 const CONCURRENCY = 4;
 
 const DELUXE_RE = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass|add-?on|premium|web\s*store|usd|\$\d|€\d|paid\s+timed)\b/i;
