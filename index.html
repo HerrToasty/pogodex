@@ -20617,8 +20617,22 @@
 
         function resolveEventPokemonMeta(rawItem) {
             const rawName = String(rawItem?.name || '').trim();
-            const dexGuess = Number(rawItem?.dex) || null;
+            let dexGuess = Number(rawItem?.dex) || null;
             const dexIdx = typeof getDexLookupIndex === 'function' ? getDexLookupIndex() : null;
+            if (!dexGuess && rawName) {
+                const low = rawName.toLowerCase();
+                const stripped = low.replace(/^(holiday|festive|winter|summer|spring|autumn|costume|event|party\s+hat|flower\s+crown|detective|sunglasses|scarf|bow|hat|armored|shadow|alolan|galarian|hisuian|paldean|mega|primal|dynamax|gigantamax)\s+/i, '').trim();
+                if (typeof guessDexFromBossName === 'function') {
+                    dexGuess = guessDexFromBossName(rawName, null) || (stripped !== low ? guessDexFromBossName(stripped, null) : null);
+                }
+                if (!dexGuess && typeof EN_NAME_TO_DEX_MAP === 'object') {
+                    dexGuess = EN_NAME_TO_DEX_MAP[low] || EN_NAME_TO_DEX_MAP[stripped] || null;
+                    if (!dexGuess && stripped.includes(' ')) {
+                        const lastWord = stripped.split(/\s+/).pop();
+                        dexGuess = EN_NAME_TO_DEX_MAP[lastWord] || null;
+                    }
+                }
+            }
             let entry = null;
             if (dexGuess && dexIdx?.byDex?.get(dexGuess)) {
                 entry = dexIdx.byDex.get(dexGuess);
@@ -20669,7 +20683,7 @@
             `;
         }
 
-        function formatEventResearchLineHtml(rawLine) {
+        function formatEventResearchLineHtml(rawLine, uidPrefix = 'res') {
             const clean = String(rawLine || '').replace(/\s+/g, ' ').trim();
             if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return '';
             const m = clean.match(/^(.+?)\s+(?:POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
@@ -20680,16 +20694,49 @@
             let rewardRaw = m[2].trim();
             // Entferne doppelte führende Mengen (z. B. "×25 Slowbro Mega Energy ×25")
             rewardRaw = rewardRaw.replace(/^[×x]\d+\s+/i, '');
-            // Formatiere "Bounsweet Max CP 201 Min CP 178 Shroomish Max CP ..." sauber in eine Liste
+
+            // 1) Begegnungs-Belohnungen mit Max/Min CP -> klickbare Pokémon-Kacheln rendern
             if (/Max CP\s+\d+/i.test(rewardRaw)) {
                 const names = rewardRaw
                     .split(/\s*Max CP\s+\d+\s*Min CP\s+\d+\s*/i)
                     .map(s => s.trim())
                     .filter(Boolean);
                 if (names.length > 0) {
-                    rewardRaw = names.join(', ');
+                    const tilesHtml = names.map((nm, idx) => renderEventMiniStageTile({ name: nm }, `${uidPrefix}_pk_${idx}`)).join('');
+                    return `
+                        <li class="flex items-start gap-1.5">
+                            <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0 mt-0.5">&bull;</span>
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
+                                <div class="flex flex-wrap gap-2">${tilesHtml}</div>
+                            </div>
+                        </li>
+                    `;
                 }
             }
+
+            // 2) Mega-Energie-Belohnung (z. B. "Slowbro Mega Energy ×25") -> Anzahl + Mega-Energie-SVG
+            const megaM = rewardRaw.match(/^(.+?)\s+Mega\s+Energ(?:y|ie)(?:\s*[×x]\s*(\d+))?$/i);
+            if (megaM) {
+                const pokeMeta = resolveEventPokemonMeta({ name: megaM[1].trim() });
+                const qty = megaM[2] ? `${megaM[2]}×` : '';
+                const megaSvg = typeof renderMegaEnergySvg === 'function'
+                    ? renderMegaEnergySvg({ dex: pokeMeta.dex || 1, types: pokeMeta.types }, { sizeClass: 'w-4 h-4', title: `${pokeMeta.name} Mega-Energie` })
+                    : '';
+                const pillHtml = qty
+                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-middle font-extrabold whitespace-nowrap"><span>${escapeHtml(qty)}</span>${megaSvg}</span> <span class="align-middle">${escapeHtml(pokeMeta.name)} Mega-Energie</span>`
+                    : `<span class="inline-flex items-center gap-1 align-middle">${megaSvg}<span>${escapeHtml(pokeMeta.name)} Mega-Energie</span></span>`;
+                return `
+                    <li class="flex items-start gap-1.5">
+                        <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
+                        <div class="min-w-0">
+                            <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
+                            <div class="text-[11px] opacity-90 leading-relaxed">→ ${pillHtml}</div>
+                        </div>
+                    </li>
+                `;
+            }
+
             return `
                 <li class="flex items-start gap-1.5">
                     <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
@@ -20757,7 +20804,7 @@
         function renderEventDetailsInnerHtml(ev, safeDomId) {
             const details = buildMergedEventDetails(ev);
             if (!details.hasDetails) return '';
-            const researchItemsHtml = details.research.slice(0, 8).map(formatEventResearchLineHtml).filter(Boolean).join('');
+            const researchItemsHtml = details.research.slice(0, 8).map((line, ri) => formatEventResearchLineHtml(line, `${safeDomId}_res_${ri}`)).filter(Boolean).join('');
 
             return `
                 ${(details.freeBonuses.length > 0 || details.deluxeBonuses.length > 0) ? `
