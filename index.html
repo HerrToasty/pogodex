@@ -16635,19 +16635,33 @@
                     const dps = ((m.power * stab) / m.duration).toFixed(1);
                     const eps = (m.energy / m.duration).toFixed(1);
                     const isBest = mRaw === dialgaBase.fastRaw;
+                    const fastBadges = [
+                        isElite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-extrabold leading-none">Top-TM*</span>' : '',
+                        isBest ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold leading-none">Optimal</span>' : ''
+                    ].filter(Boolean).join('');
                     return `
                         <tr class="border-b ${isBest ? 'bg-emerald-500/10' : ''}" style="border-color: var(--border-color);">
-                            <td class="py-2 pr-2">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    ${renderTypeBadges([m.type], false)}
-                                    <span class="font-black text-xs">${mRaw}</span>
-                                    ${isElite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-extrabold">Top-TM*</span>' : ''}
-                                    ${isBest ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold">Optimal</span>' : ''}
+                            <td class="py-2 pr-2 align-middle">
+                                <div class="flex items-center gap-2">
+                                    <span class="shrink-0">${renderTypeBadges([m.type], false)}</span>
+                                    <div class="min-w-0 flex flex-col gap-0.5">
+                                        <span class="font-black text-xs leading-tight whitespace-nowrap">${mRaw}</span>
+                                        ${fastBadges ? `<div class="flex items-center gap-1 flex-wrap">${fastBadges}</div>` : ''}
+                                    </div>
                                 </div>
                             </td>
-                            <td class="py-2 px-2 font-mono text-xs">${m.power} (${m.duration}s)</td>
-                            <td class="py-2 px-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 font-extrabold">${dps} DPS / ${eps} EPS</td>
-                            <td class="py-2 pl-2 font-mono text-xs">${m.pvpPower} SCH / +${m.pvpEnergy} EN</td>
+                            <td class="py-2 px-2 font-mono text-xs whitespace-nowrap align-middle">
+                                <div class="font-bold leading-tight">${m.power}</div>
+                                <div class="text-[10px] opacity-65 leading-tight">${m.duration}s</div>
+                            </td>
+                            <td class="py-2 px-2 font-mono text-xs whitespace-nowrap align-middle">
+                                <div class="text-emerald-600 dark:text-emerald-400 font-extrabold leading-tight">${dps} DPS</div>
+                                <div class="text-[10px] opacity-70 leading-tight">${eps} EPS</div>
+                            </td>
+                            <td class="py-2 pl-2 font-mono text-xs whitespace-nowrap align-middle">
+                                <div class="font-bold leading-tight">${m.pvpPower} SCH</div>
+                                <div class="text-[10px] opacity-65 leading-tight">+${m.pvpEnergy} EN</div>
+                            </td>
                         </tr>
                     `;
                 }).join('');
@@ -16665,20 +16679,31 @@
                     const dps = ((effPower * stab) / m.duration).toFixed(1);
                     const dpe = ((m.pvpPower * stab) / m.pvpEnergy).toFixed(2);
                     const isBest = mRaw === dialgaBase.chargedRaw;
+                    const chargedBadges = [
+                        isElite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-extrabold leading-none">Top-TM*</span>' : '',
+                        isPlusMove ? (isSuperMaxLv4Active ? '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-500 text-[10px] font-extrabold leading-none">Mega Lv.4 (+30%)</span>' : '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-500/85 text-[10px] font-extrabold leading-none">+-Attacke (+30% Lv.4)</span>') : '',
+                        isBest ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold leading-none">Optimal</span>' : ''
+                    ].filter(Boolean).join('');
                     return `
                         <tr class="border-b ${isBest ? 'bg-emerald-500/10' : ''}" style="border-color: var(--border-color);">
-                            <td class="py-2 pr-2">
-                                <div class="flex items-center gap-1.5 flex-wrap">
-                                    ${renderTypeBadges([m.type], false)}
-                                    <span class="font-black text-xs">${mRaw}</span>
-                                    ${isElite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-extrabold">Top-TM*</span>' : ''}
-                                    ${isPlusMove ? (isSuperMaxLv4Active ? '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-500 text-[10px] font-extrabold">Mega Lv.4 (+30%)</span>' : '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-500/85 text-[10px] font-extrabold">+-Attacke (+30% auf Lv.4)</span>') : ''}
-                                    ${isBest ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold">Optimal</span>' : ''}
+                            <td class="py-2 pr-2 align-middle">
+                                <div class="flex items-center gap-2">
+                                    <span class="shrink-0">${renderTypeBadges([m.type], false)}</span>
+                                    <div class="min-w-0 flex flex-col gap-0.5">
+                                        <span class="font-black text-xs leading-tight whitespace-nowrap">${mRaw}</span>
+                                        ${chargedBadges ? `<div class="flex items-center gap-1 flex-wrap">${chargedBadges}</div>` : ''}
+                                    </div>
                                 </div>
                             </td>
-                            <td class="py-2 px-2 font-mono text-xs">${isPlusMove && isSuperMaxLv4Active ? `${effPower} <span class="opacity-65">(${m.power}×1.3)</span>` : m.power} (-${m.energyCost} EN / ${m.duration}s)</td>
-                            <td class="py-2 px-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 font-extrabold">${dps} DPS</td>
-                            <td class="py-2 pl-2 font-mono text-xs">${m.pvpPower} SCH (${dpe} DPE)</td>
+                            <td class="py-2 px-2 font-mono text-xs whitespace-nowrap align-middle">
+                                <div class="font-bold leading-tight">${isPlusMove && isSuperMaxLv4Active ? `${effPower} <span class="text-[10px] opacity-65">(${m.power}×1.3)</span>` : m.power}</div>
+                                <div class="text-[10px] opacity-65 leading-tight">-${m.energyCost} EN • ${m.duration}s</div>
+                            </td>
+                            <td class="py-2 px-2 font-mono text-xs text-emerald-600 dark:text-emerald-400 font-extrabold whitespace-nowrap align-middle">${dps} DPS</td>
+                            <td class="py-2 pl-2 font-mono text-xs whitespace-nowrap align-middle">
+                                <div class="font-bold leading-tight">${m.pvpPower} SCH</div>
+                                <div class="text-[10px] opacity-65 leading-tight">${dpe} DPE</div>
+                            </td>
                         </tr>
                     `;
                 }).join('');
@@ -16754,7 +16779,7 @@
                                 <div class="text-xs font-black mb-1.5">Sofort-Attacken (* = Event / Top-TM)</div>
                                 <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="border-b text-[10px] opacity-70" style="border-color: var(--border-color);">
+                                        <tr class="border-b text-[10px] opacity-70 whitespace-nowrap" style="border-color: var(--border-color);">
                                             <th class="py-1.5 pr-2">Attacke</th>
                                             <th class="py-1.5 px-2">Raid-Basis</th>
                                             <th class="py-1.5 px-2">Eff. DPS / EPS</th>
@@ -16769,7 +16794,7 @@
                                 <div class="text-xs font-black mb-1.5">Lade-Attacken (* = Event / Top-TM)</div>
                                 <table class="w-full text-left border-collapse">
                                     <thead>
-                                        <tr class="border-b text-[10px] opacity-70" style="border-color: var(--border-color);">
+                                        <tr class="border-b text-[10px] opacity-70 whitespace-nowrap" style="border-color: var(--border-color);">
                                             <th class="py-1.5 pr-2">Attacke</th>
                                             <th class="py-1.5 px-2">Raid-Basis</th>
                                             <th class="py-1.5 px-2">Eff. DPS</th>
