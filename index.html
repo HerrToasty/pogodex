@@ -2592,6 +2592,9 @@
             <!-- GameMaster-Changelog (Neueste Änderung immer sichtbar, Rest ausklappbar) -->
             <div id="pogoChangelogCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
 
+            <!-- Team GO Rocket Lineups (Live via ScrapedDuck: Bosse, Giovanni & 22 Rüpel) -->
+            <div id="pogoRocketLineupsCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
+
             <!-- Suchstring-Builder (Profi-Builder + Klartext-Übersetzung) -->
             <div id="pogoSearchBuilderCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4"></div>
 
@@ -25188,9 +25191,574 @@
             }
         }
 
+        /* ==================== TEAM GO ROCKET LINEUPS (RK2 • TOOLS TAB) ==================== */
+        const ROCKET_LINEUPS_CACHE_KEY = 'pogo_rocket_lineups_v1';
+        const ROCKET_LINEUPS_CACHE_TTL_MS = 2 * 60 * 60 * 1000;
+
+        const ROCKET_BOSS_META = {
+            giovanni: {
+                roleDe: 'Super-Rocket-Radar • Boss',
+                badgeBg: 'bg-rose-600',
+                borderAccent: 'border-rose-500/40',
+                letter: 'G',
+                tauntDe: '„Ich dulde deine Einmischung nicht.“'
+            },
+            cliff: {
+                roleDe: 'Rocket-Radar • Boss',
+                badgeBg: 'bg-amber-600',
+                borderAccent: '',
+                letter: 'C',
+                tauntDe: '„Meine Stärke entspringt meiner Loyalität zu Team GO Rocket.“'
+            },
+            arlo: {
+                roleDe: 'Rocket-Radar • Boss',
+                badgeBg: 'bg-sky-600',
+                borderAccent: '',
+                letter: 'A',
+                tauntDe: '„Es ist an der Zeit, deinen Platz in dieser Welt kennenzulernen.“'
+            },
+            sierra: {
+                roleDe: 'Rocket-Radar • Boss',
+                badgeBg: 'bg-fuchsia-600',
+                borderAccent: '',
+                letter: 'S',
+                tauntDe: '„Ich beneide dich – du darfst gegen mich kämpfen!“'
+            }
+        };
+
+        const ROCKET_GRUNT_TAUNTS_DE = {
+            normal:   '„Normal bedeutet nicht schwach.“',
+            fire:     '„Weißt du, wie heiß der Feueratem von Pokémon wirklich ist?“',
+            water:    '„Diese Gewässer sind tückisch!“',
+            electric: '„Mach dich auf einen Schock gefasst!“',
+            grass:    '„Leg dich bloß nicht mit uns an!“',
+            ice:      '„Du wirst vor Schreck erstarren.“',
+            fighting: '„Diese Muskeln sind nicht nur zur Show!“',
+            poison:   '„Bereit zum Zuschlagen!“',
+            ground:   '„Du wirst in den Boden gestampft!“',
+            flying:   '„Kämpfe gegen meine Flug-Pokémon!“',
+            psychic:  '„Hast du Angst vor Psycho-Pokémon mit unsichtbaren Kräften?“',
+            bug:      '„Los, mein Super-Käfer-Pokémon!“',
+            rock:     '„Auf in den Kampf!“',
+            ghost:    '„Bu... Bu... Bu... Bu... Bu... Bu... BUH!“',
+            dragon:   '„ROAR! Wie hört sich das an?“',
+            dark:     '„Wo es Licht gibt, gibt es auch Schatten.“',
+            steel:    '„Du bist kein Gegner für meinen eisernen Willen!“',
+            fairy:    '„Sieh dir mein niedliches Pokémon an!“',
+            male:     '„Du wirst besiegt werden!“',
+            female:   '„Gewinnen ist für Gewinner.“ / „Mach dich auf eine Niederlage gefasst!“',
+            decoy:    '„Ausgetrickst, Knirps.“'
+        };
+
+        const pogoRocketState = {
+            entries: [],
+            tab: 'bosses',
+            query: '',
+            shinyOnly: false,
+            expandedGrunts: {},
+            loading: false,
+            loaded: false,
+            error: null,
+            updatedAt: null
+        };
+
+        function resolveRocketPokemonEntry(rawPkm) {
+            const enName = String(rawPkm?.name || 'Pokémon').trim();
+            const pmMatch = String(rawPkm?.image || '').match(/(?:pm|pokemon_icon_)(\d+)/i);
+            const rawDex = pmMatch ? parseInt(pmMatch[1], 10) : null;
+            const dexGuess = (typeof guessDexFromBossName === 'function')
+                ? guessDexFromBossName(enName, rawDex)
+                : (rawDex || 1);
+
+            const dexIdx = (typeof getDexIndex === 'function') ? getDexIndex() : null;
+            const lowerEn = enName.toLowerCase();
+            let formSuffix = '';
+            if (lowerEn.startsWith('alolan ')) formSuffix = 'alola';
+            else if (lowerEn.startsWith('galarian ')) formSuffix = 'galar';
+            else if (lowerEn.startsWith('hisuian ')) formSuffix = 'hisui';
+            else if (lowerEn.startsWith('paldean ')) formSuffix = 'paldea';
+
+            let dexEntry = null;
+            if (dexIdx) {
+                if (formSuffix) {
+                    const prefixDe = formSuffix === 'alola' ? 'alola-' : (formSuffix === 'galar' ? 'galar-' : (formSuffix === 'hisui' ? 'hisui-' : 'paldea-'));
+                    dexEntry = POKEDEX.find(p => p.dex === dexGuess && (
+                        String(p.id || '').toLowerCase().includes(formSuffix) ||
+                        String(p.name || '').toLowerCase().startsWith(prefixDe)
+                    )) || null;
+                }
+                if (!dexEntry) {
+                    dexEntry = dexIdx.nonMegaGmaxByDex?.get(dexGuess) || POKEDEX.find(p => p.dex === dexGuess) || null;
+                }
+            }
+
+            const typesDe = Array.isArray(rawPkm?.types) && rawPkm.types.length
+                ? rawPkm.types.map(t => EN_TO_DE_TYPE[String(t?.name || t).toLowerCase()] || 'Normal')
+                : (dexEntry?.types?.length ? dexEntry.types : ['Normal']);
+
+            let nameDe = dexEntry?.name || '';
+            if (!nameDe && typeof resolveGermanBossName === 'function') {
+                nameDe = resolveGermanBossName(enName, dexGuess, null, 'Crypto');
+            }
+            if (!nameDe) nameDe = enName;
+
+            return {
+                enName,
+                name: nameDe,
+                dex: dexEntry?.dex || dexGuess || 1,
+                id: dexEntry?.id || null,
+                spriteId: dexEntry?.spriteId || dexGuess || 1,
+                types: typesDe,
+                isEncounter: Boolean(rawPkm?.isEncounter),
+                canBeShiny: Boolean(rawPkm?.canBeShiny)
+            };
+        }
+
+        function computeRocketCounterTypes(pokemonList, maxTypes = 3) {
+            if (!Array.isArray(pokemonList) || !pokemonList.length) return [];
+            const scored = ALL_TYPES.map(atkType => {
+                let sum = 0;
+                let hitsDouble = false;
+                let hitsSuper = 0;
+                for (const p of pokemonList) {
+                    const m = getAttackMultiplierAgainstTypes(atkType, p.types[0], p.types[1] || null);
+                    sum += m;
+                    if (m >= 2.5) hitsDouble = true;
+                    if (m > 1.2) hitsSuper++;
+                }
+                const avg = sum / pokemonList.length;
+                return { type: atkType, avg, hitsDouble, hitsSuper };
+            }).filter(x => x.avg >= 1.25 || x.hitsDouble);
+
+            scored.sort((a, b) => (b.avg - a.avg) || (b.hitsSuper - a.hitsSuper));
+            return scored.slice(0, maxTypes);
+        }
+
+        function renderRocketTypeCounterPills(counterTypes, compact = false) {
+            if (!Array.isArray(counterTypes) || !counterTypes.length) return '';
+            return counterTypes.map(ct => {
+                const color = TYPE_META[ct.type]?.color || '#64748b';
+                const multTag = ct.hitsDouble ? `<span class="text-[10px] font-mono font-black opacity-85">4×</span>` : '';
+                const padClass = compact ? 'px-1.5 py-0.5 gap-1 text-[11px]' : 'px-2 py-0.5 gap-1.5 text-[11px]';
+                const iconSize = compact ? 'w-3.5 h-3.5' : 'w-4 h-4';
+                return `
+                    <span class="inline-flex items-center ${padClass} rounded-lg font-extrabold border shrink-0"
+                        style="background:${color}1f;border-color:${color}55;color:var(--text-main);"
+                        title="Empfohlener Konter-Typ: ${escapeHtml(ct.type)}">
+                        ${renderTypeIconImg(ct.type, iconSize)}
+                        <span>${escapeHtml(ct.type)}</span>
+                        ${multTag}
+                    </span>
+                `;
+            }).join('');
+        }
+
+        function renderRocketMiniStageTile(p, uid, { size = 44, showName = true } = {}) {
+            const c1 = TYPE_META[p.types[0]]?.color || '#64748b';
+            const c2 = p.types[1] ? (TYPE_META[p.types[1]]?.color || c1) : c1;
+            const stageBg = buildDualTypeStageBg(c1, c2, 'shadow');
+            const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `rk-${uid}`, 'shadow');
+            const ringCls = p.isEncounter
+                ? 'ring-2 ring-purple-500 shadow-sm'
+                : 'border border-white/15';
+            const inspectorArg = p.id
+                ? `'${String(p.id).replace(/'/g, "\\'")}'`
+                : String(p.dex);
+            const imgCls = size >= 44 ? 'w-9 h-9 relative z-10' : 'w-8 h-8 relative z-10';
+            const boxW = showName ? Math.max(size + 22, 68) : size;
+            const titleText = `${p.name}${p.isEncounter ? ' (Fangbar)' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''} – im Pokédex öffnen`;
+
+            return `
+                <button type="button"
+                    onclick="openPokemonInInspector(${inspectorArg}, null, true)"
+                    class="inline-flex flex-col items-center gap-1 group cursor-pointer focus:outline-none"
+                    style="width:${boxW}px;"
+                    title="${escapeHtml(titleText)}">
+                    <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden ${ringCls} transition-transform group-hover:scale-105 shrink-0"
+                        style="width:${size}px;height:${size}px;background:${stageBg};">
+                        ${overlaySvg}
+                        ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
+                        ${p.canBeShiny ? '<span class="absolute top-0.5 right-0.5 z-20 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
+                        ${p.isEncounter ? '<span class="absolute bottom-0.5 left-0.5 z-20 w-2.5 h-2.5 rounded-full bg-purple-500 border border-white/85" title="Fangbar"></span>' : ''}
+                    </span>
+                    ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-purple-600 dark:text-purple-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
+                </button>
+            `;
+        }
+
+        function normalizeScrapedDuckRocketList(rawList) {
+            if (!Array.isArray(rawList)) return [];
+            return rawList.map((item, idx) => {
+                const rawName = String(item?.name || '').trim();
+                const lowerName = rawName.toLowerCase();
+                const rawTitle = String(item?.title || '').trim();
+                const isBoss = lowerName === 'giovanni' || lowerName === 'cliff' || lowerName === 'arlo' || lowerName === 'sierra' || /boss|leader/i.test(rawTitle);
+                const rawType = String(item?.type || '').trim().toLowerCase();
+                const typeDe = EN_TO_DE_TYPE[rawType] || null;
+                const gender = lowerName.includes('female') ? '♀' : (lowerName.includes('male') ? '♂' : '');
+                const isDecoy = lowerName.includes('decoy');
+
+                let displayName = rawName;
+                let tauntDe = '';
+                if (isBoss) {
+                    const bm = ROCKET_BOSS_META[lowerName];
+                    tauntDe = bm?.tauntDe || '';
+                } else if (isDecoy) {
+                    displayName = `Lockvogel-Rüpel ${gender}`.trim();
+                    tauntDe = ROCKET_GRUNT_TAUNTS_DE.decoy;
+                } else if (typeDe) {
+                    displayName = `${typeDe}-Rüpel ${gender}`.trim();
+                    tauntDe = ROCKET_GRUNT_TAUNTS_DE[rawType] || '';
+                } else {
+                    displayName = `Allgemein-Rüpel ${gender}`.trim();
+                    tauntDe = gender === '♀' ? ROCKET_GRUNT_TAUNTS_DE.female : ROCKET_GRUNT_TAUNTS_DE.male;
+                }
+
+                const slot1 = (item?.firstPokemon || []).map(resolveRocketPokemonEntry);
+                const slot2 = (item?.secondPokemon || []).map(resolveRocketPokemonEntry);
+                const slot3 = (item?.thirdPokemon || []).map(resolveRocketPokemonEntry);
+                const allPkm = [...slot1, ...slot2, ...slot3];
+                const hasShiny = allPkm.some(p => p.canBeShiny);
+                const counterTypes = computeRocketCounterTypes(isBoss ? [...slot1, ...slot3, ...slot2] : allPkm, 3);
+
+                return {
+                    uid: `rk-${idx}-${lowerName.replace(/[^a-z0-9]/g, '')}`,
+                    key: lowerName,
+                    isBoss,
+                    isDecoy,
+                    name: displayName,
+                    rawName,
+                    typeKey: rawType,
+                    typeDe,
+                    gender,
+                    tauntDe,
+                    slot1,
+                    slot2,
+                    slot3,
+                    hasShiny,
+                    counterTypes
+                };
+            });
+        }
+
+        async function loadLiveRocketLineups(forceRefresh = false) {
+            if (pogoRocketState.loading) return;
+            if (!forceRefresh) {
+                try {
+                    const cachedRaw = localStorage.getItem(ROCKET_LINEUPS_CACHE_KEY);
+                    if (cachedRaw) {
+                        const cached = JSON.parse(cachedRaw);
+                        if (cached && Array.isArray(cached.data) && cached.data.length && (Date.now() - (cached.ts || 0)) < ROCKET_LINEUPS_CACHE_TTL_MS) {
+                            pogoRocketState.entries = normalizeScrapedDuckRocketList(cached.data);
+                            pogoRocketState.updatedAt = cached.ts;
+                            pogoRocketState.loaded = true;
+                            pogoRocketState.error = null;
+                            renderRocketLineupsBody();
+                            return;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            pogoRocketState.loading = true;
+            pogoRocketState.error = null;
+            renderRocketLineupsBody();
+
+            try {
+                let raw = await fetchJsonWithTimeout('https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/rocketLineups.min.json', 8000, forceRefresh);
+                if (!Array.isArray(raw) || !raw.length) {
+                    raw = await fetchJsonWithTimeout('https://cdn.jsdelivr.net/gh/bigfoott/ScrapedDuck@data/rocketLineups.min.json', 8000, forceRefresh);
+                }
+                if (Array.isArray(raw) && raw.length) {
+                    pogoRocketState.entries = normalizeScrapedDuckRocketList(raw);
+                    pogoRocketState.updatedAt = Date.now();
+                    pogoRocketState.loaded = true;
+                    try {
+                        localStorage.setItem(ROCKET_LINEUPS_CACHE_KEY, JSON.stringify({ ts: pogoRocketState.updatedAt, data: raw }));
+                    } catch (_) {}
+                } else {
+                    pogoRocketState.error = 'Rocket-Lineups konnten gerade nicht geladen werden.';
+                }
+            } catch (_) {
+                pogoRocketState.error = 'Verbindung zu ScrapedDuck fehlgeschlagen.';
+            } finally {
+                pogoRocketState.loading = false;
+                renderRocketLineupsBody();
+            }
+        }
+
+        function setRocketLineupsTab(tab) {
+            pogoRocketState.tab = tab === 'grunts' ? 'grunts' : 'bosses';
+            renderRocketLineupsBody();
+        }
+
+        function onRocketSearchInput(val) {
+            pogoRocketState.query = String(val || '');
+            renderRocketLineupsBody();
+        }
+
+        function toggleRocketShinyOnly() {
+            pogoRocketState.shinyOnly = !pogoRocketState.shinyOnly;
+            renderRocketLineupsBody();
+        }
+
+        function toggleRocketGruntExpand(uid) {
+            pogoRocketState.expandedGrunts[uid] = !pogoRocketState.expandedGrunts[uid];
+            renderRocketLineupsBody();
+        }
+
+        function renderRocketLineupsBody() {
+            const body = document.getElementById('pogoRocketLineupsBody');
+            const tabBossBtn = document.getElementById('pogoRocketTabBosses');
+            const tabGruntBtn = document.getElementById('pogoRocketTabGrunts');
+            const gruntControls = document.getElementById('pogoRocketGruntControls');
+            const standEl = document.getElementById('pogoRocketStandLabel');
+            const shinyBtn = document.getElementById('pogoRocketShinyToggle');
+            if (!body) return;
+
+            const bosses = pogoRocketState.entries.filter(e => e.isBoss);
+            const grunts = pogoRocketState.entries.filter(e => !e.isBoss);
+
+            if (tabBossBtn) {
+                tabBossBtn.textContent = `Bosse & Giovanni (${bosses.length || 4})`;
+                tabBossBtn.className = pogoRocketState.tab === 'bosses'
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer transition'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer transition';
+            }
+            if (tabGruntBtn) {
+                tabGruntBtn.textContent = `Alle Rüpel (${grunts.length || 22})`;
+                tabGruntBtn.className = pogoRocketState.tab === 'grunts'
+                    ? 'px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer transition'
+                    : 'px-3.5 py-1.5 rounded-full text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer transition';
+            }
+            if (gruntControls) {
+                gruntControls.classList.toggle('hidden', pogoRocketState.tab !== 'grunts');
+            }
+            if (shinyBtn) {
+                shinyBtn.className = pogoRocketState.shinyOnly
+                    ? 'h-9 px-3 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-600 dark:text-amber-300 text-xs font-black cursor-pointer transition shrink-0'
+                    : 'themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0 hover:brightness-95';
+            }
+            if (standEl && pogoRocketState.updatedAt) {
+                const d = new Date(pogoRocketState.updatedAt);
+                standEl.textContent = `Stand: ${d.toLocaleDateString('de-DE')}`;
+            }
+
+            if (pogoRocketState.loading && !pogoRocketState.entries.length) {
+                body.innerHTML = `<div class="themed-sub rounded-2xl p-6 text-center text-xs font-bold opacity-75">Lade aktuelle Team GO Rocket Lineups von ScrapedDuck...</div>`;
+                return;
+            }
+            if (pogoRocketState.error && !pogoRocketState.entries.length) {
+                body.innerHTML = `
+                    <div class="themed-sub rounded-2xl p-5 text-center space-y-2">
+                        <div class="text-xs font-bold text-rose-500">${escapeHtml(pogoRocketState.error)}</div>
+                        <button type="button" onclick="loadLiveRocketLineups(true)" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black cursor-pointer">Erneut laden</button>
+                    </div>
+                `;
+                return;
+            }
+
+            if (pogoRocketState.tab === 'bosses') {
+                body.innerHTML = `
+                    <div class="space-y-3">
+                        ${bosses.map(b => {
+                            const bm = ROCKET_BOSS_META[b.key] || { roleDe: 'Team GO Rocket', badgeBg: 'bg-rose-600', borderAccent: '', letter: b.name.charAt(0).toUpperCase() };
+                            const slot1Counters = computeRocketCounterTypes(b.slot1, 2);
+                            const slot3Counters = computeRocketCounterTypes(b.slot3, 3);
+                            return `
+                                <div class="themed-sub rounded-2xl p-3.5 sm:p-4 space-y-3 border ${bm.borderAccent}" style="${bm.borderAccent ? '' : 'border-color: var(--border-color);'}">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                        <div class="flex items-center gap-2.5">
+                                            <span class="w-9 h-9 rounded-xl ${bm.badgeBg} text-white font-black text-sm inline-flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(bm.letter)}</span>
+                                            <div class="min-w-0">
+                                                <div class="text-sm font-black leading-tight">${escapeHtml(b.name)} <span class="text-xs font-bold opacity-65">• ${escapeHtml(bm.roleDe)}</span></div>
+                                                ${b.tauntDe ? `<div class="text-xs italic opacity-70 truncate">${escapeHtml(b.tauntDe)}</div>` : ''}
+                                            </div>
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="text-[11px] font-black opacity-65 mr-0.5">Konter:</span>
+                                            ${renderRocketTypeCounterPills(b.counterTypes, false)}
+                                        </div>
+                                    </div>
+
+                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                                        ${[
+                                            { num: 1, list: b.slot1 },
+                                            { num: 2, list: b.slot2 },
+                                            { num: 3, list: b.slot3 }
+                                        ].map(slot => {
+                                            const isCatch = slot.list.some(p => p.isEncounter);
+                                            const slotBoxCls = isCatch
+                                                ? 'bg-purple-500/10 border border-purple-500/40'
+                                                : 'themed-card border';
+                                            const slotStyle = isCatch ? '' : 'border-color: var(--border-color);';
+                                            return `
+                                                <div class="rounded-xl ${slotBoxCls} p-2.5 space-y-2" style="${slotStyle}">
+                                                    <div class="flex items-center justify-between gap-1">
+                                                        <span class="text-[11px] font-black ${isCatch ? 'text-purple-600 dark:text-purple-400' : 'opacity-70'}">Slot ${slot.num}${isCatch ? ' • Fangbar' : ''}</span>
+                                                        ${slot.list.some(p => p.canBeShiny) ? '<span class="text-[10px] font-black text-amber-500">✦ Shiny</span>' : ''}
+                                                    </div>
+                                                    <div class="flex flex-wrap gap-1.5">
+                                                        ${slot.list.map((p, i) => renderRocketMiniStageTile(p, `${b.uid}-s${slot.num}-${i}`, { size: 44 })).join('')}
+                                                    </div>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+
+                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t text-[11px]" style="border-color: var(--border-color);">
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-black opacity-65">Lead-Konter (Slot 1):</span>
+                                            ${renderRocketTypeCounterPills(slot1Counters, true)}
+                                        </div>
+                                        <div class="flex items-center gap-1.5 flex-wrap">
+                                            <span class="font-black opacity-65">Finisher-Konter (Slot 3):</span>
+                                            ${renderRocketTypeCounterPills(slot3Counters, true)}
+                                        </div>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+            } else {
+                const q = pogoRocketState.query.trim().toLowerCase();
+                const filtered = grunts.filter(g => {
+                    if (pogoRocketState.shinyOnly && !g.hasShiny) return false;
+                    if (!q) return true;
+                    const hay = [
+                        g.name, g.typeDe || '', g.tauntDe,
+                        ...g.counterTypes.map(c => c.type),
+                        ...g.slot1.map(p => `${p.name} ${p.enName}`),
+                        ...g.slot2.map(p => `${p.name} ${p.enName}`),
+                        ...g.slot3.map(p => `${p.name} ${p.enName}`)
+                    ].join(' ').toLowerCase();
+                    return hay.includes(q);
+                });
+
+                if (!filtered.length) {
+                    body.innerHTML = `<div class="themed-sub rounded-2xl p-5 text-center text-xs font-bold opacity-70">Kein Rüpel für diese Suche gefunden.</div>`;
+                } else {
+                    body.innerHTML = `
+                        <div class="space-y-2.5">
+                            ${filtered.map(g => {
+                                const typeColor = g.typeDe ? (TYPE_META[g.typeDe]?.color || '#64748b') : '#64748b';
+                                const expanded = Boolean(pogoRocketState.expandedGrunts[g.uid]);
+                                const slot2Catch = g.slot2.some(p => p.isEncounter);
+                                return `
+                                    <div class="themed-sub rounded-2xl p-3 sm:p-3.5 border space-y-2.5" style="border-color: var(--border-color);">
+                                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                                            <div class="space-y-1.5 min-w-0">
+                                                <div class="flex items-center gap-2 flex-wrap">
+                                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-black text-white shrink-0" style="background:${typeColor};">
+                                                        ${g.typeDe ? renderTypeIconImg(g.typeDe, 'w-3.5 h-3.5') : ''}
+                                                        <span>${escapeHtml(g.name)}</span>
+                                                    </span>
+                                                    ${g.tauntDe ? `<span class="text-xs font-bold italic opacity-85">${escapeHtml(g.tauntDe)}</span>` : ''}
+                                                </div>
+                                                <div class="flex items-center gap-1.5 flex-wrap">
+                                                    <span class="text-[11px] font-black opacity-65">Konter:</span>
+                                                    ${renderRocketTypeCounterPills(g.counterTypes, true)}
+                                                    <button type="button" onclick="toggleRocketGruntExpand('${g.uid}')"
+                                                        class="ml-1 text-[11px] font-extrabold opacity-70 hover:opacity-100 underline underline-offset-2 cursor-pointer">
+                                                        ${expanded ? 'Slot 2 & 3 ausblenden' : 'Slot 2 & 3 anzeigen'}
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                                                ${g.slot1.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s1-${i}`, { size: 40 })).join('')}
+                                            </div>
+                                        </div>
+
+                                        ${expanded ? `
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
+                                                <div class="themed-card rounded-xl p-2.5 border space-y-1.5" style="border-color: var(--border-color);">
+                                                    <div class="text-[11px] font-black ${slot2Catch ? 'text-purple-600 dark:text-purple-400' : 'opacity-70'}">Slot 2${slot2Catch ? ' • 15% Fangchance' : ''}</div>
+                                                    <div class="flex flex-wrap gap-1.5">${g.slot2.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s2-${i}`, { size: 38 })).join('')}</div>
+                                                </div>
+                                                <div class="themed-card rounded-xl p-2.5 border space-y-1.5" style="border-color: var(--border-color);">
+                                                    <div class="text-[11px] font-black opacity-70">Slot 3</div>
+                                                    <div class="flex flex-wrap gap-1.5">${g.slot3.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s3-${i}`, { size: 38 })).join('')}</div>
+                                                </div>
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `;
+                }
+            }
+
+            hydrateLazySpritesIn(body);
+        }
+
+        function renderRocketLineupsTool() {
+            const card = document.getElementById('pogoRocketLineupsCard');
+            if (!card) return;
+            card.dataset.mounted = '1';
+
+            card.innerHTML = `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                <span>Team GO Rocket • Live</span>
+                            </span>
+                            <span id="pogoRocketStandLabel" class="text-[11px] font-mono font-bold opacity-65">ScrapedDuck</span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black mt-0.5">Rocket Lineups &amp; Spruch-Decoder</h2>
+                    </div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="inline-flex items-center p-1 rounded-full themed-sub">
+                            <button id="pogoRocketTabBosses" type="button" onclick="setRocketLineupsTab('bosses')"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer transition">
+                                Bosse &amp; Giovanni (4)
+                            </button>
+                            <button id="pogoRocketTabGrunts" type="button" onclick="setRocketLineupsTab('grunts')"
+                                class="px-3.5 py-1.5 rounded-full text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer transition">
+                                Alle Rüpel (22)
+                            </button>
+                        </div>
+                        <button type="button" onclick="loadLiveRocketLineups(true)"
+                            class="themed-sub w-9 h-9 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer hover:brightness-95 transition shrink-0"
+                            title="Aktuelle Rocket Lineups neu laden">
+                            ↻
+                        </button>
+                    </div>
+                </div>
+
+                <div id="pogoRocketGruntControls" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <input
+                        type="text"
+                        id="pogoRocketSearchInput"
+                        value="${escapeHtml(pogoRocketState.query)}"
+                        oninput="onRocketSearchInput(this.value)"
+                        placeholder="Spruch, Typ oder Pokémon suchen (z. B. ‚ROAR‘, ‚Tanhel‘, ‚Eis‘)..."
+                        class="themed-sub rounded-xl px-3 h-9 text-xs font-bold focus:outline-none flex-1 min-w-0"
+                    />
+                    <button id="pogoRocketShinyToggle" type="button" onclick="toggleRocketShinyOnly()"
+                        class="themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0">
+                        ✦ Nur Shiny-Chance
+                    </button>
+                </div>
+
+                <div id="pogoRocketLineupsBody" class="space-y-3"></div>
+            `;
+
+            renderRocketLineupsBody();
+            if (!pogoRocketState.loaded && !pogoRocketState.loading) {
+                loadLiveRocketLineups(false);
+            }
+        }
+
         function renderRegionalsView(selectionOnly = false) {
             if (!document.getElementById('pogoChangelogCard')?.dataset.mounted) {
                 renderGameMasterChangelogTool();
+            }
+            if (!document.getElementById('pogoRocketLineupsCard')?.dataset.mounted) {
+                renderRocketLineupsTool();
             }
             if (!document.getElementById('pogoSearchBuilderCard')?.dataset.mounted) {
                 renderSearchStringBuilder();
