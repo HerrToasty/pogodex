@@ -2601,7 +2601,7 @@
                 <div id="eventCategoryFilterRow" class="flex flex-wrap items-center gap-1.5 pt-2 border-t" style="border-color: var(--border-color);"></div>
 
                 <!-- Events List Grid -->
-                <div id="eventsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                <div id="eventsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"></div>
 
                 <!-- Events Monatskalender -->
                 <div id="eventsCalendarContainer" class="hidden space-y-4"></div>
@@ -21163,7 +21163,7 @@
                             An diesem Tag sind aktuell keine Events eingetragen. Wähle einen markierten Tag im Kalender aus.
                         </div>
                     ` : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
                             ${selectedEvents.map(ev => renderEventCardHtml(ev)).join('')}
                         </div>
                     `}
