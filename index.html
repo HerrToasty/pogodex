@@ -1652,16 +1652,16 @@
                     </nav>
 
                     <div class="flex items-center gap-2 shrink-0 sm:ml-auto border-l pl-1.5 sm:border-l-0 sm:pl-0" style="border-color: var(--border-color);">
-                        <!-- Dark / Light Mode Toggle (Strictly Unicode \u2600 ☀ and \u263E ☾) -->
+                        <!-- Dark / Light Mode Toggle (Inline-SVG statt Unicode, verhindert Safari-Emoji-Umwandlung) -->
                         <button
                             type="button"
                             id="themeToggleBtn"
                             onclick="toggleTheme()"
-                            class="themed-sub hover:brightness-95 w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl text-base sm:text-lg font-black flex items-center justify-center transition cursor-pointer shadow-sm shrink-0"
+                            class="themed-sub hover:brightness-95 w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center transition cursor-pointer shadow-sm shrink-0"
                             title="Tag- / Nachtmodus umschalten"
                             aria-label="Tag- / Nachtmodus umschalten"
                         >
-                            <span id="themeIconChar">&#9728;</span>
+                            <span id="themeIconChar" class="inline-flex items-center justify-center"><svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg></span>
                         </button>
                     </div>
                 </div>
@@ -9013,7 +9013,9 @@
         function updateThemeIcon(isDark) {
             const el = document.getElementById('themeIconChar');
             if (el) {
-                el.textContent = isDark ? '\u263E' : '\u2600';
+                el.innerHTML = isDark
+                    ? '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11z"/></svg>'
+                    : '<svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg>';
             }
         }
 
