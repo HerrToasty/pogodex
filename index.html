@@ -184,30 +184,31 @@
             transform: scale(0.96);
         }
 
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
         @media (max-width: 639px) {
             .nav-tab-btn {
-                flex-direction: column;
+                flex: 0 0 auto;
+                flex-direction: row;
                 justify-content: center;
-                gap: 0.16rem;
-                padding: 0.36rem 0.05rem;
-                min-height: 44px;
-                width: 100%;
-                min-width: 0;
-                border-radius: 0.72rem;
-                font-size: 0.58rem;
-                line-height: 1.08;
-                letter-spacing: -0.02em;
-            }
-
-            .nav-tab-btn > span {
-                max-width: 100%;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                gap: 0.34rem;
+                padding: 0.42rem 0.68rem;
+                min-height: 38px;
+                border-radius: 0.78rem;
+                font-size: 0.72rem;
+                line-height: 1.1;
             }
 
             .nav-tab-btn > svg {
-                width: 1rem;
-                height: 1rem;
+                width: 0.95rem;
+                height: 0.95rem;
             }
         }
 
@@ -1562,7 +1563,7 @@
         <div class="sticky top-0 z-40 -mx-3 sm:-mx-5 px-3 sm:px-5 pt-1.5 sm:pt-3 pb-1.5 sm:pb-2 -mt-2 sm:-mt-3" style="background: linear-gradient(180deg, var(--top-veil) 82%, transparent 100%);">
             <header class="themed-card rounded-2xl sm:rounded-3xl p-1.5 sm:p-3 sm:px-5 shadow-md">
                 <div class="flex items-center justify-between gap-1.5 sm:gap-3">
-                    <nav class="grid grid-cols-4 flex-1 min-w-0 gap-1 sm:flex sm:flex-wrap sm:flex-initial sm:items-center sm:gap-1.5 sm:py-0.5" aria-label="Hauptnavigation">
+                    <nav class="flex flex-nowrap overflow-x-auto no-scrollbar flex-1 min-w-0 items-center gap-1 sm:flex-wrap sm:overflow-visible sm:flex-initial sm:gap-1.5 sm:py-0.5" aria-label="Hauptnavigation">
                         <button type="button" onclick="switchTab('pokedex')" data-tab="pokedex" class="nav-tab-btn active">
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="9"/>
@@ -1613,6 +1614,12 @@
                             </svg>
                             <span class="sm:hidden">Raids</span>
                             <span class="hidden sm:inline">Aktuelle Raidbosse</span>
+                        </button>
+                        <button type="button" onclick="switchTab('rocket')" data-tab="rocket" class="nav-tab-btn">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 100 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M1 2h60c23 0 38 12.5 38 32.5 0 15.5-8.5 26.5-22.5 31L99 98H67L48.5 70H30v28H1V2Zm29 25v17h27c6.5 0 11-3.5 11-8.5S63.5 27 57 27H30Z"/>
+                            </svg>
+                            <span>Rocket</span>
                         </button>
                         <button type="button" onclick="switchTab('events')" data-tab="events" class="nav-tab-btn">
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2592,13 +2599,16 @@
             </div>
         </section>
 
+        <!-- ==================== VIEW 4B: TEAM GO ROCKET ==================== -->
+        <section id="view-rocket" class="view-section hidden space-y-5">
+            <!-- Team GO Rocket Lineups (Live via ScrapedDuck: Bosse, Giovanni & 22 Rüpel) -->
+            <div id="pogoRocketLineupsCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
+        </section>
+
         <!-- ==================== VIEW 5B: TOOLS (CHANGELOG, SUCHSTRING-BUILDER & REGIONALE POKÉMON) ==================== -->
         <section id="view-regionals" class="view-section hidden space-y-5">
             <!-- GameMaster-Changelog (Neueste Änderung immer sichtbar, Rest ausklappbar) -->
             <div id="pogoChangelogCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
-
-            <!-- Team GO Rocket Lineups (Live via ScrapedDuck: Bosse, Giovanni & 22 Rüpel) -->
-            <div id="pogoRocketLineupsCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
 
             <!-- Suchstring-Builder (Profi-Builder + Klartext-Übersetzung) -->
             <div id="pogoSearchBuilderCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4"></div>
@@ -8051,7 +8061,7 @@
         // 2. ANWENDUNGS-ZUSTAND & NAVIGATION / THEME LOGIK
         // =========================================================================
 
-        const TAB_ORDER = ['pokedex', 'compare', 'tierlist', 'pvp', 'raids', 'events', 'typechart', 'regionals'];
+        const TAB_ORDER = ['pokedex', 'compare', 'tierlist', 'pvp', 'raids', 'rocket', 'events', 'typechart', 'regionals'];
 
         const appState = {
             activeTab: 'pokedex',
@@ -8856,6 +8866,12 @@
                 }
             } else if (tabId === 'raids') {
                 renderRaidBosses();
+            } else if (tabId === 'rocket') {
+                if (!document.getElementById('pogoRocketLineupsCard')?.dataset.mounted) {
+                    renderRocketLineupsTool();
+                } else {
+                    renderRocketLineupsBody();
+                }
             } else if (tabId === 'events') {
                 renderEventsSection();
             } else if (tabId === 'regionals') {
@@ -26550,9 +26566,6 @@
         function renderRegionalsView(selectionOnly = false) {
             if (!document.getElementById('pogoChangelogCard')?.dataset.mounted) {
                 renderGameMasterChangelogTool();
-            }
-            if (!document.getElementById('pogoRocketLineupsCard')?.dataset.mounted) {
-                renderRocketLineupsTool();
             }
             if (!document.getElementById('pogoSearchBuilderCard')?.dataset.mounted) {
                 renderSearchStringBuilder();
