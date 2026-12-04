@@ -9,6 +9,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -35,6 +36,19 @@ async function fetchJson(url, headers = { 'User-Agent': 'pogodex-changelog-bot/1
   const res = await fetch(url, { headers });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
   return res.json();
+}
+
+async function fetchGithubApi(endpoint) {
+  try {
+    return await fetchJson(`https://api.github.com/${endpoint}`, GH_HEADERS);
+  } catch (err) {
+    try {
+      const out = execFileSync('gh', ['api', endpoint], { encoding: 'utf8', maxBuffer: 10 * 1024 * 1024 });
+      return JSON.parse(out);
+    } catch {
+      return null;
+    }
+  }
 }
 
 async function fetchJsonSafe(url, headers) {
@@ -284,14 +298,18 @@ function findPvpRanksForPokemon(p, pvpRankTables) {
 
 async function main() {
   console.log('Fetching DialgaDex de.json and recent commits...');
-  const [deLocale, commits, pvp1500, pvp2500, pvp10000, pvpMega1500] = await Promise.all([
+  const [deLocale, commits, pvpMoveCommits, pvp1500, pvp2500, pvp10000, pvpMega1500] = await Promise.all([
     fetchJson('https://raw.githubusercontent.com/mgrann03/dialgadex/main/locales/pokedata/de.json'),
-    fetchJson('https://api.github.com/repos/mgrann03/pokemon-resources/commits?per_page=18', GH_HEADERS),
+    fetchGithubApi('repos/mgrann03/pokemon-resources/commits?per_page=18'),
+    fetchGithubApi('repos/pvpoke/pvpoke/commits?path=src/data/gamemaster/moves.json&per_page=6'),
     fetchJsonSafe('https://raw.githubusercontent.com/pvpoke/pvpoke/refs/heads/master/src/data/rankings/all/overall/rankings-1500.json'),
     fetchJsonSafe('https://raw.githubusercontent.com/pvpoke/pvpoke/refs/heads/master/src/data/rankings/all/overall/rankings-2500.json'),
     fetchJsonSafe('https://raw.githubusercontent.com/pvpoke/pvpoke/refs/heads/master/src/data/rankings/all/overall/rankings-10000.json'),
     fetchJsonSafe('https://raw.githubusercontent.com/pvpoke/pvpoke/refs/heads/master/src/data/rankings/mega/overall/rankings-1500.json')
   ]);
+  if (!Array.isArray(commits) || !commits.length) {
+    throw new Error('Could not fetch commits from mgrann03/pokemon-resources');
+  }
 
   const toRankMap = (arr) => {
     const m = new Map();
@@ -299,22 +317,23 @@ async function main() {
     return m;
   };
   const pvpRankTables = [
-    { label: 'Superliga', isMega: false, bySpecies: toRankMap(pvp1500) },
-    { label: 'Hyperliga', isMega: false, bySpecies: toRankMap(pvp2500) },
-    { label: 'Meisterliga', isMega: false, bySpecies: toRankMap(pvp10000) },
-    { label: 'Superliga Mega', isMega: true, bySpecies: toRankMap(pvpMega1500) }
+    { label: 'Superliga', isMega: false, bySpecies: toRankMap(pvp1500), raw: Array.isArray(pvp1500) ? pvp1500 : [] },
+    { label: 'Hyperliga', isMega: false, bySpecies: toRankMap(pvp2500), raw: Array.isArray(pvp2500) ? pvp2500 : [] },
+    { label: 'Meisterliga', isMega: false, bySpecies: toRankMap(pvp10000), raw: Array.isArray(pvp10000) ? pvp10000 : [] },
+    { label: 'Superliga Mega', isMega: true, bySpecies: toRankMap(pvpMega1500), raw: Array.isArray(pvpMega1500) ? pvpMega1500 : [] }
   ];
 
   const snapshotCache = new Map();
   async function loadSnapshot(sha) {
     if (snapshotCache.has(sha)) return snapshotCache.get(sha);
     const base = `https://raw.githubusercontent.com/mgrann03/pokemon-resources/${sha}`;
-    const [pkm, fm, cm] = await Promise.all([
+    const [pkm, fm, cm, manualRel] = await Promise.all([
       fetchJsonSafe(`${base}/pogo_pkm.json`),
       fetchJsonSafe(`${base}/pogo_fm.json`),
-      fetchJsonSafe(`${base}/pogo_cm.json`)
+      fetchJsonSafe(`${base}/pogo_cm.json`),
+      fetchJsonSafe(`${base}/pogo_pkm_manual_released.json`)
     ]);
-    const snap = { pkm: pkm || [], fm: fm || [], cm: cm || [] };
+    const snap = { pkm: pkm || [], fm: fm || [], cm: cm || [], manualRel: manualRel || [] };
     snapshotCache.set(sha, snap);
     return snap;
   }
@@ -477,15 +496,26 @@ async function main() {
       });
     }
 
-    // 4. Neue Pokémon-Releases (neu erschienen oder released: false -> true)
+    // 4. Neue Pokémon-Releases (neu erschienen oder released: false -> true, inkl. pogo_pkm_manual_released.json)
     const newlyReleased = [];
+    const seenRelKeys = new Set();
     for (const p of after.pkm) {
       if (!p.released) continue;
       if (/^(20\d\d|Costume|Event|Fall|Winter|Spring|Summer|Halloween|Holiday|Party)/i.test(String(p.form || ''))) continue;
       const prev = beforePkmMap.get(pkmKey(p));
       if (!prev || !prev.released) {
         newlyReleased.push(p);
+        seenRelKeys.add(pkmKey(p));
       }
+    }
+    const beforeManualRelKeys = new Set((before.manualRel || []).filter(r => r.released).map(r => pkmKey(r)));
+    for (const mr of after.manualRel || []) {
+      if (!mr.released) continue;
+      const k = pkmKey(mr);
+      if (beforeManualRelKeys.has(k) || seenRelKeys.has(k)) continue;
+      const fullObj = after.pkm.find(p => pkmKey(p) === k) || mr;
+      newlyReleased.push(fullObj);
+      seenRelKeys.add(k);
     }
     for (const p of newlyReleased.slice(0, 4)) {
       // Vermeide Duplikat wenn Mega gerade schon als Mega Lv.4 Unlock gelistet wurde
@@ -604,13 +634,115 @@ async function main() {
     }
   }
 
+  // 6. PvPoke PvP-Attacken-Balance (Power-/Energie-Änderungen in src/data/gamemaster/moves.json)
+  if (Array.isArray(pvpMoveCommits) && pvpMoveCommits.length > 0) {
+    const latestSnap = commits[0]?.sha ? await loadSnapshot(commits[0].sha) : { fm: [], cm: [] };
+    const globalMoveMap = buildMoveDeMap(latestSnap.fm, latestSnap.cm, deLocale);
+    const pvpMovesCache = new Map();
+    const loadPvpMoves = async (sha) => {
+      if (pvpMovesCache.has(sha)) return pvpMovesCache.get(sha);
+      const arr = await fetchJsonSafe(`https://raw.githubusercontent.com/pvpoke/pvpoke/${sha}/src/data/gamemaster/moves.json`);
+      const m = new Map((Array.isArray(arr) ? arr : []).map(x => [x.moveId, x]));
+      pvpMovesCache.set(sha, m);
+      return m;
+    };
+
+    for (const c of pvpMoveCommits.slice(0, 5)) {
+      const parentSha = c.parents?.[0]?.sha;
+      const msg = (c.commit?.message || '').split('\n')[0].trim();
+      if (!parentSha || /metadata|readme|typo/i.test(msg)) continue;
+      const [afterM, beforeM] = await Promise.all([loadPvpMoves(c.sha), loadPvpMoves(parentSha)]);
+      if (!afterM.size || !beforeM.size) continue;
+
+      const dateIso = c.commit?.committer?.date || c.commit?.author?.date || new Date().toISOString();
+      const dateDe = formatDateDE(dateIso);
+      const changedMoves = [];
+      for (const [mid, m] of afterM.entries()) {
+        const prev = beforeM.get(mid);
+        if (!prev) continue;
+        if (prev.power === m.power && prev.energy === m.energy && prev.energyGain === m.energyGain) continue;
+        changedMoves.push({ prev, cur: m });
+      }
+      if (!changedMoves.length) continue;
+
+      // Zeige bis zu 5 wichtigste PvP-Balance-Änderungen pro Commit
+      for (const { prev, cur } of changedMoves.slice(0, 5)) {
+        const mDe = moveDe(cur.name, globalMoveMap);
+        const typeCap = cur.type ? (cur.type.charAt(0).toUpperCase() + cur.type.slice(1).toLowerCase()) : 'Normal';
+        const typeDe = TYPE_EN_TO_DE[typeCap] || typeCap;
+        let diff = null;
+        let isBuff = true;
+        if (prev.power !== cur.power) {
+          const pct = prev.power ? Math.round(((cur.power - prev.power) / prev.power) * 100) : 0;
+          isBuff = cur.power > prev.power;
+          diff = { metric: 'PvP-Stärke', from: String(prev.power), to: String(cur.power), delta: `${pct > 0 ? '+' : ''}${pct}%` };
+        } else if (prev.energy !== cur.energy && cur.energy > 0) {
+          const d = cur.energy - prev.energy;
+          isBuff = d < 0;
+          diff = { metric: 'PvP-Energie', from: `${prev.energy}E`, to: `${cur.energy}E`, delta: `${d > 0 ? '+' : ''}${d}E` };
+        } else if (prev.energyGain !== cur.energyGain) {
+          const d = cur.energyGain - prev.energyGain;
+          isBuff = d > 0;
+          diff = { metric: 'PvP-Energiegewinn', from: `+${prev.energyGain}`, to: `+${cur.energyGain}`, delta: `${d > 0 ? '+' : ''}${d}` };
+        }
+
+        // Finde Top-PvP-Nutzer dieser Attacke
+        const impacts = [];
+        let topUserPkm = null;
+        for (const tbl of pvpRankTables) {
+          if (tbl.isMega || impacts.length >= 2) continue;
+          const hitIdx = tbl.raw.findIndex(r => Array.isArray(r.moveset) && r.moveset.includes(cur.moveId));
+          if (hitIdx >= 0 && hitIdx < 120) {
+            const r = tbl.raw[hitIdx];
+            const cleanBase = String(r.speciesName || r.speciesId || '').replace(/\s*\(Shadow\)/i, '').trim();
+            const matchPkm = latestSnap.pkm.find(p => p.name?.toLowerCase() === cleanBase.toLowerCase() && p.form === 'Normal')
+              || latestSnap.pkm.find(p => p.name?.toLowerCase() === cleanBase.toLowerCase());
+            const pNameDe = matchPkm ? buildPokemonDisplayDe(matchPkm, deLocale) : cleanBase;
+            impacts.push({ mode: 'PvP', scope: `${pNameDe} • ${tbl.label}`, isNew: true, to: `#${hitIdx + 1}` });
+            if (!topUserPkm && matchPkm) {
+              topUserPkm = {
+                dex: matchPkm.id,
+                id: inferPokemonId(matchPkm),
+                name: pNameDe,
+                types: (matchPkm.types || [typeCap]).map(t => TYPE_EN_TO_DE[t] || t),
+                mode: 'normal',
+                badge: `#${String(matchPkm.id).padStart(4, '0')}`
+              };
+            }
+          }
+        }
+
+        entries.push({
+          id: `pvp-${c.sha.slice(0, 7)}-${cur.moveId}`,
+          date: dateDe,
+          isoDate: dateIso,
+          patch: 'PvP-Attacken-Rebalance',
+          cat: 'balance',
+          title: `${mDe} (PvP-Rebalance)`,
+          subtitle: `${typeDe} • ${cur.energy > 0 ? 'Lade-Attacke' : 'Sofort-Attacke'}`,
+          summary: isBuff
+            ? 'PvP-Werte in der GO-Kampfliga verstärkt.'
+            : 'PvP-Werte in der GO-Kampfliga abgeschwächt.',
+          pokemon: topUserPkm || undefined,
+          moveType: !topUserPkm ? typeDe : undefined,
+          diff: diff || undefined,
+          chips: [{ label: isBuff ? 'PvP-Buff' : 'PvP-Nerf', tone: isBuff ? 'emerald' : 'amber' }],
+          impacts
+        });
+      }
+    }
+  }
+
   // Deduplizieren und chronologisch absteigend sortieren (neueste zuerst)
   const seen = new Set();
-  const cleanEntries = entries.filter(e => {
-    if (seen.has(e.id)) return false;
-    seen.add(e.id);
-    return true;
-  }).slice(0, 25);
+  const cleanEntries = entries
+    .filter(e => {
+      if (seen.has(e.id)) return false;
+      seen.add(e.id);
+      return true;
+    })
+    .sort((a, b) => String(b.isoDate || '').localeCompare(String(a.isoDate || '')))
+    .slice(0, 28);
 
   const payload = {
     generatedAt: new Date().toISOString(),

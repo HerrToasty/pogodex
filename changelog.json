@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T10:44:51.174Z",
+  "generatedAt": "2026-12-04T10:52:42.526Z",
   "source": "mgrann03/pokemon-resources + pvpoke",
   "entries": [
     {
@@ -27,6 +27,40 @@
         }
       ],
       "impacts": []
+    },
+    {
+      "id": "640a37b-rel-771-Normal",
+      "date": "02.12.2026",
+      "isoDate": "2026-12-02T21:43:52Z",
+      "patch": "Pyukumuku",
+      "cat": "release",
+      "title": "Gufa",
+      "subtitle": "#0771 • Wasser",
+      "summary": "Neu in Pokémon GO veröffentlicht.",
+      "pokemon": {
+        "dex": 771,
+        "id": "dex-771",
+        "name": "Gufa",
+        "types": [
+          "Wasser"
+        ],
+        "mode": "normal",
+        "badge": "NEU"
+      },
+      "chips": [
+        {
+          "label": "Release",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvP",
+          "scope": "Superliga",
+          "isNew": true,
+          "to": "#61"
+        }
+      ]
     },
     {
       "id": "4486193-mp-batch",
@@ -357,6 +391,235 @@
           "scope": "Mega-Pixi • Fee-Raid",
           "isNew": true,
           "to": "#1"
+        }
+      ]
+    },
+    {
+      "id": "pvp-3b6d77a-SYNCHRONOISE",
+      "date": "01.12.2026",
+      "isoDate": "2026-12-01T22:31:17Z",
+      "patch": "PvP-Attacken-Rebalance",
+      "cat": "balance",
+      "title": "Synchrolärm (PvP-Rebalance)",
+      "subtitle": "Psycho • Lade-Attacke",
+      "summary": "PvP-Werte in der GO-Kampfliga verstärkt.",
+      "moveType": "Psycho",
+      "diff": {
+        "metric": "PvP-Energie",
+        "from": "40E",
+        "to": "35E",
+        "delta": "-5E"
+      },
+      "chips": [
+        {
+          "label": "PvP-Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": []
+    },
+    {
+      "id": "pvp-071b786-BLEAKWIND_STORM",
+      "date": "22.11.2026",
+      "isoDate": "2026-11-22T16:34:11Z",
+      "patch": "PvP-Attacken-Rebalance",
+      "cat": "balance",
+      "title": "Polarorkan (PvP-Rebalance)",
+      "subtitle": "Flug • Lade-Attacke",
+      "summary": "PvP-Werte in der GO-Kampfliga verstärkt.",
+      "moveType": "Flug",
+      "diff": {
+        "metric": "PvP-Stärke",
+        "from": "60",
+        "to": "70",
+        "delta": "+17%"
+      },
+      "chips": [
+        {
+          "label": "PvP-Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": []
+    },
+    {
+      "id": "pvp-071b786-BRUTAL_SWING",
+      "date": "22.11.2026",
+      "isoDate": "2026-11-22T16:34:11Z",
+      "patch": "PvP-Attacken-Rebalance",
+      "cat": "balance",
+      "title": "Wirbler (PvP-Rebalance)",
+      "subtitle": "Unlicht • Lade-Attacke",
+      "summary": "PvP-Werte in der GO-Kampfliga verstärkt.",
+      "pokemon": {
+        "dex": 635,
+        "id": "dex-635",
+        "name": "Trikephalo",
+        "types": [
+          "Unlicht",
+          "Drache"
+        ],
+        "mode": "normal",
+        "badge": "#0635"
+      },
+      "diff": {
+        "metric": "PvP-Stärke",
+        "from": "55",
+        "to": "60",
+        "delta": "+9%"
+      },
+      "chips": [
+        {
+          "label": "PvP-Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvP",
+          "scope": "Trikephalo • Superliga",
+          "isNew": true,
+          "to": "#12"
+        },
+        {
+          "mode": "PvP",
+          "scope": "Muk (Alolan) • Hyperliga",
+          "isNew": true,
+          "to": "#10"
+        }
+      ]
+    },
+    {
+      "id": "pvp-071b786-CROSS_CHOP",
+      "date": "22.11.2026",
+      "isoDate": "2026-11-22T16:34:11Z",
+      "patch": "PvP-Attacken-Rebalance",
+      "cat": "balance",
+      "title": "Kreuzhieb (PvP-Rebalance)",
+      "subtitle": "Kampf • Lade-Attacke",
+      "summary": "PvP-Werte in der GO-Kampfliga verstärkt.",
+      "pokemon": {
+        "dex": 68,
+        "id": "dex-68",
+        "name": "Machomei",
+        "types": [
+          "Kampf"
+        ],
+        "mode": "normal",
+        "badge": "#0068"
+      },
+      "diff": {
+        "metric": "PvP-Stärke",
+        "from": "55",
+        "to": "60",
+        "delta": "+9%"
+      },
+      "chips": [
+        {
+          "label": "PvP-Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvP",
+          "scope": "Machomei • Superliga",
+          "isNew": true,
+          "to": "#39"
+        },
+        {
+          "mode": "PvP",
+          "scope": "Machomei • Meisterliga",
+          "isNew": true,
+          "to": "#119"
+        }
+      ]
+    },
+    {
+      "id": "pvp-071b786-DIG",
+      "date": "22.11.2026",
+      "isoDate": "2026-11-22T16:34:11Z",
+      "patch": "PvP-Attacken-Rebalance",
+      "cat": "balance",
+      "title": "Schaufler (PvP-Rebalance)",
+      "subtitle": "Boden • Lade-Attacke",
+      "summary": "PvP-Werte in der GO-Kampfliga verstärkt.",
+      "pokemon": {
+        "dex": 660,
+        "id": "dex-660",
+        "name": "Grebbit",
+        "types": [
+          "Normal",
+          "Boden"
+        ],
+        "mode": "normal",
+        "badge": "#0660"
+      },
+      "diff": {
+        "metric": "PvP-Energie",
+        "from": "50E",
+        "to": "45E",
+        "delta": "-5E"
+      },
+      "chips": [
+        {
+          "label": "PvP-Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvP",
+          "scope": "Grebbit • Superliga",
+          "isNew": true,
+          "to": "#69"
+        }
+      ]
+    },
+    {
+      "id": "pvp-071b786-HEAT_WAVE",
+      "date": "22.11.2026",
+      "isoDate": "2026-11-22T16:34:11Z",
+      "patch": "PvP-Attacken-Rebalance",
+      "cat": "balance",
+      "title": "Hitzewelle (PvP-Rebalance)",
+      "subtitle": "Feuer • Lade-Attacke",
+      "summary": "PvP-Werte in der GO-Kampfliga verstärkt.",
+      "pokemon": {
+        "dex": 145,
+        "id": "dex-145",
+        "name": "Zapdos",
+        "types": [
+          "Elektro",
+          "Flug"
+        ],
+        "mode": "normal",
+        "badge": "#0145"
+      },
+      "diff": {
+        "metric": "PvP-Stärke",
+        "from": "75",
+        "to": "85",
+        "delta": "+13%"
+      },
+      "chips": [
+        {
+          "label": "PvP-Buff",
+          "tone": "emerald"
+        }
+      ],
+      "impacts": [
+        {
+          "mode": "PvP",
+          "scope": "Zapdos • Hyperliga",
+          "isNew": true,
+          "to": "#109"
+        },
+        {
+          "mode": "PvP",
+          "scope": "Zapdos • Meisterliga",
+          "isNew": true,
+          "to": "#78"
         }
       ]
     },

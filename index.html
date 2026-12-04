@@ -24542,6 +24542,33 @@
                 impacts: [{ mode: 'PvE', scope: 'Wasser-Raid', from: '#17', to: '#5', delta: 12, extra: 'eDPS +33,3%' }]
             },
             {
+                id: 'fb-rel-pyukumuku',
+                date: '02.12.2026',
+                patch: 'Tropical Paradise & GBL Season 29',
+                cat: 'release',
+                title: 'Gufa',
+                subtitle: '#0771 • Wasser',
+                summary: 'Neu in Pokémon GO veröffentlicht.',
+                pokemon: { dex: 771, id: 'dex-771', name: 'Gufa', types: ['Wasser'], mode: 'normal', badge: 'NEU' },
+                chips: [{ label: 'Release', tone: 'emerald' }],
+                impacts: [{ mode: 'PvP', scope: 'Superliga', isNew: true, to: '#61' }]
+            },
+            {
+                id: 'fb-newmove-kowtow',
+                date: '02.12.2026',
+                patch: 'Tropical Paradise & GBL Season 29',
+                cat: 'newmove',
+                title: 'Kniefallspalter* (Gladimperio)',
+                subtitle: '#0983 • Unlicht / Stahl',
+                summary: 'Gladimperio erhält Kniefallspalter* im Movepool.',
+                pokemon: { dex: 983, id: 'dex-983', name: 'Gladimperio', types: ['Unlicht', 'Stahl'], mode: 'normal', badge: '#0983' },
+                chips: [{ label: '+ Kniefallspalter*', tone: 'amber' }],
+                impacts: [
+                    { mode: 'PvE', scope: 'Unlicht-Raid', from: '#10', to: '#5', delta: 5, extra: 'eDPS +13,2%' },
+                    { mode: 'PvP', scope: 'Meisterliga', isNew: true, to: '#53' }
+                ]
+            },
+            {
                 id: 'fb-mega4-clefable',
                 date: '02.12.2026',
                 patch: 'Tropical Paradise & GBL Season 29',
@@ -24553,6 +24580,19 @@
                 diff: { metric: 'Raid-Stärke', from: '160', to: '192', delta: '+20%' },
                 chips: [{ label: 'Buff', tone: 'emerald' }],
                 impacts: [{ mode: 'PvE', scope: 'Fee-Raid', isNew: true, to: '#1' }]
+            },
+            {
+                id: 'fb-pvp-synchronoise',
+                date: '01.12.2026',
+                patch: 'PvP-Attacken-Rebalance',
+                cat: 'balance',
+                title: 'Synchrolärm (PvP-Rebalance)',
+                subtitle: 'Psycho • Lade-Attacke',
+                summary: 'PvP-Werte in der GO-Kampfliga verstärkt.',
+                moveType: 'Psycho',
+                diff: { metric: 'PvP-Energie', from: '40E', to: '35E', delta: '-5E' },
+                chips: [{ label: 'PvP-Buff', tone: 'emerald' }],
+                impacts: []
             }
         ];
 
@@ -24570,7 +24610,8 @@
             if (pogoChangelogState.loading || (pogoChangelogState.loaded && !force)) return;
             pogoChangelogState.loading = true;
             try {
-                const data = await fetchJsonWithTimeout('./changelog.json', 6500, true);
+                const data = (await fetchJsonWithTimeout('./changelog.json', 6500, true))
+                    || (await fetchJsonWithTimeout('https://raw.githubusercontent.com/HerrToasty/pogodex/main/changelog.json', 6500, true));
                 if (data && Array.isArray(data.entries) && data.entries.length > 0) {
                     pogoChangelogState.entries = data.entries;
                     pogoChangelogState.generatedAt = data.generatedAt || '';
