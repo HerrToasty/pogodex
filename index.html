@@ -85,34 +85,6 @@
             border: 1px solid var(--border-color);
         }
 
-        /* Team GO Rocket: Crypto-Kachel mit lila schimmerndem Rand (alle Rocket-Pokémon sind Crypto) */
-        .rocket-crypto-tile {
-            position: relative;
-            box-shadow: 0 0 0 1px rgba(168, 85, 247, 0.35), 0 0 10px rgba(168, 85, 247, 0.45);
-        }
-        .rocket-crypto-tile::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: inherit;
-            padding: 2px;
-            background: linear-gradient(130deg, #6d28d9, #c084fc, #581c87, #e9d5ff, #7c3aed, #6d28d9);
-            background-size: 300% 300%;
-            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            -webkit-mask-composite: xor;
-            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-            mask-composite: exclude;
-            animation: rocketCryptoShimmer 3.2s linear infinite;
-            pointer-events: none;
-            z-index: 25;
-        }
-        @keyframes rocketCryptoShimmer {
-            0% { background-position: 0% 50%; }
-            100% { background-position: 300% 50%; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .rocket-crypto-tile::after { animation: none; }
-        }
         .rocket-trainer-avatar img {
             image-rendering: auto;
             filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
@@ -11575,14 +11547,14 @@
                         <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-pink-500/15 text-pink-600 dark:text-pink-300 border border-pink-400/30">${escapeHtml(ae.durationLabel)}</span>
                     </div>
 
-                    <div class="max-w-[440px] rounded-[22px] overflow-hidden shadow-md border border-emerald-200/80 dark:border-white/15 bg-[#f2fbf7]">
+                    <div class="w-full rounded-[22px] overflow-hidden shadow-md border border-emerald-200/80 dark:border-white/15 bg-[#f2fbf7]">
                         <!-- Hochauflösendes Vektor-Artwork-Banner -->
-                        <div class="h-[112px] sm:h-[124px] w-full overflow-hidden bg-[#1da8b3]">
+                        <div class="h-[116px] sm:h-[144px] w-full overflow-hidden bg-[#1da8b3]">
                             ${renderAdventureEffectBannerSvg(ae.key, uid)}
                         </div>
 
                         <!-- Karten-Inhalt im originalen Pokémon-GO-Design -->
-                        <div class="px-4 sm:px-5 pt-3.5 pb-4 sm:pb-5 text-[#436163]">
+                        <div class="px-4 sm:px-6 pt-3.5 pb-4 sm:pb-5 text-[#436163]">
                             <div class="flex items-center justify-between gap-3">
                                 <div class="text-[19px] sm:text-[21px] font-extrabold tracking-tight leading-snug text-[#436163]">${escapeHtml(ae.nameDe)}</div>
                                 <button type="button"
@@ -11598,7 +11570,7 @@
 
                             <!-- Pinker EINSETZEN-Pill-Button + Kosten-Leiste -->
                             <div class="mt-3 flex items-center rounded-l-full rounded-r-xl bg-[#f7ebf1] overflow-hidden">
-                                <span class="px-7 sm:px-10 py-2.5 rounded-full text-white font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase shrink-0 select-none shadow-sm"
+                                <span class="px-8 sm:px-14 py-2.5 rounded-full text-white font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase shrink-0 select-none shadow-sm"
                                     style="background: linear-gradient(90deg, #e57bb1 0%, #e072aa 100%);">
                                     EINSETZEN
                                 </span>
@@ -25877,13 +25849,13 @@
         function renderRocketMiniStageTile(p, uid, { size = 44, showName = true } = {}) {
             const c1 = TYPE_META[p.types[0]]?.color || '#64748b';
             const c2 = p.types[1] ? (TYPE_META[p.types[1]]?.color || c1) : c1;
-            // Alle Rocket-Pokémon sind Crypto → normale Hero Stage + lila schimmernder Rand (.rocket-crypto-tile)
+            // Alle Rocket-Pokémon sind Crypto → normale Hero Stage + lila Crypto-Leuchten um das Sprite (.sprite-glow-crypto)
             const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
             const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `rk-${uid}`, 'normal');
             const inspectorArg = p.id
                 ? `'${String(p.id).replace(/'/g, "\\'")}'`
                 : String(p.dex);
-            const imgCls = size >= 44 ? 'w-9 h-9 relative z-10' : 'w-8 h-8 relative z-10';
+            const imgCls = size >= 44 ? 'w-9 h-9 relative z-10 sprite-glow-crypto' : 'w-8 h-8 relative z-10 sprite-glow-crypto';
             const boxW = showName ? Math.max(size + 22, 68) : size;
             const titleText = `${p.name}${p.isEncounter ? ' (Fangbar)' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''} – im Pokédex öffnen`;
 
@@ -25893,12 +25865,11 @@
                     class="inline-flex flex-col items-center gap-1 group cursor-pointer focus:outline-none"
                     style="width:${boxW}px;"
                     title="${escapeHtml(titleText)}">
-                    <span class="rocket-crypto-tile relative inline-flex items-center justify-center rounded-xl overflow-hidden transition-transform group-hover:scale-105 shrink-0"
-                        style="width:${size}px;height:${size}px;background:${stageBg};">
+                    <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm transition-transform group-hover:scale-105 shrink-0"
+                        style="width:${size}px;height:${size}px;background:${stageBg};background-repeat:no-repeat;">
                         ${overlaySvg}
                         ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
-                        ${p.canBeShiny ? '<span class="absolute top-0.5 right-1 z-30 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
-                        ${p.isEncounter ? '<span class="absolute bottom-1 left-1 z-30 w-2.5 h-2.5 rounded-full bg-emerald-500 border border-white shadow" title="Fangbar"></span>' : ''}
+                        ${p.canBeShiny ? '<span class="absolute top-0.5 right-1 z-20 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
                     </span>
                     ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
                 </button>
