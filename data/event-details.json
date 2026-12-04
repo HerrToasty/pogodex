@@ -1,8 +1,61 @@
 {
-  "updatedAt": "2026-12-04T21:43:42.108Z",
+  "updatedAt": "2026-12-04T22:45:21.718Z",
   "source": "leekduck+scrapedduck",
-  "count": 13,
+  "count": 38,
   "events": {
+    "tropical-paradise-2026": {
+      "freeBonuses": [
+        "2× Raid XP",
+        "5× Mega Energy for exploring with Slowpoke, Slowbro, or Slowking as your buddy after Mega Evolving Slowbro at least once",
+        "Trainer Battles: 6 power",
+        "Raid Battles: 6 power",
+        "Trainer Battles: 45 power and a guaranteed chance to decrease the opponent’s Attack by one stage",
+        "Raid Battles: 160 power"
+      ],
+      "deluxeBonuses": [
+        "Encounters with event-themed Pokémon",
+        "Lucky Egg",
+        "Rare Candy",
+        "Slowbro Mega Energy",
+        "Additional rewards",
+        "Additional encounters with event-themed Pokémon",
+        "Incense",
+        "Premium Battle Passes",
+        "Catch 10 Water-type Pokémon 100 PTS",
+        "Deluxe Catch 10 Water-type Pokémon 100 PTS",
+        "Win a raid 100 PTS",
+        "Hatch an Egg 40 PTS"
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "Catch 10 Grass‑type Pokémon POSSIBLE REWARDS Bounsweet Max CP 201 Min CP 178 Shroomish Max CP 347 Min CP 316 Tangela Max CP 959 Min CP 909",
+        "Catch 10 Water‑type Pokémon POSSIBLE REWARDS Psyduck Max CP 474 Min CP 439 Shellder Max CP 463 Min CP 428 Tentacool Max CP 446 Min CP 411",
+        "Catch 20 Grass‑ or Water‑type Pokémon POSSIBLE REWARDS Breloom Max CP 1126 Min CP 1071 Ludicolo Max CP 995 Min CP 944 Slowbro Max CP 1090 Min CP 1037",
+        "Power up Water‑type Pokémon 10 times REWARD ×25 Slowbro Mega Energy ×25",
+        "Win a raid POSSIBLE REWARDS Cloyster Max CP 1092 Min CP 1037 Shellder Max CP 463 Min CP 428 Starmie Max CP 1107 Min CP 1053 Staryu Max CP 495 Min CP 459"
+      ]
+    },
+    "gigantamax-inteleon-max-battle-day-2026": {
+      "freeBonuses": [
+        "Max Particle collection limit increased to 1,600",
+        "All Power Spots will host Gigantamax Battles",
+        "Power Spots will refresh more frequently",
+        "Additional Power Spots will be active",
+        "8× Max Particles from Power Spots",
+        "Up to three Special Trades for the day",
+        "From December 4 at 4:00 p.m. to December 5 at 8:00 p.m. PST (GMT −8), the daily Remote Raid limit will increase from 10 to 20",
+        "2× Max Particles from exploring*",
+        "1/4 Adventuring distance to receive Max Particles**",
+        "2× XP from Max Battles"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
     "mega-slowbro-in-mega-raids-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -145,7 +198,39 @@
       ],
       "raids": [],
       "eggs": [],
-      "research": []
+      "research": [
+        "Encounters with Pokémon featured in Community Days and Community Day Classics in 2026 that have a Special Background",
+        "1 Elite Charged TM",
+        "1 Elite Fast TM",
+        "1 Rocket Radar",
+        "And more!"
+      ]
+    },
+    "pokemon-champions-celebration-event-2026": {
+      "freeBonuses": [
+        "Increased chance to encounter Kecleon at PokéStops",
+        "7× GO Transporter Energy gained per hour to send a Pokémon from Pokémon GO to Pokémon HOME",
+        "2× Candy for catching Pokémon*",
+        "3,000 additional XP from completing Raid Battles"
+      ],
+      "deluxeBonuses": [
+        "GO Pass Deluxe: Receive up to two free Raid Passes per day from spinning Gym Photo Discs",
+        "Encounters with event-themed Pokémon",
+        "Golden Razz Berries",
+        "Silver Pinap Berries",
+        "Premium Battle Pass",
+        "And even more goodies!",
+        "Additional encounters with even more Pokémon!",
+        "Premium Battle Passes",
+        "Elite Charged TM",
+        "Rare Candy XL"
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "??? REWARD ×? Rare Candy ×?"
+      ]
     },
     "mega-gengar-in-mega-raids-december-2026": {
       "freeBonuses": [],
@@ -220,6 +305,40 @@
       "eggs": [],
       "research": []
     },
+    "clone-special-raid-day-2026": {
+      "freeBonuses": [
+        "Remote Raid limit increased to 20 from Friday, December 18, at 2:00 a.m. to Sunday, December 20, 2026, at 1:59 a.m. PST",
+        "Receive up to six free Raid Passes from spinning Gym Photo Discs from 12:00 a.m. to 11:59 p.m. local time",
+        "Receive up to 14 Raid Passes from spinning Gym Photo Discs",
+        "Increased chance to get Rare Candy XL from Raid Battles",
+        "50% more XP from Raid Battles",
+        "2× Stardust from Raid Battles"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "minior-showers-geminids-2026": {
+      "freeBonuses": [
+        "Increased Stardust for catching Minior",
+        "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day",
+        "Meteor Form: Higher Defense and lower Attack.",
+        "Core exposed: Higher Attack and lower Defense.",
+        "Orionids : October 19–24, 2026",
+        "Leonids : November 14–19, 2026",
+        "Geminids : December 11–16, 2026",
+        "Eta Aquariids : May 3–8, 2027",
+        "Southern Delta Aquariids : July 28–August 2, 2027",
+        "Perseids : August 10–15, 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
     "pokemonspotlighthour2026-12-17": {
       "freeBonuses": [
         "2× Evolution XP"
@@ -236,22 +355,15 @@
       "eggs": [],
       "research": []
     },
-    "ho-oh-in-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
+    "choose-your-path-daydream-destinations-2026-12-15": {
+      "freeBonuses": [
+        "Explore",
+        "Catch",
+        "Battle"
+      ],
       "deluxeBonuses": [],
       "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Ho-Oh",
-              "dex": 250,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
+      "raids": [],
       "eggs": [],
       "research": []
     },
@@ -266,6 +378,25 @@
             {
               "name": "Mega Skarmory",
               "dex": null,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "ho-oh-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Ho-Oh",
+              "dex": 250,
               "canBeShiny": true
             }
           ]
@@ -289,6 +420,54 @@
       "raids": [],
       "eggs": [],
       "research": []
+    },
+    "winter-holiday-2026": {
+      "freeBonuses": [
+        "1/2 Egg Hatch Distance when Eggs are placed in an Incubator during the event",
+        "1.5× XP from Raid Battles",
+        "Trainer Battles: 80 power",
+        "Raid Battles: 170 power"
+      ],
+      "deluxeBonuses": [
+        "GO Pass Deluxe: 2× Stardust from opening Gifts",
+        "GO Pass Deluxe: One additional free Raid Pass per day from spinning Gym Photo Discs",
+        "US$4.99: Upgrade to GO Pass Deluxe for additional rewards and faster progression.",
+        "US$6.99: GO Pass Deluxe + 6 Ranks also provides enough GO Points to reach Rank 7.",
+        "Encounters with event-themed Pokémon",
+        "A Premium Battle Pass",
+        "Golden Razz Berries",
+        "Glalie Mega Energy",
+        "Additional rewards",
+        "Additional encounters with event-themed Pokémon",
+        "An event-themed avatar item",
+        "Premium Battle Passes"
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "??? POSSIBLE REWARDS Swinub Max CP 317 Min CP 288 Holiday Delibird Max CP 469 Min CP 433 Cetoddle Max CP 557 Min CP 516",
+        "??? REWARD ×? Glalie Mega Energy ×?"
+      ]
+    },
+    "chingling-hatch-day-2026": {
+      "freeBonuses": [
+        "2× Candy from hatching Eggs*",
+        "1/2 Egg Hatch Distance*",
+        "Increased chance of hatching Shiny Chingling",
+        "Increased chance of receiving 2 km Eggs from spinning PokéStops",
+        "1/4 Egg Hatch Distance*"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "1/4 Egg Hatch Distance*",
+        "One Star Piece",
+        "Two Super Incubators",
+        "And more!"
+      ]
     },
     "lugia-in-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
@@ -345,6 +524,307 @@
           "canBeShiny": true
         }
       ],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "duolingo-timed-research-2026": {
+      "freeBonuses": [
+        "Starts: Tuesday, November 17, 2026, at 10:00 a.m. JST (Monday, November 16, at 5:00 p.m. PST)",
+        "Join by: Monday, December 21, 2026, at 11:59 p.m. local time",
+        "Finish the quest and claim rewards by: Tuesday, December 29, 2026, at 11:59 p.m. local time",
+        "Join Duo’s Pokémon Party in Duolingo by December 21.",
+        "Do at least one lesson a day on seven different days by December 29."
+      ],
+      "deluxeBonuses": [
+        "Redeem your offer code in the Pokémon GO Web Store ."
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "mega-falinks-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Falinks",
+              "dex": 870,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "go-pass-december-2026": {
+      "freeBonuses": [
+        "Encounter with Kyurem*",
+        "Rare Candy XL",
+        "Lucky Egg",
+        "And even more goodies!",
+        "One Timed Incubator",
+        "One Super Incubator",
+        "Additional encounters with even more Pokémon!",
+        "1.5× XP from increasing Friendship levels",
+        "2× Friendship bonus damage in raids",
+        "Open up to 40 Gifts per day",
+        "Receive up to 125 Gifts per day from spinning PokéStop and Gym Photo Discs",
+        "Hold 10 more Gifts in your Item Bag"
+      ],
+      "deluxeBonuses": [
+        "Premium Battle Pass",
+        "Win a raid 100 PTS",
+        "Hatch an Egg 40 PTS",
+        "Catch a Pokémon 5 PTS"
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "shadow-dialga-in-shadow-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Dialga",
+              "dex": 483,
+              "canBeShiny": false
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Tornadus (Therian)",
+              "dex": 641,
+              "canBeShiny": true
+            },
+            {
+              "name": "Thundurus (Therian)",
+              "dex": 642,
+              "canBeShiny": true
+            },
+            {
+              "name": "Landorus (Therian)",
+              "dex": 645,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": []
+    },
+    "choose-your-path-daydream-destinations-2027-01-12": {
+      "freeBonuses": [
+        "Explore",
+        "Catch",
+        "Battle"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "choose-your-path-daydream-destinations-2027-01-26": {
+      "freeBonuses": [
+        "Explore",
+        "Catch",
+        "Battle"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "pokemon-go-tour-alola-kaohsiung-2027": {
+      "freeBonuses": [
+        "Increased chance of encountering Shiny Pokémon",
+        "1/2 Hatch Distance for Eggs placed in Incubators during the event",
+        "Up to 6 Special Trades per day",
+        "1/2 Stardust cost for trades",
+        "Up to 9 daily Raid Passes from spinning Gym Photo Discs",
+        "Earn up to 3 hearts per day for playing with your buddy.",
+        "Earn up to 3 hearts per day for taking snapshots of your buddy.",
+        "Earn up to 3 hearts per day for following a Route with your buddy.",
+        "Earn up to 3 hearts per day for visiting a new place with your buddy."
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "choose-your-path-daydream-destinations-2027-02-16": {
+      "freeBonuses": [
+        "Explore",
+        "Catch",
+        "Battle"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "pokemon-go-tour-alola-los-angeles-2027": {
+      "freeBonuses": [
+        "Increased chance of encountering Shiny Pokémon",
+        "1/2 Hatch Distance for Eggs placed in Incubators during the event",
+        "Up to 6 Special Trades per day",
+        "1/2 Stardust cost for trades",
+        "Up to 9 daily Raid Passes from spinning Gym Photo Discs",
+        "Earn up to 3 hearts per day for playing with your buddy.",
+        "Earn up to 3 hearts per day for taking snapshots of your buddy.",
+        "Earn up to 3 hearts per day for following a Route with your buddy.",
+        "Earn up to 3 hearts per day for visiting a new place with your buddy."
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
+      "freeBonuses": [
+        "Additional 5,000 XP from completed raids",
+        "2× Candy for catching Pokémon"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
+      "freeBonuses": [
+        "Additional 5,000 XP from completed raids",
+        "2× Candy for catching Pokémon"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "season-25-daydream-destinations": {
+      "freeBonuses": [
+        "Increased XP from going up a Friendship level",
+        "2× Friendship bonus damage in raids",
+        "Increased limits on opening Gifts, receiving Gifts from PokéStop and Gym Photo Discs, and storing Gifts",
+        "2× Daily Adventure Incense duration",
+        "Increased XP and Stardust from hatching Eggs",
+        "Pokémon GO Tour: Alola – Los Angeles — Thursday, February 19, to Saturday, February 21, 2027",
+        "Pokémon GO Tour: Alola – Kaohsiung — Thursday, February 19, to Saturday, February 21, 2027",
+        "Pokémon GO Tour: Alola – Global — Saturday, February 27, and Sunday, February 28, 2027",
+        "December 12–13, 2026 — December Community Day",
+        "January 2, 2027 — January Community Day Classic",
+        "January 16, 2027 — January Community Day",
+        "February 6, 2027 — February Community Day"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "pokemon-go-tour-alola-global-2027": {
+      "freeBonuses": [
+        "Up to 6 Special Trades per day",
+        "1/2 Stardust cost for trades",
+        "Up to 3 Buddy hearts per day each for playing, taking snapshots, following a Route, and visiting a new place",
+        "Increased chance of encountering Shiny Pokémon during event hours",
+        "Double Incense duration during event hours",
+        "Up to 9 daily Raid Passes from spinning Photo Discs at Gyms"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "Dusk Mane Necrozma’s Sunsteel Strike Adventure Effect lasts twice as long.",
+        "5 additional Candy for completing Solgaleo raids.",
+        "Dawn Wings Necrozma’s Moongeist Beam Adventure Effect lasts twice as long.",
+        "5 additional Candy for completing Lunala raids."
+      ]
+    },
+    "minior-showers-southern-delta-aquariids-2027": {
+      "freeBonuses": [
+        "Increased Stardust for catching Minior",
+        "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day",
+        "Meteor Form: Higher Defense and lower Attack.",
+        "Core exposed: Higher Attack and lower Defense.",
+        "Orionids : October 19–24, 2026",
+        "Leonids : November 14–19, 2026",
+        "Geminids : December 11–16, 2026",
+        "Eta Aquariids : May 3–8, 2027",
+        "Southern Delta Aquariids : July 28–August 2, 2027",
+        "Perseids : August 10–15, 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "minior-showers-eta-aquariids-2027": {
+      "freeBonuses": [
+        "Increased Stardust for catching Minior",
+        "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day",
+        "Meteor Form: Higher Defense and lower Attack.",
+        "Core exposed: Higher Attack and lower Defense.",
+        "Orionids : October 19–24, 2026",
+        "Leonids : November 14–19, 2026",
+        "Geminids : December 11–16, 2026",
+        "Eta Aquariids : May 3–8, 2027",
+        "Southern Delta Aquariids : July 28–August 2, 2027",
+        "Perseids : August 10–15, 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": []
+    },
+    "minior-showers-perseids-2027": {
+      "freeBonuses": [
+        "Increased Stardust for catching Minior",
+        "Increased chance to encounter Minior from 5:00 p.m. to 9:00 p.m. local time each day",
+        "Meteor Form: Higher Defense and lower Attack.",
+        "Core exposed: Higher Attack and lower Defense.",
+        "Orionids : October 19–24, 2026",
+        "Leonids : November 14–19, 2026",
+        "Geminids : December 11–16, 2026",
+        "Eta Aquariids : May 3–8, 2027",
+        "Southern Delta Aquariids : July 28–August 2, 2027",
+        "Perseids : August 10–15, 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
       "raids": [],
       "eggs": [],
       "research": []
