@@ -1867,7 +1867,7 @@
                                 <span class="pogo-pill-face hover:brightness-95">
                                     <span class="pogo-pill-switch" aria-hidden="true"></span>
                                     <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2zm7 12l1.1 3L23 18l-2.9 1L19 22l-1.1-3L15 18l2.9-1L19 14zM5 15l.8 2.2L8 18l-2.2.8L5 21l-.8-2.2L2 18l2.2-.8L5 15z"/>
+                                        <path d="M9 1.6Q9 6.6 14 6.6Q9 6.6 9 11.6Q9 6.6 4 6.6Q9 6.6 9 1.6ZM17.4 7Q17.4 11.8 22.2 11.8Q17.4 11.8 17.4 16.6Q17.4 11.8 12.6 11.8Q17.4 11.8 17.4 7ZM10.8 12.8Q10.8 17.6 15.6 17.6Q10.8 17.6 10.8 22.4Q10.8 17.6 6 17.6Q10.8 17.6 10.8 12.8Z"/>
                                     </svg>
                                     <span>Shiny</span>
                                 </span>
@@ -11596,6 +11596,11 @@
             `;
         }
 
+        function renderShinyIconSvg(sizeClass = 'w-3.5 h-3.5', title = '') {
+            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="currentColor"${safeTitle}><path d="M9 1.6Q9 6.6 14 6.6Q9 6.6 9 11.6Q9 6.6 4 6.6Q9 6.6 9 1.6ZM17.4 7Q17.4 11.8 22.2 11.8Q17.4 11.8 17.4 16.6Q17.4 11.8 12.6 11.8Q17.4 11.8 17.4 7ZM10.8 12.8Q10.8 17.6 15.6 17.6Q10.8 17.6 10.8 22.4Q10.8 17.6 6 17.6Q10.8 17.6 10.8 12.8Z"/></svg>`;
+        }
+
         function renderDynamaxSvg(opts = {}) {
             const {
                 sizeClass = 'w-4 h-4',
@@ -16850,7 +16855,7 @@
                                         #${String(p.dex).padStart(4, '0')}
                                     </span>
                                     ${regionalHeroPillHtml}
-                                    ${isShinyActive ? '<span class="px-2 py-0.5 rounded-lg bg-amber-400/25 text-amber-200 border border-amber-300/40 text-[10px] font-black uppercase">✦ Shiny</span>' : ''}
+                                    ${isShinyActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/25 text-amber-200 border border-amber-300/40 text-[10px] font-black uppercase">${renderShinyIconSvg('w-3 h-3')} Shiny</span>` : ''}
                                     ${!isReleased ? `<span class="px-2 py-0.5 rounded-lg bg-slate-900/75 border border-white/15 backdrop-blur-sm text-white text-[10px] font-black uppercase">${formRelease.badgeLabel}</span>` : ''}
                                 </div>
                                 ${heroRankingPillsHtml}
@@ -17777,9 +17782,9 @@
                                     <button
                                         type="button"
                                         onclick="onDexShinyToggle(true)"
-                                        class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition ${isShinyActive ? 'bg-amber-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                                        class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition ${isShinyActive ? 'bg-amber-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
                                     >
-                                        ✦ Shiny
+                                        ${renderShinyIconSvg('w-3 h-3')} Shiny
                                     </button>
                                 </div>
                             </div>
@@ -17799,7 +17804,7 @@
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <h4 class="text-lg sm:text-xl font-black tracking-tight ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
-                                        ${isShinyActive ? '<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 text-[10px] font-black uppercase">✦ Schillernd</span>' : ''}
+                                        ${isShinyActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 text-[10px] font-black uppercase">${renderShinyIconSvg('w-3 h-3')} Schillernd</span>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1.5 mt-1">
                                         ${renderTypeBadges(p.types, false)}
@@ -20371,7 +20376,7 @@
                                     >
                                         ${fp.dex ? renderSpriteImg(fp.dex, fp.name, 'w-5 h-5 shrink-0', fp.dex) : ''}
                                         <span class="truncate max-w-[110px]">${fp.name}</span>
-                                        ${fp.canBeShiny ? '<span class="text-amber-500" title="Als Shiny verfügbar">✦</span>' : ''}
+                                        ${fp.canBeShiny ? `<span class="inline-flex items-center text-amber-500" title="Als Shiny verfügbar">${renderShinyIconSvg('w-3.5 h-3.5', 'Als Shiny verfügbar')}</span>` : ''}
                                     </button>
                                 `).join('')}
                                 ${featuredEntries.length > 8 ? `<span class="text-[10px] font-extrabold opacity-65">+${featuredEntries.length - 8} weitere</span>` : ''}
@@ -21115,7 +21120,7 @@
                     featureFlags.push({ label: rbCount === 1 ? '1 Raid-Boss' : `${rbCount} Raid-Bosse`, cls: 'bg-rose-500/15 text-rose-500' });
                 }
                 if (anyShinyFeatured) {
-                    featureFlags.push({ label: '✦ Shiny-Chance', cls: 'bg-amber-500/15 text-amber-600 dark:text-amber-400' });
+                    featureFlags.push({ label: `${renderShinyIconSvg('w-3 h-3')} Shiny-Chance`, cls: 'inline-flex items-center gap-1 bg-amber-500/15 text-amber-600 dark:text-amber-400' });
                 }
 
                 return {
@@ -25869,7 +25874,7 @@
                         style="width:${size}px;height:${size}px;background:${stageBg};background-repeat:no-repeat;">
                         ${overlaySvg}
                         ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
-                        ${p.canBeShiny ? '<span class="absolute top-0.5 right-1 z-20 text-[10px] leading-none text-amber-300 drop-shadow" title="Shiny möglich">✦</span>' : ''}
+                        ${p.canBeShiny ? `<span class="absolute top-0.5 right-0.5 z-20 text-amber-300 drop-shadow leading-none" title="Shiny möglich">${renderShinyIconSvg('w-3.5 h-3.5', 'Shiny möglich')}</span>` : ''}
                     </span>
                     ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
                 </button>
@@ -26027,8 +26032,8 @@
             }
             if (shinyBtn) {
                 shinyBtn.className = pogoRocketState.shinyOnly
-                    ? 'h-9 px-3 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-600 dark:text-amber-300 text-xs font-black cursor-pointer transition shrink-0'
-                    : 'themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0 hover:brightness-95';
+                    ? 'inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-600 dark:text-amber-300 text-xs font-black cursor-pointer transition shrink-0'
+                    : 'inline-flex items-center gap-1 themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0 hover:brightness-95';
             }
             if (standEl && pogoRocketState.updatedAt) {
                 const d = new Date(pogoRocketState.updatedAt);
@@ -26087,7 +26092,7 @@
                                                 <div class="rounded-xl ${slotBoxCls} p-2.5 space-y-2" style="${slotStyle}">
                                                     <div class="flex items-center justify-between gap-1">
                                                         <span class="text-[11px] font-black ${isCatch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-70'}">Slot ${slot.num}${isCatch ? ' • Fangbar' : ''}</span>
-                                                        ${slot.list.some(p => p.canBeShiny) ? '<span class="text-[10px] font-black text-amber-500">✦ Shiny</span>' : ''}
+                                                        ${slot.list.some(p => p.canBeShiny) ? `<span class="inline-flex items-center gap-0.5 text-[10px] font-black text-amber-500">${renderShinyIconSvg('w-3 h-3')} Shiny</span>` : ''}
                                                     </div>
                                                     <div class="flex flex-wrap gap-1.5">
                                                         ${slot.list.map((p, i) => renderRocketMiniStageTile(p, `${b.uid}-s${slot.num}-${i}`, { size: 44 })).join('')}
@@ -26233,8 +26238,8 @@
                         class="themed-sub rounded-xl px-3 h-9 text-xs font-bold focus:outline-none flex-1 min-w-0"
                     />
                     <button id="pogoRocketShinyToggle" type="button" onclick="toggleRocketShinyOnly()"
-                        class="themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0">
-                        ✦ Nur Shiny-Chance
+                        class="themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0 inline-flex items-center gap-1">
+                        ${renderShinyIconSvg('w-3.5 h-3.5')} Nur Shiny-Chance
                     </button>
                 </div>
 
@@ -26324,7 +26329,7 @@
                                 <div class="space-y-1">
                                     <div class="flex items-center justify-center gap-1.5 flex-wrap">
                                         <span class="text-sm font-black leading-tight">${selectedItem.name}</span>
-                                        ${selectedItem.shiny ? '<span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 text-[9px] font-black leading-none" title="Als Shiny verfügbar">✦ Shiny</span>' : ''}
+                                        ${selectedItem.shiny ? `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 text-[9px] font-black leading-none" title="Als Shiny verfügbar">${renderShinyIconSvg('w-3 h-3')} Shiny</span>` : ''}
                                     </div>
                                     <div class="max-w-[100px] mx-auto">
                                         <div class="h-1 rounded-full overflow-hidden" style="background: linear-gradient(90deg, ${selMeta1.color}, ${selMeta2.color});"></div>
@@ -26422,7 +26427,7 @@
                                 <div class="space-y-1">
                                     <div class="flex items-center justify-center gap-1 min-w-0">
                                         <span class="text-xs font-black leading-tight truncate group-hover:text-emerald-500 transition">${item.name}</span>
-                                        ${item.shiny ? '<span class="text-[9px] font-black text-amber-500 shrink-0" title="Als Shiny verfügbar">✦</span>' : ''}
+                                        ${item.shiny ? `<span class="inline-flex items-center text-amber-500 shrink-0" title="Als Shiny verfügbar">${renderShinyIconSvg('w-3 h-3', 'Als Shiny verfügbar')}</span>` : ''}
                                     </div>
                                     <div class="max-w-[90px] mx-auto">
                                         <div class="h-1 rounded-full overflow-hidden" style="background: linear-gradient(90deg, ${rMeta1.color}, ${rMeta2.color});"></div>
