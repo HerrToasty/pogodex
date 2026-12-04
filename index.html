@@ -1866,8 +1866,8 @@
                                 <input type="checkbox" id="dexListToggleShiny" onchange="onDexShinyToggle(this.checked)"/>
                                 <span class="pogo-pill-face hover:brightness-95">
                                     <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                        <path d="M9 1.6Q9 6.6 14 6.6Q9 6.6 9 11.6Q9 6.6 4 6.6Q9 6.6 9 1.6ZM17.4 7Q17.4 11.8 22.2 11.8Q17.4 11.8 17.4 16.6Q17.4 11.8 12.6 11.8Q17.4 11.8 17.4 7ZM10.8 12.8Q10.8 17.6 15.6 17.6Q10.8 17.6 10.8 22.4Q10.8 17.6 6 17.6Q10.8 17.6 10.8 12.8Z"/>
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                                        <path d="M24 1.7L31.5 17L46.5 24.5L31.5 32L24 47.3L16.5 32L1.5 24.5L16.5 17ZM75.5 27.2L83 42.5L98 50L83 57.5L75.5 72.8L68 57.5L53 50L68 42.5ZM37.5 52.2L45 67.5L60 75L45 82.5L37.5 97.8L30 82.5L15 75L30 67.5Z"/>
                                     </svg>
                                     <span>Shiny</span>
                                 </span>
@@ -11598,7 +11598,7 @@
 
         function renderShinyIconSvg(sizeClass = 'w-3.5 h-3.5', title = '') {
             const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
-            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="currentColor"${safeTitle}><path d="M9 1.6Q9 6.6 14 6.6Q9 6.6 9 11.6Q9 6.6 4 6.6Q9 6.6 9 1.6ZM17.4 7Q17.4 11.8 22.2 11.8Q17.4 11.8 17.4 16.6Q17.4 11.8 12.6 11.8Q17.4 11.8 17.4 7ZM10.8 12.8Q10.8 17.6 15.6 17.6Q10.8 17.6 10.8 22.4Q10.8 17.6 6 17.6Q10.8 17.6 10.8 12.8Z"/></svg>`;
+            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 100 100" fill="currentColor"${safeTitle}><path d="M24 1.7L31.5 17L46.5 24.5L31.5 32L24 47.3L16.5 32L1.5 24.5L16.5 17ZM75.5 27.2L83 42.5L98 50L83 57.5L75.5 72.8L68 57.5L53 50L68 42.5ZM37.5 52.2L45 67.5L60 75L45 82.5L37.5 97.8L30 82.5L15 75L30 67.5Z"/></svg>`;
         }
 
         function renderDynamaxSvg(opts = {}) {
