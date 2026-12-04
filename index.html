@@ -24824,7 +24824,37 @@
             return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${chipToneCls(ch.tone)}" ${ch.tone === 'neutral' ? 'style="border-color: var(--border-color);"' : ''}>${escapeHtml(label)}</span>`;
         }
 
-        function renderChangelogImpactPill(imp) {
+        function openChangelogPvpRanking(leagueKey, isMegaLeague = false) {
+            const targetKey = leagueKey || '1500';
+            if (Boolean(appState.pvpMegaEdition) !== Boolean(isMegaLeague)) {
+                togglePvpMegaEdition(Boolean(isMegaLeague));
+            }
+            setPvpLeagueFilter(targetKey);
+            switchTab('pvp');
+        }
+
+        function resolveChangelogImpactPokemonId(entry, pokeLabel = '') {
+            const labelLower = String(pokeLabel || '').trim().toLowerCase();
+            if (labelLower) {
+                const exact = FULL_DEX_LIST.find(e => String(e.name || '').toLowerCase() === labelLower);
+                if (exact) return exact.id;
+            }
+            if (entry?.pokemon) {
+                const resolved = resolveChangelogDexEntry(entry.pokemon);
+                if (resolved?.id) return resolved.id;
+                if (entry.pokemon.id) return entry.pokemon.id;
+            }
+            if (Array.isArray(entry?.multiPokemon) && entry.multiPokemon.length > 0) {
+                const matched = labelLower
+                    ? entry.multiPokemon.find(p => String(p.name || '').toLowerCase() === labelLower)
+                    : entry.multiPokemon[0];
+                const resolved = resolveChangelogDexEntry(matched || entry.multiPokemon[0]);
+                if (resolved?.id) return resolved.id;
+            }
+            return '';
+        }
+
+        function renderChangelogImpactPill(imp, entry) {
             const scopeStr = String(imp.scope || '').trim();
             const toNum = Number(String(imp.to || '').replace(/[^0-9]/g, '')) || 0;
             const isTop10 = toNum > 0 && toNum <= 10;
@@ -24857,18 +24887,28 @@
                 }
                 const typeName = typePart.replace(/-Raid$/i, '').trim();
                 const hasType = Boolean(typeName && TYPE_META[typeName]);
-                const titleText = `Raid-Angreifer (${scopeStr}): ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''}`;
+                const targetType = hasType ? typeName : 'ALL';
+                const targetPokeId = resolveChangelogImpactPokemonId(entry, pokeLabel);
+                const safeTypeArg = String(targetType).replace(/'/g, "\\'");
+                const safePokeArg = String(targetPokeId).replace(/'/g, "\\'");
+                const titleText = `Raid-Angreifer (${scopeStr}): ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''} – Zur Rangliste springen`;
                 return `
-                    <div class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full themed-card border text-xs font-black leading-none shadow-sm flex-wrap" style="border-color: var(--border-color);" title="${escapeHtml(titleText)}">
+                    <button
+                        type="button"
+                        onclick="openFullRankingFromInspector('${safeTypeArg}', '${safePokeArg}', false, false, 'attacker')"
+                        class="inline-flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 rounded-full themed-card border hover:border-emerald-500/60 hover:brightness-95 dark:hover:brightness-110 transition cursor-pointer text-xs font-black leading-none shadow-sm flex-wrap"
+                        style="border-color: var(--border-color);"
+                        title="${escapeHtml(titleText)}"
+                    >
                         ${CHANGELOG_RAID_ICON_SVG}
                         ${hasType ? renderTypeIconImg(typeName, 'w-5 h-5', 'shrink-0') : ''}
                         ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold opacity-85">${escapeHtml(pokeLabel)}</span>` : ''}
                         ${rankHtml}
                         ${imp.extra ? `<span class="font-sans text-[10px] font-bold opacity-65">${escapeHtml(imp.extra)}</span>` : ''}
-                    </div>`;
+                    </button>`;
             }
 
-            // PvP: entsprechendes Liga-Symbol statt "PvP"-Text
+            // PvP: entsprechendes Liga-Symbol statt "PvP"-Text -> Klick springt direkt in die Liga
             let pokeLabel = '';
             let leaguePart = scopeStr;
             if (scopeStr.includes('•')) {
@@ -24879,14 +24919,20 @@
             const isMegaLeague = /mega/i.test(leaguePart);
             const leagueKey = /hyper/i.test(leaguePart) ? '2500' : (/meister|master/i.test(leaguePart) ? '10000' : '1500');
             const leagueTitle = leaguePart || (leagueKey === '2500' ? 'Hyperliga' : (leagueKey === '10000' ? 'Meisterliga' : 'Superliga'));
-            const titleText = `${leagueTitle}${pokeLabel ? ` (${pokeLabel})` : ''}: ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''}`;
+            const titleText = `${leagueTitle}${pokeLabel ? ` (${pokeLabel})` : ''}: ${imp.isNew ? imp.to : `${imp.from} → ${imp.to}`}${imp.extra ? ` • ${imp.extra}` : ''} – Zur PvP-Rangliste springen`;
             return `
-                <div class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full themed-card border text-xs font-black leading-none shadow-sm flex-wrap" style="border-color: var(--border-color);" title="${escapeHtml(titleText)}">
+                <button
+                    type="button"
+                    onclick="openChangelogPvpRanking('${leagueKey}', ${isMegaLeague})"
+                    class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-1 rounded-full themed-card border hover:border-emerald-500/60 hover:brightness-95 dark:hover:brightness-110 transition cursor-pointer text-xs font-black leading-none shadow-sm flex-wrap"
+                    style="border-color: var(--border-color);"
+                    title="${escapeHtml(titleText)}"
+                >
                     ${renderPvpLeagueSvg(leagueKey, { sizeClass: 'w-5 h-5', title: leagueTitle, mega: isMegaLeague })}
                     ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold opacity-85">${escapeHtml(pokeLabel)}</span>` : ''}
                     ${rankHtml}
                     ${imp.extra ? `<span class="font-sans text-[10px] font-bold opacity-65">${escapeHtml(imp.extra)}</span>` : ''}
-                </div>`;
+                </button>`;
         }
 
         function renderChangelogEntryCard(entry, uid, isLatest = false) {
@@ -24918,7 +24964,7 @@
             const impactsHtml = (Array.isArray(entry.impacts) && entry.impacts.length > 0) ? `
                 <div class="mt-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
                     <div class="flex flex-wrap items-center gap-1.5">
-                        ${entry.impacts.map(renderChangelogImpactPill).join('')}
+                        ${entry.impacts.map(imp => renderChangelogImpactPill(imp, entry)).join('')}
                     </div>
                 </div>` : '';
 
