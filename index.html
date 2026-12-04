@@ -11687,24 +11687,92 @@
         }
 
         const EVENT_ITEM_ICON_RULES = [
+            // Bonbons & Ressourcen
             { re: /\b(sonderbonbon[\s-]*xl|rare\s*candy\s*xl)\b/i, file: 'rare-candy-xl.webp', alt: 'Sonderbonbon-XL' },
             { re: /\b(sonderbonbon|rare\s*cand(?:y|ies))\b/i, file: 'rare-candy.webp', alt: 'Sonderbonbon' },
-            { re: /\b(goldene?\s*himmihbeere|golden\s*razz)\b/i, file: 'golden-razz.webp', alt: 'Goldene Himmihbeere' },
-            { re: /\b(silberne?\s*sananabeere|silver\s*pinap)\b/i, file: 'silver-pinap.webp', alt: 'Silberne Sananabeere' },
-            { re: /\b(gl[uü]cks-?ei(?:er)?|lucky\s*eggs?)\b/i, file: 'lucky-egg.webp', alt: 'Glücks-Ei' },
             { re: /\b(sternenst[uü]ck(?:e)?|star\s*pieces?)\b/i, file: 'star-piece.webp', alt: 'Sternenstück' },
+            { re: /\b(sternenstaub|stardust)\b/i, file: 'stardust.webp', alt: 'Sternenstaub' },
+            { re: /\b(pok[eé]m[uü]nzen?|pok[eé]\s*coins?)\b/i, file: 'poke-coin.webp', alt: 'PokéMünzen' },
+            // Dynamax & Fusion / Spezial-Energien
+            { re: /\b(dyna-?pilz(?:e)?|max\s*mushrooms?)\b/i, file: 'max-mushroom.webp', alt: 'Dyna-Pilz' },
+            { re: /\b(dyna-?partikel-?packs?|max\s*particle\s*packs?)\b/i, file: 'max-particle-pack.webp', alt: 'Dyna-Partikel-Pack' },
+            { re: /\b(dyna-?partikel|max\s*particles?)\b/i, file: 'max-particles.webp', alt: 'Dyna-Partikel' },
+            { re: /\b(link-?ladungen?|link\s*charges?)\b/i, file: 'link-charges.webp', alt: 'Link-Ladungen' },
+            { re: /\b(solar-?fusions-?energie|solar\s*fusion\s*energy)\b/i, file: 'solar-fusion-energy.webp', alt: 'Solar-Fusionsenergie' },
+            { re: /\b(lunar-?fusions-?energie|lunar\s*fusion\s*energy)\b/i, file: 'lunar-fusion-energy.webp', alt: 'Lunar-Fusionsenergie' },
+            { re: /\b(flammen-?fusions-?energie|blaze\s*fusion\s*energy)\b/i, file: 'blaze-fusion-energy.webp', alt: 'Flammen-Fusionsenergie' },
+            { re: /\b(volt-?fusions-?energie|volt\s*fusion\s*energy)\b/i, file: 'volt-fusion-energy.webp', alt: 'Volt-Fusionsenergie' },
+            { re: /\b(k[oö]nigsschwert-?energie|crowned\s*sword\s*energy)\b/i, file: 'crowned-sword-energy.webp', alt: 'Königsschwert-Energie' },
+            { re: /\b(k[oö]nigsschild-?energie|crowned\s*shield\s*energy)\b/i, file: 'crowned-shield-energy.webp', alt: 'Königsschild-Energie' },
+            // Beeren
+            { re: /\b(goldene?\s*himmihbeere[n]?|golden\s*razz(?:\s*berr(?:y|ies))?)\b/i, file: 'golden-razz.webp', alt: 'Goldene Himmihbeere' },
+            { re: /\b(silberne?\s*sananabeere[n]?|silver\s*pinap(?:\s*berr(?:y|ies))?)\b/i, file: 'silver-pinap.webp', alt: 'Silberne Sananabeere' },
+            { re: /\b(himmihbeere[n]?|razz\s*berr(?:y|ies))\b/i, file: 'razz-berry.webp', alt: 'Himmihbeere' },
+            { re: /\b(sananabeere[n]?|pinap\s*berr(?:y|ies))\b/i, file: 'pinap-berry.webp', alt: 'Sananabeere' },
+            { re: /\b(nanabbeere[n]?|nanab\s*berr(?:y|ies))\b/i, file: 'nanab-berry.webp', alt: 'Nanabbeere' },
+            // Bälle
+            { re: /\b(meisterb[aä]ll(?:e)?|master\s*balls?)\b/i, file: 'master-ball.webp', alt: 'Meisterball' },
+            { re: /\b(ultrab[aä]ll(?:e)?|beast\s*balls?)\b/i, file: 'beast-ball.webp', alt: 'Ultraball' },
+            { re: /\b(safarib[aä]ll(?:e)?|safari\s*balls?)\b/i, file: 'safari-ball.webp', alt: 'Safariball' },
+            { re: /\b(premierb[aä]ll(?:e)?|premier\s*balls?)\b/i, file: 'premier-ball.webp', alt: 'Premierball' },
+            { re: /\b(hyperb[aä]ll(?:e)?|ultra\s*balls?)\b/i, file: 'ultra-ball.webp', alt: 'Hyperball' },
+            { re: /\b(superb[aä]ll(?:e)?|great\s*balls?)\b/i, file: 'great-ball.webp', alt: 'Superball' },
+            { re: /\b(pok[eé]b[aä]ll(?:e)?|pok[eé]\s*balls?)\b/i, file: 'poke-ball.webp', alt: 'Pokéball' },
+            // Lockmodule & Rauch
+            { re: /\b(gletscher-?lockmodul(?:e)?|glacial\s*lure(?:\s*modules?)?)\b/i, file: 'glacial-lure-module.webp', alt: 'Gletscher-Lockmodul' },
+            { re: /\b(moos-?lockmodul(?:e)?|mossy\s*lure(?:\s*modules?)?)\b/i, file: 'mossy-lure-module.webp', alt: 'Moos-Lockmodul' },
+            { re: /\b(magnet-?lockmodul(?:e)?|magnetic\s*lure(?:\s*modules?)?)\b/i, file: 'magnetic-lure-module.webp', alt: 'Magnet-Lockmodul' },
+            { re: /\b(regen-?lockmodul(?:e)?|rainy\s*lure(?:\s*modules?)?)\b/i, file: 'rainy-lure-module.webp', alt: 'Regen-Lockmodul' },
+            { re: /\b(gold-?lockmodul(?:e)?|goldene[sr]?\s*lockmodul(?:e)?|golden\s*lure(?:\s*modules?)?)\b/i, file: 'golden-lure-module.webp', alt: 'Gold-Lockmodul' },
             { re: /\b(lockmodul(?:e)?|lure\s*modules?)\b/i, file: 'lure-module.webp', alt: 'Lockmodul' },
+            { re: /\b(t[aä]gliche[rn]?\s*abenteuerrauch|daily\s*adventure\s*incense)\b/i, file: 'daily-adventure-incense.webp', alt: 'Täglicher Abenteuerrauch' },
             { re: /\b(rauch|incense)\b/i, file: 'incense.webp', alt: 'Rauch' },
+            // Boosts, Brutmaschinen & Tickets
+            { re: /\b(gl[uü]cks-?ei(?:er)?|lucky\s*eggs?)\b/i, file: 'lucky-egg.webp', alt: 'Glücks-Ei' },
+            { re: /\b(gl[uü]cks-?klimbim|lucky\s*trinket)\b/i, file: 'lucky-trinket.webp', alt: 'Glücks-Klimbim' },
+            { re: /\b(knursp(?:e)?|poffins?)\b/i, file: 'poffin.webp', alt: 'Knursp' },
+            { re: /\b(goldkronkorken|gold\s*bottle\s*caps?)\b/i, file: 'gold-bottle-cap.webp', alt: 'Goldkronkorken' },
+            { re: /\b(silberkronkorken|silver\s*bottle\s*caps?)\b/i, file: 'silver-bottle-cap.webp', alt: 'Silberkronkorken' },
+            { re: /\b(super-?brutmaschinen?|super\s*incubators?)\b/i, file: 'super-egg-incubator.webp', alt: 'Super-Brutmaschine' },
+            { re: /\b(ei-?brutmaschinen?|brutmaschinen?|egg\s*incubators?|incubators?)\b/i, file: 'egg-incubator.webp', alt: 'Ei-Brutmaschine' },
+            { re: /\b(fern-?raid-?p[aä]ss(?:e|en)?|remote\s*raid\s*pass(?:es)?)\b/i, file: 'remote-raid-pass.webp', alt: 'Fern-Raid-Pass' },
             { re: /\b(premium-?kampf-?p[aä]ss(?:e|en)?|premium\s*battle\s*pass(?:es)?|battle\s*pass(?:es)?)\b/i, file: 'battle-pass.webp', alt: 'Premium-Kampf-Pass' },
             { re: /\b(raid-?p[aä]ss(?:e|en)?|raid\s*pass(?:es)?)\b/i, file: 'raid-pass.webp', alt: 'Raid-Pass' },
-            { re: /\b(top-?tr[aä]nk(?:e)?|max\s*potions?|tr[aä]nk(?:e)?|potions?)\b/i, file: 'max-potion.webp', alt: 'Top-Trank' },
-            { re: /\b(hyperb[aä]ll(?:e)?|ultra\s*balls?)\b/i, file: 'ultra-ball.webp', alt: 'Hyperball' },
+            { re: /\b(event-?tickets?|tickets?)\b/i, file: 'ticket-pink.webp', alt: 'Event-Ticket' },
+            // TMs
             { re: /\b(top-?lade-?tms?|elite\s*charged\s*tms?)\b/i, file: 'elite-charged-tm.webp', alt: 'Top-Lade-TM' },
             { re: /\b(top-?sofort-?tms?|elite\s*fast\s*tms?)\b/i, file: 'elite-fast-tm.webp', alt: 'Top-Sofort-TM' },
             { re: /\b(lade-?tms?|charged\s*tms?)\b/i, file: 'charged-tm.webp', alt: 'Lade-TM' },
             { re: /\b(sofort-?tms?|fast\s*tms?)\b/i, file: 'fast-tm.webp', alt: 'Sofort-TM' },
-            { re: /\b(top-?beleber|beleber|revives?)\b/i, file: 'revive.webp', alt: 'Beleber' },
-            { re: /\b(geschenk(?:e|en)?|gifts?)\b/i, file: 'gift.webp', alt: 'Geschenk' }
+            // Medizin
+            { re: /\b(top-?tr[aä]nk(?:e)?|max\s*potions?)\b/i, file: 'max-potion.webp', alt: 'Top-Trank' },
+            { re: /\b(hypertr[aä]nk(?:e)?|hyper\s*potions?)\b/i, file: 'hyper-potion.webp', alt: 'Hypertrank' },
+            { re: /\b(supertr[aä]nk(?:e)?|super\s*potions?)\b/i, file: 'super-potion.webp', alt: 'Supertrank' },
+            { re: /\b(tr[aä]nk(?:e)?|potions?)\b/i, file: 'potion.webp', alt: 'Trank' },
+            { re: /\b(top-?beleber|max\s*revives?)\b/i, file: 'max-revive.webp', alt: 'Top-Beleber' },
+            { re: /\b(beleber|revives?)\b/i, file: 'revive.webp', alt: 'Beleber' },
+            // Team GO Rocket
+            { re: /\b(super-?rocket-?radars?)\b/i, file: 'super-rocket-radar.webp', alt: 'Super-Rocket-Radar' },
+            { re: /\b(rocket-?radars?)\b/i, file: 'rocket-radar.webp', alt: 'Rocket-Radar' },
+            { re: /\b(mysteri[oö]se[ns]?\s*bauteil(?:e|en)?|mysterious\s*components?)\b/i, file: 'mysterious-component.webp', alt: 'Mysteriöses Bauteil' },
+            { re: /\b(erl[oö]sungs-?edelstein(?:e)?|purified\s*gems?)\b/i, file: 'purified-gem.webp', alt: 'Erlösungs-Edelstein' },
+            { re: /\b(crypto-?scherben?|shadow\s*shards?)\b/i, file: 'shadow-shard.webp', alt: 'Crypto-Scherbe' },
+            // Entwicklungs- & Spezial-Items
+            { re: /\b(sinnoh-?stein(?:e)?|sinnoh\s*stones?)\b/i, file: 'sinnoh-stone.webp', alt: 'Sinnoh-Stein' },
+            { re: /\b(einall-?stein(?:e)?|unova\s*stones?)\b/i, file: 'unova-stone.webp', alt: 'Einall-Stein' },
+            { re: /\b(sonnenstein(?:e)?|sun\s*stones?)\b/i, file: 'sun-stone.webp', alt: 'Sonnenstein' },
+            { re: /\b(metallmantel|metal\s*coats?)\b/i, file: 'metal-coat.webp', alt: 'Metallmantel' },
+            { re: /\b(king-?stein(?:e)?|king'?s\s*rocks?)\b/i, file: 'kings-rock.webp', alt: 'King-Stein' },
+            { re: /\b(drachenhaut|dragon\s*scales?)\b/i, file: 'dragon-scale.webp', alt: 'Drachenhaut' },
+            { re: /\b(up-?grade)\b/i, file: 'upgrade.webp', alt: 'Up-Grade' },
+            { re: /\b(gierspenst-?m[uü]nzen?|gimmighoul\s*coins?)\b/i, file: 'gimmighoul-coins.webp', alt: 'Gierspenst-Münze' },
+            { re: /\b(s[uü][sß]er\s*apfel|sweet\s*apples?)\b/i, file: 'sweet-apple.webp', alt: 'Süßer Apfel' },
+            { re: /\b(saurer\s*apfel|tart\s*apples?)\b/i, file: 'tart-apple.webp', alt: 'Saurer Apfel' },
+            { re: /\b(sirupapfel|syrupy\s*apples?)\b/i, file: 'syrupy-apple.webp', alt: 'Sirupapfel' },
+            { re: /\b(meteorit(?:en)?|meteorites?)\b/i, file: 'meteorite.webp', alt: 'Meteorit' },
+            // Soziales
+            { re: /\b(geschenk(?:e|en)?|gifts?)\b/i, file: 'gift.webp', alt: 'Geschenk' },
+            { re: /\b(sticker[ns]?)\b/i, file: 'stickers.webp', alt: 'Sticker' }
         ];
 
         function renderEventItemIconHtml(text, sizeClass = 'w-4 h-4') {
