@@ -184,30 +184,31 @@
             transform: scale(0.96);
         }
 
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
         @media (max-width: 639px) {
             .nav-tab-btn {
-                flex-direction: column;
+                flex: 0 0 auto;
+                flex-direction: row;
                 justify-content: center;
-                gap: 0.16rem;
-                padding: 0.36rem 0.05rem;
-                min-height: 44px;
-                width: 100%;
-                min-width: 0;
-                border-radius: 0.72rem;
-                font-size: 0.58rem;
-                line-height: 1.08;
-                letter-spacing: -0.02em;
-            }
-
-            .nav-tab-btn > span {
-                max-width: 100%;
-                overflow: hidden;
-                text-overflow: ellipsis;
+                gap: 0.34rem;
+                padding: 0.42rem 0.68rem;
+                min-height: 38px;
+                border-radius: 0.78rem;
+                font-size: 0.72rem;
+                line-height: 1.1;
             }
 
             .nav-tab-btn > svg {
-                width: 1rem;
-                height: 1rem;
+                width: 0.95rem;
+                height: 0.95rem;
             }
         }
 
@@ -1562,7 +1563,7 @@
         <div class="sticky top-0 z-40 -mx-3 sm:-mx-5 px-3 sm:px-5 pt-1.5 sm:pt-3 pb-1.5 sm:pb-2 -mt-2 sm:-mt-3" style="background: linear-gradient(180deg, var(--top-veil) 82%, transparent 100%);">
             <header class="themed-card rounded-2xl sm:rounded-3xl p-1.5 sm:p-3 sm:px-5 shadow-md">
                 <div class="flex items-center justify-between gap-1.5 sm:gap-3">
-                    <nav class="grid grid-cols-4 flex-1 min-w-0 gap-1 sm:flex sm:flex-wrap sm:flex-initial sm:items-center sm:gap-1.5 sm:py-0.5" aria-label="Hauptnavigation">
+                    <nav class="flex flex-nowrap overflow-x-auto no-scrollbar flex-1 min-w-0 items-center gap-1 sm:flex-wrap sm:overflow-visible sm:flex-initial sm:gap-1.5 sm:py-0.5" aria-label="Hauptnavigation">
                         <button type="button" onclick="switchTab('pokedex')" data-tab="pokedex" class="nav-tab-btn active">
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="12" cy="12" r="9"/>
@@ -1613,6 +1614,12 @@
                             </svg>
                             <span class="sm:hidden">Raids</span>
                             <span class="hidden sm:inline">Aktuelle Raidbosse</span>
+                        </button>
+                        <button type="button" onclick="switchTab('rocket')" data-tab="rocket" class="nav-tab-btn">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 100 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M1 2h60c23 0 38 12.5 38 32.5 0 15.5-8.5 26.5-22.5 31L99 98H67L48.5 70H30v28H1V2Zm29 25v17h27c6.5 0 11-3.5 11-8.5S63.5 27 57 27H30Z"/>
+                            </svg>
+                            <span>Rocket</span>
                         </button>
                         <button type="button" onclick="switchTab('events')" data-tab="events" class="nav-tab-btn">
                             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2592,13 +2599,16 @@
             </div>
         </section>
 
+        <!-- ==================== VIEW 4B: TEAM GO ROCKET ==================== -->
+        <section id="view-rocket" class="view-section hidden space-y-5">
+            <!-- Team GO Rocket Lineups (Live via ScrapedDuck: Bosse, Giovanni & 22 Rüpel) -->
+            <div id="pogoRocketLineupsCard" class="space-y-5"></div>
+        </section>
+
         <!-- ==================== VIEW 5B: TOOLS (CHANGELOG, SUCHSTRING-BUILDER & REGIONALE POKÉMON) ==================== -->
         <section id="view-regionals" class="view-section hidden space-y-5">
             <!-- GameMaster-Changelog (Neueste Änderung immer sichtbar, Rest ausklappbar) -->
             <div id="pogoChangelogCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
-
-            <!-- Team GO Rocket Lineups (Live via ScrapedDuck: Bosse, Giovanni & 22 Rüpel) -->
-            <div id="pogoRocketLineupsCard" class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4"></div>
 
             <!-- Suchstring-Builder (Profi-Builder + Klartext-Übersetzung) -->
             <div id="pogoSearchBuilderCard" class="themed-card rounded-3xl p-4 sm:p-5 shadow-sm space-y-4"></div>
@@ -8051,7 +8061,7 @@
         // 2. ANWENDUNGS-ZUSTAND & NAVIGATION / THEME LOGIK
         // =========================================================================
 
-        const TAB_ORDER = ['pokedex', 'compare', 'tierlist', 'pvp', 'raids', 'events', 'typechart', 'regionals'];
+        const TAB_ORDER = ['pokedex', 'compare', 'tierlist', 'pvp', 'raids', 'rocket', 'events', 'typechart', 'regionals'];
 
         const appState = {
             activeTab: 'pokedex',
@@ -8812,6 +8822,7 @@
             tierlist: true,
             pvp: true,
             raids: true,
+            rocket: true,
             events: true,
             regionals: true,
             typechart: true
@@ -8856,6 +8867,12 @@
                 }
             } else if (tabId === 'raids') {
                 renderRaidBosses();
+            } else if (tabId === 'rocket') {
+                if (!document.getElementById('pogoRocketLineupsCard')?.dataset.mounted) {
+                    renderRocketLineupsTool();
+                } else {
+                    renderRocketLineupsBody();
+                }
             } else if (tabId === 'events') {
                 renderEventsSection();
             } else if (tabId === 'regionals') {
@@ -25979,39 +25996,43 @@
 
         const ROCKET_BOSS_META = {
             giovanni: {
-                roleDe: 'Super-Rocket-Radar • Boss',
+                roleDe: 'Super-Rocket-Radar',
                 badgeBg: 'bg-rose-600',
                 borderAccent: 'border-rose-500/40',
                 letter: 'G',
                 sprite: 'assets/rocket/giovanni.webp',
                 accent: '#e11d48',
+                grad: 'linear-gradient(120deg, #9f1239, #e11d48)',
                 tauntDe: '„Ich dulde deine Einmischung nicht.“'
             },
             cliff: {
-                roleDe: 'Rocket-Radar • Boss',
+                roleDe: 'Rocket-Radar',
                 badgeBg: 'bg-amber-600',
                 borderAccent: '',
                 letter: 'C',
                 sprite: 'assets/rocket/cliff.webp',
                 accent: '#d97706',
+                grad: 'linear-gradient(120deg, #b45309, #f59e0b)',
                 tauntDe: '„Meine Stärke entspringt meiner Loyalität zu Team GO Rocket.“'
             },
             arlo: {
-                roleDe: 'Rocket-Radar • Boss',
+                roleDe: 'Rocket-Radar',
                 badgeBg: 'bg-sky-600',
                 borderAccent: '',
                 letter: 'A',
                 sprite: 'assets/rocket/arlo.webp',
                 accent: '#0284c7',
+                grad: 'linear-gradient(120deg, #0369a1, #0ea5e9)',
                 tauntDe: '„Es ist an der Zeit, deinen Platz in dieser Welt kennenzulernen.“'
             },
             sierra: {
-                roleDe: 'Rocket-Radar • Boss',
+                roleDe: 'Rocket-Radar',
                 badgeBg: 'bg-fuchsia-600',
                 borderAccent: '',
                 letter: 'S',
                 sprite: 'assets/rocket/sierra.webp',
                 accent: '#c026d3',
+                grad: 'linear-gradient(120deg, #86198f, #d946ef)',
                 tauntDe: '„Ich beneide dich – du darfst gegen mich kämpfen!“'
             }
         };
@@ -26307,33 +26328,26 @@
             renderRocketLineupsBody();
         }
 
+        function renderRocketCounterIconCircles(counterTypes, sizeCls = 'w-6 h-6') {
+            if (!Array.isArray(counterTypes) || !counterTypes.length) return '';
+            return counterTypes.slice(0, 3).map(c => {
+                const tName = typeof c === 'string' ? c : c.type;
+                const col = TYPE_META[tName]?.color || '#64748b';
+                return `<span class="inline-flex items-center justify-center ${sizeCls} rounded-full shadow-sm shrink-0 ring-1 ring-white/35" style="background:${col};" title="Konter: ${escapeHtml(tName)}">${renderTypeIconImg(tName, sizeCls === 'w-5 h-5' ? 'w-3.5 h-3.5' : 'w-4 h-4')}</span>`;
+            }).join('');
+        }
+
         function renderRocketLineupsBody() {
-            const body = document.getElementById('pogoRocketLineupsBody');
-            const tabBossBtn = document.getElementById('pogoRocketTabBosses');
-            const tabGruntBtn = document.getElementById('pogoRocketTabGrunts');
-            const gruntControls = document.getElementById('pogoRocketGruntControls');
+            const bossesBody = document.getElementById('pogoRocketBossesBody');
+            const gruntsBody = document.getElementById('pogoRocketGruntsBody');
+            const gruntCountEl = document.getElementById('pogoRocketGruntCount');
             const standEl = document.getElementById('pogoRocketStandLabel');
             const shinyBtn = document.getElementById('pogoRocketShinyToggle');
-            if (!body) return;
+            if (!bossesBody || !gruntsBody) return;
 
             const bosses = pogoRocketState.entries.filter(e => e.isBoss);
             const grunts = pogoRocketState.entries.filter(e => !e.isBoss);
 
-            if (tabBossBtn) {
-                tabBossBtn.textContent = `Bosse & Giovanni (${bosses.length || 4})`;
-                tabBossBtn.className = pogoRocketState.tab === 'bosses'
-                    ? 'px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer transition'
-                    : 'px-3.5 py-1.5 rounded-full text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer transition';
-            }
-            if (tabGruntBtn) {
-                tabGruntBtn.textContent = `Alle Rüpel (${grunts.length || 22})`;
-                tabGruntBtn.className = pogoRocketState.tab === 'grunts'
-                    ? 'px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer transition'
-                    : 'px-3.5 py-1.5 rounded-full text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer transition';
-            }
-            if (gruntControls) {
-                gruntControls.classList.toggle('hidden', pogoRocketState.tab !== 'grunts');
-            }
             if (shinyBtn) {
                 shinyBtn.className = pogoRocketState.shinyOnly
                     ? 'inline-flex items-center gap-1 h-9 px-3 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-600 dark:text-amber-300 text-xs font-black cursor-pointer transition shrink-0'
@@ -26345,154 +26359,174 @@
             }
 
             if (pogoRocketState.loading && !pogoRocketState.entries.length) {
-                body.innerHTML = `<div class="themed-sub rounded-2xl p-6 text-center text-xs font-bold opacity-75">Lade aktuelle Team GO Rocket Lineups von ScrapedDuck...</div>`;
+                const loadingHtml = `<div class="themed-sub rounded-2xl p-6 text-center text-xs font-bold opacity-75">Lade aktuelle Team GO Rocket Lineups von ScrapedDuck...</div>`;
+                bossesBody.innerHTML = loadingHtml;
+                gruntsBody.innerHTML = '';
                 return;
             }
             if (pogoRocketState.error && !pogoRocketState.entries.length) {
-                body.innerHTML = `
+                bossesBody.innerHTML = `
                     <div class="themed-sub rounded-2xl p-5 text-center space-y-2">
                         <div class="text-xs font-bold text-rose-500">${escapeHtml(pogoRocketState.error)}</div>
                         <button type="button" onclick="loadLiveRocketLineups(true)" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-black cursor-pointer">Erneut laden</button>
                     </div>
                 `;
+                gruntsBody.innerHTML = '';
                 return;
             }
 
-            if (pogoRocketState.tab === 'bosses') {
-                body.innerHTML = `
-                    <div class="space-y-3">
-                        ${bosses.map(b => {
-                            const bm = ROCKET_BOSS_META[b.key] || { roleDe: 'Team GO Rocket', badgeBg: 'bg-rose-600', borderAccent: '', letter: b.name.charAt(0).toUpperCase() };
-                            const slot1Counters = computeRocketCounterTypes(b.slot1, 2);
-                            const slot3Counters = computeRocketCounterTypes(b.slot3, 3);
-                            return `
-                                <div class="themed-sub rounded-2xl p-3.5 sm:p-4 space-y-3 border ${bm.borderAccent}" style="${bm.borderAccent ? '' : 'border-color: var(--border-color);'}">
-                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-                                        <div class="flex items-center gap-3">
-                                            ${bm.sprite ? renderRocketTrainerAvatar(bm.sprite, bm.accent, b.name, 'w-12 h-12') : `<span class="w-9 h-9 rounded-xl ${bm.badgeBg} text-white font-black text-sm inline-flex items-center justify-center shrink-0 shadow-sm">${escapeHtml(bm.letter)}</span>`}
-                                            <div class="min-w-0">
-                                                <div class="text-sm font-black leading-tight">${escapeHtml(b.name)} <span class="text-xs font-bold opacity-65">• ${escapeHtml(bm.roleDe)}</span></div>
-                                                ${b.tauntDe ? `<div class="text-xs italic opacity-70 truncate">${escapeHtml(b.tauntDe)}</div>` : ''}
-                                            </div>
-                                        </div>
-                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                            <span class="text-[11px] font-black opacity-65 mr-0.5">Konter:</span>
-                                            ${renderRocketTypeCounterPills(b.counterTypes, false)}
+            // 1) Bosse & Giovanni im 2×2-Grid mit farbigem Boss-Banner & luftigen Slot-Zeilen (RT2-A)
+            bossesBody.innerHTML = `
+                <div class="grid grid-cols-1 xl:grid-cols-2 gap-3.5">
+                    ${bosses.map(b => {
+                        const bm = ROCKET_BOSS_META[b.key] || {
+                            roleDe: 'Team GO Rocket',
+                            grad: 'linear-gradient(120deg, #9f1239, #e11d48)',
+                            letter: b.name.charAt(0).toUpperCase()
+                        };
+                        return `
+                            <div class="themed-sub rounded-2xl overflow-hidden border flex flex-col" style="border-color: var(--border-color);">
+                                <div class="px-3.5 py-2.5 text-white flex items-center justify-between gap-2.5" style="background:${bm.grad};">
+                                    <div class="flex items-center gap-2.5 min-w-0">
+                                        ${bm.sprite
+                                            ? `<span class="rocket-trainer-avatar w-12 h-12 rounded-2xl overflow-hidden shrink-0 inline-flex items-end justify-center" style="background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);"><img src="${bm.sprite}" alt="${escapeHtml(b.name)}" loading="lazy" decoding="async" width="212" height="212" class="w-full h-full object-contain"></span>`
+                                            : `<span class="w-10 h-10 rounded-xl bg-white/20 text-white font-black text-sm inline-flex items-center justify-center shrink-0">${escapeHtml(bm.letter)}</span>`
+                                        }
+                                        <div class="min-w-0">
+                                            <div class="text-base font-black leading-tight truncate">${escapeHtml(b.name)}</div>
+                                            <div class="text-[11px] font-bold opacity-90 truncate">${escapeHtml(bm.roleDe)}</div>
                                         </div>
                                     </div>
+                                    <div class="flex items-center gap-1.5 shrink-0">
+                                        <span class="text-[10px] font-extrabold opacity-90 hidden sm:inline">Konter:</span>
+                                        ${renderRocketCounterIconCircles(b.counterTypes, 'w-6 h-6')}
+                                    </div>
+                                </div>
 
-                                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                                        ${[
-                                            { num: 1, list: b.slot1 },
-                                            { num: 2, list: b.slot2 },
-                                            { num: 3, list: b.slot3 }
-                                        ].map(slot => {
-                                            const isCatch = slot.list.some(p => p.isEncounter);
-                                            const slotBoxCls = isCatch
-                                                ? 'bg-emerald-500/10 border border-emerald-500/40'
-                                                : 'themed-card border';
-                                            const slotStyle = isCatch ? '' : 'border-color: var(--border-color);';
-                                            return `
-                                                <div class="rounded-xl ${slotBoxCls} p-2.5 space-y-2" style="${slotStyle}">
-                                                    <div class="flex items-center justify-between gap-1">
-                                                        <span class="text-[11px] font-black ${isCatch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-70'}">Slot ${slot.num}${isCatch ? ' • Fangbar' : ''}</span>
-                                                    </div>
-                                                    <div class="flex flex-wrap gap-1.5">
-                                                        ${slot.list.map((p, i) => renderRocketMiniStageTile(p, `${b.uid}-s${slot.num}-${i}`, { size: 44 })).join('')}
+                                <div class="p-3 space-y-2 flex-1">
+                                    ${[
+                                        { num: 1, list: b.slot1 },
+                                        { num: 2, list: b.slot2 },
+                                        { num: 3, list: b.slot3 }
+                                    ].map(slot => {
+                                        const isCatch = slot.list.some(p => p.isEncounter);
+                                        const stripCls = isCatch
+                                            ? 'bg-emerald-500/10 border border-emerald-500/40'
+                                            : 'themed-card border';
+                                        const stripStyle = isCatch ? '' : 'border-color: var(--border-color);';
+                                        return `
+                                            <div class="rounded-xl ${stripCls} px-2.5 py-2 flex items-center gap-2.5" style="${stripStyle}">
+                                                <div class="text-[10.5px] font-black leading-tight min-w-[54px] shrink-0 ${isCatch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-65'}">
+                                                    Slot ${slot.num}${isCatch ? '<br>Fangbar' : ''}
+                                                </div>
+                                                <div class="flex flex-wrap gap-1.5 flex-1">
+                                                    ${slot.list.map((p, i) => renderRocketMiniStageTile(p, `${b.uid}-s${slot.num}-${i}`, { size: 42 })).join('')}
+                                                </div>
+                                            </div>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            // 2) Alle Rüpel direkt darunter mit vollflächigem Typ-Farbstreifen & zentriertem Typensymbol links
+            const q = pogoRocketState.query.trim().toLowerCase();
+            const filtered = grunts.filter(g => {
+                if (pogoRocketState.shinyOnly && !g.hasShiny) return false;
+                if (!q) return true;
+                const hay = [
+                    g.name, g.typeDe || '', g.tauntDe,
+                    ...g.counterTypes.map(c => c.type),
+                    ...g.slot1.map(p => `${p.name} ${p.enName}`),
+                    ...g.slot2.map(p => `${p.name} ${p.enName}`),
+                    ...g.slot3.map(p => `${p.name} ${p.enName}`)
+                ].join(' ').toLowerCase();
+                return hay.includes(q);
+            });
+
+            if (gruntCountEl) {
+                gruntCountEl.textContent = filtered.length === grunts.length
+                    ? `${grunts.length} Rüpel`
+                    : `${filtered.length} / ${grunts.length} Rüpel`;
+            }
+
+            if (!filtered.length) {
+                gruntsBody.innerHTML = `<div class="themed-sub rounded-2xl p-5 text-center text-xs font-bold opacity-70">Kein Rüpel für diese Suche gefunden.</div>`;
+            } else {
+                const rocketFallbackSvg = `<svg class="w-4 h-4 text-white" viewBox="0 0 100 100" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path fill-rule="evenodd" d="M1 2h60c23 0 38 12.5 38 32.5 0 15.5-8.5 26.5-22.5 31L99 98H67L48.5 70H30v28H1V2Zm29 25v17h27c6.5 0 11-3.5 11-8.5S63.5 27 57 27H30Z"/></svg>`;
+                gruntsBody.innerHTML = `
+                    <div class="space-y-2.5">
+                        ${filtered.map(g => {
+                            const typeColor = g.typeDe ? (TYPE_META[g.typeDe]?.color || '#64748b') : '#475569';
+                            const expanded = Boolean(pogoRocketState.expandedGrunts[g.uid]);
+                            const slot2Catch = g.slot2.some(p => p.isEncounter);
+                            const stripIcon = g.typeDe
+                                ? renderTypeIconImg(g.typeDe, 'w-5 h-5')
+                                : rocketFallbackSvg;
+                            return `
+                                <div class="themed-sub rounded-2xl border overflow-hidden flex items-stretch" style="border-color: var(--border-color);">
+                                    <!-- Vollflächiger Typ-Streifen links mit zentriertem Typensymbol -->
+                                    <div class="w-11 sm:w-12 shrink-0 flex items-center justify-center p-1.5"
+                                        style="background:linear-gradient(180deg, ${typeColor}ee 0%, ${typeColor}cc 100%);"
+                                        title="${escapeHtml(g.name)}">
+                                        <span class="w-8 h-8 rounded-full border border-white/75 bg-white/15 inline-flex items-center justify-center shadow-sm">
+                                            ${stripIcon}
+                                        </span>
+                                    </div>
+
+                                    <!-- Hauptinhalt: Avatar, Spruch, Konter-Typensymbole & Fang-Kacheln -->
+                                    <div class="flex-1 min-w-0 p-2.5 sm:p-3 space-y-2.5">
+                                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5">
+                                            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                                                ${renderRocketTrainerAvatar(g.gender === '♀' ? 'assets/rocket/female.webp' : 'assets/rocket/male.webp', typeColor, g.name, 'w-11 h-11')}
+                                                <div class="space-y-1 min-w-0">
+                                                    ${g.tauntDe
+                                                        ? `<div class="text-xs sm:text-[13px] font-black italic leading-snug">${escapeHtml(g.tauntDe)}</div>`
+                                                        : `<div class="text-xs sm:text-[13px] font-black leading-snug">${escapeHtml(g.name)}</div>`
+                                                    }
+                                                    <div class="flex items-center gap-1.5 flex-wrap">
+                                                        <span class="text-[11px] font-black" style="color:${typeColor};">${escapeHtml(g.name)}</span>
+                                                        <span class="text-[10.5px] font-extrabold opacity-60">• Konter:</span>
+                                                        ${renderRocketCounterIconCircles(g.counterTypes, 'w-5 h-5')}
+                                                        <button type="button" onclick="toggleRocketGruntExpand('${g.uid}')"
+                                                            class="ml-1 text-[10.5px] font-extrabold opacity-70 hover:opacity-100 underline underline-offset-2 cursor-pointer">
+                                                            ${expanded ? 'Slot 2 & 3 ausblenden ▴' : 'Slot 2 & 3 ▾'}
+                                                        </button>
                                                     </div>
                                                 </div>
-                                            `;
-                                        }).join('')}
-                                    </div>
+                                            </div>
+                                            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                                                ${g.slot1.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s1-${i}`, { size: 42 })).join('')}
+                                            </div>
+                                        </div>
 
-                                    <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 border-t text-[11px]" style="border-color: var(--border-color);">
-                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                            <span class="font-black opacity-65">Lead-Konter (Slot 1):</span>
-                                            ${renderRocketTypeCounterPills(slot1Counters, true)}
-                                        </div>
-                                        <div class="flex items-center gap-1.5 flex-wrap">
-                                            <span class="font-black opacity-65">Finisher-Konter (Slot 3):</span>
-                                            ${renderRocketTypeCounterPills(slot3Counters, true)}
-                                        </div>
+                                        ${expanded ? `
+                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t" style="border-color: var(--border-color);">
+                                                <div class="rounded-xl px-2.5 py-2 flex items-center gap-2.5 ${slot2Catch ? 'bg-emerald-500/10 border border-emerald-500/40' : 'themed-card border'}" style="${slot2Catch ? '' : 'border-color: var(--border-color);'}">
+                                                    <div class="text-[10px] font-black leading-tight min-w-[50px] shrink-0 ${slot2Catch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-65'}">
+                                                        Slot 2${slot2Catch ? '<br>15% Fang' : ''}
+                                                    </div>
+                                                    <div class="flex flex-wrap gap-1.5">${g.slot2.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s2-${i}`, { size: 38 })).join('')}</div>
+                                                </div>
+                                                <div class="themed-card rounded-xl px-2.5 py-2 border flex items-center gap-2.5" style="border-color: var(--border-color);">
+                                                    <div class="text-[10px] font-black leading-tight min-w-[50px] shrink-0 opacity-65">Slot 3</div>
+                                                    <div class="flex flex-wrap gap-1.5">${g.slot3.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s3-${i}`, { size: 38 })).join('')}</div>
+                                                </div>
+                                            </div>
+                                        ` : ''}
                                     </div>
                                 </div>
                             `;
                         }).join('')}
                     </div>
                 `;
-            } else {
-                const q = pogoRocketState.query.trim().toLowerCase();
-                const filtered = grunts.filter(g => {
-                    if (pogoRocketState.shinyOnly && !g.hasShiny) return false;
-                    if (!q) return true;
-                    const hay = [
-                        g.name, g.typeDe || '', g.tauntDe,
-                        ...g.counterTypes.map(c => c.type),
-                        ...g.slot1.map(p => `${p.name} ${p.enName}`),
-                        ...g.slot2.map(p => `${p.name} ${p.enName}`),
-                        ...g.slot3.map(p => `${p.name} ${p.enName}`)
-                    ].join(' ').toLowerCase();
-                    return hay.includes(q);
-                });
-
-                if (!filtered.length) {
-                    body.innerHTML = `<div class="themed-sub rounded-2xl p-5 text-center text-xs font-bold opacity-70">Kein Rüpel für diese Suche gefunden.</div>`;
-                } else {
-                    body.innerHTML = `
-                        <div class="space-y-2.5">
-                            ${filtered.map(g => {
-                                const typeColor = g.typeDe ? (TYPE_META[g.typeDe]?.color || '#64748b') : '#64748b';
-                                const expanded = Boolean(pogoRocketState.expandedGrunts[g.uid]);
-                                const slot2Catch = g.slot2.some(p => p.isEncounter);
-                                return `
-                                    <div class="themed-sub rounded-2xl p-3 sm:p-3.5 border space-y-2.5" style="border-color: var(--border-color);">
-                                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-                                            <div class="flex items-center gap-3 min-w-0">
-                                            ${renderRocketTrainerAvatar(g.gender === '♀' ? 'assets/rocket/female.webp' : 'assets/rocket/male.webp', typeColor, g.name, 'w-11 h-11')}
-                                            <div class="space-y-1.5 min-w-0">
-                                                <div class="flex items-center gap-2 flex-wrap">
-                                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-black text-white shrink-0" style="background:${typeColor};">
-                                                        ${g.typeDe ? renderTypeIconImg(g.typeDe, 'w-3.5 h-3.5') : ''}
-                                                        <span>${escapeHtml(g.name)}</span>
-                                                    </span>
-                                                    ${g.tauntDe ? `<span class="text-xs font-bold italic opacity-85">${escapeHtml(g.tauntDe)}</span>` : ''}
-                                                </div>
-                                                <div class="flex items-center gap-1.5 flex-wrap">
-                                                    <span class="text-[11px] font-black opacity-65">Konter:</span>
-                                                    ${renderRocketTypeCounterPills(g.counterTypes, true)}
-                                                    <button type="button" onclick="toggleRocketGruntExpand('${g.uid}')"
-                                                        class="ml-1 text-[11px] font-extrabold opacity-70 hover:opacity-100 underline underline-offset-2 cursor-pointer">
-                                                        ${expanded ? 'Slot 2 & 3 ausblenden' : 'Slot 2 & 3 anzeigen'}
-                                                    </button>
-                                                </div>
-                                            </div>
-                                            </div>
-                                            <div class="flex items-center gap-1.5 flex-wrap shrink-0">
-                                                ${g.slot1.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s1-${i}`, { size: 40 })).join('')}
-                                            </div>
-                                        </div>
-
-                                        ${expanded ? `
-                                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
-                                                <div class="themed-card rounded-xl p-2.5 border space-y-1.5" style="border-color: var(--border-color);">
-                                                    <div class="text-[11px] font-black ${slot2Catch ? 'text-emerald-600 dark:text-emerald-400' : 'opacity-70'}">Slot 2${slot2Catch ? ' • 15% Fangchance' : ''}</div>
-                                                    <div class="flex flex-wrap gap-1.5">${g.slot2.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s2-${i}`, { size: 38 })).join('')}</div>
-                                                </div>
-                                                <div class="themed-card rounded-xl p-2.5 border space-y-1.5" style="border-color: var(--border-color);">
-                                                    <div class="text-[11px] font-black opacity-70">Slot 3</div>
-                                                    <div class="flex flex-wrap gap-1.5">${g.slot3.map((p, i) => renderRocketMiniStageTile(p, `${g.uid}-s3-${i}`, { size: 38 })).join('')}</div>
-                                                </div>
-                                            </div>
-                                        ` : ''}
-                                    </div>
-                                `;
-                            }).join('')}
-                        </div>
-                    `;
-                }
             }
 
-            hydrateLazySpritesIn(body);
+            hydrateLazySpritesIn(bossesBody);
+            hydrateLazySpritesIn(gruntsBody);
         }
 
         function renderRocketLineupsTool() {
@@ -26501,27 +26535,18 @@
             card.dataset.mounted = '1';
 
             card.innerHTML = `
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2 flex-wrap">
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">
-                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                <span>Team GO Rocket • Live</span>
-                            </span>
-                            <span id="pogoRocketStandLabel" class="text-[11px] font-mono font-bold opacity-65">ScrapedDuck</span>
-                        </div>
-                        <h2 class="text-lg sm:text-xl font-black mt-0.5">Rocket Lineups &amp; Spruch-Decoder</h2>
-                    </div>
-                    <div class="flex items-center gap-2 flex-wrap">
-                        <div class="inline-flex items-center p-1 rounded-full themed-sub">
-                            <button id="pogoRocketTabBosses" type="button" onclick="setRocketLineupsTab('bosses')"
-                                class="px-3.5 py-1.5 rounded-full text-xs font-black bg-rose-600 text-white shadow-sm cursor-pointer transition">
-                                Bosse &amp; Giovanni (4)
-                            </button>
-                            <button id="pogoRocketTabGrunts" type="button" onclick="setRocketLineupsTab('grunts')"
-                                class="px-3.5 py-1.5 rounded-full text-xs font-bold opacity-75 hover:opacity-100 cursor-pointer transition">
-                                Alle Rüpel (22)
-                            </button>
+                <!-- Panel 1: Bosse & Giovanni (2×2 Banner-Grid) -->
+                <div class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-extrabold uppercase tracking-wider">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                    <span>Team GO Rocket • Live</span>
+                                </span>
+                                <span id="pogoRocketStandLabel" class="text-[11px] font-mono font-bold opacity-65">ScrapedDuck</span>
+                            </div>
+                            <h2 class="text-lg sm:text-xl font-black mt-0.5">Giovanni &amp; Rocket-Bosse</h2>
                         </div>
                         <button type="button" onclick="loadLiveRocketLineups(true)"
                             class="themed-sub w-9 h-9 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer hover:brightness-95 transition shrink-0"
@@ -26529,24 +26554,36 @@
                             ↻
                         </button>
                     </div>
+                    <div id="pogoRocketBossesBody"></div>
                 </div>
 
-                <div id="pogoRocketGruntControls" class="hidden flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <input
-                        type="text"
-                        id="pogoRocketSearchInput"
-                        value="${escapeHtml(pogoRocketState.query)}"
-                        oninput="onRocketSearchInput(this.value)"
-                        placeholder="Spruch, Typ oder Pokémon suchen (z. B. ‚ROAR‘, ‚Tanhel‘, ‚Eis‘)..."
-                        class="themed-sub rounded-xl px-3 h-9 text-xs font-bold focus:outline-none flex-1 min-w-0"
-                    />
-                    <button id="pogoRocketShinyToggle" type="button" onclick="toggleRocketShinyOnly()"
-                        class="themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0 inline-flex items-center gap-1">
-                        ${renderShinyIconSvg('w-3.5 h-3.5')} Nur Shiny-Chance
-                    </button>
-                </div>
+                <!-- Panel 2: Alle Rüpel direkt darunter ohne Tab-Umschaltung -->
+                <div class="themed-card rounded-[2rem] p-4 sm:p-5 shadow-sm space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] font-extrabold uppercase tracking-wider text-rose-500">Schnell-Finder</span>
+                            <h3 class="text-base sm:text-lg font-black">Alle Rüpel nach Spruch</h3>
+                        </div>
+                        <span id="pogoRocketGruntCount" class="px-2.5 py-0.5 rounded-full themed-sub text-[11px] font-extrabold opacity-80">22 Rüpel</span>
+                    </div>
 
-                <div id="pogoRocketLineupsBody" class="space-y-3"></div>
+                    <div id="pogoRocketGruntControls" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input
+                            type="text"
+                            id="pogoRocketSearchInput"
+                            value="${escapeHtml(pogoRocketState.query)}"
+                            oninput="onRocketSearchInput(this.value)"
+                            placeholder="Spruch, Typ oder Pokémon suchen (z. B. ‚ROAR‘, ‚Tanhel‘, ‚Eis‘)..."
+                            class="themed-sub rounded-xl px-3 h-9 text-xs font-bold focus:outline-none flex-1 min-w-0"
+                        />
+                        <button id="pogoRocketShinyToggle" type="button" onclick="toggleRocketShinyOnly()"
+                            class="themed-sub h-9 px-3 rounded-xl text-xs font-bold cursor-pointer transition shrink-0 inline-flex items-center gap-1">
+                            ${renderShinyIconSvg('w-3.5 h-3.5')} Nur Shiny-Chance
+                        </button>
+                    </div>
+
+                    <div id="pogoRocketGruntsBody"></div>
+                </div>
             `;
 
             renderRocketLineupsBody();
@@ -26558,9 +26595,6 @@
         function renderRegionalsView(selectionOnly = false) {
             if (!document.getElementById('pogoChangelogCard')?.dataset.mounted) {
                 renderGameMasterChangelogTool();
-            }
-            if (!document.getElementById('pogoRocketLineupsCard')?.dataset.mounted) {
-                renderRocketLineupsTool();
             }
             if (!document.getElementById('pogoSearchBuilderCard')?.dataset.mounted) {
                 renderSearchStringBuilder();
