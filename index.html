@@ -20349,9 +20349,145 @@
             return '';
         }
 
+        let LIVE_EVENT_DETAILS_MAP = {};
+        const EXPANDED_EVENT_DETAILS_IDS = new Set();
+
+        function getSafeEventDomId(eventId) {
+            return String(eventId || 'ev').replace(/[^a-z0-9_-]/gi, '_');
+        }
+
+        function resolveEventPokemonMeta(rawItem) {
+            const rawName = String(rawItem?.name || '').trim();
+            const dexGuess = Number(rawItem?.dex) || null;
+            const dexIdx = typeof getDexLookupIndex === 'function' ? getDexLookupIndex() : null;
+            let entry = null;
+            if (dexGuess && dexIdx?.byDex?.get(dexGuess)) {
+                entry = dexIdx.byDex.get(dexGuess);
+            } else if (dexGuess && Array.isArray(FULL_DEX_LIST)) {
+                entry = FULL_DEX_LIST.find(p => Number(p.dex) === dexGuess && !p.isMega) || FULL_DEX_LIST.find(p => Number(p.dex) === dexGuess);
+            }
+            if (!entry && rawName && Array.isArray(FULL_DEX_LIST)) {
+                const low = rawName.toLowerCase();
+                entry = FULL_DEX_LIST.find(p => String(p.name || '').toLowerCase() === low || String(p.id || '').toLowerCase() === low);
+            }
+            return {
+                id: entry?.id || null,
+                dex: entry?.dex || dexGuess || null,
+                spriteId: entry?.spriteId || dexGuess || null,
+                name: entry?.name || rawName || 'Pokémon',
+                types: Array.isArray(entry?.types) && entry.types.length > 0 ? entry.types : ['Normal'],
+                canBeShiny: Boolean(rawItem?.canBeShiny),
+                rare: Boolean(rawItem?.rare)
+            };
+        }
+
+        function renderEventMiniStageTile(rawItem, uid) {
+            const p = resolveEventPokemonMeta(rawItem);
+            const c1 = TYPE_META[p.types[0]]?.color || '#64748b';
+            const c2 = p.types[1] ? (TYPE_META[p.types[1]]?.color || c1) : c1;
+            const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
+            const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `ev_${uid}`, 'normal');
+            const inspectorArg = p.id ? `'${String(p.id).replace(/'/g, "\\'")}'` : (p.dex ? String(p.dex) : '');
+            const titleText = `${p.name}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
+
+            return `
+                <button type="button"
+                    ${inspectorArg ? `onclick="openPokemonInInspector(${inspectorArg})"` : ''}
+                    class="inline-flex flex-col items-center gap-1 group ${inspectorArg ? 'cursor-pointer' : 'cursor-default'} focus:outline-none"
+                    style="width:64px;"
+                    title="${escapeHtml(titleText)}">
+                    <span class="relative inline-flex shrink-0 transition-transform ${inspectorArg ? 'group-hover:scale-105' : ''}" style="width:46px;height:46px;">
+                        <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm w-full h-full"
+                            style="background:${stageBg};background-repeat:no-repeat;">
+                            ${overlaySvg}
+                            ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 relative z-10', p.dex || p.spriteId, false, true) : ''}
+                        </span>
+                        ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-yellow-300 leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 4px rgba(250,204,21,0.8));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
+                        ${p.rare ? '<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-violet-600 text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap">Selten</span>' : ''}
+                    </span>
+                    <span class="text-[10.5px] leading-tight font-bold text-center truncate w-full">${escapeHtml(p.name)}</span>
+                </button>
+            `;
+        }
+
+        function buildMergedEventDetails(ev) {
+            const scraped = LIVE_EVENT_DETAILS_MAP[ev.id] || null;
+            const deluxeRe = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass|add-?on|premium|web\s*store|kostenpflichtig|bezahlt)\b/i;
+
+            const freeBonuses = [];
+            const deluxeBonuses = [];
+            const seenB = new Set();
+            const pushBonus = (txt, forceDeluxe = false) => {
+                const clean = String(txt || '').replace(/\s+/g, ' ').trim();
+                if (!clean || !isMeaningfulEventBonusLine(clean, ev.title, ev.category)) return;
+                const k = clean.toLowerCase();
+                if (seenB.has(k)) return;
+                seenB.add(k);
+                if (forceDeluxe || deluxeRe.test(clean)) deluxeBonuses.push(clean);
+                else freeBonuses.push(clean);
+            };
+
+            if (scraped) {
+                (scraped.freeBonuses || []).forEach(b => pushBonus(b, false));
+                (scraped.deluxeBonuses || []).forEach(b => pushBonus(b, true));
+            }
+            (Array.isArray(ev.bonuses) ? ev.bonuses : []).forEach(b => pushBonus(b, false));
+
+            const spawns = Array.isArray(scraped?.spawns) && scraped.spawns.length > 0
+                ? scraped.spawns
+                : (Array.isArray(ev.featuredEntries)
+                    ? ev.featuredEntries.filter(fp => !/raid/i.test(fp.role || '')).map(fp => ({ name: fp.name, dex: fp.dex, canBeShiny: fp.canBeShiny }))
+                    : []);
+
+            const raids = Array.isArray(scraped?.raids) && scraped.raids.length > 0
+                ? scraped.raids
+                : (() => {
+                    const rb = (Array.isArray(ev.featuredEntries) ? ev.featuredEntries : []).filter(fp => /raid/i.test(fp.role || ''));
+                    return rb.length > 0 ? [{ tier: 'Raids', pokemon: rb.map(fp => ({ name: fp.name, dex: fp.dex, canBeShiny: fp.canBeShiny })) }] : [];
+                })();
+
+            const eggs = Array.isArray(scraped?.eggs) ? scraped.eggs : [];
+
+            const research = [];
+            const seenR = new Set();
+            [...(scraped?.research || []), ...(Array.isArray(ev.researchTasks) ? ev.researchTasks : [])].forEach(t => {
+                const clean = String(t || '').trim();
+                if (!clean) return;
+                const k = clean.toLowerCase();
+                if (!seenR.has(k)) { seenR.add(k); research.push(clean); }
+            });
+
+            const disclaimers = Array.isArray(ev.disclaimers) ? ev.disclaimers : [];
+            const hasDetails = freeBonuses.length > 0 || deluxeBonuses.length > 0 || spawns.length > 0 || raids.length > 0 || eggs.length > 0 || research.length > 0 || disclaimers.length > 0;
+
+            return { freeBonuses, deluxeBonuses, spawns, raids, eggs, research, disclaimers, hasDetails };
+        }
+
+        function toggleEventDetailsPanel(safeDomId, rawEventId, btnEl) {
+            const panel = document.getElementById(`evDetailPanel_${safeDomId}`);
+            if (!panel) return;
+            const willOpen = panel.classList.contains('hidden');
+            panel.classList.toggle('hidden', !willOpen);
+            if (willOpen) {
+                EXPANDED_EVENT_DETAILS_IDS.add(rawEventId);
+                if (typeof hydrateLazySpritesIn === 'function') hydrateLazySpritesIn(panel);
+            } else {
+                EXPANDED_EVENT_DETAILS_IDS.delete(rawEventId);
+            }
+            if (btnEl) {
+                btnEl.className = willOpen
+                    ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-600 dark:text-emerald-400 text-xs font-black cursor-pointer transition'
+                    : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-black cursor-pointer transition';
+                btnEl.innerHTML = willOpen ? '<span>&#9662;</span><span>Details ausblenden</span>' : '<span>&#9656;</span><span>Details anzeigen</span>';
+            }
+        }
+
         function renderEventCardHtml(ev) {
             const isLive = ev.status === 'LIVE';
             const safeTitle = String(ev.title || 'Pokémon GO Event').replace(/"/g, '&quot;');
+            const safeDomId = getSafeEventDomId(ev.id || ev.title);
+            const safeRawIdArg = String(ev.id || ev.title || '').replace(/'/g, "\\'");
+            const isExpanded = EXPANDED_EVENT_DETAILS_IDS.has(ev.id || ev.title);
             const bannerSrc = normalizeEventBannerUrl(ev.bannerUrl);
             const bannerFb = getEventBannerFallbackUrl(bannerSrc);
             const safeBannerFb = bannerFb.replace(/'/g, "\\'");
@@ -20360,17 +20496,19 @@
                 : `this.onerror=null;this.parentElement.style.display='none';`;
 
             const featureFlags = Array.isArray(ev.featureFlags) ? ev.featureFlags : [];
-            const featuredEntries = Array.isArray(ev.featuredEntries) ? ev.featuredEntries : [];
-            const allBonuses = (Array.isArray(ev.bonuses) ? ev.bonuses : []).filter(b => isMeaningfulEventBonusLine(b, ev.title, ev.category));
-            const visibleBonuses = allBonuses.slice(0, 4);
-            const extraBonuses = allBonuses.slice(4);
-            const researchTasks = Array.isArray(ev.researchTasks) ? ev.researchTasks : [];
-            const disclaimers = Array.isArray(ev.disclaimers) ? ev.disclaimers : [];
             const promoCodes = Array.isArray(ev.promoCodes) ? ev.promoCodes : [];
-            const extraCount = extraBonuses.length + researchTasks.length + disclaimers.length;
+            const details = buildMergedEventDetails(ev);
+
+            const summaryChips = [];
+            if (details.freeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">${details.freeBonuses.length} Gratis-Boni</span>`);
+            if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">★ Deluxe-Pass</span>`);
+            if (details.spawns.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black themed-card opacity-85">${details.spawns.length} Spawns</span>`);
+            const raidCount = details.raids.reduce((acc, g) => acc + (g.pokemon?.length || 0), 0);
+            if (raidCount > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-500">${raidCount} Raids</span>`);
+            if (details.eggs.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400">${details.eggs.length} Eierpools</span>`);
 
             return `
-                <div class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-4 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden">
+                <div data-event-id="${safeDomId}" class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden transition-shadow">
                     <div class="space-y-3">
                         ${bannerSrc ? `
                             <div class="w-full h-28 sm:h-32 rounded-2xl overflow-hidden relative themed-card">
@@ -20415,28 +20553,10 @@
                             ` : ''}
                         </div>
 
-                        ${featureFlags.length > 0 ? `
+                        ${(featureFlags.length > 0 || summaryChips.length > 0) ? `
                             <div class="flex flex-wrap items-center gap-1.5">
                                 ${featureFlags.map(f => `<span class="px-2 py-0.5 rounded-full text-[10px] font-black ${f.cls || 'themed-card opacity-85'}">${f.label}</span>`).join('')}
-                            </div>
-                        ` : ''}
-
-                        ${featuredEntries.length > 0 ? `
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${featuredEntries.slice(0, 8).map(fp => `
-                                    <button
-                                        type="button"
-                                        ${fp.dex ? `onclick="openPokemonInInspector(${fp.dex})"` : ''}
-                                        class="inline-flex items-center gap-1 pl-1 pr-2 py-0.5 rounded-full themed-card border text-[10px] font-black ${fp.dex ? 'cursor-pointer hover:border-emerald-500/60' : 'cursor-default'} transition"
-                                        style="border-color: var(--border-color);"
-                                        title="${fp.role ? `${fp.role}: ` : ''}${fp.name}${fp.canBeShiny ? ' (Shiny möglich)' : ''}"
-                                    >
-                                        ${fp.dex ? renderSpriteImg(fp.dex, fp.name, 'w-5 h-5 shrink-0', fp.dex) : ''}
-                                        <span class="truncate max-w-[110px]">${fp.name}</span>
-                                        ${fp.canBeShiny ? `<span class="inline-flex items-center text-amber-500" title="Als Shiny verfügbar">${renderShinyIconSvg('w-3.5 h-3.5', 'Als Shiny verfügbar')}</span>` : ''}
-                                    </button>
-                                `).join('')}
-                                ${featuredEntries.length > 8 ? `<span class="text-[10px] font-extrabold opacity-65">+${featuredEntries.length - 8} weitere</span>` : ''}
+                                ${summaryChips.join('')}
                             </div>
                         ` : ''}
 
@@ -20445,60 +20565,136 @@
                                 ${promoCodes.map(code => `<span class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-500 font-mono text-[10px] font-black">Code: ${code}</span>`).join('')}
                             </div>
                         ` : ''}
-
-                        ${(visibleBonuses.length > 0 || extraCount > 0) ? `
-                            <div class="themed-card rounded-2xl p-3 space-y-1.5">
-                                <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Event-Details, Spawns &amp; Boni</div>
-                                ${visibleBonuses.length > 0 ? `
-                                    <ul class="space-y-1 text-xs font-bold">
-                                        ${visibleBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-black">\u2713</span><span>${b}</span></li>`).join('')}
-                                    </ul>
-                                ` : ''}
-                                ${extraCount > 0 ? `
-                                    <details class="${visibleBonuses.length > 0 ? 'pt-1.5 border-t' : ''}" style="border-color: var(--border-color);">
-                                        <summary class="text-[11px] font-black text-emerald-600 dark:text-emerald-400 cursor-pointer select-none">
-                                            Weitere Event-Infos anzeigen (+${extraCount})
-                                        </summary>
-                                        <div class="mt-2 space-y-2 text-xs font-bold">
-                                            ${extraBonuses.length > 0 ? `
-                                                <ul class="space-y-1">
-                                                    ${extraBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-black">\u2713</span><span>${b}</span></li>`).join('')}
-                                                </ul>
-                                            ` : ''}
-                                            ${researchTasks.length > 0 ? `
-                                                <div class="space-y-1">
-                                                    <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Forschungen &amp; Aufgaben</div>
-                                                    <ul class="space-y-0.5 text-[11px] opacity-90">
-                                                        ${researchTasks.slice(0, 8).map(t => `<li class="flex items-start gap-1.5"><span class="text-indigo-500 font-black">&bull;</span><span>${t}</span></li>`).join('')}
-                                                    </ul>
-                                                </div>
-                                            ` : ''}
-                                            ${disclaimers.length > 0 ? `
-                                                <div class="text-[10px] font-semibold opacity-70 leading-relaxed">
-                                                    ${disclaimers.join(' • ')}
-                                                </div>
-                                            ` : ''}
-                                        </div>
-                                    </details>
-                                ` : ''}
-                            </div>
-                        ` : ''}
                     </div>
 
-                    <div class="pt-2 border-t flex items-center justify-between" style="border-color: var(--border-color);">
-                        <span class="text-[11px] font-bold opacity-70">${ev.sourceTag || 'Live LeekDuck Feed'}</span>
+                    <!-- E2: Aufklappbarer Komplett-Überblick (Boni/Pass, Wild-Spawns, Raids, Eier, Forschungen) -->
+                    ${details.hasDetails ? `
+                        <div id="evDetailPanel_${safeDomId}" class="${isExpanded ? '' : 'hidden'} space-y-2.5 pt-2 border-t" style="border-color: var(--border-color);">
+                            ${(details.freeBonuses.length > 0 || details.deluxeBonuses.length > 0) ? `
+                                <div class="grid grid-cols-1 ${details.freeBonuses.length > 0 && details.deluxeBonuses.length > 0 ? 'sm:grid-cols-2' : ''} gap-2">
+                                    ${details.freeBonuses.length > 0 ? `
+                                        <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
+                                            <div class="text-[11px] font-black text-emerald-600 dark:text-emerald-400">✓ Ohne Pass (Kostenlos)</div>
+                                            <ul class="space-y-1 text-xs font-semibold">
+                                                ${details.freeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-emerald-500 font-black shrink-0">•</span><span>${escapeHtml(b)}</span></li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                    ${details.deluxeBonuses.length > 0 ? `
+                                        <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/35 space-y-1.5">
+                                            <div class="text-[11px] font-black text-amber-600 dark:text-amber-400">★ Mit Deluxe-Pass / Ticket</div>
+                                            <ul class="space-y-1 text-xs font-semibold">
+                                                ${details.deluxeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-black shrink-0">•</span><span>${escapeHtml(b)}</span></li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+
+                            ${details.spawns.length > 0 ? `
+                                <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
+                                    <div class="flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider opacity-70">
+                                        <span>Wild-Spawns</span>
+                                        <span>Klick → Pokédex</span>
+                                    </div>
+                                    <div class="flex flex-wrap gap-2">
+                                        ${details.spawns.map((sp, i) => renderEventMiniStageTile(sp, `${safeDomId}_sp_${i}`)).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${details.raids.length > 0 ? `
+                                <div class="themed-card rounded-2xl p-3 border space-y-2.5" style="border-color: var(--border-color);">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Event-Raidbosse &amp; Kämpfe</div>
+                                    <div class="space-y-2.5">
+                                        ${details.raids.map((grp, gi) => `
+                                            <div class="flex items-start gap-2.5 flex-wrap">
+                                                <span class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10.5px] font-black min-w-[52px] text-center mt-2 shrink-0">${escapeHtml(grp.tier || 'Raids')}</span>
+                                                <div class="flex flex-wrap gap-2 flex-1">
+                                                    ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_rb_${gi}_${pi}`)).join('')}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${details.eggs.length > 0 ? `
+                                <div class="themed-card rounded-2xl p-3 border space-y-2.5" style="border-color: var(--border-color);">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Besondere Eierpools</div>
+                                    <div class="space-y-2.5">
+                                        ${details.eggs.map((grp, gi) => `
+                                            <div class="flex items-start gap-2.5 flex-wrap">
+                                                <span class="px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black min-w-[52px] text-center mt-2 shrink-0">${escapeHtml(grp.dist || 'Eier')}</span>
+                                                <div class="flex flex-wrap gap-2 flex-1">
+                                                    ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_eg_${gi}_${pi}`)).join('')}
+                                                </div>
+                                            </div>
+                                        `).join('')}
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            ${(details.research.length > 0 || details.disclaimers.length > 0) ? `
+                                <div class="themed-card rounded-2xl p-3 border space-y-1.5" style="border-color: var(--border-color);">
+                                    ${details.research.length > 0 ? `
+                                        <div class="text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">Forschungen &amp; Aufgaben</div>
+                                        <ul class="space-y-0.5 text-xs font-semibold opacity-90">
+                                            ${details.research.slice(0, 8).map(t => `<li class="flex items-start gap-1.5"><span class="text-indigo-500 font-black">&bull;</span><span>${escapeHtml(t)}</span></li>`).join('')}
+                                        </ul>
+                                    ` : ''}
+                                    ${details.disclaimers.length > 0 ? `
+                                        <div class="text-[10.5px] font-semibold opacity-70 leading-relaxed pt-1">
+                                            ${details.disclaimers.map(d => escapeHtml(d)).join(' • ')}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+
+                    <div class="pt-2 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-color);">
+                        ${details.hasDetails ? `
+                            <button
+                                type="button"
+                                onclick="toggleEventDetailsPanel('${safeDomId}', '${safeRawIdArg}', this)"
+                                class="${isExpanded ? 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/45 text-emerald-600 dark:text-emerald-400 text-xs font-black cursor-pointer transition' : 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-black cursor-pointer transition'}"
+                                style="${isExpanded ? '' : 'border-color: var(--border-color);'}"
+                            >
+                                <span>${isExpanded ? '&#9662;' : '&#9656;'}</span>
+                                <span>${isExpanded ? 'Details ausblenden' : 'Details anzeigen'}</span>
+                            </button>
+                        ` : `<span class="text-[11px] font-bold opacity-70">${ev.sourceTag || 'Live LeekDuck Feed'}</span>`}
                         <a
                             href="${ev.url || 'https://leekduck.com/events/'}"
                             target="_blank"
                             rel="noopener noreferrer"
-                            class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:brightness-105 text-white text-xs font-extrabold flex items-center gap-1.5 shadow-sm transition"
+                            class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:brightness-105 text-white text-xs font-extrabold inline-flex items-center gap-1.5 shadow-sm transition"
                         >
-                            <span>Auf LeekDuck ansehen</span>
+                            <span>LeekDuck</span>
                             <span>&#8599;</span>
                         </a>
                     </div>
                 </div>
             `;
+        }
+
+        function jumpToCalendarEvent(iso, rawEventId) {
+            if (iso && typeof selectEventCalendarDay === 'function') {
+                selectEventCalendarDay(iso);
+            }
+            const safeDomId = getSafeEventDomId(rawEventId);
+            requestAnimationFrame(() => {
+                const calRoot = document.getElementById('eventsCalendarContainer');
+                const card = (calRoot && calRoot.querySelector(`[data-event-id="${safeDomId}"]`))
+                    || document.querySelector(`[data-event-id="${safeDomId}"]`);
+                if (!card) return;
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                card.classList.add('ring-2', 'ring-emerald-500', 'ring-offset-2');
+                setTimeout(() => {
+                    card.classList.remove('ring-2', 'ring-emerald-500', 'ring-offset-2');
+                }, 1400);
+            });
         }
 
         function renderEventsCalendar(list) {
@@ -20561,6 +20757,7 @@
             }
 
             // Events auf Tage im sichtbaren Zeitraum (Monat oder Woche) mappen
+            // Saison-Events nur am Anfangs- und Enddatum anzeigen, damit sie nicht jeden Tag blockieren
             const dayMap = {};
             const periodEventSet = new Set();
 
@@ -20569,6 +20766,29 @@
                 const rawEnd = ev.endIso ? new Date(ev.endIso) : rawStart;
                 if (!rawStart || Number.isNaN(rawStart.getTime())) return;
                 const safeEnd = (rawEnd && !Number.isNaN(rawEnd.getTime())) ? rawEnd : rawStart;
+
+                const isSeasonEvent = String(ev.category || '').trim().toLowerCase() === 'saison'
+                    || String(ev.eventType || '').trim().toLowerCase() === 'season';
+
+                if (isSeasonEvent) {
+                    const startDay = new Date(rawStart.getFullYear(), rawStart.getMonth(), rawStart.getDate());
+                    const endDay = new Date(safeEnd.getFullYear(), safeEnd.getMonth(), safeEnd.getDate());
+                    const startKey = toLocalIsoDate(startDay);
+                    const endKey = toLocalIsoDate(endDay);
+                    let addedAny = false;
+                    if (startDay >= rangeStart && startDay <= rangeEnd) {
+                        if (!dayMap[startKey]) dayMap[startKey] = [];
+                        dayMap[startKey].push({ ...ev, _calSubLabel: 'Saison-Start' });
+                        addedAny = true;
+                    }
+                    if (endDay >= rangeStart && endDay <= rangeEnd && endKey !== startKey) {
+                        if (!dayMap[endKey]) dayMap[endKey] = [];
+                        dayMap[endKey].push({ ...ev, _calSubLabel: 'Saison-Ende' });
+                        addedAny = true;
+                    }
+                    if (addedAny) periodEventSet.add(idx);
+                    return;
+                }
 
                 if (safeEnd < rangeStart || rawStart > rangeEnd) return;
                 periodEventSet.add(idx);
@@ -20629,22 +20849,30 @@
                         ? dayEvents.map(ev => {
                             const st = getEventCategoryStyle(ev.category);
                             const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                            const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                             return `
-                                <div class="px-2 py-1.5 rounded-xl border text-left space-y-0.5 ${st.bg}" title="${safeTitle}">
+                                <button
+                                    type="button"
+                                    onclick="event.stopPropagation(); jumpToCalendarEvent('${iso}', '${safeRawId}')"
+                                    class="w-full px-2 py-1.5 rounded-xl border text-left space-y-0.5 cursor-pointer hover:brightness-95 transition ${st.bg}"
+                                    title="${safeTitle} – zum Event springen"
+                                >
                                     <div class="flex items-center gap-1.5">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
                                         <span class="text-[11px] font-black leading-tight line-clamp-2">${ev.title}</span>
                                     </div>
-                                    <div class="text-[9px] font-bold opacity-80 truncate pl-3">${ev.category || 'Event'}</div>
-                                </div>
+                                    <div class="text-[9px] font-bold opacity-80 truncate pl-3">${ev._calSubLabel || ev.category || 'Event'}</div>
+                                </button>
                             `;
                         }).join('')
                         : `<div class="text-[10px] font-bold opacity-45 text-center py-4">Keine Events</div>`;
 
                     return `
-                        <button
-                            type="button"
+                        <div
+                            role="button"
+                            tabindex="0"
                             onclick="selectEventCalendarDay('${iso}')"
+                            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEventCalendarDay('${iso}');}"
                             class="min-h-[120px] sm:min-h-[210px] p-2 sm:p-2.5 rounded-2xl border text-left flex flex-col justify-start gap-2 transition cursor-pointer ${
                                 isSelected
                                     ? 'themed-card border-indigo-500 ring-2 ring-indigo-500/35 shadow-sm'
@@ -20678,7 +20906,7 @@
                             <div class="space-y-1.5 w-full overflow-hidden">
                                 ${eventItemsHtml}
                             </div>
-                        </button>
+                        </div>
                     `;
                 }).join('');
 
@@ -20707,11 +20935,17 @@
                     const pillsDesktop = dayEvents.slice(0, 3).map(ev => {
                         const st = getEventCategoryStyle(ev.category);
                         const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                        const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                         return `
-                            <div class="hidden sm:flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold leading-tight truncate ${st.bg}" title="${safeTitle}">
+                            <button
+                                type="button"
+                                onclick="event.stopPropagation(); jumpToCalendarEvent('${iso}', '${safeRawId}')"
+                                class="hidden sm:flex w-full items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] font-extrabold leading-tight truncate cursor-pointer hover:brightness-95 transition ${st.bg}"
+                                title="${safeTitle}${ev._calSubLabel ? ` (${ev._calSubLabel})` : ''} – zum Event springen"
+                            >
                                 <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
-                                <span class="truncate">${ev.title}</span>
-                            </div>
+                                <span class="truncate">${ev._calSubLabel ? `${ev._calSubLabel}: ` : ''}${ev.title}</span>
+                            </button>
                         `;
                     }).join('');
 
@@ -20732,9 +20966,8 @@
                         : '';
 
                     cellsHtml.push(`
-                        <button
-                            type="button"
-                            ${isCurrentMonth ? `onclick="selectEventCalendarDay('${iso}')"` : 'disabled'}
+                        <div
+                            ${isCurrentMonth ? `role="button" tabindex="0" onclick="selectEventCalendarDay('${iso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEventCalendarDay('${iso}');}"` : ''}
                             class="min-h-[64px] sm:min-h-[104px] p-1.5 sm:p-2 rounded-2xl border text-left flex flex-col justify-between transition ${
                                 !isCurrentMonth
                                     ? 'opacity-30 cursor-default themed-sub'
@@ -20767,7 +21000,7 @@
                                 ${moreDesktop}
                                 ${dotsMobile}
                             </div>
-                        </button>
+                        </div>
                     `);
                 }
 
@@ -21334,11 +21567,15 @@
                 let sourceLabel = '';
 
                 if (sourcePref === 'SCRAPEDDUCK' || sourcePref === 'AUTO') {
-                    const [sdEventsPrimary, lilyEventsRaw, sdResearchRaw] = await Promise.all([
+                    const [sdEventsPrimary, lilyEventsRaw, sdResearchRaw, eventDetailsRaw] = await Promise.all([
                         fetchJsonWithTimeout('https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/events.min.json', 7000, true),
                         sourcePref === 'AUTO' ? fetchJsonWithTimeout('https://mknepprath.github.io/lily-dex-api/events.json', 6000, true) : Promise.resolve(null),
-                        fetchJsonWithTimeout('https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/research.min.json', 6000, true)
+                        fetchJsonWithTimeout('https://raw.githubusercontent.com/bigfoott/ScrapedDuck/data/research.min.json', 6000, true),
+                        fetchJsonWithTimeout('data/event-details.json', 5000, true)
                     ]);
+                    if (eventDetailsRaw && eventDetailsRaw.events && typeof eventDetailsRaw.events === 'object') {
+                        LIVE_EVENT_DETAILS_MAP = eventDetailsRaw.events;
+                    }
                     let sdEvents = sdEventsPrimary;
                     if (!sdEvents) {
                         sdEvents = await fetchJsonWithTimeout('https://cdn.jsdelivr.net/gh/bigfoott/ScrapedDuck@data/events.min.json', 7000, true);
