@@ -12088,7 +12088,7 @@
 
                 out += escapeHtml(prefix);
 
-                const imgHtml = `<img src="assets/items/${bestRule.file}" alt="${bestRule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
+                const imgHtml = `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
                 if (qtyRaw) {
                     let qtyLabel = qtyRaw.replace(/^([×x])\s*/i, '').replace(/\s*[x×]$/i, '×');
                     const isFraction = /^\d+\/\d+$/.test(qtyLabel);
