@@ -20968,9 +20968,9 @@
 
             return `
                 <div data-event-id="${safeDomId}" class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden transition-shadow">
-                    <div class="flex flex-col md:flex-row md:items-center gap-4">
+                    <div class="flex flex-col md:flex-row md:items-stretch gap-4">
                         ${bannerSrc ? `
-                            <div class="w-full md:w-52 h-28 md:h-32 rounded-2xl overflow-hidden relative themed-card shrink-0">
+                            <div class="w-full md:w-52 h-28 md:h-auto md:min-h-[124px] rounded-2xl overflow-hidden relative themed-card shrink-0">
                                 <img src="${bannerSrc}" alt="${safeTitle}" referrerpolicy="no-referrer" decoding="async" class="w-full h-full object-cover" onerror="${bannerOnError}" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
                                 <span class="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-lg bg-slate-900/85 text-white text-[10px] font-black font-mono">
@@ -20979,7 +20979,7 @@
                             </div>
                         ` : ''}
 
-                        <div class="flex-1 min-w-0 space-y-2">
+                        <div class="flex-1 min-w-0 flex flex-col justify-center space-y-2">
                             <div class="flex items-center gap-2 flex-wrap">
                                 <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isLive ? 'bg-emerald-500 text-white' : 'bg-amber-500/20 text-amber-600 dark:text-amber-400'}">
                                     ${isLive ? '\u25CF Aktuell Aktiv' : '\u25CB Startet bald'} • ${ev.category}
@@ -21028,7 +21028,17 @@
                             ` : ''}
                         </div>
 
-                        <div class="flex md:flex-col items-center md:items-end justify-between md:justify-center gap-2 pt-2 md:pt-0 border-t md:border-t-0 shrink-0" style="border-color: var(--border-color);">
+                        <div class="flex flex-row-reverse md:flex-col items-center md:items-end justify-between md:self-stretch gap-2 pt-2 md:pt-0 border-t md:border-t-0 shrink-0" style="border-color: var(--border-color);">
+                            <a
+                                href="${ev.url || 'https://leekduck.com/events/'}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center gap-1 transition"
+                                style="border-color: var(--border-color);"
+                            >
+                                <span>LeekDuck</span>
+                                <span>&#8599;</span>
+                            </a>
                             ${details.hasDetails ? `
                                 <button
                                     type="button"
@@ -21040,16 +21050,6 @@
                                     <span>${isExpanded ? 'Details ausblenden' : 'Details anzeigen'}</span>
                                 </button>
                             ` : `<span class="text-[11px] font-bold opacity-70">${ev.sourceTag || 'Live LeekDuck Feed'}</span>`}
-                            <a
-                                href="${ev.url || 'https://leekduck.com/events/'}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center gap-1 transition"
-                                style="border-color: var(--border-color);"
-                            >
-                                <span>LeekDuck</span>
-                                <span>&#8599;</span>
-                            </a>
                         </div>
                     </div>
 
