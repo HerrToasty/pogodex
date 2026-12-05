@@ -3,64 +3,76 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Impressum und rechtliche Hinweise gemäß § 5 DDG.">
-  <title>Impressum</title>
+  <meta name="description" content="Impressum und rechtliche Hinweise für GO-Dex.">
+  <title>GO-Dex – Impressum</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('pogoTheme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
   <style>
     :root {
-      --bg-mint-top: #b8ebd0;
-      --bg-mint-bottom: #c4efd6;
-      --surface-cream: #fdfcf7;
-      --surface-pill: #f4f3ec;
-      --border-soft: rgba(19, 28, 49, 0.08);
-      --border-pill: #e4e2d6;
-      --text-heading: #131c31;
-      --text-body: #475569;
-      --text-muted: #64748b;
-
-      --emerald: #0a9b6c;
-      --emerald-hover: #07855c;
-      --emerald-soft: #dff7ec;
-      --emerald-soft-border: #b8ead3;
-      --emerald-soft-text: #087a52;
-
-      --slate-sidebar-grad: linear-gradient(160deg, #8ba2b2 0%, #758c9c 100%);
-      --shadow-card: 0 6px 22px rgba(19, 28, 49, 0.055), 0 1px 3px rgba(19, 28, 49, 0.03);
-      --shadow-emerald: 0 4px 12px rgba(10, 155, 108, 0.26);
+      color-scheme: light;
+      --bg-main: linear-gradient(180deg, #b8ebd0 0%, #d8f3dc 45%, #e8f6f3 100%);
+      --card-bg: #fdfcf7;
+      --card-sub: #f3f1e8;
+      --text-main: #2d4a43;
+      --text-body: #3e5b54;
+      --text-muted: #647e77;
+      --border-color: rgba(45, 74, 67, 0.15);
+      --accent-primary: #22d493;
+      --accent-secondary: #0ab8a4;
+      --powerup-grad: linear-gradient(90deg, #76de64 0%, #22d493 52%, #0ab8a4 100%);
+      --sidebar-grad: linear-gradient(145deg, #22d493 0%, #0ab8a4 55%, #0d9488 100%);
+      --emerald-soft: rgba(34, 212, 147, 0.16);
+      --emerald-soft-border: rgba(10, 184, 164, 0.32);
+      --emerald-soft-text: #067a63;
+      --shadow-card: 0 10px 28px rgba(45, 74, 67, 0.08), 0 1px 3px rgba(45, 74, 67, 0.04);
+      --shadow-emerald: 0 6px 16px rgba(10, 184, 164, 0.30);
     }
 
     [data-theme="dark"] {
-      --bg-mint-top: #0f172a;
-      --bg-mint-bottom: #131c31;
-      --surface-cream: #182338;
-      --surface-pill: #212e47;
-      --border-soft: rgba(255, 255, 255, 0.08);
-      --border-pill: rgba(255, 255, 255, 0.12);
-      --text-heading: #f1f5f9;
+      color-scheme: dark;
+      --bg-main: linear-gradient(180deg, #0b132b 0%, #111a2e 50%, #0f172a 100%);
+      --card-bg: #182235;
+      --card-sub: #111827;
+      --text-main: #f1f5f9;
       --text-body: #cbd5e1;
       --text-muted: #94a3b8;
-
-      --emerald-soft: rgba(16, 185, 129, 0.16);
-      --emerald-soft-border: rgba(16, 185, 129, 0.3);
-      --emerald-soft-text: #34d399;
-
-      --slate-sidebar-grad: linear-gradient(160deg, #3b4b63 0%, #2d3b50 100%);
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --border-color: rgba(148, 163, 184, 0.18);
+      --sidebar-grad: linear-gradient(145deg, #0f766e 0%, #0d9488 55%, #065f46 100%);
+      --emerald-soft: rgba(34, 212, 147, 0.16);
+      --emerald-soft-border: rgba(34, 212, 147, 0.32);
+      --emerald-soft-text: #5eead4;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.42);
+      --shadow-emerald: 0 6px 18px rgba(10, 184, 164, 0.32);
     }
 
-    #themeIconMoon { display: none; }
-    [data-theme="dark"] #themeIconSun { display: none; }
-    [data-theme="dark"] #themeIconMoon { display: block; }
+    #themeIconSun { display: none; }
+    #themeIconMoon { display: block; }
+    [data-theme="dark"] #themeIconSun { display: block; }
+    [data-theme="dark"] #themeIconMoon { display: none; }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-mint-top) 0%, var(--bg-mint-bottom) 100%);
-      color: var(--text-heading);
-      font-family: "Inter", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       line-height: 1.6;
-      padding: 28px 18px 40px;
+      padding: 28px 18px 44px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -69,12 +81,18 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .container { width: 100%; max-width: 1020px; display: flex; flex-direction: column; gap: 18px; }
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
 
     .top-bar {
-      background-color: var(--surface-cream);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
       padding: 20px 26px;
       box-shadow: var(--shadow-card);
       display: flex;
@@ -84,33 +102,51 @@
       gap: 16px;
     }
 
-    .top-bar-left { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+    .top-bar-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
 
     .eyebrow-pill {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       background-color: var(--emerald-soft);
       border: 1px solid var(--emerald-soft-border);
       color: var(--emerald-soft-text);
       font-size: 0.68rem;
-      font-weight: 800;
-      letter-spacing: 0.07em;
+      font-weight: 900;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 999px;
       line-height: 1.2;
     }
 
-    .top-bar h1 { font-size: clamp(1.45rem, 2.5vw, 1.75rem); font-weight: 800; letter-spacing: -0.025em; color: var(--text-heading); line-height: 1.2; }
-    .top-bar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-bar h1 {
+      font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .status-pill {
-      background-color: var(--surface-pill);
-      border: 1px solid var(--border-pill);
-      color: var(--text-heading);
+      background-color: var(--card-sub);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
       font-size: 0.84rem;
-      font-weight: 600;
-      min-height: 38px;
+      font-weight: 700;
+      min-height: 40px;
       padding: 7px 14px;
       border-radius: 999px;
       display: inline-flex;
@@ -119,24 +155,38 @@
       line-height: 1.2;
     }
 
-    .dot-green { width: 8px; height: 8px; border-radius: 50%; background-color: #10b981; flex-shrink: 0; }
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--powerup-grad);
+      flex-shrink: 0;
+    }
 
     .theme-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background-color: var(--surface-pill);
-      border: 1px solid var(--border-pill);
-      color: var(--text-heading);
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background-color: var(--card-sub);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease, filter 0.15s ease;
     }
 
-    .theme-btn:hover { transform: translateY(-1px); border-color: var(--emerald); }
-    .theme-btn:focus-visible, .btn-pill:focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+    .theme-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-primary);
+    }
+
+    .theme-btn:focus-visible,
+    .btn-pill:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
 
     .btn-pill {
       display: inline-flex;
@@ -145,59 +195,110 @@
       gap: 7px;
       border: none;
       border-radius: 999px;
-      padding: 9px 18px;
+      min-height: 40px;
+      padding: 9px 20px;
       font-family: inherit;
       font-size: 0.86rem;
-      font-weight: 700;
+      font-weight: 900;
       color: #ffffff;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
       line-height: 1.25;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
     }
 
-    .btn-pill:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    .btn-emerald { background-color: var(--emerald); box-shadow: var(--shadow-emerald); }
+    .btn-pill:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .btn-emerald {
+      background: var(--powerup-grad);
+      box-shadow: var(--shadow-emerald);
+    }
 
     .disclaimer-box {
-      background-color: var(--surface-cream);
-      border: 1px solid var(--border-soft);
-      border-radius: 22px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
       box-shadow: var(--shadow-card);
       overflow: hidden;
       display: grid;
-      grid-template-columns: 245px 1fr;
+      grid-template-columns: 255px 1fr;
     }
 
     .disclaimer-sidebar {
-      background: var(--slate-sidebar-grad);
+      background: var(--sidebar-grad);
       color: #ffffff;
-      padding: 22px 24px;
+      padding: 24px 24px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       gap: 14px;
     }
 
-    .sidebar-head { display: flex; align-items: center; gap: 12px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     .sidebar-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
       background-color: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.3);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .sidebar-eyebrow { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255, 255, 255, 0.84); line-height: 1.2; margin-bottom: 2px; }
-    .disclaimer-sidebar h3 { font-size: 1.15rem; font-weight: 800; letter-spacing: -0.015em; color: #ffffff; line-height: 1.2; }
-    .sidebar-divider { height: 1px; background-color: rgba(255, 255, 255, 0.24); width: 100%; }
-    .sidebar-tag { font-size: 0.82rem; font-weight: 700; color: rgba(255, 255, 255, 0.95); line-height: 1.3; }
-    .disclaimer-body { padding: 24px 28px; display: flex; align-items: center; }
-    .disclaimer-body p { color: var(--text-body); font-size: 0.93rem; line-height: 1.65; }
+    .sidebar-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.86);
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+
+    .disclaimer-sidebar h2 {
+      font-size: 1.18rem;
+      font-weight: 900;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+
+    .sidebar-divider {
+      height: 1px;
+      background-color: rgba(255, 255, 255, 0.28);
+      width: 100%;
+    }
+
+    .sidebar-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.96);
+      line-height: 1.3;
+    }
+
+    .disclaimer-body {
+      padding: 26px 30px;
+      display: flex;
+      align-items: center;
+    }
+
+    .disclaimer-body p {
+      color: var(--text-body);
+      font-size: 0.96rem;
+      font-weight: 700;
+      line-height: 1.7;
+    }
 
     @media (max-width: 760px) {
       .disclaimer-box { grid-template-columns: 1fr; }
@@ -216,12 +317,12 @@
   <main class="container">
     <header class="top-bar">
       <div class="top-bar-left">
-        <span class="eyebrow-pill">Rechtliche Angaben</span>
+        <span class="eyebrow-pill">GO-Dex · Rechtliche Angaben</span>
         <h1>Impressum</h1>
       </div>
       <div class="top-bar-actions">
         <a href="./" class="btn-pill btn-emerald">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
@@ -243,11 +344,11 @@
       </div>
     </header>
 
-    <footer class="disclaimer-box">
+    <section class="disclaimer-box" aria-label="Rechtlicher Hinweis">
       <div class="disclaimer-sidebar">
         <div class="sidebar-head">
           <span class="sidebar-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               <line x1="12" y1="8" x2="12" y2="12"></line>
               <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -255,7 +356,7 @@
           </span>
           <div>
             <div class="sidebar-eyebrow">Hinweis</div>
-            <h3>Disclaimer</h3>
+            <h2>Disclaimer</h2>
           </div>
         </div>
         <div class="sidebar-divider"></div>
@@ -263,20 +364,36 @@
       </div>
       <div class="disclaimer-body">
         <p>
-          This website is an independent platform and is not associated with, validated, backed, or sponsored by Nintendo, Creatures, Game Freak, The Pokémon Company, Scopely, or Niantic.
+          Dies ist ein unabhängiges, nicht-kommerzielles Fan-Projekt und steht in keiner Verbindung zu Nintendo, Creatures Inc., Game Freak Inc., The Pokémon Company, Niantic oder Scopely und wird von diesen weder unterstützt noch gesponsert. Alle Pokémon-bezogenen Namen, Bilder und Marken sind Eigentum der jeweiligen Rechteinhaber und dienen hier ausschließlich zu Informationszwecken.
         </p>
       </div>
-    </footer>
+    </section>
   </main>
 
   <script>
     (function () {
       const root = document.documentElement;
-      const themeBtn = document.getElementById("themeToggle");
+      const themeBtn = document.getElementById('themeToggle');
 
-      themeBtn.addEventListener("click", () => {
-        const isDark = root.getAttribute("data-theme") === "dark";
-        root.setAttribute("data-theme", isDark ? "light" : "dark");
+      function applyTheme(theme, persist) {
+        const next = theme === 'dark' ? 'dark' : 'light';
+        root.setAttribute('data-theme', next);
+        if (persist) {
+          try { localStorage.setItem('pogoTheme', next); } catch (e) {}
+        }
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          const isDark = root.getAttribute('data-theme') === 'dark';
+          applyTheme(isDark ? 'light' : 'dark', true);
+        });
+      }
+
+      window.addEventListener('storage', (ev) => {
+        if (ev.key === 'pogoTheme' && (ev.newValue === 'dark' || ev.newValue === 'light')) {
+          applyTheme(ev.newValue, false);
+        }
       });
     })();
   </script>
