@@ -430,6 +430,14 @@ const POGO_PHRASE_RULES_DE = [
   [/^Double Incense duration during event hours\.?$/i, 'Doppelte Rauch-Wirkungsdauer während der Event-Stunden'],
   [/^Double duration during event hours\.?$/i, 'Doppelte Wirkungsdauer während der Event-Stunden'],
   [/^Increased chance of encountering Shiny Pok[eé]mon during event hours\.?$/i, 'Erhöhte Chance, Schillernden Pokémon während der Event-Stunden zu begegnen'],
+  [/^Power Spots will refresh more frequently\.?\*?$/i, 'Kraftquellen werden häufiger aktualisiert'],
+  [/^Additional Power Spots will be active\.?\*?$/i, 'Zusätzliche Kraftquellen werden aktiv sein'],
+  [/^(\d+[×x])\s+chance for Trainers level 31 and up to receive Candy XL from catching Pok[eé]mon\.?\*?$/i, '$1 Chance für Trainer ab Level 31, XL-Bonbons beim Fangen von Pokémon zu erhalten'],
+  [/^Increased chance for Trainers level 31 and up to receive Candy XL from catching Pok[eé]mon\.?\*?$/i, 'Erhöhte Chance für Trainer ab Level 31, XL-Bonbons beim Fangen von Pokémon zu erhalten'],
+  [/^Up to (\d+|two|three|four|five|six|seven|eight|nine|ten) Special Trades? (?:can be made per day|for the day|per day)\.?[\*†]*$/i, (_, n) => {
+    const map = { two: 'zwei', three: 'drei', four: 'vier', five: 'fünf', six: 'sechs', seven: 'sieben', eight: 'acht', nine: 'neun', ten: 'zehn' };
+    return `Bis zu ${map[n.toLowerCase()] || n} Spezialtausche pro Tag`;
+  }],
   [/^Up to (\d+|two|three|four|five|six|seven|eight|nine|ten) (?:additional )?(?:free )?(?:daily )?Raid Pass(?:es)? from spinning (?:Photo Discs at Gyms|Gym Photo Discs)\.?$/i, 'Bis zu $1 tägliche Raid-Pässe beim Drehen der Fotoscheiben von Arenen'],
   [/^GO Pass Deluxe:\s*One additional free Raid Pass per day from spinning (?:Photo Discs at Gyms|Gym Photo Discs)\.?$/i, 'GO Pass Deluxe: Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen'],
   [/^GO Pass Deluxe:\s*Receive up to two free Raid Passes per day from spinning (?:Photo Discs at Gyms|Gym Photo Discs)\.?$/i, 'GO Pass Deluxe: Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen']
