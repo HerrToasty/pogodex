@@ -20933,11 +20933,17 @@
             }
         }
 
+        function getLocalizedEventTitle(ev) {
+            const de = LIVE_EVENT_DETAILS_MAP[ev?.id]?.titleDe;
+            return (de && typeof de === 'string' && de.trim()) ? de.trim() : String(ev?.title || 'Pokémon GO Event');
+        }
+
         function renderEventCardHtml(ev) {
             const isLive = ev.status === 'LIVE';
             const rawEventId = String(ev.id || ev.title || 'ev');
             EVENTS_CARD_LOOKUP[rawEventId] = ev;
-            const safeTitle = String(ev.title || 'Pokémon GO Event').replace(/"/g, '&quot;');
+            const displayTitle = getLocalizedEventTitle(ev);
+            const safeTitle = displayTitle.replace(/"/g, '&quot;');
             const safeDomId = getSafeEventDomId(rawEventId);
             const safeRawIdArg = rawEventId.replace(/'/g, "\\'");
             const isExpanded = EXPANDED_EVENT_DETAILS_ID === rawEventId;
@@ -20990,7 +20996,7 @@
                             </div>
 
                             <div class="flex items-center justify-between gap-3">
-                                <h3 class="text-base sm:text-lg font-black leading-snug">${ev.title}</h3>
+                                <h3 class="text-base sm:text-lg font-black leading-snug">${escapeHtml(displayTitle)}</h3>
                                 ${(ev.featuredSprites && ev.featuredSprites.length > 0) ? `
                                     <div class="flex items-center -space-x-2 shrink-0">
                                         ${ev.featuredSprites.slice(0, 4).map(sid => `
@@ -21226,7 +21232,8 @@
                     const eventItemsHtml = dayEvents.length > 0
                         ? dayEvents.map(ev => {
                             const st = getEventCategoryStyle(ev.category);
-                            const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                            const displayTitle = getLocalizedEventTitle(ev);
+                            const safeTitle = displayTitle.replace(/"/g, '&quot;');
                             const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                             return `
                                 <button
@@ -21237,7 +21244,7 @@
                                 >
                                     <div class="flex items-center gap-1.5">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
-                                        <span class="text-[11px] font-black leading-tight line-clamp-2">${ev.title}</span>
+                                        <span class="text-[11px] font-black leading-tight line-clamp-2">${escapeHtml(displayTitle)}</span>
                                     </div>
                                     <div class="text-[9px] font-bold opacity-80 truncate pl-3">${ev._calSubLabel || ev.category || 'Event'}</div>
                                 </button>
@@ -21312,7 +21319,8 @@
 
                     const pillsDesktop = dayEvents.slice(0, 3).map(ev => {
                         const st = getEventCategoryStyle(ev.category);
-                        const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                        const displayTitle = getLocalizedEventTitle(ev);
+                        const safeTitle = displayTitle.replace(/"/g, '&quot;');
                         const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                         return `
                             <button
@@ -21322,7 +21330,7 @@
                                 title="${safeTitle}${ev._calSubLabel ? ` (${ev._calSubLabel})` : ''} – zum Event springen"
                             >
                                 <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
-                                <span class="truncate">${ev._calSubLabel ? `${ev._calSubLabel}: ` : ''}${ev.title}</span>
+                                <span class="truncate">${ev._calSubLabel ? `${ev._calSubLabel}: ` : ''}${escapeHtml(displayTitle)}</span>
                             </button>
                         `;
                     }).join('');
@@ -21567,7 +21575,7 @@
             const list = statusFiltered.filter(ev => {
                 if (!matchesEventCategoryFilter(ev, activeCat)) return false;
                 if (searchVal) {
-                    const hay = `${ev.title} ${ev.category} ${(ev.bonuses || []).join(' ')}`.toLowerCase();
+                    const hay = `${ev.title} ${getLocalizedEventTitle(ev)} ${ev.category} ${(ev.bonuses || []).join(' ')}`.toLowerCase();
                     if (!hay.includes(searchVal)) return false;
                 }
                 return true;

@@ -333,6 +333,166 @@ async function fetchTextWithTimeout(url, timeoutMs = 9000) {
   }
 }
 
+const POGO_GLOSSARY_EN_DE = [
+  [/\bPower Spots?\b/gi, 'Kraftquellen'],
+  [/\bMax Particle Packs?\b/gi, 'Dyna-Partikel-Pack'],
+  [/\bMax Particles?\b/gi, 'Dyna-Partikel'],
+  [/\bGigantamax Battles?\b/gi, 'Gigadynamax-Kämpfe'],
+  [/\bDynamax Battles?\b/gi, 'Dynamax-Kämpfe'],
+  [/\bMax Battles?\b/gi, 'Dyna-Kämpfe'],
+  [/\bMax Mushrooms?\b/gi, 'Dyna-Pilz'],
+  [/\bField Research tasks?\b/gi, 'Feldforschungsaufgaben'],
+  [/\bField Research\b/gi, 'Feldforschung'],
+  [/\bSpecial Research\b/gi, 'Spezialforschung'],
+  [/\bTimed Research\b/gi, 'Befristete Forschung'],
+  [/\bCollection Challenges?\b/gi, 'Sammler-Herausforderungen'],
+  [/\bPokéStop Showcases?\b/gi, 'PokéStop-Showcases'],
+  [/\bSpecial Trades?\b/gi, 'Spezial-Tausche'],
+  [/\bRemote Raid Passes\b/gi, 'Fern-Raid-Pässe'],
+  [/\bRemote Raid Pass\b/gi, 'Fern-Raid-Pass'],
+  [/\bRemote Raids?\b/gi, 'Fern-Raids'],
+  [/\bPremium Battle Passes\b/gi, 'Premium-Kampf-Pässe'],
+  [/\bPremium Battle Pass\b/gi, 'Premium-Kampf-Pass'],
+  [/\bRaid Passes\b/gi, 'Raid-Pässe'],
+  [/\bRaid Pass\b/gi, 'Raid-Pass'],
+  [/\bRaid Battles?\b/gi, 'Raid-Kämpfe'],
+  [/\bTrainer Battles?\b/gi, 'Trainerkämpfe'],
+  [/\bAdventure Effects?\b/gi, 'Abenteuereffekt'],
+  [/\bEgg Hatch Distance\b/gi, 'Schlüpf-Distanz'],
+  [/\bHatch Distance\b/gi, 'Schlüpf-Distanz'],
+  [/\bCatch Stardust\b/gi, 'Fang-Sternenstaub'],
+  [/\bHatch Stardust\b/gi, 'Schlüpf-Sternenstaub'],
+  [/\bTrade Stardust\b/gi, 'Tausch-Sternenstaub'],
+  [/\bStardust\b/gi, 'Sternenstaub'],
+  [/\bCatch XP\b/gi, 'Fang-EP'],
+  [/\bHatch XP\b/gi, 'Schlüpf-EP'],
+  [/\bRaid XP\b/gi, 'Raid-EP'],
+  [/\bXP\b/g, 'EP'],
+  [/\bRare Candy XL\b/gi, 'Sonderbonbon-XL'],
+  [/\bRare Cand(?:y|ies)\b/gi, 'Sonderbonbon'],
+  [/\bCatch Candy\b/gi, 'Fang-Bonbons'],
+  [/\bTransfer Candy\b/gi, 'Verschick-Bonbons'],
+  [/\bHatch Candy\b/gi, 'Schlüpf-Bonbons'],
+  [/\bCandy XL\b/gi, 'XL-Bonbons'],
+  [/\bCand(?:y|ies)\b/gi, 'Bonbons'],
+  [/\bMega Energy\b/gi, 'Mega-Energie'],
+  [/\bLucky Eggs?\b/gi, 'Glücks-Ei'],
+  [/\bStar Pieces?\b/gi, 'Sternenstück'],
+  [/\bDaily Adventure Incense\b/gi, 'Täglicher Abenteuerrauch'],
+  [/\bIncense\b/gi, 'Rauch'],
+  [/\bGlacial Lure Modules?\b/gi, 'Gletscher-Lockmodul'],
+  [/\bMossy Lure Modules?\b/gi, 'Moos-Lockmodul'],
+  [/\bMagnetic Lure Modules?\b/gi, 'Magnet-Lockmodul'],
+  [/\bRainy Lure Modules?\b/gi, 'Regen-Lockmodul'],
+  [/\bGolden Lure Modules?\b/gi, 'Gold-Lockmodul'],
+  [/\bLure Modules?\b/gi, 'Lockmodule'],
+  [/\bSuper Incubators?\b/gi, 'Super-Brutmaschinen'],
+  [/\bEgg Incubators?\b/gi, 'Ei-Brutmaschinen'],
+  [/\bElite Charged TMs?\b/gi, 'Top-Lade-TM'],
+  [/\bElite Fast TMs?\b/gi, 'Top-Sofort-TM'],
+  [/\bCharged TMs?\b/gi, 'Lade-TM'],
+  [/\bFast TMs?\b/gi, 'Sofort-TM'],
+  [/\bSuper Rocket Radars?\b/gi, 'Super-Rocket-Radar'],
+  [/\bRocket Radars?\b/gi, 'Rocket-Radar'],
+  [/\bGolden Razz Berr(?:y|ies)\b/gi, 'Goldene Himmihbeere'],
+  [/\bSilver Pinap Berr(?:y|ies)\b/gi, 'Silberne Sananabeere'],
+  [/\bUltra Balls?\b/gi, 'Hyperball'],
+  [/\bGreat Balls?\b/gi, 'Superball'],
+  [/\bSpecial Backgrounds?\b/gi, 'Spezialhintergrund'],
+  [/\bGrass[-‑ ]type\b/gi, 'Pflanze-Typ'],
+  [/\bWater[-‑ ]type\b/gi, 'Wasser-Typ'],
+  [/\bFire[-‑ ]type\b/gi, 'Feuer-Typ'],
+  [/\bElectric[-‑ ]type\b/gi, 'Elektro-Typ'],
+  [/\bIce[-‑ ]type\b/gi, 'Eis-Typ'],
+  [/\bFighting[-‑ ]type\b/gi, 'Kampf-Typ'],
+  [/\bPoison[-‑ ]type\b/gi, 'Gift-Typ'],
+  [/\bGround[-‑ ]type\b/gi, 'Boden-Typ'],
+  [/\bFlying[-‑ ]type\b/gi, 'Flug-Typ'],
+  [/\bPsychic[-‑ ]type\b/gi, 'Psycho-Typ'],
+  [/\bBug[-‑ ]type\b/gi, 'Käfer-Typ'],
+  [/\bRock[-‑ ]type\b/gi, 'Gestein-Typ'],
+  [/\bGhost[-‑ ]type\b/gi, 'Geist-Typ'],
+  [/\bDragon[-‑ ]type\b/gi, 'Drache-Typ'],
+  [/\bDark[-‑ ]type\b/gi, 'Unlicht-Typ'],
+  [/\bSteel[-‑ ]type\b/gi, 'Stahl-Typ'],
+  [/\bFairy[-‑ ]type\b/gi, 'Fee-Typ'],
+  [/\bNormal[-‑ ]type\b/gi, 'Normal-Typ']
+];
+
+function applyPogoGlossaryDe(text) {
+  let out = String(text || '');
+  for (const [re, repl] of POGO_GLOSSARY_EN_DE) {
+    out = out.replace(re, repl);
+  }
+  return out;
+}
+
+async function fetchGoogleTranslateDe(text) {
+  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=de&dt=t&q=${encodeURIComponent(text)}`;
+  const raw = await fetchTextWithTimeout(url, 7000);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || !Array.isArray(parsed[0])) return null;
+    const joined = parsed[0].map(seg => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
+    return joined || null;
+  } catch {
+    return null;
+  }
+}
+
+async function translateTextEnToDe(rawText, cache) {
+  const src = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (!src) return '';
+  if (cache[src]) return cache[src];
+
+  // Schütze Pokémon-GO-Fachbegriffe per Platzhalter vor maschineller Fehl-Übersetzung
+  const tokens = [];
+  let masked = src;
+  for (const [re, deTerm] of POGO_GLOSSARY_EN_DE) {
+    masked = masked.replace(re, () => {
+      const idx = tokens.length;
+      tokens.push(deTerm);
+      return `PGTERM${idx}END`;
+    });
+  }
+
+  let translated = null;
+  // Wenn nach dem Glossar kaum noch englischer Text übrig ist, direkt einsetzen
+  const stripped = masked.replace(/PGTERM\d+END/g, '').replace(/[^a-zA-Z]/g, '');
+  if (stripped.length >= 2) {
+    translated = await fetchGoogleTranslateDe(masked);
+  }
+
+  let finalStr = translated || masked;
+  finalStr = finalStr.replace(/PGTERM\s*(\d+)\s*END/gi, (_, idx) => tokens[Number(idx)] ?? '');
+  finalStr = finalStr.replace(/\s+/g, ' ').trim();
+
+  if (translated) {
+    cache[src] = finalStr;
+  }
+  return finalStr;
+}
+
+async function translateResearchLineEnToDe(rawLine, cache) {
+  const clean = String(rawLine || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const m = clean.match(/^(.+?)\s+(POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
+  if (!m) {
+    return translateTextEnToDe(clean, cache);
+  }
+  const taskEn = m[1].trim();
+  const sep = m[2].toUpperCase();
+  const rewardPart = m[3].trim();
+  const taskDe = /^\?+$/.test(taskEn) ? taskEn : await translateTextEnToDe(taskEn, cache);
+  // Begegnungen (Max CP / Min CP) & Mega Energy unverändert lassen, damit das Frontend Pokémon-Kacheln & Mega-Energie sauber auflöst
+  if (/Max CP\s+\d+/i.test(rewardPart) || /Mega\s+Energy/i.test(rewardPart)) {
+    return `${taskDe} ${sep} ${rewardPart}`;
+  }
+  const rewardDe = await translateTextEnToDe(rewardPart, cache);
+  return `${taskDe} ${sep} ${rewardDe}`;
+}
+
 async function main() {
   const localEventsArg = process.argv[2];
   let rawEvents = [];
@@ -345,6 +505,17 @@ async function main() {
       process.exit(1);
     }
     rawEvents = JSON.parse(txt);
+  }
+
+  // Bestehenden Übersetzungs-Cache laden, um unnötige API-Anfragen zu vermeiden
+  let translationCache = {};
+  if (fs.existsSync(OUT_PATH)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8'));
+      if (prev && typeof prev.translations === 'object' && prev.translations) {
+        translationCache = { ...prev.translations };
+      }
+    } catch {}
   }
 
   const now = Date.now();
@@ -388,7 +559,12 @@ async function main() {
         parsed.raids.length > 0 ||
         parsed.eggs.length > 0 ||
         parsed.research.length > 0;
-      if (hasAny) {
+      if (hasAny || ev.name) {
+        const titleDe = ev.name ? await translateTextEnToDe(ev.name, translationCache) : '';
+        parsed.titleDe = titleDe || ev.name || '';
+        parsed.freeBonuses = await Promise.all(parsed.freeBonuses.map(b => translateTextEnToDe(b, translationCache)));
+        parsed.deluxeBonuses = await Promise.all(parsed.deluxeBonuses.map(b => translateTextEnToDe(b, translationCache)));
+        parsed.research = await Promise.all(parsed.research.map(r => translateResearchLineEnToDe(r, translationCache)));
         eventsMap[id] = parsed;
       }
     }
@@ -396,15 +572,20 @@ async function main() {
 
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
+  // Cache auf max. 800 Einträge begrenzen, damit die JSON kompakt bleibt
+  const cacheEntries = Object.entries(translationCache);
+  const trimmedCache = Object.fromEntries(cacheEntries.slice(-800));
+
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   const payload = {
     updatedAt: new Date().toISOString(),
-    source: 'leekduck+scrapedduck',
+    source: 'leekduck+scrapedduck+de',
     count: Object.keys(eventsMap).length,
+    translations: trimmedCache,
     events: eventsMap
   };
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
-  console.log(`Wrote ${payload.count} event details (${scrapedOk} LeekDuck pages parsed) -> ${OUT_PATH}`);
+  console.log(`Wrote ${payload.count} event details (${scrapedOk} LeekDuck pages parsed, ${Object.keys(trimmedCache).length} DE translations cached) -> ${OUT_PATH}`);
 }
 
 main().catch(err => {
