@@ -11233,6 +11233,61 @@
                 costCandy: '3',
                 descDe: 'Lässt 10 Minuten lang das Licht eines Meteors erstrahlen. Lockt tagaktive Pokémon an und ermöglicht Tag-Entwicklungen auch nachts.',
                 hintDe: 'Benötigt die Lade-Attacke Stahlgestirn (Abendmähne-Necrozma).'
+            },
+            'mewtwo-mega-x': {
+                key: 'dynamic-punch-plus',
+                nameDe: 'Wuchtschlag+',
+                nameEn: 'Dynamic Punch+',
+                durationLabel: '10 Min.',
+                costPrimaryType: 'megaEnergy',
+                costPrimary: '75',
+                costCandy: '5',
+                descDe: 'Erhöht 10 Minuten lang den Schaden deiner Pokémon gegen Mega-Pokémon in Mega-Raids und Super-Mega-Raids. Deine Mega-Pokémon durchbrechen in Super-Mega-Raids zudem zwei Schilde auf einmal.',
+                hintDe: 'Benötigt die Plus-Attacke Wuchtschlag+ (Mega-Mewtu X). Aktivierung kostet Mewtu-Mega-Energie X und Mewtu-Bonbons.'
+            },
+            'kyurem-white': {
+                key: 'ice-burn',
+                nameDe: 'Frosthauch',
+                nameEn: 'Ice Burn',
+                durationLabel: '10 Min.',
+                costPrimaryType: 'stardust',
+                costPrimary: '5.000',
+                costCandy: '5',
+                descDe: 'Verlangsamt 10 Minuten lang den Fangkreis bei Begegnungen und erhöht die Fangrate von Pokémon um 50 % (gilt auch für Pokémon GO Plus und Zubehör).',
+                hintDe: 'Benötigt die Lade-Attacke Frosthauch (Weißes Kyurem).'
+            },
+            'kyurem-black': {
+                key: 'freeze-shock',
+                nameDe: 'Frostvolt',
+                nameEn: 'Freeze Shock',
+                durationLabel: '10 Min.',
+                costPrimaryType: 'stardust',
+                costPrimary: '5.000',
+                costCandy: '5',
+                descDe: 'Lässt wilde Pokémon 10 Minuten lang bei Begegnungen erstarren (wie eine Nanabbeere) und erhöht die Fangrate um 25 % (gilt auch für Pokémon GO Plus und Zubehör).',
+                hintDe: 'Benötigt die Lade-Attacke Frostvolt (Schwarzes Kyurem).'
+            },
+            'zacian-crowned': {
+                key: 'behemoth-blade',
+                nameDe: 'Gigantenhieb',
+                nameEn: 'Behemoth Blade',
+                durationLabel: '6 Min.',
+                costPrimaryType: 'stardust',
+                costPrimary: '5.000',
+                costCandy: '5',
+                descDe: 'Erhöht 6 Minuten lang den Angriffswert deiner Pokémon in Raid-Kämpfen um 10 % und in Dyna-Kämpfen um 5 %.',
+                hintDe: 'Benötigt die Lade-Attacke Gigantenhieb (Zacian – König des Schwertes).'
+            },
+            'zamazenta-crowned': {
+                key: 'behemoth-bash',
+                nameDe: 'Gigantenstoß',
+                nameEn: 'Behemoth Bash',
+                durationLabel: '6 Min.',
+                costPrimaryType: 'stardust',
+                costPrimary: '5.000',
+                costCandy: '5',
+                descDe: 'Erhöht 6 Minuten lang den Verteidigungswert deiner Pokémon in Raid-Kämpfen um 10 % und in Dyna-Kämpfen um 5 %.',
+                hintDe: 'Benötigt die Lade-Attacke Gigantenstoß (Zamazenta – König des Schildes).'
             }
         };
 
@@ -11493,6 +11548,193 @@
                         <path d="M 332 62 L 327 42 L 336 56 L 341 56 L 346 41 L 346 58 C 354 62, 358 72, 358 82 C 358 90, 350 94, 340 94 C 330 94, 322 90, 322 82 L 316 80 L 323 73 C 324 67, 328 63, 332 62 Z" fill="#40b5c0"/>
                         <!-- Wiesor ganz rechts -->
                         <path d="M 402 44 L 398 28 L 405 38 L 409 38 L 412 27 L 413 42 C 417 48, 417 56, 415 62 C 421 56, 427 48, 434 48 C 436 56, 430 66, 420 68 L 414 68 L 408 70 L 400 66 C 397 60, 398 50, 402 44 Z" fill="#40b5c0"/>
+                    </svg>
+                `;
+            }
+
+            if (key === 'dynamic-punch-plus') {
+                return `
+                    <svg viewBox="0 0 440 124" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="${uid}_bg" cx="50%" cy="52%" r="68%">
+                                <stop offset="0%" stop-color="#f97316"/>
+                                <stop offset="48%" stop-color="#c2410c"/>
+                                <stop offset="100%" stop-color="#4c1d95"/>
+                            </radialGradient>
+                            <radialGradient id="${uid}_core" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#fef9c3"/>
+                                <stop offset="55%" stop-color="#fb923c"/>
+                                <stop offset="100%" stop-color="#ea580c" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="440" height="124" fill="url(#${uid}_bg)"/>
+                        <!-- Kinetische Druckwellen-Ringe -->
+                        <ellipse cx="220" cy="62" rx="176" ry="52" fill="none" stroke="#fed7aa" stroke-width="2.5" stroke-opacity="0.32"/>
+                        <ellipse cx="220" cy="62" rx="126" ry="38" fill="none" stroke="#fde047" stroke-width="3.5" stroke-opacity="0.45"/>
+                        <ellipse cx="220" cy="62" rx="76" ry="24" fill="none" stroke="#ffffff" stroke-width="4" stroke-opacity="0.6"/>
+                        <!-- Radiale Kampf-Energie-Strahlen -->
+                        <g fill="#fef08a" fill-opacity="0.72">
+                            <polygon points="220,62 0,8 0,28"/>
+                            <polygon points="220,62 0,96 0,118"/>
+                            <polygon points="220,62 440,6 440,28"/>
+                            <polygon points="220,62 440,94 440,116"/>
+                            <polygon points="220,62 128,0 162,0"/>
+                            <polygon points="220,62 278,0 312,0"/>
+                            <polygon points="220,62 132,124 168,124"/>
+                            <polygon points="220,62 272,124 308,124"/>
+                        </g>
+                        <!-- Zentraler Wuchtschlag-Impakt -->
+                        <circle cx="220" cy="62" r="56" fill="url(#${uid}_core)"/>
+                        <polygon points="220,16 234,42 264,30 248,56 278,66 246,74 260,102 232,86 220,112 208,86 180,102 194,74 162,66 192,56 176,30 206,42" fill="#fffbeb" fill-opacity="0.92"/>
+                        <!-- Gespaltene Schild-Splitter links & rechts -->
+                        <polygon points="104,34 128,44 120,76 96,62" fill="#f472b6" fill-opacity="0.65"/>
+                        <polygon points="336,34 312,44 320,76 344,62" fill="#f472b6" fill-opacity="0.65"/>
+                        <circle cx="82" cy="88" r="4" fill="#fef08a" fill-opacity="0.85"/>
+                        <circle cx="358" cy="36" r="4.5" fill="#fef08a" fill-opacity="0.85"/>
+                    </svg>
+                `;
+            }
+
+            if (key === 'ice-burn') {
+                return `
+                    <svg viewBox="0 0 440 124" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="${uid}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0ea5e9"/>
+                                <stop offset="48%" stop-color="#38bdf8"/>
+                                <stop offset="76%" stop-color="#f97316"/>
+                                <stop offset="100%" stop-color="#dc2626"/>
+                            </linearGradient>
+                            <radialGradient id="${uid}_core" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.85"/>
+                                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="440" height="124" fill="url(#${uid}_bg)"/>
+                        <!-- Reshiram-Flammenbögen rechts -->
+                        <path d="M 220 124 C 280 96, 336 44, 440 14 L 440 54 C 356 76, 308 104, 266 124 Z" fill="#fef08a" fill-opacity="0.45"/>
+                        <path d="M 260 0 C 314 38, 376 62, 440 72 L 440 104 C 358 92, 294 58, 224 0 Z" fill="#fb923c" fill-opacity="0.5"/>
+                        <!-- Eis-Kristall-Wellen links -->
+                        <path d="M 0 20 C 86 38, 152 68, 214 124 L 166 124 C 118 82, 64 58, 0 46 Z" fill="#e0f2fe" fill-opacity="0.45"/>
+                        <polygon points="42,24 62,48 48,74 26,52" fill="#e0f2fe" fill-opacity="0.55"/>
+                        <polygon points="94,76 116,88 104,112 82,98" fill="#bae6fd" fill-opacity="0.6"/>
+                        <!-- Zentraler Frosthauch-Kristall + Glut-Halo -->
+                        <circle cx="220" cy="62" r="56" fill="url(#${uid}_core)"/>
+                        <g transform="translate(220,62)" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round">
+                            <line x1="0" y1="-40" x2="0" y2="40"/>
+                            <line x1="-35" y1="-20" x2="35" y2="20"/>
+                            <line x1="35" y1="-20" x2="-35" y2="20"/>
+                            <path d="M -9 -28 L 0 -18 L 9 -28 M -9 28 L 0 18 L 9 28" fill="none" stroke-width="2.4"/>
+                            <path d="M -26 -4 L -16 -9 L -19 -20 M 26 4 L 16 9 L 19 20" fill="none" stroke-width="2.4"/>
+                            <path d="M 26 -4 L 16 -9 L 19 -20 M -26 4 L -16 9 L -19 20" fill="none" stroke-width="2.4"/>
+                        </g>
+                        <circle cx="220" cy="62" r="11" fill="#fff7ed" stroke="#f97316" stroke-width="2.5"/>
+                        <circle cx="352" cy="34" r="4" fill="#fef08a" fill-opacity="0.9"/>
+                        <circle cx="384" cy="86" r="3" fill="#fed7aa" fill-opacity="0.85"/>
+                        <circle cx="88" cy="34" r="3.5" fill="#ffffff" fill-opacity="0.85"/>
+                    </svg>
+                `;
+            }
+
+            if (key === 'freeze-shock') {
+                return `
+                    <svg viewBox="0 0 440 124" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="${uid}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0f172a"/>
+                                <stop offset="48%" stop-color="#1e3a8a"/>
+                                <stop offset="100%" stop-color="#0284c7"/>
+                            </linearGradient>
+                            <radialGradient id="${uid}_core" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#e0f2fe"/>
+                                <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <rect width="440" height="124" fill="url(#${uid}_bg)"/>
+                        <!-- Zekrom-Hochspannungsblitze -->
+                        <path d="M 18 0 L 76 34 L 58 46 L 142 78 L 118 86 L 196 124 L 162 124 L 96 88 L 118 80 L 38 48 L 54 36 L 0 4 Z" fill="#38bdf8" fill-opacity="0.72"/>
+                        <path d="M 426 0 L 356 38 L 378 48 L 298 84 L 320 92 L 258 124 L 288 124 L 348 92 L 326 84 L 404 48 L 382 38 L 440 8 Z" fill="#fde047" fill-opacity="0.82"/>
+                        <path d="M 90 124 L 146 88 L 136 80 L 186 58 L 154 84 L 164 92 L 118 124 Z" fill="#7dd3fc" fill-opacity="0.65"/>
+                        <!-- Eis-Prisma im Zentrum -->
+                        <circle cx="220" cy="62" r="58" fill="url(#${uid}_core)"/>
+                        <polygon points="220,14 256,42 246,96 220,112 194,96 184,42" fill="#7dd3fc" fill-opacity="0.5" stroke="#e0f2fe" stroke-width="2.5"/>
+                        <polygon points="220,26 242,48 235,86 220,98 205,86 198,48" fill="#ffffff" fill-opacity="0.88"/>
+                        <!-- Blitz-Kern -->
+                        <polygon points="224,34 206,64 220,64 214,90 236,58 222,58" fill="#0284c7"/>
+                        <circle cx="132" cy="28" r="3.5" fill="#fde047" fill-opacity="0.9"/>
+                        <circle cx="316" cy="26" r="3" fill="#bae6fd" fill-opacity="0.9"/>
+                    </svg>
+                `;
+            }
+
+            if (key === 'behemoth-blade') {
+                return `
+                    <svg viewBox="0 0 440 124" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="${uid}_bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0369a1"/>
+                                <stop offset="52%" stop-color="#0284c7"/>
+                                <stop offset="100%" stop-color="#9d174d"/>
+                            </linearGradient>
+                            <linearGradient id="${uid}_slash" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1"/>
+                                <stop offset="45%" stop-color="#e0f2fe"/>
+                                <stop offset="70%" stop-color="#fef08a"/>
+                                <stop offset="100%" stop-color="#ffffff"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="440" height="124" fill="url(#${uid}_bg)"/>
+                        <!-- Dynamische Galar-Schwert-Aura -->
+                        <path d="M 0 112 Q 160 66, 440 8 L 440 34 Q 178 84, 0 124 Z" fill="#38bdf8" fill-opacity="0.45"/>
+                        <path d="M 0 96 Q 186 52, 440 0 L 440 14 Q 192 64, 0 108 Z" fill="url(#${uid}_slash)"/>
+                        <!-- Goldener Schwert-Kamm + Klinge diagonal -->
+                        <g transform="translate(220,62) rotate(-22)">
+                            <polygon points="-130,0 110,-9 152,0 110,9" fill="#ffffff" fill-opacity="0.95"/>
+                            <polygon points="-130,0 110,-4 146,0 110,4" fill="#bae6fd"/>
+                            <!-- Parierstange in Gold & Magenta -->
+                            <polygon points="-92,-24 -76,-12 -76,12 -92,24 -104,10 -104,-10" fill="#fbbf24" stroke="#fef9c3" stroke-width="1.8"/>
+                            <circle cx="-90" cy="0" r="6" fill="#ec4899" stroke="#fef08a" stroke-width="2"/>
+                        </g>
+                        <!-- Funkelnde Hieb-Funken -->
+                        <polygon points="316,22 320,32 330,36 320,40 316,50 312,40 302,36 312,32" fill="#fef08a"/>
+                        <polygon points="122,74 125,82 133,85 125,88 122,96 119,88 111,85 119,82" fill="#ffffff" fill-opacity="0.9"/>
+                        <circle cx="364" cy="78" r="4" fill="#f9a8d4" fill-opacity="0.8"/>
+                        <circle cx="76" cy="34" r="3.5" fill="#bae6fd" fill-opacity="0.85"/>
+                    </svg>
+                `;
+            }
+
+            if (key === 'behemoth-bash') {
+                return `
+                    <svg viewBox="0 0 440 124" preserveAspectRatio="xMidYMid slice" class="w-full h-full block select-none" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="${uid}_bg" cx="50%" cy="52%" r="68%">
+                                <stop offset="0%" stop-color="#e11d48"/>
+                                <stop offset="52%" stop-color="#881337"/>
+                                <stop offset="100%" stop-color="#1e1b4b"/>
+                            </radialGradient>
+                            <linearGradient id="${uid}_shield" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="50%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#b45309"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="440" height="124" fill="url(#${uid}_bg)"/>
+                        <!-- Konzentrische Defensiv-Schockwellen -->
+                        <circle cx="220" cy="62" r="144" fill="none" stroke="#fda4af" stroke-width="2.5" stroke-opacity="0.28"/>
+                        <circle cx="220" cy="62" r="102" fill="none" stroke="#fde047" stroke-width="3" stroke-opacity="0.38"/>
+                        <circle cx="220" cy="62" r="66" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-opacity="0.5"/>
+                        <!-- Seitliche Schild-Bögen -->
+                        <path d="M 64 14 C 34 40, 34 84, 64 110" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+                        <path d="M 376 14 C 406 40, 406 84, 376 110" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round" stroke-opacity="0.55"/>
+                        <!-- Zentrales Galar-Königsschild-Emblem -->
+                        <path d="M 220 14 L 266 30 L 258 76 C 254 96, 238 108, 220 114 C 202 108, 186 96, 182 76 L 174 30 Z" fill="url(#${uid}_shield)" stroke="#fef9c3" stroke-width="2.5"/>
+                        <path d="M 220 26 L 252 38 L 246 73 C 243 87, 232 97, 220 102 C 208 97, 197 87, 194 73 L 188 38 Z" fill="#be123c"/>
+                        <polygon points="220,38 232,60 220,86 208,60" fill="#fef08a"/>
+                        <circle cx="116" cy="36" r="4" fill="#fef08a" fill-opacity="0.85"/>
+                        <circle cx="324" cy="88" r="4" fill="#fda4af" fill-opacity="0.85"/>
                     </svg>
                 `;
             }
@@ -11846,7 +12088,7 @@
 
                 out += escapeHtml(prefix);
 
-                const imgHtml = `<img src="assets/items/${bestRule.file}" alt="${bestRule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
+                const imgHtml = `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
                 if (qtyRaw) {
                     let qtyLabel = qtyRaw.replace(/^([×x])\s*/i, '').replace(/\s*[x×]$/i, '×');
                     const isFraction = /^\d+\/\d+$/.test(qtyLabel);

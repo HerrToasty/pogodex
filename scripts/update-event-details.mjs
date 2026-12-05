@@ -419,59 +419,117 @@ const POGO_GLOSSARY_EN_DE = [
   [/\bNormal[-‑ ]type\b/gi, 'Normal-Typ']
 ];
 
-function applyPogoGlossaryDe(text) {
-  let out = String(text || '');
-  for (const [re, repl] of POGO_GLOSSARY_EN_DE) {
-    out = out.replace(re, repl);
+const POGO_PHRASE_RULES_DE = [
+  [/^Additional rewards\.?$/i, 'Zusätzliche Belohnungen'],
+  [/^Additional encounters with event-themed Pok[eé]mon\.?$/i, 'Zusätzliche Begegnungen mit Event-Pokémon'],
+  [/^Encounters with event-themed Pok[eé]mon\.?$/i, 'Begegnungen mit Event-Pokémon'],
+  [/^Win a raid\s+(\d+)\s*PTS$/i, 'Gewinne einen Raid – $1 Pkt.'],
+  [/^Win a raid\.?$/i, 'Gewinne einen Raid'],
+  [/^Hatch an Egg\s+(\d+)\s*PTS$/i, 'Brüte ein Ei aus – $1 Pkt.'],
+  [/^Hatch an Egg\.?$/i, 'Brüte ein Ei aus'],
+  [/^Double Incense duration during event hours\.?$/i, 'Doppelte Rauch-Wirkungsdauer während der Event-Stunden'],
+  [/^Double duration during event hours\.?$/i, 'Doppelte Wirkungsdauer während der Event-Stunden'],
+  [/^Increased chance of encountering Shiny Pok[eé]mon during event hours\.?$/i, 'Erhöhte Chance, Schillernden Pokémon während der Event-Stunden zu begegnen'],
+  [/^Up to (\d+|two|three|four|five|six|seven|eight|nine|ten) (?:additional )?(?:free )?(?:daily )?Raid Pass(?:es)? from spinning (?:Photo Discs at Gyms|Gym Photo Discs)\.?$/i, 'Bis zu $1 tägliche Raid-Pässe beim Drehen der Fotoscheiben von Arenen'],
+  [/^GO Pass Deluxe:\s*One additional free Raid Pass per day from spinning (?:Photo Discs at Gyms|Gym Photo Discs)\.?$/i, 'GO Pass Deluxe: Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen'],
+  [/^GO Pass Deluxe:\s*Receive up to two free Raid Passes per day from spinning (?:Photo Discs at Gyms|Gym Photo Discs)\.?$/i, 'GO Pass Deluxe: Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen']
+];
+
+function applyPogoPhraseRulesDe(text) {
+  const s = String(text || '').replace(/\s+/g, ' ').trim();
+  for (const [re, repl] of POGO_PHRASE_RULES_DE) {
+    if (re.test(s)) return s.replace(re, repl);
   }
-  return out;
+  return null;
+}
+
+let translateQueue = Promise.resolve();
+const inFlightTranslations = new Map();
+
+function sleepMs(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
 }
 
 async function fetchGoogleTranslateDe(text) {
-  const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=de&dt=t&q=${encodeURIComponent(text)}`;
-  const raw = await fetchTextWithTimeout(url, 7000);
-  if (!raw) return null;
-  try {
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed) || !Array.isArray(parsed[0])) return null;
-    const joined = parsed[0].map(seg => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
-    return joined || null;
-  } catch {
+  const run = async () => {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (attempt > 0) await sleepMs(350);
+      else await sleepMs(90);
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=de&dt=t&q=${encodeURIComponent(text)}`;
+      const raw = await fetchTextWithTimeout(url, 7000);
+      if (!raw) continue;
+      try {
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || !Array.isArray(parsed[0])) continue;
+        const joined = parsed[0].map(seg => (Array.isArray(seg) ? seg[0] : '')).join('').trim();
+        if (joined) return joined;
+      } catch {}
+    }
     return null;
-  }
+  };
+  const next = translateQueue.then(run, run);
+  translateQueue = next.catch(() => {});
+  return next;
 }
 
 async function translateTextEnToDe(rawText, cache) {
   const src = String(rawText || '').replace(/\s+/g, ' ').trim();
   if (!src) return '';
+
+  // 1) Exakte kuratierte Pokémon-GO-Phrasen haben immer Vorrang (überschreiben auch alten Cache)
+  const exactPhrase = applyPogoPhraseRulesDe(src);
+  if (exactPhrase) {
+    cache[src] = exactPhrase;
+    return exactPhrase;
+  }
+
   if (cache[src]) return cache[src];
+  if (inFlightTranslations.has(src)) return inFlightTranslations.get(src);
 
-  // Schütze Pokémon-GO-Fachbegriffe per Platzhalter vor maschineller Fehl-Übersetzung
-  const tokens = [];
-  let masked = src;
-  for (const [re, deTerm] of POGO_GLOSSARY_EN_DE) {
-    masked = masked.replace(re, () => {
-      const idx = tokens.length;
-      tokens.push(deTerm);
-      return `PGTERM${idx}END`;
-    });
+  const job = (async () => {
+    // Punkte-Suffix wie "Catch 10 Water-type Pokémon 100 PTS" sauber abtrennen -> "… – 100 Pkt."
+    let coreSrc = src;
+    let ptsSuffix = '';
+    const ptsM = coreSrc.match(/^(.+?)\s+(\d+)\s*PTS$/i);
+    if (ptsM) {
+      coreSrc = ptsM[1].trim();
+      ptsSuffix = ` – ${ptsM[2]} Pkt.`;
+    }
+
+    // Schütze Pokémon-GO-Fachbegriffe per Platzhalter vor maschineller Fehl-Übersetzung
+    const tokens = [];
+    let masked = coreSrc;
+    for (const [re, deTerm] of POGO_GLOSSARY_EN_DE) {
+      masked = masked.replace(re, () => {
+        const idx = tokens.length;
+        tokens.push(deTerm);
+        return `PGTERM${idx}END`;
+      });
+    }
+
+    let translated = null;
+    // Wenn nach dem Glossar kaum noch englischer Text übrig ist, direkt einsetzen
+    const stripped = masked.replace(/PGTERM\d+END/g, '').replace(/[^a-zA-Z]/g, '');
+    if (stripped.length >= 2) {
+      translated = await fetchGoogleTranslateDe(masked);
+    }
+
+    let finalStr = translated || masked;
+    finalStr = finalStr.replace(/PGTERM\s*(\d+)\s*END/gi, (_, idx) => tokens[Number(idx)] ?? '');
+    finalStr = finalStr.replace(/\s+/g, ' ').trim() + ptsSuffix;
+
+    if (translated || stripped.length < 2) {
+      cache[src] = finalStr;
+    }
+    return finalStr;
+  })();
+
+  inFlightTranslations.set(src, job);
+  try {
+    return await job;
+  } finally {
+    inFlightTranslations.delete(src);
   }
-
-  let translated = null;
-  // Wenn nach dem Glossar kaum noch englischer Text übrig ist, direkt einsetzen
-  const stripped = masked.replace(/PGTERM\d+END/g, '').replace(/[^a-zA-Z]/g, '');
-  if (stripped.length >= 2) {
-    translated = await fetchGoogleTranslateDe(masked);
-  }
-
-  let finalStr = translated || masked;
-  finalStr = finalStr.replace(/PGTERM\s*(\d+)\s*END/gi, (_, idx) => tokens[Number(idx)] ?? '');
-  finalStr = finalStr.replace(/\s+/g, ' ').trim();
-
-  if (translated) {
-    cache[src] = finalStr;
-  }
-  return finalStr;
 }
 
 async function translateResearchLineEnToDe(rawLine, cache) {
