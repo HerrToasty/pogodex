@@ -2601,7 +2601,7 @@
                 <div id="eventCategoryFilterRow" class="flex flex-wrap items-center gap-1.5 pt-2 border-t" style="border-color: var(--border-color);"></div>
 
                 <!-- Events List Grid -->
-                <div id="eventsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start"></div>
+                <div id="eventsListContainer" class="space-y-3.5"></div>
 
                 <!-- Events Monatskalender -->
                 <div id="eventsCalendarContainer" class="hidden space-y-4"></div>
@@ -11584,34 +11584,34 @@
                         <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-pink-500/15 text-pink-600 dark:text-pink-300 border border-pink-400/30">${escapeHtml(ae.durationLabel)}</span>
                     </div>
 
-                    <div class="w-full rounded-[22px] overflow-hidden shadow-md border border-emerald-200/80 dark:border-white/15 bg-[#f2fbf7]">
+                    <div class="w-full rounded-[22px] overflow-hidden shadow-md border border-emerald-200/80 dark:border-slate-700/70 bg-[#f2fbf7] dark:bg-[#182235] transition-colors">
                         <!-- Hochauflösendes Vektor-Artwork-Banner -->
                         <div class="h-[116px] sm:h-[144px] w-full overflow-hidden bg-[#1da8b3]">
                             ${renderAdventureEffectBannerSvg(ae.key, uid)}
                         </div>
 
                         <!-- Karten-Inhalt im originalen Pokémon-GO-Design -->
-                        <div class="px-4 sm:px-6 pt-3.5 pb-4 sm:pb-5 text-[#436163]">
+                        <div class="px-4 sm:px-6 pt-3.5 pb-4 sm:pb-5 text-[#436163] dark:text-slate-100">
                             <div class="flex items-center justify-between gap-3">
-                                <div class="text-[19px] sm:text-[21px] font-extrabold tracking-tight leading-snug text-[#436163]">${escapeHtml(ae.nameDe)}</div>
+                                <div class="text-[19px] sm:text-[21px] font-extrabold tracking-tight leading-snug text-[#436163] dark:text-slate-50">${escapeHtml(ae.nameDe)}</div>
                                 <button type="button"
                                     onclick="toggleAdventureEffectInfo('${uid}_info')"
-                                    class="w-8 h-8 rounded-full border-2 border-[#a8b6b3] text-[#8d9e9b] font-black text-base inline-flex items-center justify-center hover:border-[#436163] hover:text-[#436163] transition cursor-pointer shrink-0"
+                                    class="w-8 h-8 rounded-full border-2 border-[#a8b6b3] dark:border-slate-600 text-[#8d9e9b] dark:text-slate-300 font-black text-base inline-flex items-center justify-center hover:border-[#436163] hover:text-[#436163] dark:hover:border-slate-400 dark:hover:text-white transition cursor-pointer shrink-0"
                                     title="Details zum Abenteuereffekt"
                                     aria-label="Details zum Abenteuereffekt">?</button>
                             </div>
 
-                            <div id="${uid}_info" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-[#e4f5ee] border border-[#cde7dc] text-xs font-semibold text-[#3a5759] leading-relaxed">
+                            <div id="${uid}_info" class="hidden mt-2.5 px-3 py-2 rounded-xl bg-[#e4f5ee] dark:bg-[#111827] border border-[#cde7dc] dark:border-slate-700/80 text-xs font-semibold text-[#3a5759] dark:text-slate-200 leading-relaxed">
                                 <span class="font-black">${escapeHtml(ae.nameEn)}:</span> ${formatEventTextWithItemIconsHtml(ae.hintDe, 'w-4 h-4')}
                             </div>
 
                             <!-- Pinker EINSETZEN-Pill-Button + Kosten-Leiste -->
-                            <div class="mt-3 flex items-center rounded-l-full rounded-r-xl bg-[#f7ebf1] overflow-hidden">
+                            <div class="mt-3 flex items-center rounded-l-full rounded-r-xl bg-[#f7ebf1] dark:bg-slate-800/90 border border-transparent dark:border-slate-700/70 overflow-hidden">
                                 <span class="px-8 sm:px-14 py-2.5 rounded-full text-white font-extrabold text-xs sm:text-sm tracking-[0.14em] uppercase shrink-0 select-none shadow-sm"
                                     style="background: linear-gradient(90deg, #e57bb1 0%, #e072aa 100%);">
                                     EINSETZEN
                                 </span>
-                                <div class="flex-1 flex items-center justify-evenly gap-2 px-3 py-2 text-[#436163] font-extrabold text-[15px] sm:text-[17px] tabular-nums">
+                                <div class="flex-1 flex items-center justify-evenly gap-2 px-3 py-2 text-[#436163] dark:text-slate-100 font-extrabold text-[15px] sm:text-[17px] tabular-nums">
                                     <span class="inline-flex items-center gap-1.5">
                                         ${primaryCostIcon}
                                         <span>${escapeHtml(ae.costPrimary)}</span>
@@ -11624,7 +11624,7 @@
                             </div>
 
                             <!-- Effekt-Beschreibung -->
-                            <p class="mt-3.5 text-[13.5px] sm:text-[14.5px] leading-[1.45] font-medium text-[#476466]">
+                            <p class="mt-3.5 text-[13.5px] sm:text-[14.5px] leading-[1.45] font-medium text-[#476466] dark:text-slate-300">
                                 ${formatEventTextWithItemIconsHtml(ae.descDe, 'w-4 h-4')}
                             </p>
                         </div>
@@ -11854,7 +11854,7 @@
                     if (!isFraction && !qtyLabel.endsWith('×') && Number.isFinite(numericVal) && numericVal > 0 && numericVal < 100) {
                         qtyLabel = `${qtyLabel}×`;
                     }
-                    out += `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 align-middle font-extrabold whitespace-nowrap" title="${bestRule.alt}"><span>${escapeHtml(qtyLabel)}</span>${imgHtml}</span> <span class="align-middle">${escapeHtml(matchedText)}</span>`;
+                    out += `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-middle font-extrabold whitespace-nowrap" title="${bestRule.alt}"><span>${escapeHtml(qtyLabel)}</span>${imgHtml}</span> <span class="align-middle">${escapeHtml(matchedText)}</span>`;
                 } else {
                     out += `<span class="inline-flex items-center gap-1 align-middle" title="${bestRule.alt}">${imgHtml}<span>${escapeHtml(matchedText)}</span></span>`;
                 }
@@ -20617,8 +20617,22 @@
 
         function resolveEventPokemonMeta(rawItem) {
             const rawName = String(rawItem?.name || '').trim();
-            const dexGuess = Number(rawItem?.dex) || null;
+            let dexGuess = Number(rawItem?.dex) || null;
             const dexIdx = typeof getDexLookupIndex === 'function' ? getDexLookupIndex() : null;
+            if (!dexGuess && rawName) {
+                const low = rawName.toLowerCase();
+                const stripped = low.replace(/^(holiday|festive|winter|summer|spring|autumn|costume|event|party\s+hat|flower\s+crown|detective|sunglasses|scarf|bow|hat|armored|shadow|alolan|galarian|hisuian|paldean|mega|primal|dynamax|gigantamax)\s+/i, '').trim();
+                if (typeof guessDexFromBossName === 'function') {
+                    dexGuess = guessDexFromBossName(rawName, null) || (stripped !== low ? guessDexFromBossName(stripped, null) : null);
+                }
+                if (!dexGuess && typeof EN_NAME_TO_DEX_MAP === 'object') {
+                    dexGuess = EN_NAME_TO_DEX_MAP[low] || EN_NAME_TO_DEX_MAP[stripped] || null;
+                    if (!dexGuess && stripped.includes(' ')) {
+                        const lastWord = stripped.split(/\s+/).pop();
+                        dexGuess = EN_NAME_TO_DEX_MAP[lastWord] || null;
+                    }
+                }
+            }
             let entry = null;
             if (dexGuess && dexIdx?.byDex?.get(dexGuess)) {
                 entry = dexIdx.byDex.get(dexGuess);
@@ -20669,30 +20683,63 @@
             `;
         }
 
-        function formatEventResearchLineHtml(rawLine) {
+        function formatEventResearchLineHtml(rawLine, uidPrefix = 'res') {
             const clean = String(rawLine || '').replace(/\s+/g, ' ').trim();
             if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return '';
             const m = clean.match(/^(.+?)\s+(?:POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
             if (!m) {
-                return `<li class="flex items-start gap-1.5"><span class="text-indigo-500 font-black shrink-0">&bull;</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(clean, 'w-4 h-4')}</span></li>`;
+                return `<li class="flex items-start gap-1.5"><span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(clean, 'w-4 h-4')}</span></li>`;
             }
             const task = m[1].trim();
             let rewardRaw = m[2].trim();
             // Entferne doppelte führende Mengen (z. B. "×25 Slowbro Mega Energy ×25")
             rewardRaw = rewardRaw.replace(/^[×x]\d+\s+/i, '');
-            // Formatiere "Bounsweet Max CP 201 Min CP 178 Shroomish Max CP ..." sauber in eine Liste
+
+            // 1) Begegnungs-Belohnungen mit Max/Min CP -> klickbare Pokémon-Kacheln rendern
             if (/Max CP\s+\d+/i.test(rewardRaw)) {
                 const names = rewardRaw
                     .split(/\s*Max CP\s+\d+\s*Min CP\s+\d+\s*/i)
                     .map(s => s.trim())
                     .filter(Boolean);
                 if (names.length > 0) {
-                    rewardRaw = names.join(', ');
+                    const tilesHtml = names.map((nm, idx) => renderEventMiniStageTile({ name: nm }, `${uidPrefix}_pk_${idx}`)).join('');
+                    return `
+                        <li class="flex items-start gap-1.5">
+                            <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0 mt-0.5">&bull;</span>
+                            <div class="min-w-0 flex-1 space-y-1.5">
+                                <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
+                                <div class="flex flex-wrap gap-2">${tilesHtml}</div>
+                            </div>
+                        </li>
+                    `;
                 }
             }
+
+            // 2) Mega-Energie-Belohnung (z. B. "Slowbro Mega Energy ×25") -> Anzahl + Mega-Energie-SVG
+            const megaM = rewardRaw.match(/^(.+?)\s+Mega\s+Energ(?:y|ie)(?:\s*[×x]\s*(\d+))?$/i);
+            if (megaM) {
+                const pokeMeta = resolveEventPokemonMeta({ name: megaM[1].trim() });
+                const qty = megaM[2] ? `${megaM[2]}×` : '';
+                const megaSvg = typeof renderMegaEnergySvg === 'function'
+                    ? renderMegaEnergySvg({ dex: pokeMeta.dex || 1, types: pokeMeta.types }, { sizeClass: 'w-4 h-4', title: `${pokeMeta.name} Mega-Energie` })
+                    : '';
+                const pillHtml = qty
+                    ? `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-middle font-extrabold whitespace-nowrap"><span>${escapeHtml(qty)}</span>${megaSvg}</span> <span class="align-middle">${escapeHtml(pokeMeta.name)} Mega-Energie</span>`
+                    : `<span class="inline-flex items-center gap-1 align-middle">${megaSvg}<span>${escapeHtml(pokeMeta.name)} Mega-Energie</span></span>`;
+                return `
+                    <li class="flex items-start gap-1.5">
+                        <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
+                        <div class="min-w-0">
+                            <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
+                            <div class="text-[11px] opacity-90 leading-relaxed">→ ${pillHtml}</div>
+                        </div>
+                    </li>
+                `;
+            }
+
             return `
                 <li class="flex items-start gap-1.5">
-                    <span class="text-indigo-500 font-black shrink-0">&bull;</span>
+                    <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
                     <div class="min-w-0">
                         <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
                         <div class="text-[11px] opacity-85 leading-relaxed">→ ${formatEventTextWithItemIconsHtml(rewardRaw, 'w-4 h-4')}</div>
@@ -20757,7 +20804,7 @@
         function renderEventDetailsInnerHtml(ev, safeDomId) {
             const details = buildMergedEventDetails(ev);
             if (!details.hasDetails) return '';
-            const researchItemsHtml = details.research.slice(0, 8).map(formatEventResearchLineHtml).filter(Boolean).join('');
+            const researchItemsHtml = details.research.slice(0, 8).map((line, ri) => formatEventResearchLineHtml(line, `${safeDomId}_res_${ri}`)).filter(Boolean).join('');
 
             return `
                 ${(details.freeBonuses.length > 0 || details.deluxeBonuses.length > 0) ? `
@@ -20828,7 +20875,7 @@
                 ${(researchItemsHtml || details.disclaimers.length > 0) ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
                         ${researchItemsHtml ? `
-                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-500">${renderResearchIconSvg('w-4 h-4', 'Forschungen')}<span>Forschungen &amp; Aufgaben</span></div>
+                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">${renderResearchIconSvg('w-4 h-4', 'Forschungen')}<span>Forschungen &amp; Aufgaben</span></div>
                             <ul class="space-y-1.5 text-xs opacity-95">${researchItemsHtml}</ul>
                         ` : ''}
                         ${details.disclaimers.length > 0 ? `
@@ -20886,11 +20933,17 @@
             }
         }
 
+        function getLocalizedEventTitle(ev) {
+            const de = LIVE_EVENT_DETAILS_MAP[ev?.id]?.titleDe;
+            return (de && typeof de === 'string' && de.trim()) ? de.trim() : String(ev?.title || 'Pokémon GO Event');
+        }
+
         function renderEventCardHtml(ev) {
             const isLive = ev.status === 'LIVE';
             const rawEventId = String(ev.id || ev.title || 'ev');
             EVENTS_CARD_LOOKUP[rawEventId] = ev;
-            const safeTitle = String(ev.title || 'Pokémon GO Event').replace(/"/g, '&quot;');
+            const displayTitle = getLocalizedEventTitle(ev);
+            const safeTitle = displayTitle.replace(/"/g, '&quot;');
             const safeDomId = getSafeEventDomId(rawEventId);
             const safeRawIdArg = rawEventId.replace(/'/g, "\\'");
             const isExpanded = EXPANDED_EVENT_DETAILS_ID === rawEventId;
@@ -20910,14 +20963,14 @@
             if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">${renderPassIconSvg('w-3.5 h-3.5', 'Pass')}<span>Deluxe-Pass</span></span>`);
             if (details.spawns.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black themed-card opacity-85" title="${details.spawns.length} Wild-Spawns">${renderWildSpawnIconSvg('w-3.5 h-3.5', 'Wild-Spawns')}<span>${details.spawns.length}</span></span>`);
             const raidCount = details.raids.reduce((acc, g) => acc + (g.pokemon?.length || 0), 0);
-            if (raidCount > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-500" title="${raidCount} Event-Raids">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>${raidCount}</span></span>`);
+            if (raidCount > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-600 dark:text-rose-400" title="${raidCount} Event-Raids">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>${raidCount}</span></span>`);
             if (details.eggs.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400" title="${escapeHtml(details.eggs.map(g => g.dist).filter(Boolean).join(', ') || `${details.eggs.length} Eierpools`)}">${details.eggs.slice(0, 3).map(g => renderPokemonEggSvg(g.dist || '2 km', 'w-3.5 h-3.5')).join('')}<span>${details.eggs.length === 1 && details.eggs[0]?.dist ? escapeHtml(details.eggs[0].dist) : `${details.eggs.length} Eierpools`}</span></span>`);
 
             return `
-                <div data-event-id="${safeDomId}" class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col justify-between gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden transition-shadow">
-                    <div class="space-y-3">
+                <div data-event-id="${safeDomId}" class="themed-sub rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5 border ${isLive ? 'border-emerald-500/50' : ''} overflow-hidden transition-shadow">
+                    <div class="flex flex-col md:flex-row md:items-stretch gap-4">
                         ${bannerSrc ? `
-                            <div class="w-full h-28 sm:h-32 rounded-2xl overflow-hidden relative themed-card">
+                            <div class="w-full md:w-52 h-28 md:h-auto md:min-h-[124px] rounded-2xl overflow-hidden relative themed-card shrink-0">
                                 <img src="${bannerSrc}" alt="${safeTitle}" referrerpolicy="no-referrer" decoding="async" class="w-full h-full object-cover" onerror="${bannerOnError}" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
                                 <span class="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-lg bg-slate-900/85 text-white text-[10px] font-black font-mono">
@@ -20926,83 +20979,86 @@
                             </div>
                         ` : ''}
 
-                        <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isLive ? 'bg-emerald-500 text-white' : 'bg-amber-500/20 text-amber-600'}">
-                                ${isLive ? '\u25CF Aktuell Aktiv' : '\u25CB Startet bald'} • ${ev.category}
-                            </span>
-                            <span class="text-[11px] font-extrabold font-mono px-2 py-0.5 rounded-lg themed-card ${isLive ? 'text-emerald-600' : 'text-amber-600'}">
-                                \u23F1 ${ev.countdownLabel}
-                            </span>
-                        </div>
-
-                        <div class="text-[11px] font-bold flex items-center gap-1.5" style="color: var(--text-muted);">
-                            ${renderCalendarSvgIcon('w-3.5 h-3.5')}
-                            <span>${ev.dateLabel}</span>
-                        </div>
-
-                        ${isLive && ev.progressPct > 0 ? `
-                            <div class="w-full h-1.5 rounded-full bg-slate-500/20 overflow-hidden" title="Event-Fortschritt: ${ev.progressPct}%">
-                                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: ${ev.progressPct}%;"></div>
+                        <div class="flex-1 min-w-0 flex flex-col justify-center space-y-2">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${isLive ? 'bg-emerald-500 text-white' : 'bg-amber-500/20 text-amber-600 dark:text-amber-400'}">
+                                    ${isLive ? '\u25CF Aktuell Aktiv' : '\u25CB Startet bald'} • ${ev.category}
+                                </span>
+                                <span class="text-[11px] font-bold inline-flex items-center gap-1.5" style="color: var(--text-muted);">
+                                    ${renderCalendarSvgIcon('w-3.5 h-3.5')}
+                                    <span>${ev.dateLabel}</span>
+                                </span>
+                                ${!bannerSrc ? `
+                                    <span class="text-[11px] font-extrabold font-mono px-2 py-0.5 rounded-lg themed-card ${isLive ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">
+                                        \u23F1 ${ev.countdownLabel}
+                                    </span>
+                                ` : ''}
                             </div>
-                        ` : ''}
 
-                        <div class="flex items-center justify-between gap-3">
-                            <h3 class="text-base font-black leading-snug">${ev.title}</h3>
-                            ${(ev.featuredSprites && ev.featuredSprites.length > 0) ? `
-                                <div class="flex items-center -space-x-2 shrink-0">
-                                    ${ev.featuredSprites.slice(0, 4).map(sid => `
-                                        <button type="button" onclick="openPokemonInInspector(${sid})" class="w-10 h-10 rounded-full themed-card flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition" title="Im Pokédex öffnen">
-                                            ${renderSpriteImg(sid, safeTitle, 'w-8 h-8', sid)}
-                                        </button>
-                                    `).join('')}
+                            <div class="flex items-center justify-between gap-3">
+                                <h3 class="text-base sm:text-lg font-black leading-snug">${escapeHtml(displayTitle)}</h3>
+                                ${(ev.featuredSprites && ev.featuredSprites.length > 0) ? `
+                                    <div class="flex items-center -space-x-2 shrink-0">
+                                        ${ev.featuredSprites.slice(0, 4).map(sid => `
+                                            <button type="button" onclick="openPokemonInInspector(${sid})" class="w-10 h-10 rounded-full themed-card flex items-center justify-center shadow-sm cursor-pointer hover:scale-105 transition" title="Im Pokédex öffnen">
+                                                ${renderSpriteImg(sid, safeTitle, 'w-8 h-8', sid)}
+                                            </button>
+                                        `).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            ${isLive && ev.progressPct > 0 ? `
+                                <div class="w-full max-w-md h-1.5 rounded-full bg-slate-500/20 overflow-hidden" title="Event-Fortschritt: ${ev.progressPct}%">
+                                    <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: ${ev.progressPct}%;"></div>
+                                </div>
+                            ` : ''}
+
+                            ${(featureFlags.length > 0 || summaryChips.length > 0) ? `
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${featureFlags.map(f => `<span class="px-2 py-0.5 rounded-full text-[10px] font-black ${f.cls || 'themed-card opacity-85'}">${f.label}</span>`).join('')}
+                                    ${summaryChips.join('')}
+                                </div>
+                            ` : ''}
+
+                            ${promoCodes.length > 0 ? `
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    ${promoCodes.map(code => `<span class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 font-mono text-[10px] font-black">Code: ${code}</span>`).join('')}
                                 </div>
                             ` : ''}
                         </div>
 
-                        ${(featureFlags.length > 0 || summaryChips.length > 0) ? `
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${featureFlags.map(f => `<span class="px-2 py-0.5 rounded-full text-[10px] font-black ${f.cls || 'themed-card opacity-85'}">${f.label}</span>`).join('')}
-                                ${summaryChips.join('')}
-                            </div>
-                        ` : ''}
-
-                        ${promoCodes.length > 0 ? `
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${promoCodes.map(code => `<span class="px-2 py-0.5 rounded-lg bg-indigo-500/15 text-indigo-500 font-mono text-[10px] font-black">Code: ${code}</span>`).join('')}
-                            </div>
-                        ` : ''}
+                        <div class="flex flex-row-reverse md:flex-col items-center md:items-end justify-between md:self-stretch gap-2 pt-2 md:pt-0 border-t md:border-t-0 shrink-0" style="border-color: var(--border-color);">
+                            <a
+                                href="${ev.url || 'https://leekduck.com/events/'}"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center gap-1 transition"
+                                style="border-color: var(--border-color);"
+                            >
+                                <span>LeekDuck</span>
+                                <span>&#8599;</span>
+                            </a>
+                            ${details.hasDetails ? `
+                                <button
+                                    type="button"
+                                    data-ev-detail-btn
+                                    onclick="toggleEventDetailsPanel('${safeRawIdArg}', this)"
+                                    class="${isExpanded ? EV_DETAIL_BTN_OPEN_CLS : EV_DETAIL_BTN_CLOSED_CLS}"
+                                >
+                                    <span>${isExpanded ? '&#9662;' : '&#9656;'}</span>
+                                    <span>${isExpanded ? 'Details ausblenden' : 'Details anzeigen'}</span>
+                                </button>
+                            ` : `<span class="text-[11px] font-bold opacity-70">${ev.sourceTag || 'Live LeekDuck Feed'}</span>`}
+                        </div>
                     </div>
 
-                    <!-- E2: Lazy-gerenderter Detailbereich (wird erst beim Aufklappen befüllt) -->
+                    <!-- E1: Lazy-gerenderter Vollbreiten-Detailbereich -->
                     ${details.hasDetails ? `
-                        <div data-ev-detail-panel class="${isExpanded ? '' : 'hidden'} space-y-2.5 pt-2 border-t" style="border-color: var(--border-color);">
+                        <div data-ev-detail-panel class="${isExpanded ? '' : 'hidden'} space-y-2.5 pt-3 border-t" style="border-color: var(--border-color);">
                             ${isExpanded ? renderEventDetailsInnerHtml(ev, safeDomId) : ''}
                         </div>
                     ` : ''}
-
-                    <div class="pt-2 border-t flex items-center justify-between gap-2 flex-wrap" style="border-color: var(--border-color);">
-                        ${details.hasDetails ? `
-                            <button
-                                type="button"
-                                data-ev-detail-btn
-                                onclick="toggleEventDetailsPanel('${safeRawIdArg}', this)"
-                                class="${isExpanded ? EV_DETAIL_BTN_OPEN_CLS : EV_DETAIL_BTN_CLOSED_CLS}"
-                            >
-                                <span>${isExpanded ? '&#9662;' : '&#9656;'}</span>
-                                <span>${isExpanded ? 'Details ausblenden' : 'Details anzeigen'}</span>
-                            </button>
-                        ` : `<span class="text-[11px] font-bold opacity-70">${ev.sourceTag || 'Live LeekDuck Feed'}</span>`}
-                        <a
-                            href="${ev.url || 'https://leekduck.com/events/'}"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center gap-1 transition"
-                            style="border-color: var(--border-color);"
-                        >
-                            <span>LeekDuck</span>
-                            <span>&#8599;</span>
-                        </a>
-                    </div>
                 </div>
             `;
         }
@@ -21176,7 +21232,8 @@
                     const eventItemsHtml = dayEvents.length > 0
                         ? dayEvents.map(ev => {
                             const st = getEventCategoryStyle(ev.category);
-                            const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                            const displayTitle = getLocalizedEventTitle(ev);
+                            const safeTitle = displayTitle.replace(/"/g, '&quot;');
                             const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                             return `
                                 <button
@@ -21187,7 +21244,7 @@
                                 >
                                     <div class="flex items-center gap-1.5">
                                         <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
-                                        <span class="text-[11px] font-black leading-tight line-clamp-2">${ev.title}</span>
+                                        <span class="text-[11px] font-black leading-tight line-clamp-2">${escapeHtml(displayTitle)}</span>
                                     </div>
                                     <div class="text-[9px] font-bold opacity-80 truncate pl-3">${ev._calSubLabel || ev.category || 'Event'}</div>
                                 </button>
@@ -21262,7 +21319,8 @@
 
                     const pillsDesktop = dayEvents.slice(0, 3).map(ev => {
                         const st = getEventCategoryStyle(ev.category);
-                        const safeTitle = String(ev.title || '').replace(/"/g, '&quot;');
+                        const displayTitle = getLocalizedEventTitle(ev);
+                        const safeTitle = displayTitle.replace(/"/g, '&quot;');
                         const safeRawId = String(ev.id || ev.title || '').replace(/'/g, "\\'");
                         return `
                             <button
@@ -21272,7 +21330,7 @@
                                 title="${safeTitle}${ev._calSubLabel ? ` (${ev._calSubLabel})` : ''} – zum Event springen"
                             >
                                 <span class="w-1.5 h-1.5 rounded-full shrink-0 ${ev.status === 'LIVE' ? 'bg-emerald-500 animate-pulse' : st.dot}"></span>
-                                <span class="truncate">${ev._calSubLabel ? `${ev._calSubLabel}: ` : ''}${ev.title}</span>
+                                <span class="truncate">${ev._calSubLabel ? `${ev._calSubLabel}: ` : ''}${escapeHtml(displayTitle)}</span>
                             </button>
                         `;
                     }).join('');
@@ -21451,7 +21509,7 @@
                             An diesem Tag sind aktuell keine Events eingetragen. Wähle einen markierten Tag im Kalender aus.
                         </div>
                     ` : `
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                        <div class="space-y-3.5">
                             ${selectedEvents.map(ev => renderEventCardHtml(ev)).join('')}
                         </div>
                     `}
@@ -21517,7 +21575,7 @@
             const list = statusFiltered.filter(ev => {
                 if (!matchesEventCategoryFilter(ev, activeCat)) return false;
                 if (searchVal) {
-                    const hay = `${ev.title} ${ev.category} ${(ev.bonuses || []).join(' ')}`.toLowerCase();
+                    const hay = `${ev.title} ${getLocalizedEventTitle(ev)} ${ev.category} ${(ev.bonuses || []).join(' ')}`.toLowerCase();
                     if (!hay.includes(searchVal)) return false;
                 }
                 return true;
@@ -21731,11 +21789,11 @@
                     featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Feldforschungen`, cls: 'inline-flex items-center gap-1 bg-sky-500/15 text-sky-600 dark:text-sky-400' });
                 }
                 if (researchTasks.length > 0) {
-                    featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Spezialforschung`, cls: 'inline-flex items-center gap-1 bg-indigo-500/15 text-indigo-500' });
+                    featureFlags.push({ label: `${renderResearchIconSvg('w-3.5 h-3.5', '')} Spezialforschung`, cls: 'inline-flex items-center gap-1 bg-indigo-500/15 text-indigo-600 dark:text-indigo-300' });
                 }
                 if (extra.raidbattles?.bosses?.length) {
                     const rbCount = extra.raidbattles.bosses.length;
-                    featureFlags.push({ label: rbCount === 1 ? '1 Raid-Boss' : `${rbCount} Raid-Bosse`, cls: 'bg-rose-500/15 text-rose-500' });
+                    featureFlags.push({ label: rbCount === 1 ? '1 Raid-Boss' : `${rbCount} Raid-Bosse`, cls: 'bg-rose-500/15 text-rose-600 dark:text-rose-400' });
                 }
                 if (anyShinyFeatured) {
                     featureFlags.push({ label: `${renderShinyIconSvg('w-3 h-3')} Shiny-Chance`, cls: 'inline-flex items-center gap-1 bg-amber-500/15 text-amber-600 dark:text-amber-400' });
