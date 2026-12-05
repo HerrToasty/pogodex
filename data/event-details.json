@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-05T06:26:57.327Z",
+  "updatedAt": "2026-12-05T19:58:11.521Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 69,
+  "count": 68,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -218,6 +218,15 @@
     "February 6, 2027 — February Community Day": "6. Februar 2027 – Februar-Community-Tag"
   },
   "events": {
+    "max-mondays-2026-12-07": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Dynamax Deino während Max Monday"
+    },
     "tropical-paradise-2026": {
       "freeBonuses": [
         "2× Raid-EP",
@@ -365,15 +374,6 @@
       ],
       "titleDe": "Tropisches Paradies"
     },
-    "max-mondays-2026-12-07": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Dynamax Deino während Max Monday"
-    },
     "gigantamax-inteleon-max-battle-day-2026": {
       "freeBonuses": [
         "Das Erfassungslimit von Dyna-Partikel wurde auf 1.600 erhöht",
@@ -393,24 +393,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "Gigantamax Inteleon Dyna-Kämpfe Tag"
-    },
-    "raidhour20261202": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Regidrago-Raid-Stunde"
-    },
-    "raidhour20261209": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Unangekündigte Raid-Stunde"
     },
     "mega-slowbro-in-mega-raids-december-2026": {
       "freeBonuses": [],
@@ -432,14 +414,14 @@
       "research": [],
       "titleDe": "Mega Slowbro in Mega Raids"
     },
-    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1": {
+    "raidhour20261209": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Great League: Mega Edition, Ultra League: Mega Edition und Master League: Mega Edition | Daydream-Reiseziele"
+      "titleDe": "Unangekündigte Raid-Stunde"
     },
     "regidrago-in-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
@@ -460,6 +442,23 @@
       "eggs": [],
       "research": [],
       "titleDe": "Regidrago im 5-Sterne-Raid-Kämpfe"
+    },
+    "pokemonspotlighthour2026-12-10": {
+      "freeBonuses": [
+        "2× Fang-Sternenstaub"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Starly",
+          "dex": 396,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Starly Spotlight Hour"
     },
     "december-communityday2026": {
       "freeBonuses": [
@@ -558,22 +557,14 @@
       ],
       "titleDe": "Dezember Community Day 2026"
     },
-    "pokemonspotlighthour2026-12-10": {
-      "freeBonuses": [
-        "2× Fang-Sternenstaub"
-      ],
+    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-1": {
+      "freeBonuses": [],
       "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Starly",
-          "dex": 396,
-          "canBeShiny": true
-        }
-      ],
+      "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Starly Spotlight Hour"
+      "titleDe": "Great League: Mega Edition, Ultra League: Mega Edition und Master League: Mega Edition | Daydream-Reiseziele"
     },
     "pokemon-champions-celebration-event-2026": {
       "freeBonuses": [
@@ -732,6 +723,35 @@
       "research": [],
       "titleDe": "Great League: Mega Edition und Mountain Cup: Great League Edition | Daydream-Reiseziele"
     },
+    "mega-gengar-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Gengar",
+              "dex": 94,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Mega-Gengar in Mega-Raids"
+    },
+    "raidhour20261216": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Ho-Oh-Raid-Stunde"
+    },
     "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -787,52 +807,6 @@
       "research": [],
       "titleDe": "Pokémon Champions Celebration 5-Sterne Raid-Kämpfe"
     },
-    "mega-gengar-in-mega-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Mega Gengar",
-              "dex": 94,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Mega-Gengar in Mega-Raids"
-    },
-    "raidhour20261216": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Ho-Oh-Raid-Stunde"
-    },
-    "pokemonspotlighthour2026-12-17": {
-      "freeBonuses": [
-        "2× Evolution EP"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Bergmite",
-          "dex": 712,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Bergmite Spotlight Hour"
-    },
     "minior-showers-geminids-2026": {
       "freeBonuses": [
         "Sternenstaub für das Fangen von Minor erhöht",
@@ -858,6 +832,45 @@
       "eggs": [],
       "research": [],
       "titleDe": "Kleinere Schauer: Geminiden 2026"
+    },
+    "pokemonspotlighthour2026-12-17": {
+      "freeBonuses": [
+        "2× Evolution EP"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Bergmite",
+          "dex": 712,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Bergmite Spotlight Hour"
+    },
+    "max-mondays-2026-12-21": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Dynamax Alolan Sandshrew während Max Monday"
+    },
+    "choose-your-path-daydream-destinations-2026-12-15": {
+      "freeBonuses": [
+        "Erkunden",
+        "Fangen",
+        "Schlacht"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Wählen Sie Ihren Weg: Daydream Destinations (15. Dezember 2026)"
     },
     "clone-special-raid-day-2026": {
       "freeBonuses": [
@@ -916,27 +929,14 @@
       "research": [],
       "titleDe": "Klon-Spezial-Raid-Tag"
     },
-    "choose-your-path-daydream-destinations-2026-12-15": {
-      "freeBonuses": [
-        "Erkunden",
-        "Fangen",
-        "Schlacht"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Wählen Sie Ihren Weg: Daydream Destinations (15. Dezember 2026)"
-    },
-    "max-mondays-2026-12-21": {
+    "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Dynamax Alolan Sandshrew während Max Monday"
+      "titleDe": "Ultra League: Mega Edition und Holiday Cup: Great League Edition | Daydream-Reiseziele"
     },
     "ho-oh-in-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
@@ -957,15 +957,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "Ho-Oh im 5-Sterne-Raid-Kämpfe"
-    },
-    "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Ultra League: Mega Edition und Holiday Cup: Great League Edition | Daydream-Reiseziele"
     },
     "mega-skarmory-in-mega-raids-december-2026": {
       "freeBonuses": [],
@@ -1012,6 +1003,44 @@
       "eggs": [],
       "research": [],
       "titleDe": "Delibird Spotlight Hour"
+    },
+    "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Master League: Mega Edition und Holiday Cup: Great League Edition | Daydream-Reiseziele"
+    },
+    "chingling-hatch-day-2026": {
+      "freeBonuses": [
+        "2× Bonbons aus Bruteiern*",
+        "1/2 Schlüpf-Distanz*",
+        "Erhöhte Chance, einen glänzenden Chingling auszubrüten",
+        "Erhöhte Chance, 2-km-Eier von rotierenden PokéStops zu erhalten",
+        "1/4 Schlüpf-Distanz*"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "1/4 Schlüpf-Distanz*",
+        "Ein Sternenstück",
+        "Zwei Super-Brutmaschinen",
+        "Und mehr!"
+      ],
+      "titleDe": "Chingling Hatch Day"
+    },
+    "max-mondays-2026-12-28": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Dynamax Magikarp während Max Monday"
     },
     "winter-holiday-2026": {
       "freeBonuses": [
@@ -1115,35 +1144,6 @@
       ],
       "titleDe": "Winterurlaub 2026"
     },
-    "chingling-hatch-day-2026": {
-      "freeBonuses": [
-        "2× Bonbons aus Bruteiern*",
-        "1/2 Schlüpf-Distanz*",
-        "Erhöhte Chance, einen glänzenden Chingling auszubrüten",
-        "Erhöhte Chance, 2-km-Eier von rotierenden PokéStops zu erhalten",
-        "1/4 Schlüpf-Distanz*"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [
-        "1/4 Schlüpf-Distanz*",
-        "Ein Sternenstück",
-        "Zwei Super-Brutmaschinen",
-        "Und mehr!"
-      ],
-      "titleDe": "Chingling Hatch Day"
-    },
-    "max-mondays-2026-12-28": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Dynamax Magikarp während Max Monday"
-    },
     "lugia-in-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1164,34 +1164,14 @@
       "research": [],
       "titleDe": "Lugia im 5-Sterne-Hotel Raid-Kämpfe"
     },
-    "mega-glalie-in-mega-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Mega Glalie",
-              "dex": 362,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Mega Glalie in Mega Raids"
-    },
-    "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
+    "raidhour20261230": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Master League: Mega Edition und Holiday Cup: Great League Edition | Daydream-Reiseziele"
+      "titleDe": "Tornadus (Therian Forme), Thundurus (Therian Forme) und Landorus (Therian Forme) Raid Hour"
     },
     "pokemonspotlighthour2026-12-31": {
       "freeBonuses": [
@@ -1215,14 +1195,25 @@
       "research": [],
       "titleDe": "Plusle und Minun Spotlight Hour"
     },
-    "raidhour20261230": {
+    "mega-glalie-in-mega-raids-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
-      "raids": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Glalie",
+              "dex": 362,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
       "eggs": [],
       "research": [],
-      "titleDe": "Tornadus (Therian Forme), Thundurus (Therian Forme) und Landorus (Therian Forme) Raid Hour"
+      "titleDe": "Mega Glalie in Mega Raids"
     },
     "duolingo-timed-research-2026": {
       "freeBonuses": [
@@ -1250,15 +1241,6 @@
       "research": [],
       "titleDe": "Januar Community Day Classic"
     },
-    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Great League: Mega Edition, Ultra League: Mega Edition und Master League: Mega Edition | Daydream-Reiseziele"
-    },
     "new-years-2027": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1267,6 +1249,35 @@
       "eggs": [],
       "research": [],
       "titleDe": "Neujahr 2027"
+    },
+    "shadow-dialga-in-shadow-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Crypto",
+          "pokemon": [
+            {
+              "name": "Dialga",
+              "dex": 483,
+              "canBeShiny": false
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Shadow Dialga in Shadow Raids"
+    },
+    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Great League: Mega Edition, Ultra League: Mega Edition und Master League: Mega Edition | Daydream-Reiseziele"
     },
     "go-pass-december-2026": {
       "freeBonuses": [
@@ -1294,56 +1305,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "GO Pass: Dezember"
-    },
-    "shadow-dialga-in-shadow-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Crypto",
-          "pokemon": [
-            {
-              "name": "Dialga",
-              "dex": 483,
-              "canBeShiny": false
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Shadow Dialga in Shadow Raids"
-    },
-    "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Tornadus (Therian)",
-              "dex": 641,
-              "canBeShiny": true
-            },
-            {
-              "name": "Thundurus (Therian)",
-              "dex": 642,
-              "canBeShiny": true
-            },
-            {
-              "name": "Landorus (Therian)",
-              "dex": 645,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Tornadus, Thundurus und Landorus (Therian Formes) im 5-Sterne-Raid-Kämpfe"
     },
     "mega-falinks-in-mega-raids-december-2026": {
       "freeBonuses": [],
@@ -1383,6 +1344,36 @@
       "research": [],
       "titleDe": "Great League: Mega Edition und Fighting Cup: Great League Edition | Daydream-Reiseziele"
     },
+    "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Tornadus (Therian)",
+              "dex": 641,
+              "canBeShiny": true
+            },
+            {
+              "name": "Thundurus (Therian)",
+              "dex": 642,
+              "canBeShiny": true
+            },
+            {
+              "name": "Landorus (Therian)",
+              "dex": 645,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Tornadus, Thundurus und Landorus (Therian Formes) im 5-Sterne-Raid-Kämpfe"
+    },
     "pokemon-x-adidas-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1401,6 +1392,24 @@
       "research": [],
       "titleDe": "Januar-Gemeinschaftstag"
     },
+    "max-battle-day-january-2027": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Dyna-Kämpfe Tag"
+    },
+    "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Ultra League: Mega Edition und Jungle Cup: Great League Edition | Daydream-Reiseziele"
+    },
     "choose-your-path-daydream-destinations-2027-01-12": {
       "freeBonuses": [
         "Erkunden",
@@ -1414,14 +1423,14 @@
       "research": [],
       "titleDe": "Wählen Sie Ihren Weg: Daydream Destinations (12. Januar 2027)"
     },
-    "max-battle-day-january-2027": {
+    "gbl-daydream-destinations_master-league-mega-edition_master-league": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Dyna-Kämpfe Tag"
+      "titleDe": "Meisterliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
     "super-mega-raid-day-january-30-2027": {
       "freeBonuses": [],
@@ -1431,15 +1440,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "Super-Mega-Raid-Tag"
-    },
-    "gbl-daydream-destinations_master-league-mega-edition_master-league": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Meisterliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
     "choose-your-path-daydream-destinations-2027-01-26": {
       "freeBonuses": [
@@ -1454,15 +1454,6 @@
       "research": [],
       "titleDe": "Wählen Sie Ihren Weg: Daydream Destinations (26. Januar 2027)"
     },
-    "february-communityday2027": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Februar-Gemeinschaftstag"
-    },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1472,14 +1463,14 @@
       "research": [],
       "titleDe": "Great League: Mega Edition, Ultra League: Mega Edition und Master League: Mega Edition | Daydream-Reiseziele"
     },
-    "gbl-daydream-destinations_great-league-mega-edition_master-league": {
+    "february-communityday2027": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Große Liga: Mega Edition und Master League | Daydream-Reiseziele"
+      "titleDe": "Februar-Gemeinschaftstag"
     },
     "raid-day-february-2027": {
       "freeBonuses": [],
@@ -1490,6 +1481,15 @@
       "research": [],
       "titleDe": "Raid-Tag"
     },
+    "gbl-daydream-destinations_great-league-mega-edition_master-league": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Große Liga: Mega Edition und Master League | Daydream-Reiseziele"
+    },
     "gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1498,6 +1498,165 @@
       "eggs": [],
       "research": [],
       "titleDe": "Ultra League: Mega Edition, Love Cup: Great League Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
+    },
+    "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
+      "freeBonuses": [
+        "Zusätzliche 5.000 EP durch abgeschlossene Raids",
+        "2× Bonbons zum Fangen von Pokémon"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Alolan Rattata",
+          "dex": 19,
+          "canBeShiny": true
+        },
+        {
+          "name": "Clefairy",
+          "dex": 35,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oddish",
+          "dex": 43,
+          "canBeShiny": true
+        },
+        {
+          "name": "Spinarak",
+          "dex": 167,
+          "canBeShiny": true
+        },
+        {
+          "name": "Misdreavus",
+          "dex": 200,
+          "canBeShiny": true
+        },
+        {
+          "name": "Teddiursa",
+          "dex": 216,
+          "canBeShiny": true
+        },
+        {
+          "name": "Surskit",
+          "dex": 283,
+          "canBeShiny": true
+        },
+        {
+          "name": "Lunatone",
+          "dex": 337,
+          "canBeShiny": true
+        },
+        {
+          "name": "Elgyem",
+          "dex": 605,
+          "canBeShiny": true
+        },
+        {
+          "name": "Vullaby",
+          "dex": 629,
+          "canBeShiny": true
+        },
+        {
+          "name": "Rockruff",
+          "dex": 744,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Greavard",
+          "dex": 971,
+          "canBeShiny": true
+        },
+        {
+          "name": "Umbreon",
+          "dex": 197,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown R",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown T",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Nihilego",
+              "dex": 793,
+              "canBeShiny": true
+            },
+            {
+              "name": "Buzzwole",
+              "dex": 794,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pheromosa",
+              "dex": 795,
+              "canBeShiny": true
+            },
+            {
+              "name": "Xurkitree",
+              "dex": 796,
+              "canBeShiny": true
+            },
+            {
+              "name": "Celesteela",
+              "dex": 797,
+              "canBeShiny": true
+            },
+            {
+              "name": "Kartana",
+              "dex": 798,
+              "canBeShiny": true
+            },
+            {
+              "name": "Guzzlord",
+              "dex": 799,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stakataka",
+              "dex": 805,
+              "canBeShiny": true
+            },
+            {
+              "name": "Blacephalon",
+              "dex": 806,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Kaohsiung 2027"
     },
     "pokemon-go-tour-alola-kaohsiung-2027": {
       "freeBonuses": [
@@ -1776,173 +1935,18 @@
       "research": [],
       "titleDe": "Pokémon GO Tour: Alola – Kaohsiung 2027"
     },
-    "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
+    "choose-your-path-daydream-destinations-2027-02-16": {
       "freeBonuses": [
-        "Zusätzliche 5.000 EP durch abgeschlossene Raids",
-        "2× Bonbons zum Fangen von Pokémon"
+        "Erkunden",
+        "Fangen",
+        "Schlacht"
       ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Alolan Rattata",
-          "dex": 19,
-          "canBeShiny": true
-        },
-        {
-          "name": "Clefairy",
-          "dex": 35,
-          "canBeShiny": true
-        },
-        {
-          "name": "Oddish",
-          "dex": 43,
-          "canBeShiny": true
-        },
-        {
-          "name": "Spinarak",
-          "dex": 167,
-          "canBeShiny": true
-        },
-        {
-          "name": "Misdreavus",
-          "dex": 200,
-          "canBeShiny": true
-        },
-        {
-          "name": "Teddiursa",
-          "dex": 216,
-          "canBeShiny": true
-        },
-        {
-          "name": "Surskit",
-          "dex": 283,
-          "canBeShiny": true
-        },
-        {
-          "name": "Lunatone",
-          "dex": 337,
-          "canBeShiny": true
-        },
-        {
-          "name": "Elgyem",
-          "dex": 605,
-          "canBeShiny": true
-        },
-        {
-          "name": "Vullaby",
-          "dex": 629,
-          "canBeShiny": true
-        },
-        {
-          "name": "Rockruff",
-          "dex": 744,
-          "canBeShiny": true
-        },
-        {
-          "name": "Morelull",
-          "dex": 755,
-          "canBeShiny": true
-        },
-        {
-          "name": "Greavard",
-          "dex": 971,
-          "canBeShiny": true
-        },
-        {
-          "name": "Umbreon",
-          "dex": 197,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown A",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown L",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown R",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown T",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown U",
-          "dex": 201,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Nihilego",
-              "dex": 793,
-              "canBeShiny": true
-            },
-            {
-              "name": "Buzzwole",
-              "dex": 794,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pheromosa",
-              "dex": 795,
-              "canBeShiny": true
-            },
-            {
-              "name": "Xurkitree",
-              "dex": 796,
-              "canBeShiny": true
-            },
-            {
-              "name": "Celesteela",
-              "dex": 797,
-              "canBeShiny": true
-            },
-            {
-              "name": "Kartana",
-              "dex": 798,
-              "canBeShiny": true
-            },
-            {
-              "name": "Guzzlord",
-              "dex": 799,
-              "canBeShiny": true
-            },
-            {
-              "name": "Stakataka",
-              "dex": 805,
-              "canBeShiny": true
-            },
-            {
-              "name": "Blacephalon",
-              "dex": 806,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Kaohsiung 2027"
-    },
-    "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition": {
-      "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Ultra League: Mega Edition und Jungle Cup: Great League Edition | Daydream-Reiseziele"
+      "titleDe": "Wählen Sie Ihren Weg: Daydream Destinations (16. Februar 2027)"
     },
     "pokemon-go-tour-alola-los-angeles-2027": {
       "freeBonuses": [
@@ -2221,178 +2225,6 @@
       "research": [],
       "titleDe": "Pokémon GO Tour: Alola – Los Angeles 2027"
     },
-    "choose-your-path-daydream-destinations-2027-02-16": {
-      "freeBonuses": [
-        "Erkunden",
-        "Fangen",
-        "Schlacht"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Wählen Sie Ihren Weg: Daydream Destinations (16. Februar 2027)"
-    },
-    "ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
-      "freeBonuses": [
-        "Zusätzliche 5.000 EP durch abgeschlossene Raids",
-        "2× Bonbons zum Fangen von Pokémon"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Alolan Rattata",
-          "dex": 19,
-          "canBeShiny": true
-        },
-        {
-          "name": "Clefairy",
-          "dex": 35,
-          "canBeShiny": true
-        },
-        {
-          "name": "Oddish",
-          "dex": 43,
-          "canBeShiny": true
-        },
-        {
-          "name": "Spinarak",
-          "dex": 167,
-          "canBeShiny": true
-        },
-        {
-          "name": "Misdreavus",
-          "dex": 200,
-          "canBeShiny": true
-        },
-        {
-          "name": "Teddiursa",
-          "dex": 216,
-          "canBeShiny": true
-        },
-        {
-          "name": "Surskit",
-          "dex": 283,
-          "canBeShiny": true
-        },
-        {
-          "name": "Lunatone",
-          "dex": 337,
-          "canBeShiny": true
-        },
-        {
-          "name": "Elgyem",
-          "dex": 605,
-          "canBeShiny": true
-        },
-        {
-          "name": "Vullaby",
-          "dex": 629,
-          "canBeShiny": true
-        },
-        {
-          "name": "Rockruff",
-          "dex": 744,
-          "canBeShiny": true
-        },
-        {
-          "name": "Morelull",
-          "dex": 755,
-          "canBeShiny": true
-        },
-        {
-          "name": "Greavard",
-          "dex": 971,
-          "canBeShiny": true
-        },
-        {
-          "name": "Umbreon",
-          "dex": 197,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown A",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown L",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown R",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown T",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown U",
-          "dex": 201,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Nihilego",
-              "dex": 793,
-              "canBeShiny": true
-            },
-            {
-              "name": "Buzzwole",
-              "dex": 794,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pheromosa",
-              "dex": 795,
-              "canBeShiny": true
-            },
-            {
-              "name": "Xurkitree",
-              "dex": 796,
-              "canBeShiny": true
-            },
-            {
-              "name": "Celesteela",
-              "dex": 797,
-              "canBeShiny": true
-            },
-            {
-              "name": "Kartana",
-              "dex": 798,
-              "canBeShiny": true
-            },
-            {
-              "name": "Guzzlord",
-              "dex": 799,
-              "canBeShiny": true
-            },
-            {
-              "name": "Stakataka",
-              "dex": 805,
-              "canBeShiny": true
-            },
-            {
-              "name": "Blacephalon",
-              "dex": 806,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Los Angeles 2027"
-    },
     "gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -2401,265 +2233,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "Master League: Mega Edition, Mega Catch Cup: Great League Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
-    },
-    "season-25-daydream-destinations": {
-      "freeBonuses": [
-        "EP wurde durch das Aufsteigen einer Freundschaftsstufe erhöht",
-        "2× Freundschaftsbonusschaden bei Raids",
-        "Erhöhte Beschränkungen für das Öffnen von Geschenken, den Empfang von Geschenken von PokéStop und Gym-Foto-Discs sowie das Aufbewahren von Geschenken",
-        "2× Täglicher Abenteuerrauch Dauer",
-        "EP und Sternenstaub durch Bruteier erhöht",
-        "Pokémon GO Tour: Alola – Los Angeles – Donnerstag, 19. Februar, bis Samstag, 21. Februar 2027",
-        "Pokémon GO Tour: Alola – Kaohsiung – Donnerstag, 19. Februar, bis Samstag, 21. Februar 2027",
-        "Pokémon GO Tour: Alola – Global – Samstag, 27. Februar und Sonntag, 28. Februar 2027",
-        "12.–13. Dezember 2026 – Dezember-Gemeinschaftstag",
-        "2. Januar 2027 – Community Day Classic im Januar",
-        "16. Januar 2027 – Januar-Community-Tag",
-        "6. Februar 2027 – Februar-Community-Tag"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Dyna",
-          "pokemon": [
-            {
-              "name": "Alolan Sandshrew",
-              "dex": 27,
-              "canBeShiny": true
-            },
-            {
-              "name": "Slowpoke",
-              "dex": 79,
-              "canBeShiny": true
-            },
-            {
-              "name": "Corphish",
-              "dex": 341,
-              "canBeShiny": true
-            },
-            {
-              "name": "Gigantamax Inteleon",
-              "dex": null,
-              "canBeShiny": true
-            },
-            {
-              "name": "Gigantamax Toxtricity",
-              "dex": 849,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [
-        {
-          "dist": "2 km",
-          "pokemon": [
-            {
-              "name": "Vulpix",
-              "dex": 37,
-              "canBeShiny": true
-            },
-            {
-              "name": "Elekid",
-              "dex": 239,
-              "canBeShiny": true
-            },
-            {
-              "name": "Magby",
-              "dex": 240,
-              "canBeShiny": true
-            },
-            {
-              "name": "Azurill",
-              "dex": 298,
-              "canBeShiny": true
-            },
-            {
-              "name": "Swablu",
-              "dex": 333,
-              "canBeShiny": true
-            },
-            {
-              "name": "Larvesta",
-              "dex": 636,
-              "canBeShiny": true
-            },
-            {
-              "name": "Yamper",
-              "dex": 835,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "dist": "5 km",
-          "pokemon": [
-            {
-              "name": "Lickitung",
-              "dex": 108,
-              "canBeShiny": true
-            },
-            {
-              "name": "Munchlax",
-              "dex": 446,
-              "canBeShiny": true
-            },
-            {
-              "name": "Larvesta",
-              "dex": 636,
-              "canBeShiny": true
-            },
-            {
-              "name": "Snom",
-              "dex": 872,
-              "canBeShiny": true
-            },
-            {
-              "name": "Indeedee (Male)",
-              "dex": 876,
-              "canBeShiny": true
-            },
-            {
-              "name": "Indeedee (Female)",
-              "dex": 876,
-              "canBeShiny": true
-            },
-            {
-              "name": "Flittle",
-              "dex": 955,
-              "canBeShiny": false
-            },
-            {
-              "name": "Tyrogue",
-              "dex": 236,
-              "canBeShiny": true
-            },
-            {
-              "name": "Happiny",
-              "dex": 440,
-              "canBeShiny": true
-            },
-            {
-              "name": "Maschiff",
-              "dex": 942,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "dist": "7 km",
-          "pokemon": [
-            {
-              "name": "Alolan Diglett",
-              "dex": 50,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Meowth",
-              "dex": 52,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Geodude",
-              "dex": 74,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Corsola",
-              "dex": 222,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Zigzagoon",
-              "dex": 263,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Darumaka",
-              "dex": 554,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Stunfisk",
-              "dex": 618,
-              "canBeShiny": false
-            },
-            {
-              "name": "Hisuian Growlithe",
-              "dex": 58,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Slowpoke",
-              "dex": 79,
-              "canBeShiny": true
-            },
-            {
-              "name": "Hisuian Sneasel",
-              "dex": 215,
-              "canBeShiny": true
-            },
-            {
-              "name": "Basculin (White Striped)",
-              "dex": 550,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "dist": "10 km",
-          "pokemon": [
-            {
-              "name": "Dratini",
-              "dex": 147,
-              "canBeShiny": true
-            },
-            {
-              "name": "Larvesta",
-              "dex": 636,
-              "canBeShiny": true
-            },
-            {
-              "name": "Honedge",
-              "dex": 679,
-              "canBeShiny": true
-            },
-            {
-              "name": "Goomy",
-              "dex": 704,
-              "canBeShiny": true
-            },
-            {
-              "name": "Charcadet",
-              "dex": 935,
-              "canBeShiny": true
-            },
-            {
-              "name": "Tinkatink",
-              "dex": 957,
-              "canBeShiny": true
-            },
-            {
-              "name": "Gible",
-              "dex": 443,
-              "canBeShiny": true
-            },
-            {
-              "name": "Drampa",
-              "dex": 780,
-              "canBeShiny": true
-            },
-            {
-              "name": "Frigibax",
-              "dex": 996,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "research": [],
-      "titleDe": "Daydream-Reiseziele"
     },
     "pokemon-go-tour-alola-global-2027": {
       "freeBonuses": [
@@ -2975,6 +2548,165 @@
       ],
       "titleDe": "Pokémon GO Tour: Alola – Global 2027"
     },
+    "ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
+      "freeBonuses": [
+        "Zusätzliche 5.000 EP durch abgeschlossene Raids",
+        "2× Bonbons zum Fangen von Pokémon"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Alolan Rattata",
+          "dex": 19,
+          "canBeShiny": true
+        },
+        {
+          "name": "Clefairy",
+          "dex": 35,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oddish",
+          "dex": 43,
+          "canBeShiny": true
+        },
+        {
+          "name": "Spinarak",
+          "dex": 167,
+          "canBeShiny": true
+        },
+        {
+          "name": "Misdreavus",
+          "dex": 200,
+          "canBeShiny": true
+        },
+        {
+          "name": "Teddiursa",
+          "dex": 216,
+          "canBeShiny": true
+        },
+        {
+          "name": "Surskit",
+          "dex": 283,
+          "canBeShiny": true
+        },
+        {
+          "name": "Lunatone",
+          "dex": 337,
+          "canBeShiny": true
+        },
+        {
+          "name": "Elgyem",
+          "dex": 605,
+          "canBeShiny": true
+        },
+        {
+          "name": "Vullaby",
+          "dex": 629,
+          "canBeShiny": true
+        },
+        {
+          "name": "Rockruff",
+          "dex": 744,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Greavard",
+          "dex": 971,
+          "canBeShiny": true
+        },
+        {
+          "name": "Umbreon",
+          "dex": 197,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown R",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown T",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Nihilego",
+              "dex": 793,
+              "canBeShiny": true
+            },
+            {
+              "name": "Buzzwole",
+              "dex": 794,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pheromosa",
+              "dex": 795,
+              "canBeShiny": true
+            },
+            {
+              "name": "Xurkitree",
+              "dex": 796,
+              "canBeShiny": true
+            },
+            {
+              "name": "Celesteela",
+              "dex": 797,
+              "canBeShiny": true
+            },
+            {
+              "name": "Kartana",
+              "dex": 798,
+              "canBeShiny": true
+            },
+            {
+              "name": "Guzzlord",
+              "dex": 799,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stakataka",
+              "dex": 805,
+              "canBeShiny": true
+            },
+            {
+              "name": "Blacephalon",
+              "dex": 806,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Los Angeles 2027"
+    },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -3010,6 +2742,32 @@
       "research": [],
       "titleDe": "Kleinere Schauer: Eta Aquariids 2027"
     },
+    "minior-showers-southern-delta-aquariids-2027": {
+      "freeBonuses": [
+        "Sternenstaub für das Fangen von Minor erhöht",
+        "Erhöhte Chance, Minior ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
+        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
+        "Orioniden: 19.–24. Oktober 2026",
+        "Leoniden: 14.–19. November 2026",
+        "Geminiden: 11.–16. Dezember 2026",
+        "Eta-Aquariiden: 3.–8. Mai 2027",
+        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
+        "Perseiden: 10.–15. August 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Minior (Meteor Form)",
+          "dex": null,
+          "canBeShiny": false
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Kleinere Schauer: Süddelta-Aquariiden 2027"
+    },
     "minior-showers-perseids-2027": {
       "freeBonuses": [
         "Sternenstaub für das Fangen von Minor erhöht",
@@ -3036,31 +2794,264 @@
       "research": [],
       "titleDe": "Kleinere Schauer: Perseiden 2027"
     },
-    "minior-showers-southern-delta-aquariids-2027": {
+    "season-25-daydream-destinations": {
       "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Minior ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
+        "EP wurde durch das Aufsteigen einer Freundschaftsstufe erhöht",
+        "2× Freundschaftsbonusschaden bei Raids",
+        "Erhöhte Beschränkungen für das Öffnen von Geschenken, den Empfang von Geschenken von PokéStop und Gym-Foto-Discs sowie das Aufbewahren von Geschenken",
+        "2× Täglicher Abenteuerrauch Dauer",
+        "EP und Sternenstaub durch Bruteier erhöht",
+        "Pokémon GO Tour: Alola – Los Angeles – Donnerstag, 19. Februar, bis Samstag, 21. Februar 2027",
+        "Pokémon GO Tour: Alola – Kaohsiung – Donnerstag, 19. Februar, bis Samstag, 21. Februar 2027",
+        "Pokémon GO Tour: Alola – Global – Samstag, 27. Februar und Sonntag, 28. Februar 2027",
+        "12.–13. Dezember 2026 – Dezember-Gemeinschaftstag",
+        "2. Januar 2027 – Community Day Classic im Januar",
+        "16. Januar 2027 – Januar-Community-Tag",
+        "6. Februar 2027 – Februar-Community-Tag"
       ],
       "deluxeBonuses": [],
-      "spawns": [
+      "spawns": [],
+      "raids": [
         {
-          "name": "Minior (Meteor Form)",
-          "dex": null,
-          "canBeShiny": false
+          "tier": "Dyna",
+          "pokemon": [
+            {
+              "name": "Alolan Sandshrew",
+              "dex": 27,
+              "canBeShiny": true
+            },
+            {
+              "name": "Slowpoke",
+              "dex": 79,
+              "canBeShiny": true
+            },
+            {
+              "name": "Corphish",
+              "dex": 341,
+              "canBeShiny": true
+            },
+            {
+              "name": "Gigantamax Inteleon",
+              "dex": null,
+              "canBeShiny": true
+            },
+            {
+              "name": "Gigantamax Toxtricity",
+              "dex": 849,
+              "canBeShiny": true
+            }
+          ]
         }
       ],
-      "raids": [],
-      "eggs": [],
+      "eggs": [
+        {
+          "dist": "2 km",
+          "pokemon": [
+            {
+              "name": "Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Elekid",
+              "dex": 239,
+              "canBeShiny": true
+            },
+            {
+              "name": "Magby",
+              "dex": 240,
+              "canBeShiny": true
+            },
+            {
+              "name": "Azurill",
+              "dex": 298,
+              "canBeShiny": true
+            },
+            {
+              "name": "Swablu",
+              "dex": 333,
+              "canBeShiny": true
+            },
+            {
+              "name": "Larvesta",
+              "dex": 636,
+              "canBeShiny": true
+            },
+            {
+              "name": "Yamper",
+              "dex": 835,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "dist": "5 km",
+          "pokemon": [
+            {
+              "name": "Lickitung",
+              "dex": 108,
+              "canBeShiny": true
+            },
+            {
+              "name": "Munchlax",
+              "dex": 446,
+              "canBeShiny": true
+            },
+            {
+              "name": "Larvesta",
+              "dex": 636,
+              "canBeShiny": true
+            },
+            {
+              "name": "Snom",
+              "dex": 872,
+              "canBeShiny": true
+            },
+            {
+              "name": "Indeedee (Male)",
+              "dex": 876,
+              "canBeShiny": true
+            },
+            {
+              "name": "Indeedee (Female)",
+              "dex": 876,
+              "canBeShiny": true
+            },
+            {
+              "name": "Flittle",
+              "dex": 955,
+              "canBeShiny": false
+            },
+            {
+              "name": "Tyrogue",
+              "dex": 236,
+              "canBeShiny": true
+            },
+            {
+              "name": "Happiny",
+              "dex": 440,
+              "canBeShiny": true
+            },
+            {
+              "name": "Maschiff",
+              "dex": 942,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "dist": "7 km",
+          "pokemon": [
+            {
+              "name": "Alolan Diglett",
+              "dex": 50,
+              "canBeShiny": true
+            },
+            {
+              "name": "Galarian Meowth",
+              "dex": 52,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Geodude",
+              "dex": 74,
+              "canBeShiny": true
+            },
+            {
+              "name": "Galarian Corsola",
+              "dex": 222,
+              "canBeShiny": true
+            },
+            {
+              "name": "Galarian Zigzagoon",
+              "dex": 263,
+              "canBeShiny": true
+            },
+            {
+              "name": "Galarian Darumaka",
+              "dex": 554,
+              "canBeShiny": true
+            },
+            {
+              "name": "Galarian Stunfisk",
+              "dex": 618,
+              "canBeShiny": false
+            },
+            {
+              "name": "Hisuian Growlithe",
+              "dex": 58,
+              "canBeShiny": true
+            },
+            {
+              "name": "Galarian Slowpoke",
+              "dex": 79,
+              "canBeShiny": true
+            },
+            {
+              "name": "Hisuian Sneasel",
+              "dex": 215,
+              "canBeShiny": true
+            },
+            {
+              "name": "Basculin (White Striped)",
+              "dex": 550,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "dist": "10 km",
+          "pokemon": [
+            {
+              "name": "Dratini",
+              "dex": 147,
+              "canBeShiny": true
+            },
+            {
+              "name": "Larvesta",
+              "dex": 636,
+              "canBeShiny": true
+            },
+            {
+              "name": "Honedge",
+              "dex": 679,
+              "canBeShiny": true
+            },
+            {
+              "name": "Goomy",
+              "dex": 704,
+              "canBeShiny": true
+            },
+            {
+              "name": "Charcadet",
+              "dex": 935,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tinkatink",
+              "dex": 957,
+              "canBeShiny": true
+            },
+            {
+              "name": "Gible",
+              "dex": 443,
+              "canBeShiny": true
+            },
+            {
+              "name": "Drampa",
+              "dex": 780,
+              "canBeShiny": true
+            },
+            {
+              "name": "Frigibax",
+              "dex": 996,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
       "research": [],
-      "titleDe": "Kleinere Schauer: Süddelta-Aquariiden 2027"
+      "titleDe": "Daydream-Reiseziele"
     }
   }
 }
