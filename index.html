@@ -20377,7 +20377,7 @@
                                     ${tierBadgeIcon}<span>${b.tierSubLabel || b.tier}</span>
                                 </span>
                                 ${b.shiny
-                                    ? `<span class="inline-flex items-center text-yellow-300 leading-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.85)) drop-shadow(0 0 4px rgba(250,204,21,0.75));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-6 h-6', 'Als Shiny verfügbar')}</span>`
+                                    ? `<span class="inline-flex items-center text-white leading-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-6 h-6', 'Als Shiny verfügbar')}</span>`
                                     : ''
                                 }
                             </div>
@@ -21230,7 +21230,7 @@
                             ${overlaySvg}
                             ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 relative z-10', p.dex || p.spriteId, false, true) : ''}
                         </span>
-                        ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-yellow-300 leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 4px rgba(250,204,21,0.8));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
+                        ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
                         ${p.rare ? '<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-violet-600 text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap">Selten</span>' : ''}
                     </span>
                     <span class="text-[10.5px] leading-tight font-bold text-center truncate w-full">${escapeHtml(p.name)}</span>
@@ -27164,7 +27164,7 @@
                             ${overlaySvg}
                             ${renderSpriteImg(p.spriteId, p.name, imgCls, p.dex, false, true)}
                         </span>
-                        ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-yellow-300 leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2px rgba(0,0,0,0.9)) drop-shadow(0 0 4px rgba(250,204,21,0.8));" title="Shiny möglich">${renderShinyIconSvg('w-[22px] h-[22px]', 'Shiny möglich')}</span>` : ''}
+                        ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Shiny möglich">${renderShinyIconSvg('w-[22px] h-[22px]', 'Shiny möglich')}</span>` : ''}
                     </span>
                     ${showName ? `<span class="text-[11px] leading-tight text-center truncate w-full ${p.isEncounter ? 'text-emerald-600 dark:text-emerald-400 font-black' : 'font-bold'}">${escapeHtml(p.name)}</span>` : ''}
                 </button>
