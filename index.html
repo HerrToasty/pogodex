@@ -21045,6 +21045,40 @@
                 (Array.isArray(ev.bonuses) ? ev.bonuses : []).forEach(b => pushBonus(b, false));
             }
 
+            const dedupeSingularPluralBonuses = (list) => {
+                const canon = (line) => String(line || '')
+                    .toLowerCase()
+                    .replace(/[-‑]+/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .replace(/\b(premium\s+kampf\s+p)ässe\b/g, '$1ass')
+                    .replace(/\b(fern\s+raid\s+p)ässe\b/g, '$1ass')
+                    .replace(/\b(raid\s+p)ässe\b/g, '$1ass')
+                    .replace(/\b(sonderbonbon)s\b/g, '$1')
+                    .replace(/\b(brutmaschine)n\b/g, '$1')
+                    .replace(/\b(glücks\s+ei)er\b/g, '$1')
+                    .replace(/\b(sternenstück)e\b/g, '$1')
+                    .replace(/\b(himmihbeere)n\b/g, '$1')
+                    .replace(/\b(sananabeere)n\b/g, '$1')
+                    .trim();
+                const isPlural = (line) => canon(line) !== String(line || '').toLowerCase().replace(/[-‑]+/g, ' ').replace(/\s+/g, ' ').trim();
+                const out = [];
+                const idxByKey = new Map();
+                for (const item of list) {
+                    const key = canon(item);
+                    if (!idxByKey.has(key)) {
+                        idxByKey.set(key, out.length);
+                        out.push(item);
+                    } else if (isPlural(item)) {
+                        out[idxByKey.get(key)] = item;
+                    }
+                }
+                return out;
+            };
+            const finalFreeBonuses = dedupeSingularPluralBonuses(freeBonuses);
+            const finalDeluxeBonuses = dedupeSingularPluralBonuses(deluxeBonuses);
+            freeBonuses.length = 0; freeBonuses.push(...finalFreeBonuses);
+            deluxeBonuses.length = 0; deluxeBonuses.push(...finalDeluxeBonuses);
+
             const spawns = Array.isArray(scraped?.spawns) && scraped.spawns.length > 0
                 ? scraped.spawns
                 : (Array.isArray(ev.featuredEntries)
