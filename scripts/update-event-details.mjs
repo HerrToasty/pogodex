@@ -334,6 +334,10 @@ async function fetchTextWithTimeout(url, timeoutMs = 9000) {
 }
 
 const POGO_GLOSSARY_EN_DE = [
+  [/\bCommunity Day Classic\b/gi, 'Community Day Classic'],
+  [/\bCommunity Day\b/gi, 'Community Day'],
+  [/\bBuddy Hearts?\b/gi, 'Kumpel-Herzen'],
+  [/\bBuddy\b/gi, 'Kumpel'],
   [/\bPower Spots?\b/gi, 'Kraftquellen'],
   [/\bMax Particle Packs?\b/gi, 'Dyna-Partikel-Pack'],
   [/\bMax Particles?\b/gi, 'Dyna-Partikel'],
@@ -420,6 +424,7 @@ const POGO_GLOSSARY_EN_DE = [
 ];
 
 const POGO_PHRASE_RULES_DE = [
+  [/^A Premium Battle Pass\.?$/i, 'Premium Kampf-Pass'],
   [/^Additional rewards\.?$/i, 'Zusätzliche Belohnungen'],
   [/^Additional encounters with event-themed Pok[eé]mon\.?$/i, 'Zusätzliche Begegnungen mit Event-Pokémon'],
   [/^Encounters with event-themed Pok[eé]mon\.?$/i, 'Begegnungen mit Event-Pokémon'],
@@ -480,6 +485,16 @@ async function fetchGoogleTranslateDe(text) {
   return next;
 }
 
+function postCleanGermanText(text) {
+  return String(text || '')
+    .replace(/\bGemeinschaftstag\b/gi, 'Community Day')
+    .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
+    .replace(/\bA\s+Premium[- ]Kampf-Pass\b/gi, 'Premium Kampf-Pass')
+    .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 async function translateTextEnToDe(rawText, cache) {
   const src = String(rawText || '').replace(/\s+/g, ' ').trim();
   if (!src) return '';
@@ -491,7 +506,11 @@ async function translateTextEnToDe(rawText, cache) {
     return exactPhrase;
   }
 
-  if (cache[src]) return cache[src];
+  if (cache[src]) {
+    const cleaned = postCleanGermanText(cache[src]);
+    cache[src] = cleaned;
+    return cleaned;
+  }
   if (inFlightTranslations.has(src)) return inFlightTranslations.get(src);
 
   const job = (async () => {
@@ -524,7 +543,7 @@ async function translateTextEnToDe(rawText, cache) {
 
     let finalStr = translated || masked;
     finalStr = finalStr.replace(/PGTERM\s*(\d+)\s*END/gi, (_, idx) => tokens[Number(idx)] ?? '');
-    finalStr = finalStr.replace(/\s+/g, ' ').trim() + ptsSuffix;
+    finalStr = postCleanGermanText(finalStr) + ptsSuffix;
 
     if (translated || stripped.length < 2) {
       cache[src] = finalStr;
