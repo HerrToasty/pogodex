@@ -57,7 +57,7 @@
     "One Timed Incubator": "Ein zeitgesteuerter Inkubator",
     "Win a raid 100 PTS": "Gewinne einen Raid – 100 Pkt.",
     "Hatch an Egg 40 PTS": "Brüte ein Ei aus – 40 Pkt.",
-    "Catch a Pokémon 5 PTS": "Fange ein Pokémon 5 PTS",
+    "Catch a Pokémon 5 PTS": "Fange ein Pokémon – 5 Pkt.",
     "Redeem your offer code in the Pokémon GO Web Store .": "Löse deinen Angebotscode im Pokémon GO Web Store ein.",
     "Master League: Mega Edition and Master League | Daydream Destinations": "Meisterliga: Mega Edition und Meisterliga | Daydream-Reiseziele",
     "Choose Your Path: Daydream Destinations (January 12, 2027)": "Wähle deinen Weg: Daydream Destinations (12. Januar 2027)",
@@ -840,13 +840,14 @@
     "clone-special-raid-day-2026": {
       "freeBonuses": [
         "Das Fern-Raids-Limit wurde von Freitag, 18. Dezember, 2:00 Uhr, bis Sonntag, 20. Dezember 2026, 1:59 Uhr PST, auf 20 erhöht",
-        "Erhalte von 12:00 bis 23:59 Uhr bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen. Ortszeit",
+        "Erhalte von 12:00 bis 23:59 Uhr bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen. Ortszeit"
+      ],
+      "deluxeBonuses": [
         "Erhalte bis zu 14 Raid-Pässe beim Drehen der Fotoscheiben von Arenen",
         "Erhöhte Chance, Sonderbonbon-XL von Raid-Kämpfe zu erhalten",
         "50 % mehr EP gegenüber Raid-Kämpfe",
         "2× Sternenstaub von Raid-Kämpfe"
       ],
-      "deluxeBonuses": [],
       "spawns": [],
       "raids": [
         {
@@ -1286,7 +1287,7 @@
         "Premium-Kampf-Pass",
         "Gewinne einen Raid – 100 Pkt.",
         "Brüte ein Ei aus – 40 Pkt.",
-        "Fange ein Pokémon 5 PTS"
+        "Fange ein Pokémon – 5 Pkt."
       ],
       "spawns": [],
       "raids": [],
