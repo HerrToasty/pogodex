@@ -614,8 +614,74 @@ function convertSieToDuGerman(text) {
   return s;
 }
 
+const POKEMON_NAME_EXCLUDE_DE = new Set(['Klang']);
+const POKEMON_NAMES_EN_DE = new Map([
+  ['Slowpoke', 'Flegmon'],
+  ['Slowbro', 'Lahmus'],
+  ['Slowking', 'Laschoking'],
+  ['Deino', 'Kapuno'],
+  ['Inteleon', 'Intelleon'],
+  ['Starly', 'Staralili'],
+  ['Eevee', 'Evoli'],
+  ['Bergmite', 'Arktip'],
+  ['Sandshrew', 'Sandan'],
+  ['Skarmory', 'Panzaeron'],
+  ['Delibird', 'Botogel'],
+  ['Chingling', 'Klingplim'],
+  ['Magikarp', 'Karpador'],
+  ['Glalie', 'Firnontor'],
+  ['Tornadus', 'Boreos'],
+  ['Thundurus', 'Voltolos'],
+  ['Landorus', 'Demeteros'],
+  ['Falinks', 'Legios'],
+  ['Minior', 'Meteno'],
+  ['Breloom', 'Kapilz'],
+  ['Ludicolo', 'Kappalores'],
+  ['Swinub', 'Quiekel'],
+  ['Cetoddle', 'Flaniwal']
+]);
+let POKEMON_NAMES_EN_DE_REGEX = null;
+
+function rebuildPokemonNamesRegex() {
+  const keys = [...POKEMON_NAMES_EN_DE.keys()].sort((a, b) => b.length - a.length);
+  POKEMON_NAMES_EN_DE_REGEX = keys.length > 0
+    ? new RegExp(`(?<![A-Za-zÄÖÜäöüß])(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-zÄÖÜäöüß])`, 'g')
+    : null;
+}
+rebuildPokemonNamesRegex();
+
+async function loadPokemonNamesEnToDe() {
+  const raw = await fetchTextWithTimeout('https://pokemon-go-api.github.io/pokemon-go-api/api/pokedex.json', 12000);
+  if (!raw) return;
+  try {
+    const list = JSON.parse(raw);
+    if (!Array.isArray(list)) return;
+    let added = 0;
+    for (const p of list) {
+      const en = String(p?.names?.English || '').trim();
+      const de = String(p?.names?.German || '').trim();
+      if (!en || !de || en === de || en.length < 3 || POKEMON_NAME_EXCLUDE_DE.has(en)) continue;
+      if (!POKEMON_NAMES_EN_DE.has(en)) {
+        POKEMON_NAMES_EN_DE.set(en, de);
+        added++;
+      }
+    }
+    rebuildPokemonNamesRegex();
+    console.log(`Loaded ${POKEMON_NAMES_EN_DE.size} EN->DE Pokémon names (+${added} from pokedex.json).`);
+  } catch {}
+}
+
+function replacePokemonNamesEnToDe(text) {
+  let s = String(text || '');
+  if (!s) return s;
+  if (POKEMON_NAMES_EN_DE_REGEX) {
+    s = s.replace(POKEMON_NAMES_EN_DE_REGEX, (m) => POKEMON_NAMES_EN_DE.get(m) || m);
+  }
+  return s;
+}
+
 function postCleanGermanText(text) {
-  const cleaned = String(text || '')
+  let cleaned = replacePokemonNamesEnToDe(String(text || ''))
     .replace(/\bGemeinschaftstag\b/gi, 'Community Day')
     .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
     .replace(/\bKöder\b/gi, 'Lockmodule')
@@ -626,6 +692,36 @@ function postCleanGermanText(text) {
     .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')
     .replace(/\bdurch\s+das\s+Drehen\s+von\s+Pok[eé]Stop-\s+und\s+Gym-Foto-Discs\b/gi, 'beim Drehen von PokéStop- und Arena-Fotoscheiben')
     .replace(/\bGym-Foto-Discs\b/gi, 'Arena-Fotoscheiben')
+    .replace(/\bim\s+5-Sterne-Hotel\s+Raid-Kämpfe\b/gi, 'in 5-Sterne-Raids')
+    .replace(/\bim\s+5-Sterne-Raid-Kämpfe\b/gi, 'in 5-Sterne-Raids')
+    .replace(/\bKleinere\s+Schauer:/gi, 'Meteno-Schauer:')
+    .replace(/\bnach\s+mindestens\s+einmal\s+Mega\s+Evolving\b/gi, 'nach mindestens einer Mega-Entwicklung von')
+    .replace(/\bMega\s+Evolving\b/gi, 'Mega-Entwicklung von')
+    .replace(/\beinen\s+glänzenden\b/gi, 'ein Schillerndes')
+    .replace(/\bGreat\s+League\b/gi, 'Superliga')
+    .replace(/\bGroße\s+Liga\b/gi, 'Superliga')
+    .replace(/\bUltra\s+League\b/gi, 'Hyperliga')
+    .replace(/\bMaster\s+League\b/gi, 'Meisterliga')
+    .replace(/\bSpotlight\s+Hour\b/gi, 'Rampenlicht-Stunde')
+    .replace(/\bRaid\s+Hour\b/gi, 'Raid-Stunde')
+    .replace(/\bHatch\s+Day\b/gi, 'Schlüpf-Tag')
+    .replace(/\bMax\s+Monday\b/gi, 'Dyna-Montag')
+    .replace(/\bAlolan\s+([A-ZÄÖÜ])/g, 'Alola-$1')
+    .replace(/\bGalarian\s+([A-ZÄÖÜ])/g, 'Galar-$1')
+    .replace(/\bHisuian\s+([A-ZÄÖÜ])/g, 'Hisui-$1')
+    .replace(/\bPaldean\s+([A-ZÄÖÜ])/g, 'Paldea-$1')
+    .replace(/\bGigantamax\s+([A-ZÄÖÜ])/g, 'Gigadynamax-$1')
+    .replace(/\bDynamax\s+([A-ZÄÖÜ])/g, 'Dynamax-$1')
+    .replace(/\bShadow\s+Raids\b/gi, 'Crypto-Raids')
+    .replace(/\bShadow\s+([A-ZÄÖÜ])/g, 'Crypto-$1')
+    .replace(/\bMega\s+Raids\b/gi, 'Mega-Raids')
+    .replace(/\bMega\s+(?!Energie\b|Energy\b|Edition\b|Evolving\b|Entwicklung\b|Catch\b)([A-ZÄÖÜ])/g, 'Mega-$1')
+    .replace(/\bTherian\s+Formes\b/gi, 'Tiergeistformen')
+    .replace(/\bTherian\s+Forme\b/gi, 'Tiergeistform')
+    .replace(/\bIncarnate\s+Formes\b/gi, 'Inkarnationsformen')
+    .replace(/\bIncarnate\s+Forme\b/gi, 'Inkarnationsform')
+    .replace(/\bOrigin\s+Formes\b/gi, 'Urformen')
+    .replace(/\bOrigin\s+Forme\b/gi, 'Urform')
     .replace(/\s+/g, ' ')
     .trim();
   return convertSieToDuGerman(cleaned);
@@ -700,6 +796,15 @@ async function translateTextEnToDe(rawText, cache) {
         return `PGTERM${idx}END`;
       });
     }
+    if (POKEMON_NAMES_EN_DE_REGEX) {
+      masked = masked.replace(POKEMON_NAMES_EN_DE_REGEX, (match) => {
+        const deName = POKEMON_NAMES_EN_DE.get(match);
+        if (!deName) return match;
+        const idx = tokens.length;
+        tokens.push(deName);
+        return `PGTERM${idx}END`;
+      });
+    }
 
     let translated = null;
     // Wenn nach dem Glossar kaum noch englischer Text übrig ist, direkt einsetzen
@@ -746,6 +851,7 @@ async function translateResearchLineEnToDe(rawLine, cache) {
 }
 
 async function main() {
+  await loadPokemonNamesEnToDe();
   const localEventsArg = process.argv[2];
   let rawEvents = [];
   if (localEventsArg && fs.existsSync(localEventsArg)) {
