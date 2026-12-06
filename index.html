@@ -11972,7 +11972,7 @@
             { re: /\b(super-?brutmaschinen?|super\s*incubators?)\b/i, file: 'super-egg-incubator.webp', alt: 'Super-Brutmaschine' },
             { re: /\b(ei-?brutmaschinen?|brutmaschinen?|egg\s*incubators?|incubators?)\b/i, file: 'egg-incubator.webp', alt: 'Ei-Brutmaschine' },
             { re: /\b(fern-?raid-?p[aä]ss(?:e|en)?|remote\s*raid\s*pass(?:es)?)\b/i, file: 'remote-raid-pass.webp', alt: 'Fern-Raid-Pass' },
-            { re: /\b(premium-?kampf-?p[aä]ss(?:e|en)?|premium\s*battle\s*pass(?:es)?|battle\s*pass(?:es)?)\b/i, file: 'battle-pass.webp', alt: 'Premium-Kampf-Pass' },
+            { re: /\b(premium[\s-]*kampf-?p[aä]ss(?:e|en)?|premium\s*battle\s*pass(?:es)?|battle\s*pass(?:es)?)\b/i, file: 'battle-pass.webp', alt: 'Premium-Kampf-Pass' },
             { re: /\b(raid-?p[aä]ss(?:e|en)?|raid\s*pass(?:es)?)\b/i, file: 'raid-pass.webp', alt: 'Raid-Pass' },
             { re: /\b(event-?tickets?|tickets?)\b/i, file: 'ticket-pink.webp', alt: 'Event-Ticket' },
             // TMs
@@ -20867,10 +20867,9 @@
         function resolveEventPokemonMeta(rawItem) {
             const rawName = String(rawItem?.name || '').trim();
             let dexGuess = Number(rawItem?.dex) || null;
-            const dexIdx = typeof getDexLookupIndex === 'function' ? getDexLookupIndex() : null;
             if (!dexGuess && rawName) {
                 const low = rawName.toLowerCase();
-                const stripped = low.replace(/^(holiday|festive|winter|summer|spring|autumn|costume|event|party\s+hat|flower\s+crown|detective|sunglasses|scarf|bow|hat|armored|shadow|alolan|galarian|hisuian|paldean|mega|primal|dynamax|gigantamax)\s+/i, '').trim();
+                const stripped = low.replace(/^(clone|klon|holiday|festive|winter|summer|spring|autumn|costume|event|party\s+hat|flower\s+crown|detective|sunglasses|scarf|bow|hat|armored|shadow|alolan|galarian|hisuian|paldean|mega|primal|dynamax|gigantamax)\s+/i, '').trim();
                 if (typeof guessDexFromBossName === 'function') {
                     dexGuess = guessDexFromBossName(rawName, null) || (stripped !== low ? guessDexFromBossName(stripped, null) : null);
                 }
@@ -20882,21 +20881,44 @@
                     }
                 }
             }
+            const wantGmax = /\b(gigantamax|gigadynamax|g-?max)\b/i.test(rawName);
+            const wantMega = /\b(mega|primal|proto)\b/i.test(rawName);
+            const wantArmored = /\b(armored|r[uü]stungs?)\b/i.test(rawName);
+            const isClone = /\b(clone|klon)\b/i.test(rawName);
+            const isGmaxEntry = (p) => Boolean(p?.isGmax || /gmax|gigadynamax/i.test(`${p?.id || ''} ${p?.name || ''}`));
+            const isSpecialFormEntry = (p) => Boolean(p?.isMega || isGmaxEntry(p) || /(alola|galar|hisui|paldea|armored|origin|therian|crowned|dawn|dusk|white|black|mega|gmax)/i.test(String(p?.id || '')));
+
             let entry = null;
-            if (dexGuess && dexIdx?.byDex?.get(dexGuess)) {
-                entry = dexIdx.byDex.get(dexGuess);
-            } else if (dexGuess && Array.isArray(FULL_DEX_LIST)) {
-                entry = FULL_DEX_LIST.find(p => Number(p.dex) === dexGuess && !p.isMega) || FULL_DEX_LIST.find(p => Number(p.dex) === dexGuess);
+            if (dexGuess && Array.isArray(FULL_DEX_LIST)) {
+                const sameDex = FULL_DEX_LIST.filter(p => Number(p.dex) === dexGuess);
+                if (sameDex.length > 0) {
+                    if (wantArmored) {
+                        entry = sameDex.find(p => /armored|rüstung/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantGmax) {
+                        entry = sameDex.find(isGmaxEntry) || sameDex[0];
+                    } else if (wantMega) {
+                        entry = sameDex.find(p => p.isMega) || sameDex[0];
+                    } else {
+                        entry = sameDex.find(p => !isSpecialFormEntry(p))
+                            || sameDex.find(p => !p.isMega && !isGmaxEntry(p))
+                            || sameDex[0];
+                    }
+                }
             }
             if (!entry && rawName && Array.isArray(FULL_DEX_LIST)) {
                 const low = rawName.toLowerCase();
-                entry = FULL_DEX_LIST.find(p => String(p.name || '').toLowerCase() === low || String(p.id || '').toLowerCase() === low);
+                entry = FULL_DEX_LIST.find(p => !p.isMega && !isGmaxEntry(p) && (String(p.name || '').toLowerCase() === low || String(p.id || '').toLowerCase() === low))
+                    || FULL_DEX_LIST.find(p => String(p.name || '').toLowerCase() === low || String(p.id || '').toLowerCase() === low);
+            }
+            let displayName = entry?.name || rawName || 'Pokémon';
+            if (isClone && entry?.name && !/^klon/i.test(displayName)) {
+                displayName = `Klon-${entry.name}`;
             }
             return {
                 id: entry?.id || null,
                 dex: entry?.dex || dexGuess || null,
                 spriteId: entry?.spriteId || dexGuess || null,
-                name: entry?.name || rawName || 'Pokémon',
+                name: displayName,
                 types: Array.isArray(entry?.types) && entry.types.length > 0 ? entry.types : ['Normal'],
                 canBeShiny: Boolean(rawItem?.canBeShiny),
                 rare: Boolean(rawItem?.rare)
