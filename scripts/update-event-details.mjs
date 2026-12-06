@@ -155,8 +155,8 @@ function parseLeekDuckHtml(html) {
     const body = html.slice(sec.start, end);
     const secKey = `${sec.id} ${sec.title}`.toLowerCase();
 
-    // Split sub-blocks by h3/h4 headings inside this section
-    const subRe = /<h[34][^>]*>([\s\S]*?)<\/h[34]>/gi;
+    // Split sub-blocks by h2/h3/h4 headings inside this section (e.g. <h2>Event Ticket</h2>)
+    const subRe = /<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi;
     const subs = [];
     let sm;
     while ((sm = subRe.exec(body)) !== null) {
@@ -198,8 +198,11 @@ function parseLeekDuckHtml(html) {
         }
       }
     } else if (/bonus|ticket|pass|deluxe|add-?on|feature/.test(secKey)) {
+      const DELUXE_LEAD_RE = /\b(optional\s+us?\$|us?\$[\d.,]+\s+ticket|paid\s+ticket|event\s+ticket|ticketed\s+bonus|go\s+pass\s+deluxe|upgrade\s+to\s+(?:the\s+)?go\s+pass\s+deluxe|purchase\s+a\s+ticket|for\s+us?\$[\d.,]+)\b/i;
       for (const ch of chunks) {
-        const isDeluxe = DELUXE_RE.test(sec.title) || DELUXE_RE.test(ch.title);
+        const firstBonusIdx = ch.html.search(/bonus-text|<li(?![^>]*pkmn-list-item)/i);
+        const leadText = stripTags(firstBonusIdx > 0 ? ch.html.slice(0, firstBonusIdx) : '').slice(0, 420);
+        const isDeluxe = DELUXE_RE.test(sec.title) || DELUXE_RE.test(ch.title) || DELUXE_LEAD_RE.test(leadText);
         const found = [];
         // LeekDuck bonus-item cards
         const bRe = /<div[^>]*class="[^"]*bonus-text[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;

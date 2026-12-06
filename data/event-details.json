@@ -840,13 +840,14 @@
     "clone-special-raid-day-2026": {
       "freeBonuses": [
         "Das Fern-Raids-Limit wurde von Freitag, 18. Dezember, 2:00 Uhr, bis Sonntag, 20. Dezember 2026, 1:59 Uhr PST, auf 20 erhöht",
-        "Erhalte von 12:00 bis 23:59 Uhr bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen. Ortszeit",
+        "Erhalte von 12:00 bis 23:59 Uhr bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen. Ortszeit"
+      ],
+      "deluxeBonuses": [
         "Erhalte bis zu 14 Raid-Pässe beim Drehen der Fotoscheiben von Arenen",
         "Erhöhte Chance, Sonderbonbon-XL von Raid-Kämpfe zu erhalten",
         "50 % mehr EP gegenüber Raid-Kämpfe",
         "2× Sternenstaub von Raid-Kämpfe"
       ],
-      "deluxeBonuses": [],
       "spawns": [],
       "raids": [
         {
