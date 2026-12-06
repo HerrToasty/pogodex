@@ -426,6 +426,7 @@ const POGO_GLOSSARY_EN_DE = [
 
 const POGO_PHRASE_RULES_DE = [
   [/^A Premium Battle Pass\.?$/i, 'Premium Kampf-Pass'],
+  [/^And even more goodies!?$/i, 'Und noch mehr Extras!'],
   [/^Additional rewards\.?$/i, 'Zusätzliche Belohnungen'],
   [/^Additional encounters with event-themed Pok[eé]mon\.?$/i, 'Zusätzliche Begegnungen mit Event-Pokémon'],
   [/^Encounters with event-themed Pok[eé]mon\.?$/i, 'Begegnungen mit Event-Pokémon'],
@@ -619,6 +620,7 @@ function postCleanGermanText(text) {
     .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
     .replace(/\bKöder\b/gi, 'Lockmodule')
     .replace(/\bTrades\b/g, 'Tausche')
+    .replace(/\bUnd noch mehr Leckereien!?/gi, 'Und noch mehr Extras!')
     .replace(/\bA\s+Premium[- ]Kampf-Pass\b/gi, 'Premium Kampf-Pass')
     .replace(/^(?:A|An)\s+(?=[A-ZÄÖÜ])/, '')
     .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')
@@ -627,6 +629,37 @@ function postCleanGermanText(text) {
     .replace(/\s+/g, ' ')
     .trim();
   return convertSieToDuGerman(cleaned);
+}
+
+function dedupeSingularPluralBonuses(list) {
+  const canon = (line) => String(line || '')
+    .toLowerCase()
+    .replace(/[-‑]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .replace(/\b(premium\s+kampf\s+p)ässe\b/g, '$1ass')
+    .replace(/\b(fern\s+raid\s+p)ässe\b/g, '$1ass')
+    .replace(/\b(raid\s+p)ässe\b/g, '$1ass')
+    .replace(/\b(sonderbonbon)s\b/g, '$1')
+    .replace(/\b(brutmaschine)n\b/g, '$1')
+    .replace(/\b(glücks\s+ei)er\b/g, '$1')
+    .replace(/\b(sternenstück)e\b/g, '$1')
+    .replace(/\b(himmihbeere)n\b/g, '$1')
+    .replace(/\b(sananabeere)n\b/g, '$1')
+    .trim();
+  const isPlural = (line) => canon(line) !== String(line || '').toLowerCase().replace(/[-‑]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const out = [];
+  const idxByKey = new Map();
+  for (const item of (Array.isArray(list) ? list : [])) {
+    const key = canon(item);
+    if (!key) continue;
+    if (!idxByKey.has(key)) {
+      idxByKey.set(key, out.length);
+      out.push(item);
+    } else if (isPlural(item)) {
+      out[idxByKey.get(key)] = item;
+    }
+  }
+  return out;
 }
 
 async function translateTextEnToDe(rawText, cache) {
@@ -781,8 +814,8 @@ async function main() {
       if (hasAny || ev.name) {
         const titleDe = ev.name ? await translateTextEnToDe(ev.name, translationCache) : '';
         parsed.titleDe = titleDe || ev.name || '';
-        parsed.freeBonuses = await Promise.all(parsed.freeBonuses.map(b => translateTextEnToDe(b, translationCache)));
-        parsed.deluxeBonuses = await Promise.all(parsed.deluxeBonuses.map(b => translateTextEnToDe(b, translationCache)));
+        parsed.freeBonuses = dedupeSingularPluralBonuses(await Promise.all(parsed.freeBonuses.map(b => translateTextEnToDe(b, translationCache))));
+        parsed.deluxeBonuses = dedupeSingularPluralBonuses(await Promise.all(parsed.deluxeBonuses.map(b => translateTextEnToDe(b, translationCache))));
         parsed.research = await Promise.all(parsed.research.map(r => translateResearchLineEnToDe(r, translationCache)));
         eventsMap[id] = parsed;
       }
