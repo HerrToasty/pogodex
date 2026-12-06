@@ -490,6 +490,7 @@ function postCleanGermanText(text) {
     .replace(/\bGemeinschaftstag\b/gi, 'Community Day')
     .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
     .replace(/\bA\s+Premium[- ]Kampf-Pass\b/gi, 'Premium Kampf-Pass')
+    .replace(/^(?:A|An)\s+(?=[A-ZÄÖÜ])/, '')
     .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')
     .replace(/\s+/g, ' ')
     .trim();
