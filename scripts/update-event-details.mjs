@@ -434,6 +434,7 @@ const POGO_PHRASE_RULES_DE = [
   [/^Win a raid\.?$/i, 'Gewinne einen Raid'],
   [/^Hatch an Egg\s+(\d+)\s*PTS$/i, 'Brüte ein Ei aus – $1 Pkt.'],
   [/^Hatch an Egg\.?$/i, 'Brüte ein Ei aus'],
+  [/^Catch a Pok[eé]mon\s+(\d+)\s*PTS$/i, 'Fange ein Pokémon – $1 Pkt.'],
   [/^Double Incense duration during event hours\.?$/i, 'Doppelte Rauch-Wirkungsdauer während der Event-Stunden'],
   [/^Double duration during event hours\.?$/i, 'Doppelte Wirkungsdauer während der Event-Stunden'],
   [/^Increased chance of encountering Shiny Pok[eé]mon during event hours\.?$/i, 'Erhöhte Chance, Schillernden Pokémon während der Event-Stunden zu begegnen'],
@@ -722,6 +723,7 @@ function postCleanGermanText(text) {
     .replace(/\bIncarnate\s+Forme\b/gi, 'Inkarnationsform')
     .replace(/\bOrigin\s+Formes\b/gi, 'Urformen')
     .replace(/\bOrigin\s+Forme\b/gi, 'Urform')
+    .replace(/\s+(?:[–—-]\s*)?(\d+)\s*PTS\b/gi, ' – $1 Pkt.')
     .replace(/\s+/g, ' ')
     .trim();
   return convertSieToDuGerman(cleaned);
