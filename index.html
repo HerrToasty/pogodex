@@ -18445,7 +18445,184 @@
             }
 
             const adventureEffectSectionHtml = subTab === 'all' ? renderAdventureEffectCard(p) : '';
-            box.innerHTML = overviewHtml + adventureEffectSectionHtml + movesSectionHtml + countersSectionHtml + levelUpSectionHtml;
+            const dexFlavorSectionHtml = (subTab === 'all' || subTab === 'counters') ? renderDexFlavorSlotHtml(p) : '';
+            box.innerHTML = overviewHtml + adventureEffectSectionHtml + movesSectionHtml + dexFlavorSectionHtml + countersSectionHtml + levelUpSectionHtml;
+            if (dexFlavorSectionHtml) hydrateDexFlavorSlot(p);
+        }
+
+        const POKEAPI_FLAVOR_LS_KEY = 'pogoDexFlavorCache_v1';
+        const _pokeApiFlavorMemCache = new Map();
+        const _pokeApiFlavorInFlight = new Map();
+        const POKEAPI_VERSION_DE_MAP = {
+            'legends-za': 'Legenden: Z-A',
+            scarlet: 'Karmesin',
+            violet: 'Purpur',
+            'legends-arceus': 'Legenden: Arceus',
+            'brilliant-diamond': 'Strahlender Diamant',
+            'shining-pearl': 'Leuchtende Perle',
+            sword: 'Schwert',
+            shield: 'Schild',
+            'lets-go-pikachu': "Let's Go, Pikachu!",
+            'lets-go-eevee': "Let's Go, Evoli!",
+            'ultra-sun': 'Ultrasonne',
+            'ultra-moon': 'Ultramond',
+            sun: 'Sonne',
+            moon: 'Mond',
+            'omega-ruby': 'Omega Rubin',
+            'alpha-sapphire': 'Alpha Saphir',
+            x: 'X',
+            y: 'Y',
+            'black-2': 'Schwarz 2',
+            'white-2': 'Weiß 2',
+            black: 'Schwarz',
+            white: 'Weiß',
+            heartgold: 'HeartGold',
+            soulsilver: 'SoulSilver',
+            platinum: 'Platin',
+            diamond: 'Diamant',
+            pearl: 'Perl',
+            emerald: 'Smaragd',
+            firered: 'Feuerrot',
+            leafgreen: 'Blattgrün',
+            ruby: 'Rubin',
+            sapphire: 'Saphir',
+            crystal: 'Kristall',
+            gold: 'Gold',
+            silver: 'Silber',
+            yellow: 'Gelb',
+            red: 'Rot',
+            blue: 'Blau'
+        };
+
+        function readPokeApiFlavorCache(dex) {
+            const key = String(dex);
+            if (_pokeApiFlavorMemCache.has(key)) return _pokeApiFlavorMemCache.get(key);
+            try {
+                const raw = localStorage.getItem(POKEAPI_FLAVOR_LS_KEY);
+                if (raw) {
+                    const obj = JSON.parse(raw);
+                    if (obj && obj[key]) {
+                        _pokeApiFlavorMemCache.set(key, obj[key]);
+                        return obj[key];
+                    }
+                }
+            } catch {}
+            return null;
+        }
+
+        function writePokeApiFlavorCache(dex, entry) {
+            const key = String(dex);
+            _pokeApiFlavorMemCache.set(key, entry);
+            try {
+                const raw = localStorage.getItem(POKEAPI_FLAVOR_LS_KEY);
+                const obj = raw ? JSON.parse(raw) : {};
+                obj[key] = entry;
+                const keys = Object.keys(obj);
+                if (keys.length > 250) {
+                    for (let i = 0; i < keys.length - 250; i++) delete obj[keys[i]];
+                }
+                localStorage.setItem(POKEAPI_FLAVOR_LS_KEY, JSON.stringify(obj));
+            } catch {}
+        }
+
+        function cleanPokeApiFlavorText(raw) {
+            return String(raw || '')
+                .replace(/\u00ad/g, '')
+                .replace(/-\s*[\r\n\f]+\s*/g, '-')
+                .replace(/[\r\n\f]+/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function buildDexFlavorV1InnerHtml(entry, typeColor) {
+            const genusPart = entry.genus ? ` · ${escapeHtml(entry.genus)}` : '';
+            const verPill = entry.versionDe
+                ? `<span class="themed-card px-2.5 py-0.5 rounded-full border text-[10px] font-black opacity-80 shrink-0" style="border-color: var(--border-color);">${escapeHtml(entry.versionDe)}</span>`
+                : '';
+            return `
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">Pokédex-Eintrag${genusPart}</span>
+                    ${verPill}
+                </div>
+                <p class="pl-3 text-[14px] sm:text-[15px] font-bold italic leading-relaxed" style="border-left: 3px solid ${typeColor};">&bdquo;${escapeHtml(entry.text)}&ldquo;</p>
+            `;
+        }
+
+        function renderDexFlavorSlotHtml(p) {
+            const dex = Number(p?.dex || 0);
+            if (!dex || dex <= 0) return '';
+            const typeColor = TYPE_META[p?.types?.[0]]?.color || '#10b981';
+            const cached = readPokeApiFlavorCache(dex);
+            if (cached && cached.text) {
+                return `<div id="fsDexFlavorSlot" data-dex="${dex}" class="themed-sub rounded-3xl px-4 sm:px-5 py-3.5 border space-y-2" style="border-color: var(--border-color);">${buildDexFlavorV1InnerHtml(cached, typeColor)}</div>`;
+            }
+            return `
+                <div id="fsDexFlavorSlot" data-dex="${dex}" class="themed-sub rounded-3xl px-4 sm:px-5 py-3.5 border space-y-2" style="border-color: var(--border-color);">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">Pokédex-Eintrag</span>
+                        <span class="text-[10px] font-bold opacity-55">Lade…</span>
+                    </div>
+                    <div class="pl-3 space-y-1.5" style="border-left: 3px solid ${typeColor};">
+                        <div class="h-3.5 rounded bg-slate-400/20 animate-pulse w-11/12"></div>
+                        <div class="h-3.5 rounded bg-slate-400/15 animate-pulse w-2/3"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function fetchPokeApiFlavorDe(dex) {
+            const key = String(dex);
+            const cached = readPokeApiFlavorCache(dex);
+            if (cached) return cached;
+            if (_pokeApiFlavorInFlight.has(key)) return _pokeApiFlavorInFlight.get(key);
+
+            const job = (async () => {
+                try {
+                    const resp = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${dex}`);
+                    if (!resp.ok) return null;
+                    const data = await resp.json();
+                    const entries = Array.isArray(data?.flavor_text_entries) ? data.flavor_text_entries : [];
+                    const deEntries = entries.filter(e => e?.language?.name === 'de' && e?.flavor_text);
+                    const picked = deEntries.length > 0
+                        ? deEntries[deEntries.length - 1]
+                        : entries.filter(e => e?.language?.name === 'en' && e?.flavor_text).slice(-1)[0];
+                    if (!picked) return null;
+                    const genera = Array.isArray(data?.genera) ? data.genera : [];
+                    const genusObj = genera.find(g => g?.language?.name === 'de') || genera.find(g => g?.language?.name === 'en');
+                    const verKey = String(picked?.version?.name || '').toLowerCase();
+                    const versionDe = POKEAPI_VERSION_DE_MAP[verKey] || (verKey ? verKey.replace(/-/g, ' ') : '');
+                    const result = {
+                        text: cleanPokeApiFlavorText(picked.flavor_text),
+                        genus: genusObj?.genus ? String(genusObj.genus).trim() : '',
+                        versionDe
+                    };
+                    if (result.text) writePokeApiFlavorCache(dex, result);
+                    return result.text ? result : null;
+                } catch {
+                    return null;
+                } finally {
+                    _pokeApiFlavorInFlight.delete(key);
+                }
+            })();
+
+            _pokeApiFlavorInFlight.set(key, job);
+            return job;
+        }
+
+        function hydrateDexFlavorSlot(p) {
+            const dex = Number(p?.dex || 0);
+            if (!dex || dex <= 0) return;
+            if (readPokeApiFlavorCache(dex)) return;
+            const typeColor = TYPE_META[p?.types?.[0]]?.color || '#10b981';
+            fetchPokeApiFlavorDe(dex).then(entry => {
+                const slot = document.getElementById('fsDexFlavorSlot');
+                if (!slot || slot.dataset.dex !== String(dex)) return;
+                if (!entry || !entry.text) {
+                    slot.remove();
+                    return;
+                }
+                slot.innerHTML = buildDexFlavorV1InnerHtml(entry, typeColor);
+            });
         }
 
         function jumpToBossCounters(bossId) {
