@@ -238,8 +238,9 @@ function parseLeekDuckHtml(html) {
     }
   }
 
-  result.freeBonuses = dedupeStrings(result.freeBonuses).slice(0, 12);
-  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).slice(0, 12);
+  const isIsolatedAttackPower = (s) => /^(?:Trainer\s*Battles?|Raid\s*Battles?|Gyms?\s*(?:and|&)\s*Raids?|Trainerk[aä]mpfe?|Raid-?K[aä]mpfe?|Arenen?\s*(?:und|&)\s*Raids?)\s*:\s*\d+\s*(?:power|St[aä]rke|Leistung|Schaden)\b/i.test(String(s || '').trim());
+  result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 12);
+  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 12);
   result.spawns = dedupeByName(result.spawns).slice(0, 24);
   result.research = dedupeStrings(result.research).slice(0, 10);
   return result;
