@@ -238,8 +238,9 @@ function parseLeekDuckHtml(html) {
     }
   }
 
-  result.freeBonuses = dedupeStrings(result.freeBonuses).slice(0, 12);
-  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).slice(0, 12);
+  const isIsolatedAttackPower = (s) => /^(?:Trainer\s*Battles?|Raid\s*Battles?|Gyms?\s*(?:and|&)\s*Raids?|Trainerk[aä]mpfe?|Raid-?K[aä]mpfe?|Arenen?\s*(?:und|&)\s*Raids?)\s*:\s*\d+\s*(?:power|St[aä]rke|Leistung|Schaden)\b/i.test(String(s || '').trim());
+  result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 12);
+  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 12);
   result.spawns = dedupeByName(result.spawns).slice(0, 24);
   result.research = dedupeStrings(result.research).slice(0, 10);
   return result;
@@ -485,8 +486,135 @@ async function fetchGoogleTranslateDe(text) {
   return next;
 }
 
+function matchInitialCase(source, target) {
+  if (!source || !target) return target;
+  return /^[A-ZÄÖÜ]/.test(source)
+    ? target.charAt(0).toUpperCase() + target.slice(1)
+    : target.toLowerCase();
+}
+
+const DU_IMPERATIVE_DATIVE_REFLEXIVE = new Map([
+  ['holen', 'hole dir'],
+  ['sichern', 'sichere dir'],
+  ['schnappen', 'schnappe dir'],
+  ['kaufen', 'kaufe dir'],
+  ['gönnen', 'gönne dir'],
+  ['verdienen', 'verdiene dir'],
+  ['schauen', 'schau dir'],
+  ['sehen', 'sieh dir'],
+  ['merken', 'merke dir']
+]);
+
+const DU_IMPERATIVE_IRREGULAR = new Map([
+  ['nehmen', 'nimm'],
+  ['geben', 'gib'],
+  ['sehen', 'sieh'],
+  ['lesen', 'lies'],
+  ['sprechen', 'sprich'],
+  ['treffen', 'triff'],
+  ['werfen', 'wirf'],
+  ['helfen', 'hilf'],
+  ['essen', 'iss'],
+  ['vergessen', 'vergiss'],
+  ['lassen', 'lass'],
+  ['seien', 'sei'],
+  ['tun', 'tu'],
+  ['erhalten', 'erhalte'],
+  ['halten', 'halte'],
+  ['fangen', 'fange'],
+  ['fahren', 'fahre'],
+  ['tragen', 'trage'],
+  ['schlagen', 'schlage'],
+  ['laufen', 'laufe'],
+  ['haben', 'hab'],
+  ['werden', 'werde']
+]);
+
+function convertSieToDuGerman(text) {
+  let s = String(text || '');
+  if (!/\b(?:Sie|Ihnen|Ihr|Ihre|Ihrem|Ihren|Ihrer|Ihres)\b/.test(s)) return s;
+
+  // 1) Aussagesätze / Modalverben mit "Sie <Verb>" bzw. "<Modalverb> Sie"
+  const statementPairs = [
+    [/\bSie\s+können\b/g, 'du kannst'],
+    [/\b(können)\s+Sie\b/gi, (_, v) => `${matchInitialCase(v, 'kannst')} du`],
+    [/\bSie\s+müssen\b/g, 'du musst'],
+    [/\b(müssen)\s+Sie\b/gi, (_, v) => `${matchInitialCase(v, 'musst')} du`],
+    [/\bSie\s+dürfen\b/g, 'du darfst'],
+    [/\b(dürfen)\s+Sie\b/gi, (_, v) => `${matchInitialCase(v, 'darfst')} du`],
+    [/\bSie\s+sollten\b/g, 'du solltest'],
+    [/\b(sollten)\s+Sie\b/gi, (_, v) => `${matchInitialCase(v, 'solltest')} du`],
+    [/\bSie\s+wollen\b/g, 'du willst'],
+    [/\b(wollen)\s+Sie\b/gi, (_, v) => `${matchInitialCase(v, 'willst')} du`],
+    [/\bSie\s+werden\b/g, 'du wirst'],
+    [/\bSie\s+haben\b/g, 'du hast'],
+    [/\bSie\s+sind\b/g, 'du bist'],
+    [/\b(sind)\s+Sie\b/gi, (_, v) => `${matchInitialCase(v, 'bist')} du`],
+    [/\bSie\s+erhalten\b/g, 'du erhältst'],
+    [/\bSie\s+bekommen\b/g, 'du bekommst'],
+    [/\bSie\s+finden\b/g, 'du findest'],
+    [/\bSie\s+treffen\b/g, 'du triffst'],
+    [/\bSie\s+fangen\b/g, 'du fängst'],
+    [/\bSie\s+drehen\b/g, 'du drehst'],
+    [/\bSie\s+öffnen\b/g, 'du öffnest'],
+    [/\bSie\s+gewinnen\b/g, 'du gewinnst'],
+    [/\bSie\s+spielen\b/g, 'du spielst']
+  ];
+  for (const [re, repl] of statementPairs) {
+    s = s.replace(re, repl);
+  }
+  // Satzanfang "du ..." -> "Du ..."
+  s = s.replace(/(^|[.!?]\s+)du\b/g, '$1Du');
+
+  // 2) Reflexive Imperative ("holen Sie sich" -> "hole dir", "melden Sie sich" -> "melde dich")
+  s = s.replace(/\b([A-ZÄÖÜa-zäöüß]{3,}(?:en|eln|ern))\s+Sie\s+sich\b/g, (full, verb) => {
+    const low = verb.toLowerCase();
+    if (DU_IMPERATIVE_DATIVE_REFLEXIVE.has(low)) {
+      return matchInitialCase(verb, DU_IMPERATIVE_DATIVE_REFLEXIVE.get(low));
+    }
+    const base = DU_IMPERATIVE_IRREGULAR.get(low)
+      || (low.endsWith('eln') ? `${low.slice(0, -3)}le`
+        : low.endsWith('ern') ? `${low.slice(0, -3)}ere`
+          : `${low.slice(0, -2)}e`);
+    return `${matchInitialCase(verb, base)} dich`;
+  });
+
+  // 3) Imperative ("Verb + Sie", z.B. "Wählen Sie", "Nehmen Sie", "Absolvieren Sie", "Öffnen Sie")
+  s = s.replace(/\b([A-ZÄÖÜa-zäöüß]{3,}(?:en|eln|ern))\s+Sie\b/g, (full, verb) => {
+    const low = verb.toLowerCase();
+    if (DU_IMPERATIVE_IRREGULAR.has(low)) {
+      return matchInitialCase(verb, DU_IMPERATIVE_IRREGULAR.get(low));
+    }
+    if (low.endsWith('eln')) return matchInitialCase(verb, `${low.slice(0, -3)}le`);
+    if (low.endsWith('ern')) return matchInitialCase(verb, `${low.slice(0, -3)}ere`);
+    return matchInitialCase(verb, `${low.slice(0, -2)}e`);
+  });
+
+  // 4) Präposition + Sie / Ihnen
+  s = s.replace(/\b(für|auf|über|gegen|ohne|um|durch)\s+Sie\b/gi, '$1 dich');
+  s = s.replace(/\b(mit|bei|von|zu|nach|vor|aus)\s+Ihnen\b/gi, '$1 dir');
+
+  // 5) Verbleibende formelle Pronomen (Ihnen, Ihr/Ihre/Ihren/Ihrem/Ihrer/Ihres)
+  const pronounMap = {
+    Ihnen: 'dir',
+    Ihren: 'deinen',
+    Ihrem: 'deinem',
+    Ihrer: 'deiner',
+    Ihres: 'deines',
+    Ihre: 'deine',
+    Ihr: 'dein'
+  };
+  s = s.replace(/(^|[.!?]\s+)\b(Ihnen|Ihren|Ihrem|Ihrer|Ihres|Ihre|Ihr)\b/g, (_, prefix, p) => {
+    const repl = pronounMap[p];
+    return `${prefix}${repl.charAt(0).toUpperCase() + repl.slice(1)}`;
+  });
+  s = s.replace(/\b(Ihnen|Ihren|Ihrem|Ihrer|Ihres|Ihre|Ihr)\b/g, (_, p) => pronounMap[p]);
+
+  return s;
+}
+
 function postCleanGermanText(text) {
-  return String(text || '')
+  const cleaned = String(text || '')
     .replace(/\bGemeinschaftstag\b/gi, 'Community Day')
     .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
     .replace(/\bKöder\b/gi, 'Lockmodule')
@@ -494,8 +622,11 @@ function postCleanGermanText(text) {
     .replace(/\bA\s+Premium[- ]Kampf-Pass\b/gi, 'Premium Kampf-Pass')
     .replace(/^(?:A|An)\s+(?=[A-ZÄÖÜ])/, '')
     .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')
+    .replace(/\bdurch\s+das\s+Drehen\s+von\s+Pok[eé]Stop-\s+und\s+Gym-Foto-Discs\b/gi, 'beim Drehen von PokéStop- und Arena-Fotoscheiben')
+    .replace(/\bGym-Foto-Discs\b/gi, 'Arena-Fotoscheiben')
     .replace(/\s+/g, ' ')
     .trim();
+  return convertSieToDuGerman(cleaned);
 }
 
 async function translateTextEnToDe(rawText, cache) {
