@@ -21072,6 +21072,58 @@
             `;
         }
 
+        let _enToDePokeCacheLen = -1;
+        let _enToDePokeMap = null;
+        let _enToDePokeRegex = null;
+        const _EN_POKE_EXCLUDE_DE_WORDS = new Set(['Klang']);
+
+        function localizeEventPokemonNamesDe(rawText) {
+            let s = String(rawText || '');
+            if (!s) return s;
+
+            if (!_enToDePokeMap || _enToDePokeCacheLen !== (FULL_DEX_LIST ? FULL_DEX_LIST.length : 0)) {
+                const map = new Map();
+                const list = Array.isArray(FULL_DEX_LIST) ? FULL_DEX_LIST : [];
+                for (let i = 0; i < list.length; i++) {
+                    const p = list[i];
+                    if (!p || p.isMega || p.isGmax || p.isSeasonForm) continue;
+                    const en = String(p.nameEn || '').trim();
+                    const de = String(p.nameDe || p.name || '').trim();
+                    if (!en || !de || en === de || en.length < 3) continue;
+                    if (_EN_POKE_EXCLUDE_DE_WORDS.has(en)) continue;
+                    if (!map.has(en)) map.set(en, de);
+                }
+                const keys = [...map.keys()].sort((a, b) => b.length - a.length);
+                _enToDePokeMap = map;
+                _enToDePokeRegex = keys.length > 0
+                    ? new RegExp(`(?<![A-Za-zÄÖÜäöüß])(${keys.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})(?![A-Za-zÄÖÜäöüß])`, 'g')
+                    : null;
+                _enToDePokeCacheLen = list.length;
+            }
+
+            if (_enToDePokeRegex) {
+                s = s.replace(_enToDePokeRegex, (match) => _enToDePokeMap.get(match) || match);
+            }
+
+            return s
+                .replace(/\bAlolan\s+([A-ZÄÖÜ])/g, 'Alola-$1')
+                .replace(/\bGalarian\s+([A-ZÄÖÜ])/g, 'Galar-$1')
+                .replace(/\bHisuian\s+([A-ZÄÖÜ])/g, 'Hisui-$1')
+                .replace(/\bPaldean\s+([A-ZÄÖÜ])/g, 'Paldea-$1')
+                .replace(/\bGigantamax\s+([A-ZÄÖÜ])/g, 'Gigadynamax-$1')
+                .replace(/\bDynamax\s+([A-ZÄÖÜ])/g, 'Dynamax-$1')
+                .replace(/\bShadow\s+Raids\b/gi, 'Crypto-Raids')
+                .replace(/\bShadow\s+([A-ZÄÖÜ])/g, 'Crypto-$1')
+                .replace(/\bMega\s+Raids\b/gi, 'Mega-Raids')
+                .replace(/\bMega\s+(?!Energie\b|Energy\b|Edition\b|Evolving\b|Entwicklung\b|Catch\b)([A-ZÄÖÜ])/g, 'Mega-$1')
+                .replace(/\bTherian\s+Formes\b/gi, 'Tiergeistformen')
+                .replace(/\bTherian\s+Forme\b/gi, 'Tiergeistform')
+                .replace(/\bIncarnate\s+Formes\b/gi, 'Inkarnationsformen')
+                .replace(/\bIncarnate\s+Forme\b/gi, 'Inkarnationsform')
+                .replace(/\bOrigin\s+Formes\b/gi, 'Urformen')
+                .replace(/\bOrigin\s+Forme\b/gi, 'Urform');
+        }
+
         function buildMergedEventDetails(ev) {
             const scraped = LIVE_EVENT_DETAILS_MAP[ev.id] || null;
             const deluxeRe = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass|add-?on|premium|web\s*store|kostenpflichtig|bezahlt)\b/i;
@@ -21080,7 +21132,7 @@
             const deluxeBonuses = [];
             const seenB = new Set();
             const pushBonus = (txt, forceDeluxe = false) => {
-                const clean = String(txt || '').replace(/\s+/g, ' ').trim();
+                const clean = localizeEventPokemonNamesDe(String(txt || '').replace(/\s+/g, ' ').trim());
                 if (!clean || !isMeaningfulEventBonusLine(clean, ev.title, ev.category)) return;
                 const k = clean.toLowerCase();
                 if (seenB.has(k)) return;
@@ -21298,7 +21350,8 @@
 
         function getLocalizedEventTitle(ev) {
             const de = LIVE_EVENT_DETAILS_MAP[ev?.id]?.titleDe;
-            return (de && typeof de === 'string' && de.trim()) ? de.trim() : String(ev?.title || 'Pokémon GO Event');
+            const raw = (de && typeof de === 'string' && de.trim()) ? de.trim() : String(ev?.title || 'Pokémon GO Event');
+            return localizeEventPokemonNamesDe(raw);
         }
 
         function renderEventCardHtml(ev) {
