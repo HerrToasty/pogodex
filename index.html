@@ -12090,9 +12090,10 @@
                     if (!isFraction && !qtyLabel.endsWith('×') && Number.isFinite(numericVal) && numericVal > 0 && numericVal < 100) {
                         qtyLabel = `${qtyLabel}×`;
                     }
-                    out += `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-middle font-extrabold whitespace-nowrap" title="${bestRule.alt}"><span>${escapeHtml(qtyLabel)}</span>${imgHtml}</span> <span class="align-middle">${escapeHtml(matchedText)}</span>`;
+                    out += `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-baseline font-extrabold whitespace-nowrap" title="${bestRule.alt}"><span class="leading-none">${escapeHtml(qtyLabel)}</span>${imgHtml}</span> ${escapeHtml(matchedText)}`;
                 } else {
-                    out += `<span class="inline-flex items-center gap-1 align-middle" title="${bestRule.alt}">${imgHtml}<span>${escapeHtml(matchedText)}</span></span>`;
+                    const inlineImgHtml = `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`;
+                    out += `<span class="whitespace-nowrap" title="${bestRule.alt}">${inlineImgHtml}${escapeHtml(matchedText)}</span>`;
                 }
 
                 pos = consumeEnd;
