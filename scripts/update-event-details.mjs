@@ -489,6 +489,8 @@ function postCleanGermanText(text) {
   return String(text || '')
     .replace(/\bGemeinschaftstag\b/gi, 'Community Day')
     .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
+    .replace(/\bKöder\b/gi, 'Lockmodule')
+    .replace(/\bTrades\b/g, 'Tausche')
     .replace(/\bA\s+Premium[- ]Kampf-Pass\b/gi, 'Premium Kampf-Pass')
     .replace(/^(?:A|An)\s+(?=[A-ZÄÖÜ])/, '')
     .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')

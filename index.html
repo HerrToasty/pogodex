@@ -21036,11 +21036,13 @@
                 else freeBonuses.push(clean);
             };
 
-            if (scraped) {
+            const hasScrapedBonuses = Boolean(scraped && ((scraped.freeBonuses && scraped.freeBonuses.length > 0) || (scraped.deluxeBonuses && scraped.deluxeBonuses.length > 0)));
+            if (hasScrapedBonuses) {
                 (scraped.freeBonuses || []).forEach(b => pushBonus(b, false));
                 (scraped.deluxeBonuses || []).forEach(b => pushBonus(b, true));
+            } else {
+                (Array.isArray(ev.bonuses) ? ev.bonuses : []).forEach(b => pushBonus(b, false));
             }
-            (Array.isArray(ev.bonuses) ? ev.bonuses : []).forEach(b => pushBonus(b, false));
 
             const spawns = Array.isArray(scraped?.spawns) && scraped.spawns.length > 0
                 ? scraped.spawns
@@ -21059,7 +21061,10 @@
 
             const research = [];
             const seenR = new Set();
-            [...(scraped?.research || []), ...(Array.isArray(ev.researchTasks) ? ev.researchTasks : [])].forEach(t => {
+            const researchSource = Array.isArray(scraped?.research) && scraped.research.length > 0
+                ? scraped.research
+                : (Array.isArray(ev.researchTasks) ? ev.researchTasks : []);
+            researchSource.forEach(t => {
                 const clean = String(t || '').trim();
                 if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return;
                 const k = clean.toLowerCase();
