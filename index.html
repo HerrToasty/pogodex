@@ -13405,11 +13405,63 @@
             }
         }
 
+        let _fullRankingScrollCancel = null;
         function scrollToFullRankingSection() {
             const sec = document.getElementById('fullRankingSection');
-            if (sec && typeof sec.scrollIntoView === 'function') {
-                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!sec) return;
+            if (typeof _fullRankingScrollCancel === 'function') {
+                _fullRankingScrollCancel();
             }
+
+            const getTopOffset = () => {
+                const header = document.querySelector('header');
+                if (header) {
+                    const cs = window.getComputedStyle(header);
+                    if (cs.position === 'sticky' || cs.position === 'fixed') {
+                        return Math.round(header.getBoundingClientRect().height) + 12;
+                    }
+                }
+                return 16;
+            };
+
+            const scrollToTarget = (behavior) => {
+                const topOffset = getTopOffset();
+                const targetY = Math.max(0, Math.round(sec.getBoundingClientRect().top + window.scrollY - topOffset));
+                window.scrollTo({ top: targetY, behavior });
+            };
+
+            let cancelled = false;
+            const timers = [];
+            const cleanup = () => {
+                cancelled = true;
+                timers.forEach(t => clearTimeout(t));
+                window.removeEventListener('touchstart', cleanup);
+                window.removeEventListener('wheel', cleanup);
+                window.removeEventListener('pointerdown', cleanup);
+                _fullRankingScrollCancel = null;
+            };
+            _fullRankingScrollCancel = cleanup;
+
+            // Nutzer-Interaktion bricht automatische Nachkorrektur sofort ab
+            window.addEventListener('touchstart', cleanup, { passive: true, once: true });
+            window.addEventListener('wheel', cleanup, { passive: true, once: true });
+            window.addEventListener('pointerdown', cleanup, { passive: true, once: true });
+
+            scrollToTarget('smooth');
+
+            // Auf Mobil verschiebt content-visibility:auto über den 18 Typ-Karten die Zielposition beim Hinunterscrollen.
+            // Nachjustieren, bis #fullRankingSection tatsächlich exakt oben im Viewport steht.
+            [420, 820, 1180].forEach((delay, idx) => {
+                timers.push(setTimeout(() => {
+                    if (cancelled) return;
+                    const topOffset = getTopOffset();
+                    const delta = sec.getBoundingClientRect().top - topOffset;
+                    if (Math.abs(delta) > 24) {
+                        scrollToTarget(idx === 2 ? 'auto' : 'smooth');
+                    }
+                    if (idx === 2) cleanup();
+                }, delay));
+            });
         }
 
         const FULL_RANKING_TIERS = [
