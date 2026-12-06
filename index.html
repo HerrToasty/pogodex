@@ -18535,15 +18535,17 @@
         }
 
         function buildDexFlavorV1InnerHtml(entry, typeColor) {
-            const genusPart = entry.genus ? ` · ${escapeHtml(entry.genus)}` : '';
+            const genusLabel = entry.genus
+                ? `<span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">${escapeHtml(entry.genus)}</span>`
+                : '<span></span>';
             const verPill = entry.versionDe
                 ? `<span class="themed-card px-2.5 py-0.5 rounded-full border text-[10px] font-black opacity-80 shrink-0" style="border-color: var(--border-color);">${escapeHtml(entry.versionDe)}</span>`
                 : '';
+            const headHtml = (entry.genus || entry.versionDe)
+                ? `<div class="flex items-center justify-between gap-2 flex-wrap">${genusLabel}${verPill}</div>`
+                : '';
             return `
-                <div class="flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">Pokédex-Eintrag${genusPart}</span>
-                    ${verPill}
-                </div>
+                ${headHtml}
                 <p class="pl-3 text-[14px] sm:text-[15px] font-bold italic leading-relaxed" style="border-left: 3px solid ${typeColor};">&bdquo;${escapeHtml(entry.text)}&ldquo;</p>
             `;
         }
