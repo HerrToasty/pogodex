@@ -26897,8 +26897,7 @@
             if (!Array.isArray(counterTypes) || !counterTypes.length) return '';
             return counterTypes.slice(0, 3).map(c => {
                 const tName = typeof c === 'string' ? c : c.type;
-                const col = TYPE_META[tName]?.color || '#64748b';
-                return `<span class="inline-flex items-center justify-center ${sizeCls} rounded-full shadow-sm shrink-0 ring-1 ring-white/35" style="background:${col};" title="Konter: ${escapeHtml(tName)}">${renderTypeIconImg(tName, sizeCls === 'w-5 h-5' ? 'w-3.5 h-3.5' : 'w-4 h-4')}</span>`;
+                return `<span class="inline-flex items-center justify-center ${sizeCls} rounded-full overflow-hidden shadow-sm shrink-0 ring-1 ring-white/45" title="Konter: ${escapeHtml(tName)}">${renderTypeIconImg(tName, 'w-full h-full')}</span>`;
             }).join('');
         }
 
