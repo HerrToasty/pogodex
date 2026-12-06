@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Impressum und rechtliche Hinweise für GO-Dex.">
-  <title>GO-Dex – Impressum</title>
+  <meta name="description" content="Infos, Credits, verwendete APIs, Datenquellen und Impressum für GO-Dex.">
+  <title>GO-Dex – Infos &amp; Impressum</title>
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -300,10 +300,92 @@
       line-height: 1.7;
     }
 
+    .credits-body {
+      padding: 24px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .credits-intro {
+      color: var(--text-body);
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .credit-card {
+      background-color: var(--card-sub);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 13px 15px;
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .credit-card:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 6px 16px rgba(10, 184, 164, 0.14);
+    }
+
+    .credit-card:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .credit-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .credit-title {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .credit-badge {
+      font-size: 0.68rem;
+      font-weight: 900;
+      color: var(--emerald-soft-text);
+      background-color: var(--emerald-soft);
+      border: 1px solid var(--emerald-soft-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .credit-desc {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
     @media (max-width: 760px) {
       .disclaimer-box { grid-template-columns: 1fr; }
       .disclaimer-sidebar { padding: 18px 22px; }
       .disclaimer-body { padding: 20px 22px; }
+      .credits-body { padding: 20px 22px; }
+    }
+
+    @media (max-width: 600px) {
+      .credits-grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 480px) {
@@ -317,8 +399,8 @@
   <main class="container">
     <header class="top-bar">
       <div class="top-bar-left">
-        <span class="eyebrow-pill">GO-Dex · Rechtliche Angaben</span>
-        <h1>Impressum</h1>
+        <span class="eyebrow-pill">GO-Dex · Infos &amp; Rechtliches</span>
+        <h1>Infos &amp; Impressum</h1>
       </div>
       <div class="top-bar-actions">
         <a href="./" class="btn-pill btn-emerald">
@@ -366,6 +448,89 @@
         <p>
           Dies ist ein unabhängiges, nicht-kommerzielles Fan-Projekt und steht in keiner Verbindung zu Nintendo, Creatures Inc., Game Freak Inc., The Pokémon Company, Niantic oder Scopely und wird von diesen weder unterstützt noch gesponsert. Alle Pokémon-bezogenen Namen, Bilder und Marken sind Eigentum der jeweiligen Rechteinhaber und dienen hier ausschließlich zu Informationszwecken.
         </p>
+      </div>
+    </section>
+
+    <section class="disclaimer-box" aria-label="Credits und Datenquellen">
+      <div class="disclaimer-sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+              <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="sidebar-eyebrow">APIs &amp; Quellen</div>
+            <h2>Credits</h2>
+          </div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <span class="sidebar-tag">Open-Source &amp; Community-Daten</span>
+      </div>
+      <div class="credits-body">
+        <p class="credits-intro">
+          GO-Dex kombiniert Daten, Rankings, Live-Events und Assets aus großartigen Community-Projekten und offenen APIs. Vielen Dank an alle Maintainer:
+        </p>
+        <div class="credits-grid">
+          <a class="credit-card" href="https://github.com/mgrann03/dialgadex" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">DialgaDex</span>
+              <span class="credit-badge">PvE / eDPS &#8599;</span>
+            </div>
+            <p class="credit-desc">Raid- &amp; Max-Battle-Rankings (eDPS), Attacken-Simulationen, Basiswerte und Meta-Daten.</p>
+          </a>
+          <a class="credit-card" href="https://github.com/pvpoke/pvpoke" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">PvPoke</span>
+              <span class="credit-badge">PvP &amp; GM &#8599;</span>
+            </div>
+            <p class="credit-desc">PvP-Liga-Rankings (Super-, Hyper-, Meisterliga &amp; Mega-Edition), PvP-Attackenwerte und GameMaster-Daten.</p>
+          </a>
+          <a class="credit-card" href="https://github.com/bigfoott/ScrapedDuck" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">LeekDuck &amp; ScrapedDuck</span>
+              <span class="credit-badge">Live-Events &#8599;</span>
+            </div>
+            <p class="credit-desc">Aktuelle &amp; kommende Events, Raid-Rotationen, Team GO Rocket Lineups, Feldforschungen und Eier-Pools.</p>
+          </a>
+          <a class="credit-card" href="https://pogoapi.net/" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">PoGOAPI.net</span>
+              <span class="credit-badge">Stammdaten &#8599;</span>
+            </div>
+            <p class="credit-desc">GameMaster-Stammdaten, Mega-Entwicklungen, Raid-Bosse, Attacken-Listen und Shiny-Verfügbarkeit.</p>
+          </a>
+          <a class="credit-card" href="https://pokemon-go-api.github.io/pokemon-go-api/" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">Pokémon GO API</span>
+              <span class="credit-badge">DE-Pokédex &#8599;</span>
+            </div>
+            <p class="credit-desc">Deutsche Pokémon-Namen, Regionalformen, Typen und strukturierte Pokédex-Metadaten.</p>
+          </a>
+          <a class="credit-card" href="https://github.com/PokeMiners/pogo_assets" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">PokeMiners (pogo_assets)</span>
+              <span class="credit-badge">Sprites &#8599;</span>
+            </div>
+            <p class="credit-desc">Pokémon-GO-Sprites (inkl. Shiny-, Mega- &amp; Gigadynamax-Formen), Typ- und Spiel-Assets.</p>
+          </a>
+          <a class="credit-card" href="https://github.com/PokeAPI/sprites" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">PokéAPI Sprites</span>
+              <span class="credit-badge">Artwork &#8599;</span>
+            </div>
+            <p class="credit-desc">Offizielles Pokémon-Artwork und Fallback-Sprites für Formen ohne direktes GO-Asset.</p>
+          </a>
+          <a class="credit-card" href="https://www.dittobase.com/pokemon-go/items" target="_blank" rel="noopener noreferrer">
+            <div class="credit-head">
+              <span class="credit-title">Dittobase</span>
+              <span class="credit-badge">Item-Icons &#8599;</span>
+            </div>
+            <p class="credit-desc">Hochauflösende Pokémon-GO-Item-Icons für Beeren, Bälle, Raid-Pässe, Entwicklungsitems und Belohnungen.</p>
+          </a>
+        </div>
       </div>
     </section>
   </main>
