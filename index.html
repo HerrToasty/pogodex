@@ -12010,8 +12010,15 @@
             { re: /\b(geschenk(?:e|en)?|gifts?)\b/i, file: 'gift.webp', alt: 'Geschenk' },
             { re: /\b(sticker[ns]?)\b/i, file: 'stickers.webp', alt: 'Sticker' },
             // Erfahrungspunkte (EP / XP) -> E2 PoGO Orange-EP-Chip
-            { re: /\b(?:(Raid|Fang|Entwicklungs|Schlüpf|Brut|Kumpel|Freundschafts)-)?(EP|XP)\b/, badgeType: 'ep', alt: 'Erfahrungspunkte (EP)' }
+            { re: /\b(?:(Raid|Fang|Entwicklungs|Schlüpf|Brut|Kumpel|Freundschafts)-)?(EP|XP)\b/, badgeType: 'ep', alt: 'Erfahrungspunkte (EP)' },
+            // Tauschen / Spezialtausche -> Monochromes Trade-SVG (schwarz im Light Mode, weiß im Dark Mode)
+            { re: /\b(spezialtausch(?:e|en|s)?|tausch(?:e|en|s)?|special\s*trades?|trades?)\b/i, badgeType: 'trade', alt: 'Tausch' }
         ];
+
+        function renderTradeIconSvg(sizeClass = 'w-4 h-4', extraClass = '') {
+            const cls = `${sizeClass} inline-block shrink-0 text-slate-900 dark:text-white ${extraClass}`.trim();
+            return `<svg class="${cls}" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><g><path d="M76 4A20.5 20.5 0 0 0 55.6 22.4H67.4A8.8 8.8 0 0 1 84.6 22.4H96.4A20.5 20.5 0 0 0 76 4ZM55.6 25.8A20.5 20.5 0 0 0 96.4 25.8H84.6A8.8 8.8 0 0 1 67.4 25.8H55.6Z"/><circle cx="76" cy="24.1" r="5.5"/><path d="M6 45C8 27 18 16 32 10.5L28 1L48.5 9.5L39.5 31L35.5 21.5C25.5 26 20 33.5 18.5 45Z"/><path d="M39.5 1.5L54.5 7.8L47.5 23.8L45.2 18.4L50 10L41.6 6.5Z"/></g><g transform="rotate(180 50 50)"><path d="M76 4A20.5 20.5 0 0 0 55.6 22.4H67.4A8.8 8.8 0 0 1 84.6 22.4H96.4A20.5 20.5 0 0 0 76 4ZM55.6 25.8A20.5 20.5 0 0 0 96.4 25.8H84.6A8.8 8.8 0 0 1 67.4 25.8H55.6Z"/><circle cx="76" cy="24.1" r="5.5"/><path d="M6 45C8 27 18 16 32 10.5L28 1L48.5 9.5L39.5 31L35.5 21.5C25.5 26 20 33.5 18.5 45Z"/><path d="M39.5 1.5L54.5 7.8L47.5 23.8L45.2 18.4L50 10L41.6 6.5Z"/></g></svg>`;
+        }
 
         function renderEventItemIconHtml(text, sizeClass = 'w-4 h-4') {
             const s = String(text || '');
@@ -12019,6 +12026,9 @@
                 if (rule.re.test(s)) {
                     if (rule.badgeType === 'ep') {
                         return `<span class="inline-flex items-center justify-center px-[5px] py-[1px] rounded-full text-white text-[10.5px] font-black leading-[1.2] tracking-[0.03em] align-baseline" style="background:#f19e38;" title="${rule.alt}">EP</span>`;
+                    }
+                    if (rule.badgeType === 'trade') {
+                        return renderTradeIconSvg(sizeClass, 'align-middle');
                     }
                     return `<img src="assets/items/${rule.file}" alt="${rule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-middle" />`;
                 }
@@ -12134,7 +12144,9 @@
                     continue;
                 }
 
-                const imgHtml = `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
+                const imgHtml = bestRule.badgeType === 'trade'
+                    ? renderTradeIconSvg(sizeClass)
+                    : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`;
                 if (qtyRaw) {
                     let qtyLabel = qtyRaw.replace(/^([×x])\s*/i, '').replace(/\s*[x×]$/i, '×');
                     const isFraction = /^\d+\/\d+$/.test(qtyLabel);
@@ -12144,7 +12156,9 @@
                     }
                     out += `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-baseline font-extrabold whitespace-nowrap" title="${bestRule.alt}"><span class="leading-none">${escapeHtml(qtyLabel)}</span>${imgHtml}</span> ${escapeHtml(matchedText)}`;
                 } else {
-                    const inlineImgHtml = `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`;
+                    const inlineImgHtml = bestRule.badgeType === 'trade'
+                        ? renderTradeIconSvg(sizeClass, 'align-[-0.2em] mr-1')
+                        : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`;
                     out += `<span class="whitespace-nowrap" title="${bestRule.alt}">${inlineImgHtml}${escapeHtml(matchedText)}</span>`;
                 }
 
