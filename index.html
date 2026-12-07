@@ -231,7 +231,9 @@
             display: inline-flex;
             align-items: center;
             gap: 0.48rem;
-            padding: 0.3rem 0.75rem 0.3rem 0.36rem;
+            height: 34px;
+            box-sizing: border-box;
+            padding: 0 0.75rem 0 0.36rem;
             border-radius: 9999px;
             font-size: 0.75rem;
             font-weight: 800;
@@ -413,6 +415,13 @@
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
             pointer-events: none;
             z-index: 0;
+        }
+
+        .pogo-mode-switch.pogo-mode-switch-pill .pogo-mode-thumb {
+            top: 3px;
+            bottom: 3px;
+            left: 3px;
+            width: calc(50% - 5px);
         }
 
         .pogo-mode-switch[data-mode="max"] .pogo-mode-thumb {
@@ -1790,7 +1799,7 @@
                                 <span>Mega / Proto</span>
                             </span>
                         </label>
-                        <div id="top6MegaLevelGroup" class="themed-sub rounded-full px-1.5 py-[3px] h-[31px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
+                        <div id="top6MegaLevelGroup" class="themed-sub rounded-full px-1.5 py-0 h-[34px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
                             <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-70 pl-1 pr-0.5 leading-none">Mega-Lv.</span>
                             <button type="button" data-mlvl="1" onclick="setRankingMegaLevel(1)" title="Basisstufe (Stufe 1)" aria-label="Mega-Level 1" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
                             <button type="button" data-mlvl="2" onclick="setRankingMegaLevel(2)" title="Hohe Stufe (Stufe 2)" aria-label="Mega-Level 2" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
@@ -1804,21 +1813,21 @@
                                 <span>Crypto</span>
                             </span>
                         </label>
-                        <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon ausblenden">
+                        <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon anzeigen">
                             <input
                                 type="checkbox"
                                 id="top6ToggleHideUnreleased"
-                                onchange="onTop6FilterToggle('hideUnreleased', this.checked)"
+                                onchange="onTop6FilterToggle('showUnreleased', this.checked)"
                             />
                             <span class="pogo-pill-face hover:brightness-95">
                                 <span class="pogo-pill-switch" aria-hidden="true"></span>
                                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7zm3 8.73V17a1 1 0 1 1-2 0v-1.27a1.75 1.75 0 1 1 2 0z"/>
                                 </svg>
-                                <span>Unreleaste ausblenden</span>
+                                <span>Unreleaste</span>
                             </span>
                         </label>
-                        <span id="top6ModeBadge" class="px-3 py-1.5 rounded-xl text-xs font-extrabold themed-sub">
+                        <span id="top6ModeBadge" class="px-3 h-[34px] inline-flex items-center rounded-xl text-xs font-extrabold themed-sub">
                             Modus: Klassische Raids (DialgaDex eDPS)
                         </span>
                     </div>
@@ -2085,11 +2094,11 @@
                 </div>
 
                 <!-- Modus-Optionen (feste Zeile, damit der obere Pillswitch nie springt) -->
-                <div class="flex flex-wrap items-center gap-2 min-h-[42px]">
+                <div class="flex flex-wrap items-center gap-2 min-h-[34px]">
                     <div
                         id="tierlistMaxRoleSwitch"
                         data-mode="attacker"
-                        class="pogo-mode-switch themed-sub p-1 rounded-full hidden grid-cols-2 gap-1 shadow-inner border w-full sm:w-auto"
+                        class="pogo-mode-switch pogo-mode-switch-pill themed-sub p-[3px] h-[34px] rounded-full hidden grid-cols-2 gap-1 shadow-inner border w-full sm:w-auto"
                         style="border-color: var(--border-color);"
                         role="group"
                         aria-label="Max-Battle Rolle zwischen Angreifern und Tanks umschalten"
@@ -2100,9 +2109,9 @@
                             id="tierlistBtnRoleAttacker"
                             onclick="setTierlistMaxRole('attacker')"
                             aria-pressed="true"
-                            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 text-white cursor-pointer whitespace-nowrap"
+                            class="px-3.5 h-full rounded-full text-xs font-black flex items-center justify-center gap-1.5 text-white cursor-pointer whitespace-nowrap leading-none"
                         >
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
                             </svg>
                             <span>Angreifer</span>
@@ -2112,9 +2121,9 @@
                             id="tierlistBtnRoleTank"
                             onclick="setTierlistMaxRole('tank')"
                             aria-pressed="false"
-                            class="px-4 py-1.5 rounded-full text-xs sm:text-sm font-black flex items-center justify-center gap-1.5 opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap"
+                            class="px-3.5 h-full rounded-full text-xs font-black flex items-center justify-center gap-1.5 opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap leading-none"
                         >
-                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                             </svg>
                             <span>Max-Tanks</span>
@@ -2128,7 +2137,7 @@
                                 <span>Mega / Proto</span>
                             </span>
                         </label>
-                    <div id="tierlistMegaLevelGroup" class="themed-sub rounded-full px-1.5 py-[3px] h-[31px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
+                    <div id="tierlistMegaLevelGroup" class="themed-sub rounded-full px-1.5 py-0 h-[34px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
                         <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-70 pl-1 pr-0.5 leading-none">Mega-Lv.</span>
                         <button type="button" data-mlvl="1" onclick="setRankingMegaLevel(1)" title="Basisstufe (Stufe 1)" aria-label="Mega-Level 1" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
                         <button type="button" data-mlvl="2" onclick="setRankingMegaLevel(2)" title="Hohe Stufe (Stufe 2)" aria-label="Mega-Level 2" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
@@ -2142,18 +2151,18 @@
                                 <span>Crypto</span>
                             </span>
                         </label>
-                    <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon ausblenden">
+                    <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon anzeigen">
                         <input
                             type="checkbox"
                             id="tierlistToggleHideUnreleased"
-                            onchange="onTop6FilterToggle('hideUnreleased', this.checked)"
+                            onchange="onTop6FilterToggle('showUnreleased', this.checked)"
                         />
                         <span class="pogo-pill-face hover:brightness-95">
                             <span class="pogo-pill-switch" aria-hidden="true"></span>
                             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                 <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7zm3 8.73V17a1 1 0 1 1-2 0v-1.27a1.75 1.75 0 1 1 2 0z"/>
                             </svg>
-                            <span>Unreleaste ausblenden</span>
+                            <span>Unreleaste</span>
                         </span>
                     </label>
                 </div>
@@ -2231,7 +2240,7 @@
                                 <span>Mega / Proto</span>
                             </span>
                         </label>
-                        <div id="fullRankingMegaLevelGroup" class="themed-sub rounded-full px-1.5 py-[3px] h-[31px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
+                        <div id="fullRankingMegaLevelGroup" class="themed-sub rounded-full px-1.5 py-0 h-[34px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
                             <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-70 pl-1 pr-0.5 leading-none">Mega-Lv.</span>
                             <button type="button" data-mlvl="1" onclick="setRankingMegaLevel(1)" title="Basisstufe (Stufe 1)" aria-label="Mega-Level 1" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
                             <button type="button" data-mlvl="2" onclick="setRankingMegaLevel(2)" title="Hohe Stufe (Stufe 2)" aria-label="Mega-Level 2" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
@@ -2245,18 +2254,18 @@
                                 <span>Crypto</span>
                             </span>
                         </label>
-                        <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon ausblenden">
+                        <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon anzeigen">
                             <input
                                 type="checkbox"
                                 id="fullRankingToggleHideUnreleased"
-                                onchange="onTop6FilterToggle('hideUnreleased', this.checked)"
+                                onchange="onTop6FilterToggle('showUnreleased', this.checked)"
                             />
                             <span class="pogo-pill-face hover:brightness-95">
                                 <span class="pogo-pill-switch" aria-hidden="true"></span>
                                 <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7zm3 8.73V17a1 1 0 1 1-2 0v-1.27a1.75 1.75 0 1 1 2 0z"/>
                                 </svg>
-                                <span>Unreleaste ausblenden</span>
+                                <span>Unreleaste</span>
                             </span>
                         </label>
                     </div>
@@ -2908,14 +2917,14 @@
                         oninput="debounceUiSearch('megaPlannerPicker', renderMegaPlannerPickerGrid, 70)"
                         class="themed-sub rounded-xl px-3.5 py-2 text-xs sm:text-sm font-bold focus:outline-none flex-1 min-w-[180px]"
                     />
-                    <label class="inline-flex items-center gap-2 themed-sub px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer select-none border shrink-0" style="border-color: var(--border-color);">
+                    <label class="inline-flex items-center gap-2 themed-sub px-3 py-2 rounded-xl text-xs font-extrabold cursor-pointer select-none border shrink-0" style="border-color: var(--border-color);" title="Noch nicht in Pokémon GO erschienene Mega-Pokémon anzeigen">
                         <input
                             type="checkbox"
                             id="megaPlannerHideUnreleased"
                             onchange="onMegaPlannerHideUnreleasedToggle(this.checked)"
                             class="accent-pink-500 cursor-pointer"
                         />
-                        <span>Unreleaste ausblenden</span>
+                        <span>Unreleaste</span>
                     </label>
                 </div>
                 <div id="megaPlannerFilterRow" class="flex flex-wrap gap-1.5"></div>
@@ -8085,7 +8094,7 @@
             top6Type: 'Drache',
             top6IncludeMega: true,
             top6IncludeShadow: true,
-            top6HideUnreleased: false,
+            top6HideUnreleased: true,
             rankingMegaLevel: 4,
             tierlistTypeFilter: 'ALL',
             tierlistMaxRole: 'attacker', // 'attacker' | 'tank' (nur im Max-Battles-Modus)
@@ -12917,6 +12926,7 @@
         function onTop6FilterToggle(key, checked) {
             if (key === 'mega') appState.top6IncludeMega = Boolean(checked);
             if (key === 'shadow') appState.top6IncludeShadow = Boolean(checked);
+            if (key === 'showUnreleased') appState.top6HideUnreleased = !Boolean(checked);
             if (key === 'hideUnreleased') appState.top6HideUnreleased = Boolean(checked);
             syncMaxModeFilterControls();
             markTabsDirty(['compare', 'tierlist']);
@@ -12937,6 +12947,7 @@
 
         function syncMaxModeFilterControls() {
             const isMax = appState.compareMode === 'max';
+            const showUnreleased = !appState.top6HideUnreleased;
             const syncChk = (id, checked, disableInMax) => {
                 const el = document.getElementById(id);
                 if (!el) return;
@@ -12945,13 +12956,13 @@
             };
             syncChk('top6ToggleMega', appState.top6IncludeMega, true);
             syncChk('top6ToggleShadow', appState.top6IncludeShadow, true);
-            syncChk('top6ToggleHideUnreleased', appState.top6HideUnreleased, false);
+            syncChk('top6ToggleHideUnreleased', showUnreleased, false);
             syncChk('tierlistToggleMega', appState.top6IncludeMega, true);
             syncChk('tierlistToggleShadow', appState.top6IncludeShadow, true);
-            syncChk('tierlistToggleHideUnreleased', appState.top6HideUnreleased, false);
+            syncChk('tierlistToggleHideUnreleased', showUnreleased, false);
             syncChk('fullRankingToggleMega', appState.top6IncludeMega, true);
             syncChk('fullRankingToggleShadow', appState.top6IncludeShadow, true);
-            syncChk('fullRankingToggleHideUnreleased', appState.top6HideUnreleased, false);
+            syncChk('fullRankingToggleHideUnreleased', showUnreleased, false);
 
             ['top6MegaLabel', 'top6ShadowLabel', 'tierlistMegaLabel', 'tierlistShadowLabel', 'fullRankingMegaLabel', 'fullRankingShadowLabel'].forEach(labelId => {
                 const lbl = document.getElementById(labelId);
@@ -25153,7 +25164,7 @@
             walkKm: 3,       // Kumpel-km pro Tag
             raidsWeek: 0,    // Mega-Raids pro Woche
             pickerFilter: 'ALL',
-            hideUnreleased: false
+            hideUnreleased: true
         };
 
         function getMegaPlannerEntries() {
@@ -25240,7 +25251,7 @@
             const modal = document.getElementById('megaPlannerPickerModal');
             if (!modal) return;
             const chk = document.getElementById('megaPlannerHideUnreleased');
-            if (chk) chk.checked = Boolean(pogoMegaPlannerState.hideUnreleased);
+            if (chk) chk.checked = !Boolean(pogoMegaPlannerState.hideUnreleased);
             modal.classList.remove('hidden');
             renderMegaPlannerPickerFilters();
             renderMegaPlannerPickerGrid();
@@ -25252,7 +25263,7 @@
         }
 
         function onMegaPlannerHideUnreleasedToggle(checked) {
-            pogoMegaPlannerState.hideUnreleased = Boolean(checked);
+            pogoMegaPlannerState.hideUnreleased = !Boolean(checked);
             renderMegaPlannerPickerGrid();
         }
 
