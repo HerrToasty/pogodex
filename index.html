@@ -12018,7 +12018,9 @@
             // Mega-Energie -> ME2 Monochromes Plektrum + 1:1 Mega-Helix-SVG (schwarz im Light Mode, weiß im Dark Mode)
             { re: /\b(mega-?energ(?:ie|y))\b/i, badgeType: 'megaEnergy', alt: 'Mega-Energie' },
             // Kumpel-Herzen -> KH1 PoGO Doppelherz (Koralle -> Magenta)
-            { re: /\b(kumpel-?herz(?:en)?|buddy\s*hearts?)\b/i, badgeType: 'buddyHearts', alt: 'Kumpel-Herzen' }
+            { re: /\b(kumpel-?herz(?:en)?|buddy\s*hearts?)\b/i, badgeType: 'buddyHearts', alt: 'Kumpel-Herzen' },
+            // Fangbonus / Erhöhte Chance -> FB1 PoGO Mint-Boost-Pfeil
+            { re: /\b(fang-?bonus|fang-?chance|erh[oö]hte\s+chance|catch\s+bonus|increased\s+chance)\b/i, badgeType: 'catchBonus', alt: 'Fangbonus / Boost' }
         ];
 
         function renderTradeIconSvg(sizeClass = 'w-4 h-4', extraClass = '') {
@@ -12042,6 +12044,11 @@
             return `<svg class="${cls}" viewBox="0 0 100 100" fill="none" aria-hidden="true"><defs><linearGradient id="${uid}_g" x1="12%" y1="15%" x2="88%" y2="88%"><stop offset="0%" stop-color="#ff7a6b"/><stop offset="52%" stop-color="#f2336c"/><stop offset="100%" stop-color="#dc126a"/></linearGradient><mask id="${uid}_m"><rect width="100" height="100" fill="white"/><path d="M38 87C38 87 4 68 4 46C4 34 14 27 24 27C31 27 36 31.5 38 35.5C40 31.5 45 27 52 27C62 27 72 34 72 46C72 68 38 87 38 87Z" fill="black" stroke="black" stroke-width="11.5" stroke-linejoin="round"/></mask></defs><path mask="url(#${uid}_m)" fill="url(#${uid}_g)" d="M62 73C62 73 28 54 28 32C28 20 38 13 48 13C55 13 60 17.5 62 21.5C64 17.5 69 13 76 13C86 13 96 20 96 32C96 54 62 73 62 73Z"/><path fill="url(#${uid}_g)" d="M38 87C38 87 4 68 4 46C4 34 14 27 24 27C31 27 36 31.5 38 35.5C40 31.5 45 27 52 27C62 27 72 34 72 46C72 68 38 87 38 87Z"/></svg>`;
         }
 
+        function renderCatchBonusIconSvg(sizeClass = 'w-4 h-4', extraClass = '') {
+            const cls = `${sizeClass} inline-block shrink-0 ${extraClass}`.trim();
+            return `<svg class="${cls}" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="#52dec1" d="M46.4 13.6C48.4 11.7 51.6 11.7 53.6 13.6L87.8 46.2C90.7 48.9 88.8 53.8 84.8 53.8H71.5V65.2C71.5 68.4 68.9 71 65.7 71H34.3C31.1 71 28.5 68.4 28.5 65.2V53.8H15.2C11.2 53.8 9.3 48.9 12.2 46.2L46.4 13.6Z"/><rect fill="#52dec1" x="28.5" y="77.5" width="43" height="11.5" rx="4.5"/></svg>`;
+        }
+
         function renderEventItemIconHtml(text, sizeClass = 'w-4 h-4') {
             const s = String(text || '');
             for (const rule of EVENT_ITEM_ICON_RULES) {
@@ -12060,6 +12067,9 @@
                     }
                     if (rule.badgeType === 'buddyHearts') {
                         return renderBuddyHeartsIconSvg(sizeClass, 'align-middle');
+                    }
+                    if (rule.badgeType === 'catchBonus') {
+                        return renderCatchBonusIconSvg(sizeClass, 'align-middle');
                     }
                     return `<img src="assets/items/${rule.file}" alt="${rule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-middle" />`;
                 }
@@ -12183,7 +12193,9 @@
                             ? renderMegaEnergyMonoSvg(sizeClass)
                             : (bestRule.badgeType === 'buddyHearts'
                                 ? renderBuddyHeartsIconSvg(sizeClass)
-                                : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`)));
+                                : (bestRule.badgeType === 'catchBonus'
+                                    ? renderCatchBonusIconSvg(sizeClass)
+                                    : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`))));
                 if (qtyRaw) {
                     let qtyLabel = qtyRaw.replace(/^([×x])\s*/i, '').replace(/\s*[x×]$/i, '×');
                     const isFraction = /^\d+\/\d+$/.test(qtyLabel);
@@ -12201,7 +12213,9 @@
                                 ? renderMegaEnergyMonoSvg(sizeClass, 'align-[-0.2em] mr-1')
                                 : (bestRule.badgeType === 'buddyHearts'
                                     ? renderBuddyHeartsIconSvg(sizeClass, 'align-[-0.2em] mr-1')
-                                    : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`)));
+                                    : (bestRule.badgeType === 'catchBonus'
+                                        ? renderCatchBonusIconSvg(sizeClass, 'align-[-0.2em] mr-1')
+                                        : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`))));
                     out += `<span class="whitespace-nowrap" title="${bestRule.alt}">${inlineImgHtml}${escapeHtml(matchedText)}</span>`;
                 }
 
