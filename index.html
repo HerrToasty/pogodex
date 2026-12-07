@@ -21423,6 +21423,7 @@
             if (isClone && entry?.name && !/^klon/i.test(displayName)) {
                 displayName = `Klon-${entry.name}`;
             }
+            const isCostume = Boolean(rawItem?.isCostume || EVENT_COSTUME_NAME_RE.test(rawName));
             return {
                 id: entry?.id || null,
                 dex: entry?.dex || dexGuess || null,
@@ -21430,8 +21431,15 @@
                 name: displayName,
                 types: Array.isArray(entry?.types) && entry.types.length > 0 ? entry.types : ['Normal'],
                 canBeShiny: Boolean(rawItem?.canBeShiny),
+                isCostume,
                 rare: Boolean(rawItem?.rare)
             };
+        }
+
+        const EVENT_COSTUME_NAME_RE = /\b(?:attire|holiday|festive|winter|summer|spring|autumn|costume|wearing|party\s+hat|flower\s+crown|detective|sunglasses|scarf|beanie|cap|hat|ribbon|bowtie|bow\s+tie|tiara|visor|shirt|kurta|saree|balloon|libre|pop\s+star|rock\s+star|fashion|halloween|spooky|witch|pumpkin|santa|new\s+year|cherry\s+blossom|sakura|carnival|safari|explorer|captain|pilot|chef|doctor|scientist|sun\s+crown|moon\s+crown|studs|jacket|vest|cloak|cape|sweater|coat)\b/i;
+
+        function renderCostumeIconSvg(sizeClass = 'w-[17px] h-[17px]', title = 'Kostüm-Pokémon') {
+            return `<svg class="${sizeClass} inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${title ? ` title="${title}"` : ''}><path d="M9.6 7.4a2.5 2.5 0 1 1 4.1 1.9L12 10.7"/><path d="M12 10.7 3.2 16.4a1.4 1.4 0 0 0 .8 2.6h16a1.4 1.4 0 0 0 .8-2.6L12 10.7Z"/></svg>`;
         }
 
         function renderEventMiniStageTile(rawItem, uid) {
@@ -21441,7 +21449,7 @@
             const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
             const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `ev_${uid}`, 'normal');
             const inspectorArg = p.id ? `'${String(p.id).replace(/'/g, "\\'")}'` : (p.dex ? String(p.dex) : '');
-            const titleText = `${p.name}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
+            const titleText = `${p.name}${p.isCostume ? ' • Kostüm' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
 
             return `
                 <button type="button"
@@ -21455,6 +21463,7 @@
                             ${overlaySvg}
                             ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 relative z-10', p.dex || p.spriteId, false, true) : ''}
                         </span>
+                        ${p.isCostume ? `<span class="absolute -top-[3px] -left-[2px] z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.45));" title="Kostüm-Pokémon">${renderCostumeIconSvg('w-[17px] h-[17px]', 'Kostüm-Pokémon')}</span>` : ''}
                         ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
                         ${p.rare ? '<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-violet-600 text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap">Selten</span>' : ''}
                     </span>
