@@ -12094,7 +12094,7 @@
             sechs: '6', sieben: '7', acht: '8', neun: '9', zehn: '10'
         };
 
-        const EVENT_BONUS_MULT_RE = /(?<![\p{L}\p{N}\/])(\d+(?:[.,]\d+)?\s*[×x]|[×x]\s*\d+(?:[.,]\d+)?|1\/[234]|[½¼⅓]|\+?\d+(?:[.,]\d+)?\s*%|(?:\+\s*)?\d+(?:\.\d{3})*(?=\s*(?:Stunden?|Minuten?|-stündige[rnms]?|weitere[rnms]?|zusätzliche[rnms]?|tägliche[rnms]?|kostenlose[rnms]?|Spezialtausche?|Tausche?|Geschenke?|Raid-Pässe?|Pkt(?=\.|\b)|Ränge?)\b)|(?<=\bbis zu\s)\d+(?:\.\d{3})*(?!\s*\.)|(?<=\bauf\s)\d+(?:\.\d{3})*(?=\s+erhöht\b))(?![\p{L}\p{N}\/:.])/giu;
+        const EVENT_BONUS_MULT_RE = /(?<![\p{L}\p{N}\/])(\d+(?:[.,]\d+)?\s*[×x]|[×x]\s*\d+(?:[.,]\d+)?|1\/[234]|[½¼⅓]|\+?\d+(?:[.,]\d+)?\s*%|(?:\+\s*)?\d+(?:\.\d{3})*(?=\s*(?:Stunden?|Minuten?|-stündige[rnms]?|weitere[rnms]?|zusätzliche[rnms]?|tägliche[rnms]?|kostenlose[rnms]?|Spezialtausche?|Tausche?|Geschenke?|Raid-Pässe?|Pkt(?=\.|\b)|Ränge?)\b)|(?<=\bbis zu\s)(?:\d+(?:\.\d{3})*|zwei|drei|vier|f[uü]nf|sechs|sieben|acht|neun|zehn)(?!\s*\.)|(?:zwei|drei|vier|f[uü]nf|sechs|sieben|acht|neun|zehn)(?=\s+(?:Stunden?|Minuten?|weitere[rnms]?|zusätzliche[rnms]?|tägliche[rnms]?|kostenlose[rnms]?|Spezialtausche?|Tausche?|Geschenke?|Raid-Pässe?|Ränge?)\b)|ein(?:e[rnms]?)?(?=\s+zusätzliche[rnms]?\b)|(?<=\bauf\s)\d+(?:\.\d{3})*(?=\s+erhöht\b))(?![\p{L}\p{N}\/:.])/giu;
 
         function formatEventPlainTextSegmentHtml(text) {
             const s = String(text || '');
@@ -21724,7 +21724,10 @@
                             <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/35 space-y-1.5">
                                 <div class="inline-flex items-center gap-1.5 text-[11px] font-black text-amber-600 dark:text-amber-400">${renderPassIconSvg('w-4 h-4', 'Pass / Ticket')}<span>Mit Deluxe-Pass / Ticket</span></div>
                                 <ul class="space-y-1.5 text-xs font-semibold">
-                                    ${details.deluxeBonuses.map(b => `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-black shrink-0">•</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(b, 'w-4 h-4')}</span></li>`).join('')}
+                                    ${details.deluxeBonuses.map(b => {
+                                        const cleanDeluxe = String(b || '').replace(/^(?:GO\s+Pass\s+Deluxe|Deluxe-Pass|Deluxe)\s*:\s*/i, '').trim();
+                                        return `<li class="flex items-start gap-1.5"><span class="text-amber-500 font-black shrink-0">•</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(cleanDeluxe, 'w-4 h-4')}</span></li>`;
+                                    }).join('')}
                                 </ul>
                             </div>
                         ` : ''}
