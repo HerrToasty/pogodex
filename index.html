@@ -12094,7 +12094,7 @@
             sechs: '6', sieben: '7', acht: '8', neun: '9', zehn: '10'
         };
 
-        const EVENT_BONUS_MULT_RE = /(?<![\p{L}\p{N}\/])(\d+(?:[.,]\d+)?\s*[×xX]|[×xX]\s*\d+(?:[.,]\d+)?|1\/[234]|[½¼⅓]|\+?\d+(?:[.,]\d+)?\s*%)(?![\p{L}\p{N}\/])/gu;
+        const EVENT_BONUS_MULT_RE = /(?<![\p{L}\p{N}\/])(\d+(?:[.,]\d+)?\s*[×x]|[×x]\s*\d+(?:[.,]\d+)?|1\/[234]|[½¼⅓]|\+?\d+(?:[.,]\d+)?\s*%|(?:\+\s*)?\d+(?:\.\d{3})*(?=\s*(?:Stunden?|Minuten?|-stündige[rnms]?|weitere[rnms]?|zusätzliche[rnms]?|tägliche[rnms]?|kostenlose[rnms]?|Spezialtausche?|Tausche?|Geschenke?|Raid-Pässe?|Pkt(?=\.|\b)|Ränge?)\b)|(?<=\bbis zu\s)\d+(?:\.\d{3})*(?!\s*\.)|(?<=\bauf\s)\d+(?:\.\d{3})*(?=\s+erhöht\b))(?![\p{L}\p{N}\/:.])/giu;
 
         function formatEventPlainTextSegmentHtml(text) {
             const s = String(text || '');
