@@ -22876,6 +22876,12 @@
             if (/^aktuelles pokémon go event/i.test(norm)) return false;
             // Kontextlose Attacken-Schadenswerte (ohne Attacken-Namen) ausblenden
             if (/^(?:trainer\s*battles?|raid\s*battles?|gyms?\s*(?:and|&)\s*raids?|trainerk[aä]mpfe?|raid-?k[aä]mpfe?|arenen?\s*(?:und|&)\s*raids?)\s*:\s*\d+\s*(?:power|st[aä]rke|leistung|schaden)\b/i.test(s)) return false;
+            // Preis-/Kaufzeilen (z. B. "4,99 US-Dollar: Upgrade auf GO Pass Deluxe...") ausblenden
+            if (/^(?:US?\$|\$|€)\s*\d+[.,]?\d*\s*[:–—-]/i.test(s) || /^\d+[.,]?\d*\s*(?:US-?Dollar|USD|EUR|€)\s*[:–—-]/i.test(s)) return false;
+            // Reine Termin-/Kalenderzeilen (z. B. Saison-Termine oder Meteor-Schauer-Daten) ausblenden
+            if (/^(?:[A-ZÄÖÜa-zäöüß-]+:\s*)?(?:\d{1,2}\.?\s*[–—-]\s*\d{1,2}\.?\s+(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)|(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)[a-zäöü]*\s+\d{1,2}(?:\s*[–—-]\s*\d{1,2})?,?\s+20\d{2})/i.test(s)) return false;
+            if (/^\d{1,2}\.?\s+(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)[a-zäöü]*\s+20\d{2}\s*[–—-]/i.test(s)) return false;
+            if (/^Pokémon\s+GO\s+Tour\b.*20\d{2}\s*$/i.test(s)) return false;
             // Sehr kurze Einträge ohne Ziffer/Multiplikator (z.B. reine Label-Wörter) ausblenden,
             // aber echte Pokémon-GO-Belohnungs-Items (Glücks-Ei, Rauch, Sonderbonbon, Sternenstück etc.) behalten
             const isKnownItemReward = Array.isArray(EVENT_ITEM_ICON_RULES) && EVENT_ITEM_ICON_RULES.some(r => r.re.test(s));

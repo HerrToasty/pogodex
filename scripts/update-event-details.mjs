@@ -13,7 +13,7 @@ const OUT_PATH = path.resolve(process.cwd(), 'data/event-details.json');
 const MAX_EVENTS = 80;
 const CONCURRENCY = 4;
 
-const DELUXE_RE = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass\s*deluxe|add-?on|premium(?!\s*[- ]?(?:battle|kampf|raid)\s*[- ]?pass)|web\s*store|usd|\$\d|€\d|paid\s+timed)\b/i;
+const DELUXE_RE = /\b(deluxe|ticket(?:ed)?|paid|pass\s*deluxe|go\s*pass\s*deluxe|add-?on|premium(?!\s*[- ]?(?:battle|kampf|raid)\s*[- ]?pass)|web\s*store|usd|\$\d|€\d|paid\s+timed)\b/i;
 const PASS_TASK_PTS_RE = /\b\d+\s*(?:PTS|Pkt\.?)\b/i;
 const RARE_RE = /\b(if you['’]?re lucky|rare|rarer|uncommon)\b/i;
 
@@ -199,7 +199,7 @@ function parseLeekDuckHtml(html) {
         }
       }
     } else if (/bonus|ticket|pass|deluxe|add-?on|feature/.test(secKey)) {
-      const DELUXE_LEAD_RE = /\b(optional\s+us?\$|us?\$[\d.,]+\s+ticket|paid\s+ticket|event\s+ticket|ticketed\s+bonus|go\s+pass\s+deluxe|upgrade\s+to\s+(?:the\s+)?go\s+pass\s+deluxe|purchase\s+a\s+ticket|for\s+us?\$[\d.,]+)\b/i;
+      const DELUXE_LEAD_RE = /\b(optional\s+us?\$|optional\s+paid|us?\$[\d.,]+\s+ticket|paid\s+ticket|paid\s+(?:timed|special)\s+research(?:\s+ticket)?|event\s+ticket|ticketed\s+bonus|go\s+pass\s+deluxe|upgrade\s+to\s+(?:the\s+)?go\s+pass\s+deluxe|purchase\s+a\s+ticket|for\s+us?\$[\d.,]+)\b/i;
       const FREE_LEAD_RE = /\b(complete\s+pass\s+tasks\s+to\s+rank\s+up|the\s+event\s+go\s+pass\s+features|reach\s+major\s+milestones\s+on\s+your\s+go\s+pass|free\s+(?:go\s+pass|version|track)|all\s+trainers\s+will\s+(?:receive|enjoy))\b/i;
       const TIER_TITLE_RE = /^tier\s+\d+|rank\s+\d+/i;
       let sectionDeluxeMode = DELUXE_RE.test(sec.title);
@@ -243,15 +243,24 @@ function parseLeekDuckHtml(html) {
         }
       }
     } else if (/research/.test(secKey)) {
+      const RES_DELUXE_LEAD_RE = /\b(for\s+us?\$[\d.,]+|us?\$[\d.,]+|paid\s+timed\s+research|paid\s+special\s+research|purchasing\s+this\s+ticket|optional\s+paid|event\s+ticket|go\s+pass\s+deluxe)\b/i;
+      const RES_FREE_LEAD_RE = /\b(at\s+no\s+cost|free\s+(?:timed|special|field)\s+research|event-themed\s+field\s+research)\b/i;
       for (const ch of chunks) {
-        const isDeluxe = DELUXE_RE.test(ch.title) || DELUXE_RE.test(sec.title);
-        const pRe = /<li(?![^>]*pkmn-list-item)[^>]*>([\s\S]*?)<\/li>/gi;
-        let pm;
-        while ((pm = pRe.exec(ch.html)) !== null) {
-          const txt = stripTags(pm[1]);
-          if (txt && txt.length >= 6 && txt.length <= 180) {
-            if (isDeluxe && !PASS_TASK_PTS_RE.test(txt)) result.deluxeBonuses.push(txt);
-            else result.research.push(txt);
+        let curDeluxe = DELUXE_RE.test(ch.title) || DELUXE_RE.test(sec.title);
+        const tokenRe = /<(p)\b[^>]*>([\s\S]*?)<\/p>|<(li)(?![^>]*pkmn-list-item)[^>]*>([\s\S]*?)<\/li>/gi;
+        let tm;
+        while ((tm = tokenRe.exec(ch.html)) !== null) {
+          if (tm[1]) {
+            const pTxt = stripTags(tm[2]);
+            if (!pTxt) continue;
+            if (RES_DELUXE_LEAD_RE.test(pTxt)) curDeluxe = true;
+            else if (RES_FREE_LEAD_RE.test(pTxt)) curDeluxe = false;
+          } else {
+            const txt = stripTags(tm[4]);
+            if (txt && txt.length >= 6 && txt.length <= 180) {
+              if (curDeluxe && !PASS_TASK_PTS_RE.test(txt)) result.deluxeBonuses.push(txt);
+              else result.research.push(txt);
+            }
           }
         }
       }
@@ -259,8 +268,19 @@ function parseLeekDuckHtml(html) {
   }
 
   const isIsolatedAttackPower = (s) => /^(?:Trainer\s*Battles?|Raid\s*Battles?|Gyms?\s*(?:and|&)\s*Raids?|Trainerk[aä]mpfe?|Raid-?K[aä]mpfe?|Arenen?\s*(?:und|&)\s*Raids?)\s*:\s*\d+\s*(?:power|St[aä]rke|Leistung|Schaden)\b/i.test(String(s || '').trim());
-  result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 18);
-  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 18);
+  const isNonBonusNoiseLine = (s) => {
+    const t = String(s || '').trim();
+    if (!t) return true;
+    // Preis-/Kaufzeilen wie "US$4.99: Upgrade to GO Pass Deluxe..."
+    if (/^(?:US?\$|\$|€)\s*\d+[.,]?\d*\s*[:–—-]/i.test(t) || /^\d+[.,]?\d*\s*(?:US-?Dollar|USD|EUR|€)\s*[:–—-]/i.test(t)) return true;
+    // Reine Termin-/Kalenderzeilen (z. B. Community-Day-Termine in Saison-Übersichten oder Meteor-Schauer-Daten)
+    if (/^(?:[A-ZÄÖÜa-zäöüß-]+:\s*)?(?:\d{1,2}\.?\s*[–—-]\s*\d{1,2}\.?\s+(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)|(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)[a-zäöü]*\s+\d{1,2}(?:\s*[–—-]\s*\d{1,2})?,?\s+20\d{2})/i.test(t)) return true;
+    if (/^\d{1,2}\.?\s+(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)[a-zäöü]*\s+20\d{2}\s*[–—-]/i.test(t)) return true;
+    if (/^Pokémon\s+GO\s+Tour\b.*20\d{2}\s*$/i.test(t)) return true;
+    return false;
+  };
+  result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s) && !isNonBonusNoiseLine(s)).slice(0, 18);
+  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s) && !isNonBonusNoiseLine(s)).slice(0, 18);
   result.spawns = dedupeByName(result.spawns).slice(0, 24);
   result.research = dedupeStrings(result.research).slice(0, 14);
   return result;
