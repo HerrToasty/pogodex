@@ -10742,8 +10742,10 @@
                 const baseLabel = seasonForms.length > 0
                     ? 'Frühling'
                     : (styleForms.length > 0
-                        ? (base.baseStyleLabel || 'Basis')
-                        : ((dexNum === 888 || dexNum === 889) ? 'Heldenhafter Krieger' : 'Basis'));
+                        ? (base.baseStyleLabel || 'Normal')
+                        : ((dexNum === 888 || dexNum === 889)
+                            ? 'Heldenhafter Krieger'
+                            : (therianForms.length > 0 ? 'Inkarnationsform' : 'Normal')));
                 forms.push({
                     key: base.id,
                     label: baseLabel,
@@ -14618,12 +14620,20 @@
                 appState.fsIsDmax = true;
                 appState.fsIsShadow = false;
             } else {
+                const target = getDexIndex().byId.get(formKey);
+                const supportsMode = Boolean(target && !target.isMega && !target.isGmax && !isEntryFusionForm(target) && !isEntryCrownedForm(target));
                 appState.fsSelectedDex = formKey;
-                appState.fsIsDmax = false;
-                appState.fsIsShadow = false;
+                if (!supportsMode) {
+                    appState.fsIsDmax = false;
+                    appState.fsIsShadow = false;
+                }
             }
 
-            if (prevKey !== formKey) {
+            const nextKey = appState.fsIsShadow
+                ? `${appState.fsSelectedDex}__crypto`
+                : (appState.fsIsDmax ? `${appState.fsSelectedDex}__dmax` : appState.fsSelectedDex);
+
+            if (prevKey !== nextKey) {
                 const targetEntry = getDexIndex().byId.get(appState.fsSelectedDex);
                 const animKind = appState.fsIsShadow
                     ? 'crypto'
@@ -14633,6 +14643,21 @@
                 appState.formSwitchAnim = { ts: Date.now(), kind: animKind };
             }
 
+            updateEmbeddedDexSelectionHighlight();
+            renderFsDexDetail();
+            markTabClean('pokedex');
+        }
+
+        function selectInspectorMode(mode) {
+            const nextShadow = mode === 'crypto';
+            const nextDmax = mode === 'dmax';
+            if (Boolean(appState.fsIsShadow) === nextShadow && Boolean(appState.fsIsDmax) === nextDmax) return;
+            appState.fsIsShadow = nextShadow;
+            appState.fsIsDmax = nextDmax;
+            appState.formSwitchAnim = {
+                ts: Date.now(),
+                kind: nextShadow ? 'crypto' : (nextDmax ? 'max' : 'base')
+            };
             updateEmbeddedDexSelectionHighlight();
             renderFsDexDetail();
             markTabClean('pokedex');
@@ -17512,42 +17537,71 @@
                         ? renderMegaEnergySvg(p, { sizeClass: 'w-3.5 h-3.5', title: p.name })
                         : (activeEnergyKey ? renderEvolutionItemIconHtml(activeEnergyKey, { sizeClass: 'w-3.5 h-3.5' }) : '')));
 
+            const realForms = selectableForms.filter(f => !f.isShadowMode && !f.isDmaxMode);
+            const canUseMode = !p.isMega && !p.isGmax && !isFusionForm && !isEntryCrownedForm(p);
+            const showFormRow = realForms.length > 1;
+            const modeRowItems = canUseMode ? [
+                { key: 'base', label: 'Basis', active: !isShadowActive && !isDmaxActive, activeCls: 'bg-emerald-500 text-white shadow-sm', icon: '' },
+                { key: 'crypto', label: 'Crypto', active: isShadowActive, activeCls: 'bg-purple-600 text-white shadow-sm', icon: renderShadowSvg({ monochrome: isShadowActive, sizeClass: 'w-4 h-4' }) },
+                ...(p.dex !== 890 ? [{ key: 'dmax', label: 'Dynamax', active: isDmaxActive, activeCls: 'bg-rose-500 text-white shadow-sm', icon: renderDynamaxSvg({ isGmax: false, monochrome: isDmaxActive, sizeClass: 'w-4 h-4' }) }] : [])
+            ] : [];
+
             const inspectorFormSelectorHtml = `
-                <div class="relative z-10 themed-card rounded-2xl p-3 flex flex-col gap-2.5 border" style="border-color: var(--border-color);">
+                <div class="relative z-10 themed-card rounded-2xl p-3 flex flex-col gap-2 border" style="border-color: var(--border-color);">
                     <div class="text-xs font-extrabold flex items-center gap-2 min-w-0">
                         <span class="px-2 py-0.5 rounded-md shrink-0 whitespace-nowrap ${isShadowActive ? 'bg-purple-600/15 text-purple-500' : ((p.isMega || isFusionForm) ? 'bg-amber-500/15 text-amber-500' : 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400')} text-[10px] font-black uppercase tracking-wider">Form-Auswahl</span>
                         <span class="min-w-0 truncate inline-flex items-center gap-1.5 ${activeFormAnim ? 'form-switch-info-anim' : ''}" title="${formStatusText}">${formStatusIconHtml}<span class="truncate">${formStatusText}</span></span>
                     </div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        ${selectableForms.map(f => {
-                            const isActive = f.key === activeInspectorKey;
-                            const activeCls = f.isShadowMode
-                                ? 'bg-purple-600 text-white shadow-sm'
-                                : ((f.entry.isMega || f.isFusionMode)
-                                    ? 'bg-amber-500 text-white shadow-sm'
-                                    : ((f.entry.isGmax || f.isDmaxMode) ? 'bg-rose-500 text-white shadow-sm' : 'bg-emerald-500 text-white shadow-sm'));
-                            const popCls = (isActive && activeFormAnim) ? ' form-switch-btn-pop' : '';
-                            const fEnergyKey = getFusionOrCrownedEnergyKeyForEntry(f.entry);
-                            const formIcon = f.entry.isMega
-                                ? renderMegaEnergySvg(f.entry, { sizeClass: 'w-4 h-4', title: `${f.entry.name}` })
-                                : (fEnergyKey
-                                    ? renderEvolutionItemIconHtml(fEnergyKey, { sizeClass: 'w-4 h-4' })
-                                    : ((f.entry.isGmax || f.isDmaxMode)
-                                        ? renderDynamaxSvg({ isGmax: Boolean(f.entry.isGmax), monochrome: isActive, sizeClass: 'w-4 h-4' })
-                                        : (f.isShadowMode
-                                            ? renderShadowSvg({ monochrome: isActive, sizeClass: 'w-4 h-4' })
-                                            : '')));
-                            return `
-                                <button
-                                    type="button"
-                                    onclick="selectInspectorForm('${f.key}')"
-                                    class="px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1.5 ${isActive ? activeCls + popCls : 'themed-sub hover:brightness-95'}"
-                                >
-                                    ${formIcon}<span>${f.label}</span>
-                                </button>
-                            `;
-                        }).join('')}
-                    </div>
+                    ${showFormRow ? `
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-[10px] font-black uppercase tracking-wider opacity-60 w-[44px] shrink-0">Form</span>
+                            <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                                ${realForms.map(f => {
+                                    const isActive = f.entry.id === p.id;
+                                    const activeCls = (f.entry.isMega || f.isFusionMode)
+                                        ? 'bg-amber-500 text-white shadow-sm'
+                                        : (f.entry.isGmax ? 'bg-rose-500 text-white shadow-sm' : 'bg-emerald-500 text-white shadow-sm');
+                                    const popCls = (isActive && activeFormAnim) ? ' form-switch-btn-pop' : '';
+                                    const fEnergyKey = getFusionOrCrownedEnergyKeyForEntry(f.entry);
+                                    const formIcon = f.entry.isMega
+                                        ? renderMegaEnergySvg(f.entry, { sizeClass: 'w-4 h-4', title: `${f.entry.name}` })
+                                        : (fEnergyKey
+                                            ? renderEvolutionItemIconHtml(fEnergyKey, { sizeClass: 'w-4 h-4' })
+                                            : (f.entry.isGmax
+                                                ? renderDynamaxSvg({ isGmax: true, monochrome: isActive, sizeClass: 'w-4 h-4' })
+                                                : ''));
+                                    return `
+                                        <button
+                                            type="button"
+                                            onclick="selectInspectorForm('${f.key}')"
+                                            class="px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1.5 ${isActive ? activeCls + popCls : 'themed-sub hover:brightness-95'}"
+                                        >
+                                            ${formIcon}<span>${f.label}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                    ${modeRowItems.length > 0 ? `
+                        <div class="flex items-center gap-2 flex-wrap">
+                            ${showFormRow ? '<span class="text-[10px] font-black uppercase tracking-wider opacity-60 w-[44px] shrink-0">Modus</span>' : ''}
+                            <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0">
+                                ${modeRowItems.map(m => {
+                                    const popCls = (m.active && activeFormAnim) ? ' form-switch-btn-pop' : '';
+                                    return `
+                                        <button
+                                            type="button"
+                                            onclick="selectInspectorMode('${m.key}')"
+                                            class="px-3 py-1.5 rounded-xl text-xs font-black whitespace-nowrap cursor-pointer transition inline-flex items-center gap-1.5 ${m.active ? m.activeCls + popCls : 'themed-sub hover:brightness-95'}"
+                                        >
+                                            ${m.icon}<span>${m.label}</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
                 </div>
             `;
 
