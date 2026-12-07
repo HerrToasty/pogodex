@@ -21568,6 +21568,7 @@
                 displayName = `Klon-${entry.name}`;
             }
             const isCostume = Boolean(rawItem?.isCostume || EVENT_COSTUME_NAME_RE.test(rawName));
+            const isFemale = Boolean(rawItem?.isFemale || /\bfemale\b|\bweiblich\b|♀/i.test(rawName));
             return {
                 id: entry?.id || null,
                 dex: entry?.dex || dexGuess || null,
@@ -21576,6 +21577,7 @@
                 types: Array.isArray(entry?.types) && entry.types.length > 0 ? entry.types : ['Normal'],
                 canBeShiny: Boolean(rawItem?.canBeShiny),
                 isCostume,
+                isFemale,
                 rare: Boolean(rawItem?.rare)
             };
         }
@@ -21593,7 +21595,7 @@
             const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
             const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `ev_${uid}`, 'normal');
             const inspectorArg = p.id ? `'${String(p.id).replace(/'/g, "\\'")}'` : (p.dex ? String(p.dex) : '');
-            const titleText = `${p.name}${p.isCostume ? ' • Kostüm' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
+            const titleText = `${p.name}${p.isFemale ? ' (♀)' : ''}${p.isCostume ? ' • Kostüm' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
 
             return `
                 <button type="button"
@@ -21605,7 +21607,7 @@
                         <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm w-full h-full"
                             style="background:${stageBg};background-repeat:no-repeat;">
                             ${overlaySvg}
-                            ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 relative z-10', p.dex || p.spriteId, false, true) : ''}
+                            ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 relative z-10', p.dex || p.spriteId, false, true, p.isFemale) : ''}
                         </span>
                         ${p.isCostume ? `<span class="absolute -top-[3px] -left-[2px] z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.45));" title="Kostüm-Pokémon">${renderCostumeIconSvg('w-[17px] h-[17px]', 'Kostüm-Pokémon')}</span>` : ''}
                         ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
@@ -21890,7 +21892,7 @@
                                         : (displayTier && displayTier !== 'Raids' ? escapeHtml(displayTier) : renderRaidIconSvg('w-4 h-4', 'Raids')));
                                 return `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black min-w-[44px] text-center mt-2 shrink-0" title="${escapeHtml(displayTier || 'Raids')}">${tierLabel}</span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black w-[76px] whitespace-nowrap text-center mt-2 shrink-0" title="${escapeHtml(displayTier || 'Raids')}">${tierLabel}</span>
                                     <div class="flex flex-wrap gap-2 flex-1">
                                         ${grpPokes.map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_rb_${gi}_${pi}`)).join('')}
                                     </div>
@@ -21907,7 +21909,7 @@
                         <div class="space-y-2.5">
                             ${details.eggs.map((grp, gi) => `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black min-w-[60px] text-center mt-2 shrink-0">${renderPokemonEggSvg(grp.dist || '2 km', 'w-4 h-4')}<span>${escapeHtml(grp.dist || 'Eier')}</span></span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black w-[76px] whitespace-nowrap text-center mt-2 shrink-0">${renderPokemonEggSvg(grp.dist || '2 km', 'w-4 h-4')}<span>${escapeHtml(grp.dist || 'Eier')}</span></span>
                                     <div class="flex flex-wrap gap-2 flex-1">
                                         ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_eg_${gi}_${pi}`)).join('')}
                                     </div>
