@@ -15939,7 +15939,10 @@
             if (exact) return exact;
             const asDex = Number(idOrDex);
             if (!Number.isNaN(asDex)) {
-                return idx.nonMegaGmaxByDex.get(asDex) || idx.byDex.get(asDex)?.[0] || FULL_DEX_LIST[0];
+                return idx.nonMegaGmaxByDex.get(asDex)
+                    || idx.byDex.get(asDex)?.[0]
+                    || FULL_DEX_LIST.find(x => Number(x.spriteId) === asDex)
+                    || FULL_DEX_LIST[0];
             }
             return FULL_DEX_LIST[0];
         }
@@ -21552,6 +21555,8 @@
             const wantGalar = /\bgalar(?:ian)?\b/i.test(rawName);
             const wantHisui = /\bhisui(?:an)?\b/i.test(rawName);
             const wantPaldea = /\bpaldea(?:n)?\b/i.test(rawName);
+            const wantTherian = /\b(therian|tiergeist)\b/i.test(rawName);
+            const wantOrigin = /\b(origin|urform)\b/i.test(rawName);
             const isClone = /\b(clone|klon)\b/i.test(rawName);
             const isGmaxEntry = (p) => Boolean(p?.isGmax || /gmax|gigadynamax/i.test(`${p?.id || ''} ${p?.name || ''}`));
             const isSpecialFormEntry = (p) => Boolean(p?.isMega || isGmaxEntry(p) || /(alola|galar|hisui|paldea|armored|origin|therian|crowned|dawn|dusk|white|black|mega|gmax)/i.test(String(p?.id || '')));
@@ -21566,6 +21571,10 @@
                         entry = sameDex.find(isGmaxEntry) || sameDex[0];
                     } else if (wantMega) {
                         entry = sameDex.find(p => p.isMega) || sameDex[0];
+                    } else if (wantTherian) {
+                        entry = sameDex.find(p => /therian|tiergeist/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantOrigin) {
+                        entry = sameDex.find(p => /origin|urform/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
                     } else if (wantPaldea) {
                         entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /paldea/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
                     } else if (wantAlola) {
@@ -22817,6 +22826,8 @@
                                 if (parsed >= 1 && parsed <= 1025) resolvedDex = parsed;
                             }
                         }
+                        const formMeta = (resolvedDex || rawName) ? resolveEventPokemonMeta({ name: rawName, dex: resolvedDex }) : null;
+                        const circleSid = formMeta?.spriteId || resolvedDex;
                         const canBeShiny = Boolean(forceShiny || sp?.canBeShiny);
                         if (canBeShiny) anyShinyFeatured = true;
                         const key = rawName.toLowerCase();
@@ -22824,8 +22835,9 @@
                         if (!existing) {
                             const localEntry = resolvedDex ? getBaseEntryForDex(resolvedDex) : null;
                             const entry = {
-                                name: localEntry ? localEntry.name : rawName,
+                                name: formMeta?.name || (localEntry ? localEntry.name : rawName),
                                 dex: resolvedDex,
+                                spriteId: circleSid,
                                 canBeShiny,
                                 role
                             };
@@ -22834,8 +22846,8 @@
                         } else if (canBeShiny && !existing.canBeShiny) {
                             existing.canBeShiny = true;
                         }
-                        if (resolvedDex && !featuredDexIds.includes(resolvedDex)) {
-                            featuredDexIds.push(resolvedDex);
+                        if (circleSid && !featuredDexIds.includes(circleSid)) {
+                            featuredDexIds.push(circleSid);
                         }
                     });
                 };
