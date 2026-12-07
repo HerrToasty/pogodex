@@ -21889,19 +21889,31 @@
 
         function buildMergedEventDetails(ev) {
             const scraped = LIVE_EVENT_DETAILS_MAP[ev.id] || null;
-            const deluxeRe = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass|add-?on|premium|web\s*store|kostenpflichtig|bezahlt)\b/i;
+            const deluxeRe = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass\s*deluxe|add-?on|premium(?!\s*[- ]?(?:battle|kampf|raid)\s*[- ]?pass)|web\s*store|kostenpflichtig|bezahlt)\b/i;
+            const passTaskPtsRe = /\b\d+\s*(?:PTS|Pkt\.?)\b/i;
 
             const freeBonuses = [];
             const deluxeBonuses = [];
-            const seenB = new Set();
+            const passTasksFromBonuses = [];
+            const seenFree = new Set();
+            const seenDeluxe = new Set();
             const pushBonus = (txt, forceDeluxe = false) => {
                 const clean = localizeEventPokemonNamesDe(String(txt || '').replace(/\s+/g, ' ').trim());
                 if (!clean || !isMeaningfulEventBonusLine(clean, ev.title, ev.category)) return;
+                if (passTaskPtsRe.test(clean)) {
+                    passTasksFromBonuses.push(clean);
+                    return;
+                }
                 const k = clean.toLowerCase();
-                if (seenB.has(k)) return;
-                seenB.add(k);
-                if (forceDeluxe || deluxeRe.test(clean)) deluxeBonuses.push(clean);
-                else freeBonuses.push(clean);
+                if (forceDeluxe || deluxeRe.test(clean)) {
+                    if (seenDeluxe.has(k)) return;
+                    seenDeluxe.add(k);
+                    deluxeBonuses.push(clean);
+                } else {
+                    if (seenFree.has(k)) return;
+                    seenFree.add(k);
+                    freeBonuses.push(clean);
+                }
             };
 
             const hasScrapedBonuses = Boolean(scraped && ((scraped.freeBonuses && scraped.freeBonuses.length > 0) || (scraped.deluxeBonuses && scraped.deluxeBonuses.length > 0)));
@@ -21963,9 +21975,12 @@
 
             const research = [];
             const seenR = new Set();
-            const researchSource = Array.isArray(scraped?.research) && scraped.research.length > 0
-                ? scraped.research
-                : (Array.isArray(ev.researchTasks) ? ev.researchTasks : []);
+            const researchSource = [
+                ...(Array.isArray(scraped?.research) && scraped.research.length > 0
+                    ? scraped.research
+                    : (Array.isArray(ev.researchTasks) ? ev.researchTasks : [])),
+                ...passTasksFromBonuses
+            ];
             researchSource.forEach(t => {
                 const clean = String(t || '').trim();
                 if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return;
@@ -21982,7 +21997,13 @@
         function renderEventDetailsInnerHtml(ev, safeDomId) {
             const details = buildMergedEventDetails(ev);
             if (!details.hasDetails) return '';
-            const researchItemsHtml = details.research.slice(0, 8).map((line, ri) => formatEventResearchLineHtml(line, `${safeDomId}_res_${ri}`)).filter(Boolean).join('');
+            const researchSlice = details.research.slice(0, 14);
+            const researchItemsHtml = researchSlice.map((line, ri) => formatEventResearchLineHtml(line, `${safeDomId}_res_${ri}`)).filter(Boolean).join('');
+            const hasPassPointTasks = researchSlice.some(line => /\b\d+\s*(?:PTS|Pkt\.?)\b/i.test(String(line || '')));
+            const allPassPointTasks = hasPassPointTasks && researchSlice.every(line => /\b\d+\s*(?:PTS|Pkt\.?)\b/i.test(String(line || '')));
+            const researchSectionTitle = allPassPointTasks
+                ? 'Pass-Aufgaben (GO-Punkte)'
+                : (hasPassPointTasks ? 'Forschungen &amp; Pass-Aufgaben' : 'Forschungen &amp; Aufgaben');
 
             return `
                 ${(details.freeBonuses.length > 0 || details.deluxeBonuses.length > 0) ? `
@@ -22074,7 +22095,7 @@
                 ${(researchItemsHtml || details.disclaimers.length > 0) ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
                         ${researchItemsHtml ? `
-                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">${renderResearchIconSvg('w-4 h-4', 'Forschungen')}<span>Forschungen &amp; Aufgaben</span></div>
+                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-300">${renderResearchIconSvg('w-4 h-4', 'Forschungen')}<span>${researchSectionTitle}</span></div>
                             <ul class="space-y-1.5 text-xs opacity-95">${researchItemsHtml}</ul>
                         ` : ''}
                         ${details.disclaimers.length > 0 ? `
@@ -22855,8 +22876,16 @@
             if (/^aktuelles pokémon go event/i.test(norm)) return false;
             // Kontextlose Attacken-Schadenswerte (ohne Attacken-Namen) ausblenden
             if (/^(?:trainer\s*battles?|raid\s*battles?|gyms?\s*(?:and|&)\s*raids?|trainerk[aä]mpfe?|raid-?k[aä]mpfe?|arenen?\s*(?:und|&)\s*raids?)\s*:\s*\d+\s*(?:power|st[aä]rke|leistung|schaden)\b/i.test(s)) return false;
-            // Sehr kurze Einträge ohne Ziffer/Multiplikator (z.B. reine Label-Wörter) ausblenden
-            if (norm.length < 14 && !/[\d×½¼%+]/.test(norm)) return false;
+            // Preis-/Kaufzeilen (z. B. "4,99 US-Dollar: Upgrade auf GO Pass Deluxe...") ausblenden
+            if (/^(?:US?\$|\$|€)\s*\d+[.,]?\d*\s*[:–—-]/i.test(s) || /^\d+[.,]?\d*\s*(?:US-?Dollar|USD|EUR|€)\s*[:–—-]/i.test(s)) return false;
+            // Reine Termin-/Kalenderzeilen (z. B. Saison-Termine oder Meteor-Schauer-Daten) ausblenden
+            if (/^(?:[A-ZÄÖÜa-zäöüß-]+:\s*)?(?:\d{1,2}\.?\s*[–—-]\s*\d{1,2}\.?\s+(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)|(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)[a-zäöü]*\s+\d{1,2}(?:\s*[–—-]\s*\d{1,2})?,?\s+20\d{2})/i.test(s)) return false;
+            if (/^\d{1,2}\.?\s+(?:Jan|Feb|Mar|Mär|Apr|May|Mai|Jun|Jul|Aug|Sep|Oct|Okt|Nov|Dec|Dez)[a-zäöü]*\s+20\d{2}\s*[–—-]/i.test(s)) return false;
+            if (/^Pokémon\s+GO\s+Tour\b.*20\d{2}\s*$/i.test(s)) return false;
+            // Sehr kurze Einträge ohne Ziffer/Multiplikator (z.B. reine Label-Wörter) ausblenden,
+            // aber echte Pokémon-GO-Belohnungs-Items (Glücks-Ei, Rauch, Sonderbonbon, Sternenstück etc.) behalten
+            const isKnownItemReward = Array.isArray(EVENT_ITEM_ICON_RULES) && EVENT_ITEM_ICON_RULES.some(r => r.re.test(s));
+            if (norm.length < 14 && !/[\d×½¼%+]/.test(norm) && !isKnownItemReward) return false;
             return true;
         }
 

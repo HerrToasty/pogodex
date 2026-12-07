@@ -251,21 +251,19 @@
     "tropical-paradise-2026": {
       "freeBonuses": [
         "2× Raid-EP",
-        "5× Mega-Energie für die Erkundung mit Flegmon, Lahmus oder Laschoking als Kumpel nach mindestens einer Mega-Entwicklung von Lahmus"
-      ],
-      "deluxeBonuses": [
+        "5× Mega-Energie für die Erkundung mit Flegmon, Lahmus oder Laschoking als Kumpel nach mindestens einer Mega-Entwicklung von Lahmus",
         "Begegnungen mit Event-Pokémon",
         "Glücks-Ei",
         "Sonderbonbon",
         "Lahmus Mega-Energie",
-        "Zusätzliche Belohnungen",
+        "Zusätzliche Belohnungen"
+      ],
+      "deluxeBonuses": [
         "Zusätzliche Begegnungen mit Event-Pokémon",
         "Rauch",
+        "Lahmus Mega-Energie",
         "Premium-Kampf-Pässe",
-        "Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
-        "Deluxe Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
-        "Gewinne einen Raid – 100 Pkt.",
-        "Brüte ein Ei aus – 40 Pkt."
+        "Zusätzliche Belohnungen"
       ],
       "spawns": [
         {
@@ -392,7 +390,12 @@
         "Fange 10 Wasser-Typ-Pokémon POSSIBLE REWARDS Psyduck Max CP 474 Min CP 439 Shellder Max CP 463 Min CP 428 Tentacool Max CP 446 Min CP 411",
         "Fange 20 Gras- oder Wasser-Typ-Pokémon POSSIBLE REWARDS Breloom Max CP 1126 Min CP 1071 Ludicolo Max CP 995 Min CP 944 Slowbro Max CP 1090 Min CP 1037",
         "Verstärke Wasser-Typ-Pokémon 10 Mal REWARD ×25 Slowbro Mega Energy ×25",
-        "Gewinne einen Raid POSSIBLE REWARDS Cloyster Max CP 1092 Min CP 1037 Shellder Max CP 463 Min CP 428 Starmie Max CP 1107 Min CP 1053 Staryu Max CP 495 Min CP 459"
+        "Gewinne einen Raid POSSIBLE REWARDS Cloyster Max CP 1092 Min CP 1037 Shellder Max CP 463 Min CP 428 Starmie Max CP 1107 Min CP 1053 Staryu Max CP 495 Min CP 459",
+        "Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
+        "Deluxe: Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
+        "Gewinne einen Raid – 100 Pkt.",
+        "Brüte ein Ei aus – 40 Pkt.",
+        "Fange ein Pokémon – 5 Pkt."
       ],
       "titleDe": "Tropisches Paradies"
     },
@@ -476,18 +479,20 @@
         "Erhöhte Chance, Kecleon an PokéStops zu treffen",
         "7× GO-Transporter-Energie pro Stunde gewonnen, um ein Pokémon von Pokémon GO zu Pokémon HOME zu schicken",
         "2× Bonbons für das Fangen von Pokémon*",
-        "3.000 zusätzliche EP durch Abschluss von Raid-Kämpfe"
-      ],
-      "deluxeBonuses": [
-        "GO Pass Deluxe: Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen",
+        "3.000 zusätzliche EP durch Abschluss von Raid-Kämpfen",
         "Begegnungen mit Event-Pokémon",
         "Goldene Himmihbeere",
         "Silberne Sananabeere",
-        "Premium-Kampf-Pässe",
-        "Und noch mehr Extras!",
+        "Premium-Kampf-Pass",
+        "Und noch mehr Extras!"
+      ],
+      "deluxeBonuses": [
+        "Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen",
         "Zusätzliche Begegnungen mit noch mehr Pokémon!",
+        "Premium-Kampf-Pässe",
         "Top-Lade-TM",
-        "Sonderbonbon-XL"
+        "Sonderbonbon-XL",
+        "Und noch mehr Extras!"
       ],
       "spawns": [
         {
@@ -605,7 +610,11 @@
       ],
       "eggs": [],
       "research": [
-        "??? REWARD ×? Sonderbonbon ×?"
+        "Verstärke Pokémon 10 Mal REWARD ×2 Sonderbonbon ×2",
+        "Entwickle 3 Pokémon REWARD ×5 Sonderbonbon ×5",
+        "Gewinne einen Raid – 100 Pkt.",
+        "Brüte ein Ei aus – 40 Pkt.",
+        "Fange ein Pokémon – 5 Pkt."
       ],
       "titleDe": "Pokémon-Champions-Feier 2026"
     },
@@ -622,7 +631,13 @@
         "Bis zu zwei Spezialtausche pro Tag",
         "Für getätigte Tausche sind 50 % weniger Sternenstaub erforderlich*"
       ],
-      "deluxeBonuses": [],
+      "deluxeBonuses": [
+        "Begegnungen mit Pokémon aus Community Days & Community Day Classics 2026 mit Spezialhintergrund",
+        "1 Top-Lade-TM",
+        "1 Top-Sofort-TM",
+        "1 Rocket-Radar",
+        "Und mehr!"
+      ],
       "spawns": [
         {
           "name": "Vulpix",
@@ -697,13 +712,7 @@
       ],
       "raids": [],
       "eggs": [],
-      "research": [
-        "Begegnungen mit Pokémon, die in Community Days und Community Day Classics im Jahr 2026 vorgestellt werden und ein Spezialhintergrund haben",
-        "1 Top-Lade-TM",
-        "1 Top-Sofort-TM",
-        "1 Rocket-Radar",
-        "Und mehr!"
-      ],
+      "research": [],
       "titleDe": "Dezember Community Day 2026"
     },
     "max-mondays-2026-12-14": {
@@ -885,16 +894,10 @@
     },
     "minior-showers-geminids-2026": {
       "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
+        "Erhöhter Sternenstaub für das Fangen von Meteno",
+        "Erhöhte Chance, Meteno täglich von 17:00 bis 21:00 Uhr Ortszeit zu begegnen",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff",
+        "Kernform: Höherer Angriff und geringere Verteidigung"
       ],
       "deluxeBonuses": [],
       "spawns": [
@@ -1008,21 +1011,22 @@
     },
     "winter-holiday-2026": {
       "freeBonuses": [
-        "1/2 Schlüpf-Distanz, wenn während des Events Eier in einen Inkubator gelegt werden",
-        "1,5× EP von Raid-Kämpfe"
-      ],
-      "deluxeBonuses": [
-        "GO Pass Deluxe: 2× Sternenstaub beim Öffnen von Geschenken",
-        "GO Pass Deluxe: Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen",
-        "4,99 US-Dollar: Upgrade auf GO Pass Deluxe für zusätzliche Belohnungen und schnelleren Fortschritt.",
-        "6,99 US-Dollar: GO Pass Deluxe + 6 Ränge bietet außerdem genügend GO-Punkte, um Rang 7 zu erreichen.",
+        "1/2 Schlüpf-Distanz, wenn während des Events Eier in eine Brutmaschine gelegt werden",
+        "1,5× EP von Raid-Kämpfen",
         "Begegnungen mit Event-Pokémon",
-        "Premium-Kampf-Pässe",
+        "Premium-Kampf-Pass",
         "Goldene Himmihbeere",
         "Firnontor Mega-Energie",
-        "Zusätzliche Belohnungen",
+        "Zusätzliche Belohnungen"
+      ],
+      "deluxeBonuses": [
+        "2× Sternenstaub beim Öffnen von Geschenken",
+        "Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen",
         "Zusätzliche Begegnungen mit Event-Pokémon",
-        "Ein Avatar-Gegenstand zum Thema Event"
+        "Ein Event-Avatar-Artikel",
+        "Firnontor Mega-Energie",
+        "Premium-Kampf-Pässe",
+        "Zusätzliche Belohnungen"
       ],
       "spawns": [
         {
@@ -1110,8 +1114,7 @@
         "2× Bonbons aus Bruteiern*",
         "1/2 Schlüpf-Distanz*",
         "Erhöhte Chance, ein Schillerndes Klingplim auszubrüten",
-        "Erhöhte Chance, 2-km-Eier von rotierenden PokéStops zu erhalten",
-        "1/4 Schlüpf-Distanz*"
+        "Erhöhte Chance, 2-km-Eier von PokéStops zu erhalten"
       ],
       "deluxeBonuses": [
         "1/4 Schlüpf-Distanz*",
@@ -1253,27 +1256,34 @@
       "freeBonuses": [
         "Begegnung mit Kyurem*",
         "Sonderbonbon-XL",
+        "Premium-Kampf-Pass",
         "Glücks-Ei",
         "Und noch mehr Extras!",
-        "Ein zeitgesteuerter Inkubator",
-        "Ein Super-Brutmaschinen",
-        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
         "1,5× EP durch steigende Freundschaftsstufen",
         "2× Freundschaftsbonusschaden bei Raids",
         "Öffne bis zu 40 Geschenke pro Tag",
         "Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
-        "Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf"
+        "Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
+        "2× Dauer für Abenteuerrauch",
+        "Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
       ],
       "deluxeBonuses": [
-        "Premium-Kampf-Pass",
-        "Gewinne einen Raid – 100 Pkt.",
-        "Brüte ein Ei aus – 40 Pkt.",
-        "Fange ein Pokémon – 5 Pkt."
+        "Eine zeitgesteuerte Brutmaschine",
+        "Eine Super-Brutmaschine",
+        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
+        "Und noch mehr Extras!",
+        "Öffne bis zu 50 Geschenke pro Tag",
+        "Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "Bewahre bis zu 20 weitere Geschenke in deiner Gegenstandstasche auf"
       ],
       "spawns": [],
       "raids": [],
       "eggs": [],
-      "research": [],
+      "research": [
+        "Gewinne einen Raid – 100 Pkt.",
+        "Brüte ein Ei aus – 40 Pkt.",
+        "Fange ein Pokémon – 5 Pkt."
+      ],
       "titleDe": "GO Pass: Dezember"
     },
     "shadow-dialga-in-shadow-raids-december-2026": {
@@ -2731,18 +2741,11 @@
     },
     "season-25-daydream-destinations": {
       "freeBonuses": [
-        "EP wurde durch das Aufsteigen einer Freundschaftsstufe erhöht",
+        "Erhöhte EP durch das Aufsteigen einer Freundschaftsstufe",
         "2× Freundschaftsbonusschaden bei Raids",
-        "Erhöhte Beschränkungen für das Öffnen von Geschenken, den Empfang von Geschenken von PokéStop und Arena-Fotoscheiben sowie das Aufbewahren von Geschenken",
-        "2× Täglicher Abenteuerrauch Dauer",
-        "EP und Sternenstaub durch Bruteier erhöht",
-        "Pokémon GO Tour: Alola – Los Angeles – Donnerstag, 19. Februar, bis Samstag, 21. Februar 2027",
-        "Pokémon GO Tour: Alola – Kaohsiung – Donnerstag, 19. Februar, bis Samstag, 21. Februar 2027",
-        "Pokémon GO Tour: Alola – Global – Samstag, 27. Februar und Sonntag, 28. Februar 2027",
-        "12.–13. Dezember 2026 – Dezember-Community Day",
-        "2. Januar 2027 – Community Day Classic im Januar",
-        "16. Januar 2027 – Januar-Community-Tag",
-        "6. Februar 2027 – Februar-Community-Tag"
+        "Erhöhte Limits für das Öffnen, Erhalten und Aufbewahren von Geschenken",
+        "2× Dauer für Täglichen Abenteuerrauch",
+        "Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
       ],
       "deluxeBonuses": [],
       "spawns": [],
@@ -3004,16 +3007,10 @@
     },
     "minior-showers-southern-delta-aquariids-2027": {
       "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
+        "Erhöhter Sternenstaub für das Fangen von Meteno",
+        "Erhöhte Chance, Meteno täglich von 17:00 bis 21:00 Uhr Ortszeit zu begegnen",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff",
+        "Kernform: Höherer Angriff und geringere Verteidigung"
       ],
       "deluxeBonuses": [],
       "spawns": [
@@ -3030,16 +3027,10 @@
     },
     "minior-showers-perseids-2027": {
       "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
+        "Erhöhter Sternenstaub für das Fangen von Meteno",
+        "Erhöhte Chance, Meteno täglich von 17:00 bis 21:00 Uhr Ortszeit zu begegnen",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff",
+        "Kernform: Höherer Angriff und geringere Verteidigung"
       ],
       "deluxeBonuses": [],
       "spawns": [
@@ -3056,16 +3047,10 @@
     },
     "minior-showers-eta-aquariids-2027": {
       "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
+        "Erhöhter Sternenstaub für das Fangen von Meteno",
+        "Erhöhte Chance, Meteno täglich von 17:00 bis 21:00 Uhr Ortszeit zu begegnen",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff",
+        "Kernform: Höherer Angriff und geringere Verteidigung"
       ],
       "deluxeBonuses": [],
       "spawns": [
