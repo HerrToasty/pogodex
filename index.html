@@ -2645,6 +2645,9 @@
                 <!-- Kategorie-Filter nach Event-Typ -->
                 <div id="eventCategoryFilterRow" class="flex flex-wrap items-center gap-1.5 pt-2 border-t" style="border-color: var(--border-color);"></div>
 
+                <!-- Heute in Pokémon GO (kompaktes Tages-Dashboard, einklappbar) -->
+                <div id="eventsTodayDashboard"></div>
+
                 <!-- Events List Grid -->
                 <div id="eventsListContainer" class="space-y-3.5"></div>
 
@@ -21993,6 +21996,285 @@
             return { freeBonuses, deluxeBonuses, spawns, raids, eggs, research, disclaimers, hasDetails };
         }
 
+        const EVENT_MEGA_EXCLUDED_STORAGE_KEY = 'pogodex_excluded_megas_v1';
+        const EVENT_MEGA_MATCHER_UI_STATE = {};
+        let _eventMegaCatalogMemo = null;
+        let _eventMegaCatalogLen = -1;
+
+        function getExcludedEventMegaIds() {
+            try {
+                const raw = localStorage.getItem(EVENT_MEGA_EXCLUDED_STORAGE_KEY);
+                const arr = raw ? JSON.parse(raw) : [];
+                return new Set(Array.isArray(arr) ? arr.map(String) : []);
+            } catch (_) {
+                return new Set();
+            }
+        }
+
+        function saveExcludedEventMegaIds(set) {
+            try {
+                localStorage.setItem(EVENT_MEGA_EXCLUDED_STORAGE_KEY, JSON.stringify(Array.from(set)));
+            } catch (_) {}
+        }
+
+        function getEventMegaMatcherCatalog() {
+            const list = Array.isArray(FULL_DEX_LIST) && FULL_DEX_LIST.length > 0 ? FULL_DEX_LIST : (Array.isArray(POKEMON_DATA) ? POKEMON_DATA : []);
+            if (_eventMegaCatalogMemo && _eventMegaCatalogLen === list.length) return _eventMegaCatalogMemo;
+            const PRIMAL_THREE_TYPE_BOOSTS = {
+                382: ['Wasser', 'Elektro', 'Käfer'],  // Proto-Kyogre
+                383: ['Boden', 'Feuer', 'Pflanze'],   // Proto-Groudon
+                384: ['Drache', 'Flug', 'Psycho']     // Mega-Rayquaza
+            };
+            const seen = new Set();
+            const out = [];
+            for (const p of list) {
+                if (!p || !p.isMega) continue;
+                if (typeof isEntryReleasedInPogo === 'function' && !isEntryReleasedInPogo(p)) continue;
+                const key = String(p.id || `${p.dex}_${p.name}`);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                const boostTypes = PRIMAL_THREE_TYPE_BOOSTS[p.dex]
+                    ? PRIMAL_THREE_TYPE_BOOSTS[p.dex].slice()
+                    : (Array.isArray(p.types) ? p.types.filter(Boolean) : []);
+                if (boostTypes.length === 0) continue;
+                out.push({
+                    id: key,
+                    dex: p.dex,
+                    spriteId: p.spriteId || p.dex,
+                    name: p.name,
+                    types: Array.isArray(p.types) ? p.types : boostTypes,
+                    boostTypes,
+                    atk: Number(p.atk) || 0,
+                    isTripleBoost: Boolean(PRIMAL_THREE_TYPE_BOOSTS[p.dex])
+                });
+            }
+            out.sort((a, b) => (b.isTripleBoost - a.isTripleBoost) || (b.boostTypes.length - a.boostTypes.length) || (b.atk - a.atk));
+            _eventMegaCatalogMemo = out;
+            _eventMegaCatalogLen = list.length;
+            return out;
+        }
+
+        function computeEventMegaRecommendations(details, scope = 'both', respectOwned = true) {
+            const spawnTargets = [];
+            const raidTargets = [];
+            const pushUnique = (arr, seen, rawPk) => {
+                const meta = resolveEventPokemonMeta(rawPk);
+                if (!meta || !Array.isArray(meta.types) || meta.types.length === 0) return;
+                const k = `${meta.dex || 0}_${String(meta.name || '').toLowerCase()}`;
+                if (seen.has(k)) return;
+                seen.add(k);
+                arr.push({ name: meta.name, dex: meta.dex, types: meta.types });
+            };
+            const seenSp = new Set();
+            (details?.spawns || []).forEach(sp => pushUnique(spawnTargets, seenSp, sp));
+            const seenRd = new Set();
+            (details?.raids || []).forEach(grp => (grp?.pokemon || []).forEach(pk => pushUnique(raidTargets, seenRd, pk)));
+
+            const hasSpawns = spawnTargets.length > 0;
+            const hasRaids = raidTargets.length > 0;
+            const effectiveScope = scope === 'spawns' && hasSpawns
+                ? 'spawns'
+                : (scope === 'raids' && hasRaids ? 'raids' : 'both');
+
+            const targets = [];
+            const seenAll = new Set();
+            const srcTargets = effectiveScope === 'spawns'
+                ? spawnTargets
+                : (effectiveScope === 'raids' ? raidTargets : [...spawnTargets, ...raidTargets]);
+            for (const t of srcTargets) {
+                const k = `${t.dex || 0}_${String(t.name || '').toLowerCase()}`;
+                if (!seenAll.has(k)) { seenAll.add(k); targets.push(t); }
+            }
+
+            const catalog = getEventMegaMatcherCatalog();
+            const excluded = respectOwned ? getExcludedEventMegaIds() : new Set();
+            if (targets.length === 0 || catalog.length === 0) {
+                return { totalTargets: 0, hasSpawns, hasRaids, effectiveScope, recs: [], catalog, excluded };
+            }
+
+            const isStrongVsBoss = (megaTypes, bossTypes) => {
+                for (const atkT of megaTypes) {
+                    let mult = 1;
+                    for (const defT of bossTypes) {
+                        if (TYPE_CHART[atkT]?.[defT]) mult *= TYPE_CHART[atkT][defT];
+                    }
+                    if (mult >= 1.5) return true;
+                }
+                return false;
+            };
+
+            const ranked = catalog
+                .filter(m => !excluded.has(m.id))
+                .map(m => {
+                    const hits = targets.filter(t => t.types.some(ty => m.boostTypes.includes(ty)));
+                    const raidSynergy = raidTargets.some(r =>
+                        r.types.some(ty => m.boostTypes.includes(ty)) && isStrongVsBoss(m.types, r.types)
+                    );
+                    return {
+                        ...m,
+                        hits,
+                        pct: Math.round((hits.length / targets.length) * 100),
+                        raidSynergy
+                    };
+                })
+                .filter(m => m.hits.length > 0)
+                .sort((a, b) =>
+                    (b.hits.length - a.hits.length) ||
+                    (Number(b.raidSynergy) - Number(a.raidSynergy)) ||
+                    (b.atk - a.atk)
+                );
+
+            // Vermeide doppelte identische Typ-Duplikate in Top 3 (z. B. wenn 2 reine Drachen-Megas exakt dasselbe abdecken),
+            // außer es gibt nicht genug unterschiedliche Top-Treffer
+            const top3 = [];
+            const seenBoostSig = new Set();
+            for (const m of ranked) {
+                const sig = m.boostTypes.slice().sort().join('|');
+                if (!seenBoostSig.has(sig) || top3.length < 3 && ranked.length <= 3) {
+                    seenBoostSig.add(sig);
+                    top3.push(m);
+                }
+                if (top3.length >= 3) break;
+            }
+            if (top3.length < 3) {
+                for (const m of ranked) {
+                    if (!top3.some(x => x.id === m.id)) top3.push(m);
+                    if (top3.length >= 3) break;
+                }
+            }
+
+            return { totalTargets: targets.length, hasSpawns, hasRaids, effectiveScope, recs: top3, catalog, excluded };
+        }
+
+        function renderEventMegaMatcherHtml(ev, details, safeDomId) {
+            const rawEventId = String(ev?.id || ev?.title || safeDomId);
+            const st = EVENT_MEGA_MATCHER_UI_STATE[rawEventId] || { scope: 'both', drawerOpen: false };
+            const res = computeEventMegaRecommendations(details, st.scope, true);
+            if (!res.hasSpawns && !res.hasRaids) return '';
+
+            const safeRawIdArg = rawEventId.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const excludedCount = res.excluded.size;
+            const ownedCount = Math.max(0, res.catalog.length - excludedCount);
+
+            const scopeSwitchHtml = (res.hasSpawns && res.hasRaids) ? `
+                <div class="inline-flex p-0.5 rounded-xl border themed-card text-[10.5px] font-extrabold" style="border-color: var(--border-color);">
+                    ${[
+                        { k: 'both', lbl: 'Alle' },
+                        { k: 'spawns', lbl: 'Spawns' },
+                        { k: 'raids', lbl: 'Raids' }
+                    ].map(opt => `
+                        <button type="button" onclick="setEventMegaScope('${safeRawIdArg}', '${opt.k}')" class="px-2 py-0.5 rounded-lg cursor-pointer transition ${res.effectiveScope === opt.k ? 'bg-pink-500 text-white' : 'opacity-70 hover:opacity-100'}">${opt.lbl}</button>
+                    `).join('')}
+                </div>
+            ` : '';
+
+            const drawerHtml = st.drawerOpen ? `
+                <div class="rounded-xl border themed-card p-2.5 space-y-2" style="border-color: var(--border-color);">
+                    <div class="flex items-center justify-between gap-2 text-[10.5px]">
+                        <span class="font-extrabold opacity-75">Fehlende Megas abwählen (wird gespeichert):</span>
+                        ${excludedCount > 0 ? `<button type="button" onclick="resetOwnedMegasInMatcher('${safeRawIdArg}')" class="font-black text-pink-600 dark:text-pink-400 hover:underline cursor-pointer">Alle aktivieren</button>` : ''}
+                    </div>
+                    <div class="flex flex-wrap gap-1 max-h-36 overflow-y-auto">
+                        ${res.catalog.map(m => {
+                            const isOwned = !res.excluded.has(m.id);
+                            const safeMid = m.id.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                            return `
+                                <button type="button" onclick="toggleOwnedMegaInMatcher('${safeRawIdArg}', '${safeMid}')" class="px-2 py-0.5 rounded-lg border text-[10.5px] font-bold cursor-pointer transition ${isOwned ? 'border-pink-500/40 bg-pink-500/15 text-pink-600 dark:text-pink-300' : 'themed-sub opacity-50 line-through'}">
+                                    ${isOwned ? '✓ ' : ''}${escapeHtml(m.name)}
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            ` : '';
+
+            const medals = ['🥇', '🥈', '🥉'];
+            const cardsHtml = res.recs.length === 0
+                ? `<div class="text-xs font-semibold opacity-70 py-1">Keine passenden Megas aktiv – prüfe deine Auswahl unter „Meine Megas“.</div>`
+                : `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        ${res.recs.map((m, idx) => `
+                            <div class="themed-card rounded-xl border p-2.5 space-y-1.5" style="border-color: ${idx === 0 ? 'rgba(236,72,153,0.48)' : 'var(--border-color)'};">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg themed-sub flex items-center justify-center shrink-0 overflow-hidden">
+                                        ${renderSpriteImg(m.spriteId, m.name, 'w-8 h-8 object-contain', m.dex)}
+                                    </div>
+                                    <div class="min-w-0 flex-1">
+                                        <div class="text-xs font-black truncate leading-tight">${medals[idx] || ''} ${escapeHtml(m.name)}</div>
+                                        <div class="text-[10px] font-bold opacity-70 truncate">${escapeHtml(m.boostTypes.join(' · '))}</div>
+                                    </div>
+                                    <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10.5px] font-mono font-black shrink-0">${m.hits.length}/${res.totalTargets}</span>
+                                </div>
+                                <div class="h-1.5 rounded-full overflow-hidden" style="background: rgba(236,72,153,0.14);">
+                                    <div class="h-full rounded-full bg-pink-500" style="width:${m.pct}%"></div>
+                                </div>
+                                ${m.raidSynergy ? `<div class="text-[10px] font-extrabold text-amber-600 dark:text-amber-400">⚡ Auch starker Raid-Konter</div>` : ''}
+                                <div class="flex flex-wrap gap-1">
+                                    ${m.hits.slice(0, 5).map(h => `<span class="px-1.5 py-0.5 rounded themed-sub text-[10px] font-bold leading-none">${escapeHtml(h.name)}</span>`).join('')}
+                                    ${m.hits.length > 5 ? `<span class="text-[10px] font-mono font-bold opacity-65">+${m.hits.length - 5}</span>` : ''}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+
+            return `
+                <div data-ev-mega-matcher="${safeDomId}" class="rounded-2xl p-3 border bg-pink-500/5 space-y-2.5" style="border-color: rgba(236,72,153,0.32);">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex items-center gap-1.5 text-[10.5px] font-black uppercase tracking-wider text-pink-600 dark:text-pink-400">
+                            ${renderIngameMegaHelixIconSvg('w-4 h-4')}
+                            <span>Beste Mega für dieses Event</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            ${scopeSwitchHtml}
+                            <button type="button" onclick="toggleEventMegaDrawer('${safeRawIdArg}')" class="px-2 py-0.5 rounded-lg border themed-card text-[10.5px] font-extrabold text-pink-600 dark:text-pink-400 cursor-pointer hover:brightness-95 transition" style="border-color: rgba(236,72,153,0.38);">
+                                ⚙ Meine Megas${excludedCount > 0 ? ` (${ownedCount}/${res.catalog.length})` : ''}
+                            </button>
+                        </div>
+                    </div>
+                    ${drawerHtml}
+                    ${cardsHtml}
+                </div>
+            `;
+        }
+
+        function refreshEventMegaMatcherInPlace(rawEventId) {
+            const ev = EVENTS_CARD_LOOKUP[rawEventId];
+            if (!ev) return;
+            const safeDomId = getSafeEventDomId(rawEventId);
+            const box = document.querySelector(`[data-ev-mega-matcher="${safeDomId}"]`);
+            if (!box) return;
+            const details = buildMergedEventDetails(ev);
+            box.outerHTML = renderEventMegaMatcherHtml(ev, details, safeDomId);
+            const updated = document.querySelector(`[data-ev-mega-matcher="${safeDomId}"]`);
+            if (updated && typeof hydrateLazySpritesIn === 'function') hydrateLazySpritesIn(updated);
+        }
+
+        function setEventMegaScope(rawEventId, scope) {
+            const cur = EVENT_MEGA_MATCHER_UI_STATE[rawEventId] || { scope: 'both', drawerOpen: false };
+            EVENT_MEGA_MATCHER_UI_STATE[rawEventId] = { ...cur, scope };
+            refreshEventMegaMatcherInPlace(rawEventId);
+        }
+
+        function toggleEventMegaDrawer(rawEventId) {
+            const cur = EVENT_MEGA_MATCHER_UI_STATE[rawEventId] || { scope: 'both', drawerOpen: false };
+            EVENT_MEGA_MATCHER_UI_STATE[rawEventId] = { ...cur, drawerOpen: !cur.drawerOpen };
+            refreshEventMegaMatcherInPlace(rawEventId);
+        }
+
+        function toggleOwnedMegaInMatcher(rawEventId, megaId) {
+            const set = getExcludedEventMegaIds();
+            if (set.has(megaId)) set.delete(megaId);
+            else set.add(megaId);
+            saveExcludedEventMegaIds(set);
+            refreshEventMegaMatcherInPlace(rawEventId);
+        }
+
+        function resetOwnedMegasInMatcher(rawEventId) {
+            saveExcludedEventMegaIds(new Set());
+            refreshEventMegaMatcherInPlace(rawEventId);
+        }
+
         function renderEventDetailsInnerHtml(ev, safeDomId) {
             const details = buildMergedEventDetails(ev);
             if (!details.hasDetails) return '';
@@ -22003,6 +22285,7 @@
             const researchSectionTitle = allPassPointTasks
                 ? 'Pass-Aufgaben (GO-Punkte)'
                 : (hasPassPointTasks ? 'Forschungen &amp; Pass-Aufgaben' : 'Forschungen &amp; Aufgaben');
+            const megaMatcherHtml = renderEventMegaMatcherHtml(ev, details, safeDomId);
 
             return `
                 ${(details.freeBonuses.length > 0 || details.deluxeBonuses.length > 0) ? `
@@ -22104,6 +22387,8 @@
                         ` : ''}
                     </div>
                 ` : ''}
+
+                ${megaMatcherHtml}
             `;
         }
 
@@ -22737,6 +23022,193 @@
             `;
         }
 
+        const EVENTS_TODAY_COLLAPSED_KEY = 'pogodex_events_today_collapsed_v1';
+
+        function isEventsTodayCollapsed() {
+            try { return localStorage.getItem(EVENTS_TODAY_COLLAPSED_KEY) === '1'; } catch (_) { return false; }
+        }
+
+        function toggleEventsTodayDashboard() {
+            const next = !isEventsTodayCollapsed();
+            try { localStorage.setItem(EVENTS_TODAY_COLLAPSED_KEY, next ? '1' : '0'); } catch (_) {}
+            renderEventsSection();
+        }
+
+        function jumpToEventCardById(rawEventId) {
+            if (!rawEventId) return;
+            // Sicherstellen, dass Filter & Listenansicht das Event zeigen
+            if (appState.eventViewMode === 'calendar' && typeof setEventViewMode === 'function') {
+                setEventViewMode('list');
+            }
+            if (appState.eventFilter !== 'ALL' && typeof setEventFilter === 'function') {
+                setEventFilter('ALL');
+            }
+            if ((appState.eventCategoryFilter || 'ALL') !== 'ALL' && typeof setEventCategoryFilter === 'function') {
+                setEventCategoryFilter('ALL');
+            }
+            const safeDomId = getSafeEventDomId(rawEventId);
+            const card = document.querySelector(`[data-event-id="${safeDomId}"]`);
+            if (!card) return;
+            const panel = card.querySelector('[data-ev-detail-panel]');
+            const btn = card.querySelector('[data-ev-detail-btn]');
+            if (panel && panel.classList.contains('hidden') && btn) {
+                toggleEventDetailsPanel(rawEventId, btn);
+            }
+            card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function renderEventsTodayDashboard(enriched, searchVal = '') {
+            const box = document.getElementById('eventsTodayDashboard');
+            if (!box) return;
+            if (!Array.isArray(enriched) || enriched.length === 0 || searchVal || appState.eventViewMode === 'calendar') {
+                box.innerHTML = '';
+                return;
+            }
+
+            const now = Date.now();
+            const liveEvents = enriched.filter(ev => ev.status === 'LIVE');
+            const upcomingEvents = enriched.filter(ev => ev.status === 'UPCOMING');
+            const endingSoon = liveEvents.find(ev => {
+                const endMs = ev.endIso ? Date.parse(ev.endIso) : NaN;
+                return Number.isFinite(endMs) && (endMs - now) > 0 && (endMs - now) <= 36 * 3600 * 1000;
+            });
+            const primaryLive = endingSoon || liveEvents[0] || null;
+            const nextUp = upcomingEvents[0] || null;
+
+            // Aktuelle Top-Raids (5★ & Mega) inkl. 100%-IV-WP (Lvl 20 & Wetterboost Lvl 25)
+            const topRaids = (Array.isArray(RAID_BOSSES_DATA) ? RAID_BOSSES_DATA : [])
+                .filter(b => b && (b.tier === '5★' || b.tier === 'Mega'))
+                .slice(0, 3)
+                .map(b => {
+                    const entry = (b.dex ? getDexIndex().byDex.get(b.dex)?.[0] : null)
+                        || (typeof resolveEventPokemonMeta === 'function' ? resolveEventPokemonMeta({ name: b.name, dex: b.dex })?.entry : null);
+                    const cp20 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 20, 15, 15, 15) : null;
+                    const cp25 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 25, 15, 15, 15) : null;
+                    return { tier: b.tier, name: b.name, cp20, cp25 };
+                });
+
+            // Kombinierte aktive Gratis-Boni aus allen laufenden Events (kompakt & dedupliziert)
+            const activeBonusPills = [];
+            const seenBonus = new Set();
+            for (const ev of liveEvents) {
+                const det = buildMergedEventDetails(ev);
+                for (const b of (det.freeBonuses || [])) {
+                    const clean = String(b || '').trim();
+                    if (!clean || clean.length > 68) continue;
+                    if (/^(und noch mehr|zusätzliche|begegnung)/i.test(clean)) continue;
+                    const k = clean.toLowerCase();
+                    if (!seenBonus.has(k)) {
+                        seenBonus.add(k);
+                        activeBonusPills.push(clean);
+                    }
+                    if (activeBonusPills.length >= 6) break;
+                }
+                if (activeBonusPills.length >= 6) break;
+            }
+
+            // Top-Mega-Empfehlung für das nächste kommende Event (oder das aktuelle Haupt-Event)
+            const megaRefEv = nextUp || primaryLive;
+            const topMegaName = (() => {
+                if (!megaRefEv) return '';
+                const det = buildMergedEventDetails(megaRefEv);
+                const recs = computeEventMegaRecommendations(det, 'both', true)?.recs || [];
+                return recs[0]?.name || '';
+            })();
+
+            const todayStr = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-digit', month: 'short' }).format(new Date(now));
+            const collapsed = isEventsTodayCollapsed();
+
+            const escId = (ev) => String(ev?.id || ev?.title || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+            const liveCardHtml = primaryLive ? `
+                <div class="rounded-2xl border p-3 flex flex-col justify-between gap-2 ${endingSoon ? 'border-amber-500/45 bg-amber-500/10' : 'border-emerald-500/35 bg-emerald-500/10'}">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-1 text-[10.5px] font-black ${endingSoon ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}">
+                            <span>${endingSoon ? '⏱ ENDET BALD' : '● AKTUELL AKTIV'}</span>
+                            <span class="font-mono">${escapeHtml(primaryLive.countdownLabel || '')}</span>
+                        </div>
+                        <div class="font-black text-xs sm:text-sm leading-snug">${escapeHtml(getLocalizedEventTitle(primaryLive))}</div>
+                        ${primaryLive.dateRangeLabel ? `<div class="text-[11px] opacity-75 font-semibold">${escapeHtml(primaryLive.dateRangeLabel)}</div>` : ''}
+                    </div>
+                    <button type="button" onclick="jumpToEventCardById('${escId(primaryLive)}')" class="text-left text-[11px] font-extrabold ${endingSoon ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'} hover:underline cursor-pointer">
+                        Zur Event-Karte ↓
+                    </button>
+                </div>
+            ` : '';
+
+            const raidsCardHtml = `
+                <div class="themed-card rounded-2xl border p-3 flex flex-col justify-between gap-2" style="border-color: var(--border-color);">
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-1 text-[10.5px] font-black text-rose-600 dark:text-rose-400">
+                            <span class="inline-flex items-center gap-1">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>HEUTE IN RAIDS</span></span>
+                            <span class="font-mono opacity-70 text-[10px]">100% IV WP</span>
+                        </div>
+                        ${topRaids.length > 0 ? `
+                            <div class="space-y-1">
+                                ${topRaids.map(r => `
+                                    <div class="flex items-center justify-between gap-2 text-[11px] themed-sub rounded-xl px-2.5 py-1">
+                                        <span class="font-black truncate">${r.tier === 'Mega' ? '' : `${escapeHtml(r.tier)} `}${escapeHtml(r.name)}</span>
+                                        ${r.cp20 ? `<span class="font-mono shrink-0"><strong>${formatNum(r.cp20, 0)}</strong> <span class="opacity-65">/ ${formatNum(r.cp25, 0)}</span></span>` : ''}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        ` : `<div class="text-[11px] opacity-70 font-semibold">Aktuelle Bosse im Raid-Tab synchronisieren.</div>`}
+                    </div>
+                    <button type="button" onclick="switchTab('raids')" class="text-left text-[11px] font-extrabold text-rose-600 dark:text-rose-400 hover:underline cursor-pointer">
+                        Beste Raid-Konter öffnen →
+                    </button>
+                </div>
+            `;
+
+            const nextCardHtml = nextUp ? `
+                <div class="themed-card rounded-2xl border p-3 flex flex-col justify-between gap-2" style="border-color: var(--border-color);">
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between gap-1 text-[10.5px] font-black text-sky-600 dark:text-sky-400">
+                            <span>📅 ALS NÄCHSTES</span>
+                            <span class="font-mono">${escapeHtml(nextUp.countdownLabel || '')}</span>
+                        </div>
+                        <div class="font-black text-xs sm:text-sm leading-snug">${escapeHtml(getLocalizedEventTitle(nextUp))}</div>
+                        ${nextUp.dateRangeLabel ? `<div class="text-[11px] opacity-75 font-semibold">${escapeHtml(nextUp.dateRangeLabel)}</div>` : ''}
+                    </div>
+                    <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--border-color);">
+                        ${topMegaName ? `<span class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-pink-600 dark:text-pink-400 truncate">${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}<span class="truncate">${escapeHtml(topMegaName)}</span></span>` : '<span></span>'}
+                        <button type="button" onclick="jumpToEventCardById('${escId(nextUp)}')" class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer shrink-0">
+                            Details ↓
+                        </button>
+                    </div>
+                </div>
+            ` : '';
+
+            box.innerHTML = `
+                <div class="themed-sub rounded-3xl border overflow-hidden" style="border-color: var(--border-color);">
+                    <button type="button" onclick="toggleEventsTodayDashboard()" class="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer hover:brightness-95 transition">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+                            <span class="font-black text-xs sm:text-sm">Heute in Pokémon GO</span>
+                            <span class="text-[11px] font-mono opacity-65">${escapeHtml(todayStr)}</span>
+                            ${endingSoon ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-black">⏱ Endet bald</span>` : ''}
+                        </div>
+                        <span class="text-[11px] font-bold opacity-70 shrink-0">${collapsed ? 'Anzeigen ▾' : 'Ausblenden ▴'}</span>
+                    </button>
+                    ${!collapsed ? `
+                        <div class="px-3.5 pb-3.5 pt-2.5 border-t space-y-2.5" style="border-color: var(--border-color);">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                                ${liveCardHtml}
+                                ${raidsCardHtml}
+                                ${nextCardHtml}
+                            </div>
+                            ${activeBonusPills.length > 0 ? `
+                                <div class="themed-card rounded-2xl border px-3 py-2 flex flex-wrap items-center gap-1.5 text-[11px]" style="border-color: var(--border-color);">
+                                    <span class="font-black uppercase tracking-wider text-[10px] opacity-65 mr-0.5">Heute aktiv:</span>
+                                    ${activeBonusPills.map(b => `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold leading-snug">${formatEventTextWithItemIconsHtml(b, 'w-3.5 h-3.5')}</span>`).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
         function renderEventsSection() {
             const container = document.getElementById('eventsListContainer');
             if (!container) return;
@@ -22760,6 +23232,8 @@
                 if (a.status !== b.status) return a.status === 'LIVE' ? -1 : 1;
                 return a.sortKey - b.sortKey;
             });
+
+            renderEventsTodayDashboard(enriched, searchVal);
 
             const liveCount = enriched.filter(e => e.status === 'LIVE').length;
             const upCount = enriched.filter(e => e.status === 'UPCOMING').length;
