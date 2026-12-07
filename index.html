@@ -9245,8 +9245,9 @@
         }
 
         function isSwipeBlockedTarget(target) {
+            if (window.__pogoSliderDragging) return true;
             if (!target || typeof target.closest !== 'function') return false;
-            if (target.closest('input, select, textarea, [role="slider"], .iv-bar-hit, .rainbow-slider')) return true;
+            if (target.closest('input, select, textarea, [role="slider"], [data-no-tab-swipe], .iv-bar-hit, .rainbow-slider')) return true;
             let el = target;
             while (el && el.id !== 'tabViewsViewport') {
                 if (el.scrollWidth && el.clientWidth && el.scrollWidth > el.clientWidth + 4) {
@@ -9289,6 +9290,7 @@
             };
 
             viewport.addEventListener('touchstart', e => {
+                if (window.__pogoSliderDragging) return;
                 const pickerModal = document.getElementById('pokemonPickerModal');
                 if (pickerModal && !pickerModal.classList.contains('hidden')) return;
                 if (!e.touches || e.touches.length !== 1) return;
@@ -9309,6 +9311,14 @@
             }, { passive: true });
 
             viewport.addEventListener('touchmove', e => {
+                if (window.__pogoSliderDragging) {
+                    if (tracking) {
+                        tracking = false;
+                        if (lockedAxis === 'x') resetActiveDrag(false);
+                        lockedAxis = null;
+                    }
+                    return;
+                }
                 if (!tracking || !e.touches || e.touches.length !== 1) return;
                 const dx = e.touches[0].clientX - startX;
                 const dy = e.touches[0].clientY - startY;
@@ -9342,6 +9352,11 @@
             const finishTouch = () => {
                 if (!tracking) return;
                 tracking = false;
+                if (window.__pogoSliderDragging) {
+                    resetActiveDrag(false);
+                    lockedAxis = null;
+                    return;
+                }
                 if (lockedAxis !== 'x') return;
 
                 const elapsed = Math.max(1, Date.now() - startTime);
@@ -10456,6 +10471,7 @@
         function startLevelPointerDrag(event, inputEl, onValueChange) {
             if (event.button !== undefined && event.button !== 0) return;
             event.preventDefault();
+            window.__pogoSliderDragging = true;
             if (inputEl.focus) {
                 try { inputEl.focus({ preventScroll: true }); } catch (_) {}
             }
@@ -10484,6 +10500,7 @@
                 applyClientX(ev.clientX);
             };
             const onUp = (ev) => {
+                window.__pogoSliderDragging = false;
                 window.removeEventListener('pointermove', onMove);
                 window.removeEventListener('pointerup', onUp);
                 window.removeEventListener('pointercancel', onUp);
@@ -10505,6 +10522,7 @@
         function startIvBarDrag(event, slotLetter, statKey, hitEl) {
             if (event.button !== undefined && event.button !== 0) return;
             event.preventDefault();
+            window.__pogoSliderDragging = true;
             if (hitEl.focus) {
                 try { hitEl.focus({ preventScroll: true }); } catch (_) {}
             }
@@ -10528,6 +10546,7 @@
                 applyClientX(ev.clientX);
             };
             const onUp = (ev) => {
+                window.__pogoSliderDragging = false;
                 window.removeEventListener('pointermove', onMove);
                 window.removeEventListener('pointerup', onUp);
                 window.removeEventListener('pointercancel', onUp);
@@ -10572,6 +10591,7 @@
             evt.stopPropagation();
             const s = appState[`slot${slotLetter}`];
             if (!s || !s.entry) return;
+            window.__pogoSliderDragging = true;
 
             const pointerId = evt.pointerId;
             try {
@@ -10614,6 +10634,7 @@
                 if (!rafId) rafId = requestAnimationFrame(flush);
             };
             const onUp = (e) => {
+                window.__pogoSliderDragging = false;
                 if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
                 const { snapped } = calcFromPointer(e.clientX ?? latestX, e.clientY ?? latestY);
                 if (s.level !== snapped) updateSlotLevel(slotLetter, snapped, false);
@@ -12823,7 +12844,7 @@
                         </div>
 
                         <!-- Interaktiver Level-Bogen (Drag & Drop für Level 1–50) wie im Dex -->
-                        <div class="relative z-20 mt-1 flex flex-col items-center justify-center h-28 sm:h-32">
+                        <div data-no-tab-swipe="1" class="relative z-20 mt-1 flex flex-col items-center justify-center h-28 sm:h-32">
                             <svg
                                 id="slot${slotLetter}-arcSvg"
                                 class="absolute inset-x-0 bottom-0 z-30 w-full max-w-[300px] mx-auto h-28 sm:h-32 overflow-visible select-none"
@@ -12907,7 +12928,7 @@
                             </div>
                         </div>
 
-                        <div class="relative themed-card rounded-2xl p-4 pt-5 pl-12 border shadow-sm mt-3" style="border-color: var(--border-color);">
+                        <div data-no-tab-swipe="1" class="relative themed-card rounded-2xl p-4 pt-5 pl-12 border shadow-sm mt-3" style="border-color: var(--border-color);">
                             <div
                                 id="slot${slotLetter}-seal"
                                 data-stamp-tier="${getAppraisalStampTier(ivTotal)}"
@@ -16247,6 +16268,7 @@
 
             const rect = svgEl.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
+            window.__pogoSliderDragging = true;
 
             const toSvg = (clientX, clientY) => ({
                 x: ((clientX - rect.left) / rect.width) * 280,
@@ -16305,6 +16327,7 @@
             };
 
             const onEnd = (ev) => {
+                window.__pogoSliderDragging = false;
                 if (rafId) {
                     cancelAnimationFrame(rafId);
                     rafId = 0;
@@ -17276,6 +17299,7 @@
             if (event.button !== undefined && event.button !== 0) return;
             if (event.cancelable) event.preventDefault();
             event.stopPropagation();
+            window.__pogoSliderDragging = true;
 
             const pointerId = event.pointerId;
             try {
@@ -17298,6 +17322,7 @@
                 applyFromX(e.clientX);
             };
             const onUp = () => {
+                window.__pogoSliderDragging = false;
                 window.removeEventListener('pointermove', onMove);
                 window.removeEventListener('pointerup', onUp);
                 window.removeEventListener('pointercancel', onUp);
@@ -17428,6 +17453,7 @@
                 lastSnapped: null
             };
             if (!cached.p) return;
+            window.__pogoSliderDragging = true;
 
             const toSvgCoords = (clientX, clientY) => {
                 const ctm = typeof svgEl.getScreenCTM === 'function' ? svgEl.getScreenCTM() : null;
@@ -17480,6 +17506,7 @@
                 if (!rafId) rafId = requestAnimationFrame(flush);
             };
             const onUp = (e) => {
+                window.__pogoSliderDragging = false;
                 if (rafId) {
                     cancelAnimationFrame(rafId);
                     rafId = 0;
@@ -17727,7 +17754,7 @@
             };
 
             const inspectorIvSelectorHtml = `
-                <div class="relative z-10 themed-card rounded-2xl p-4 pt-3.5 pl-12 space-y-2.5 border shadow-sm mt-3" style="border-color: var(--border-color);">
+                <div data-no-tab-swipe="1" class="relative z-10 themed-card rounded-2xl p-4 pt-3.5 pl-12 space-y-2.5 border shadow-sm mt-3" style="border-color: var(--border-color);">
                     <div
                         id="fsIvStamp"
                         data-stamp-tier="${getAppraisalStampTier(fsIvs.ivTotal)}"
@@ -17882,7 +17909,7 @@
                         </div>
 
                         <!-- Interaktiver WP-Bogen (Drag & Drop für Level 1–50) + Zentriertes Pokémon-Artwork -->
-                        <div class="relative z-20 mt-auto flex flex-col items-center justify-center h-36 sm:h-44">
+                        <div data-no-tab-swipe="1" class="relative z-20 mt-auto flex flex-col items-center justify-center h-36 sm:h-44">
                             <svg
                                 id="fsHeroArcSvg"
                                 class="absolute inset-x-0 bottom-0 z-30 w-full max-w-[360px] sm:max-w-[400px] mx-auto h-36 sm:h-44 overflow-visible select-none"
@@ -18649,7 +18676,7 @@
                                 </div>
                             </div>
 
-                            <div class="flex flex-col items-center pt-1">
+                            <div data-no-tab-swipe="1" class="flex flex-col items-center pt-1">
                                 <div class="relative w-full max-w-[310px] flex flex-col items-center">
                                     <svg
                                         id="fsPowerUpArcSvg"
@@ -25780,6 +25807,7 @@
             megaRowDrag.active = true;
             megaRowDrag.moved = false;
             megaRowDrag.startX = e.clientX;
+            window.__pogoSliderDragging = true;
             try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
         }
         function megaRowPointerMove(e) {
@@ -25791,6 +25819,7 @@
         function megaRowPointerUp(e) {
             if (!megaRowDrag.active) return;
             megaRowDrag.active = false;
+            window.__pogoSliderDragging = false;
         }
 
         function setMegaPlannerDoneEvos(val, fullRerender = true) {
@@ -26044,7 +26073,7 @@
 
                         <div class="border-t pt-4 text-center space-y-2.5" style="border-color: var(--border-color);">
                             <div class="text-xs font-extrabold uppercase tracking-widest opacity-70">Aktueller Stand – Füllung ziehen</div>
-                            <div id="mpMedRow" class="flex items-start justify-center gap-5 py-0.5 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
+                            <div id="mpMedRow" data-no-tab-swipe="1" class="flex items-start justify-center gap-5 py-0.5 select-none" style="touch-action: none; cursor: grab;" onpointerdown="megaRowPointerDown(event)" onpointermove="megaRowPointerMove(event)" onpointerup="megaRowPointerUp(event)" onpointercancel="megaRowPointerUp(event)">
                                 ${[1, 2, 3].map(lv => `
                                     <div class="flex flex-col items-center gap-1">
                                         <div id="mpMed${lv}" data-lv="${lv}" class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden flex items-center justify-center shrink-0" style="background:#e3e3e3;" title="Mega-Level ${lv}">
@@ -26102,21 +26131,21 @@
                             </div>
                         </div>
 
-                        <div class="border-t pt-4 space-y-3" style="border-color: var(--border-color);">
+                        <div data-no-tab-swipe="1" class="border-t pt-4 space-y-3" style="border-color: var(--border-color);">
                             <span class="text-[11px] font-extrabold uppercase tracking-wider opacity-70">Wie sammelst du Energie?</span>
                             <div class="space-y-1">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="inline-flex items-center gap-1.5 text-sm font-black text-emerald-500">${renderMegaWalkIconSvg('w-4 h-4')}<span style="color: var(--text-color, inherit);" class="text-[13px]">Kumpel-Strecke</span></span>
                                     <span id="mpKmVal" class="px-2.5 py-0.5 rounded-full themed-card border text-[11px] font-black tabular-nums" style="border-color: var(--border-color);"></span>
                                 </div>
-                                <input type="range" min="0" max="40" step="1" value="${st.walkKm}" oninput="setMegaPlannerSource('walkKm', this.value)" class="w-full cursor-pointer accent-emerald-500" aria-label="Kumpel-Kilometer pro Tag" />
+                                <input type="range" min="0" max="40" step="1" value="${st.walkKm}" oninput="setMegaPlannerSource('walkKm', this.value)" class="w-full cursor-pointer accent-emerald-500" style="touch-action: none;" aria-label="Kumpel-Kilometer pro Tag" />
                             </div>
                             <div class="space-y-1">
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="inline-flex items-center gap-1.5 text-pink-500">${renderMegaRaidIconSvg('w-4 h-4')}<span class="text-[13px] font-black" style="color: var(--text-color, inherit);">${meta.isPrimal ? 'Proto-Raids' : 'Mega-Raids'} <span class="font-semibold opacity-60">(optional)</span></span></span>
                                     <span id="mpRaidVal" class="px-2.5 py-0.5 rounded-full themed-card border text-[11px] font-black tabular-nums" style="border-color: var(--border-color);"></span>
                                 </div>
-                                <input type="range" min="0" max="21" step="1" value="${st.raidsWeek}" oninput="setMegaPlannerSource('raidsWeek', this.value)" class="w-full cursor-pointer accent-pink-500" aria-label="Mega-Raids pro Woche" />
+                                <input type="range" min="0" max="21" step="1" value="${st.raidsWeek}" oninput="setMegaPlannerSource('raidsWeek', this.value)" class="w-full cursor-pointer accent-pink-500" style="touch-action: none;" aria-label="Mega-Raids pro Woche" />
                             </div>
                             <div class="flex h-4 rounded-full overflow-hidden" style="background: rgba(148,163,184,0.18);">
                                 <div id="mpSrcWalkBar" class="h-full transition-all duration-100" style="background:#22d493;"></div>
