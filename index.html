@@ -492,6 +492,42 @@
             transform: scale(0.97);
         }
 
+        .pogo-gender-switch {
+            position: relative;
+            isolation: isolate;
+        }
+
+        .pogo-gender-thumb {
+            position: absolute;
+            top: 2px;
+            bottom: 2px;
+            left: 2px;
+            width: calc(50% - 2px);
+            border-radius: 9999px;
+            background: #0ea5e9;
+            box-shadow: 0 2px 8px rgba(14, 165, 233, 0.45);
+            transform: translateX(0);
+            transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, box-shadow 0.24s ease;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .pogo-gender-switch[data-gender="female"] .pogo-gender-thumb {
+            transform: translateX(100%);
+            background: #ec4899;
+            box-shadow: 0 2px 8px rgba(236, 72, 153, 0.45);
+        }
+
+        .pogo-gender-switch > button {
+            position: relative;
+            z-index: 1;
+            transition: color 0.16s ease, opacity 0.16s ease, transform 0.12s ease;
+        }
+
+        .pogo-gender-switch > button:active {
+            transform: scale(0.92);
+        }
+
         @keyframes dexSortPopIn {
             from { opacity: 0; transform: translateY(-6px) scale(0.97); }
             to { opacity: 1; transform: translateY(0) scale(1); }
@@ -15618,6 +15654,35 @@
             const next = gender === 'female' ? 'female' : 'male';
             if (appState.fsGender === next) return;
             appState.fsGender = next;
+            const sw = document.getElementById('fsGenderSwitch');
+            const spriteWrap = document.getElementById('fsHeroSpriteWrap') || document.getElementById('fsShowcaseSpriteWrap');
+            if (sw && spriteWrap) {
+                const isFemale = next === 'female';
+                sw.setAttribute('data-gender', next);
+                sw.querySelectorAll('button[data-gender-opt]').forEach(btn => {
+                    const active = btn.getAttribute('data-gender-opt') === next;
+                    btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                    btn.className = `w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer ${active ? 'text-white' : 'text-white/75 hover:text-white'}`;
+                });
+                const spriteId = spriteWrap.getAttribute('data-sprite-id');
+                const fallbackDex = Number(spriteWrap.getAttribute('data-dex')) || 1;
+                const isShiny = Boolean(appState.fsIsShiny);
+                const img = spriteWrap.querySelector('img');
+                if (img && spriteId) {
+                    const nextUrl = getSpriteUrlById(spriteId, isShiny, fallbackDex, isFemale);
+                    const { src } = getCachedSpriteSrc(nextUrl);
+                    delete img.dataset.fb1;
+                    delete img.dataset.fb2;
+                    img.setAttribute('data-orig-src', nextUrl);
+                    img.src = src;
+                }
+                const femaleBadge = document.getElementById('fsSpriteFemaleBadge');
+                if (femaleBadge) {
+                    femaleBadge.classList.toggle('hidden', !isFemale);
+                    femaleBadge.classList.toggle('inline-flex', isFemale);
+                }
+                return;
+            }
             scheduleAfterPaint('dexGenderToggle', () => {
                 renderFsDexDetail();
             });
@@ -17464,20 +17529,23 @@
             const hasFemaleSprite = hasPokemonFemaleSprite(p.spriteId);
             const isFemaleActive = hasFemaleSprite && appState.fsGender === 'female';
             const genderTogglePillHtml = hasFemaleSprite ? `
-                <div class="inline-flex items-center p-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 shadow-sm" role="group" aria-label="Geschlecht umschalten (Männlich / Weiblich)">
+                <div id="fsGenderSwitch" data-gender="${isFemaleActive ? 'female' : 'male'}" class="pogo-gender-switch inline-grid grid-cols-2 items-center p-[2px] rounded-full bg-black/40 backdrop-blur-md border border-white/15 shadow-sm" role="group" aria-label="Geschlecht umschalten (Männlich / Weiblich)">
+                    <span class="pogo-gender-thumb" aria-hidden="true"></span>
                     <button
                         type="button"
+                        data-gender-opt="male"
                         onclick="setFsGender('male')"
                         aria-pressed="${!isFemaleActive}"
                         title="Männlich (♂)"
-                        class="w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer transition ${!isFemaleActive ? 'bg-sky-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                        class="w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer ${!isFemaleActive ? 'text-white' : 'text-white/75 hover:text-white'}"
                     >♂</button>
                     <button
                         type="button"
+                        data-gender-opt="female"
                         onclick="setFsGender('female')"
                         aria-pressed="${isFemaleActive}"
                         title="Weiblich (♀)"
-                        class="w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer transition ${isFemaleActive ? 'bg-pink-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                        class="w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer ${isFemaleActive ? 'text-white' : 'text-white/75 hover:text-white'}"
                     >♀</button>
                 </div>
             ` : '';
@@ -17716,7 +17784,7 @@
                                 <circle id="fsHeroArcDot" cx="${heroDotX}" cy="${heroDotY}" r="8.5" fill="#ffffff" stroke="rgba(15,23,42,0.35)" stroke-width="1.8" class="cursor-grab active:cursor-grabbing" style="filter: drop-shadow(0 2px 6px rgba(0,0,0,0.45));" />
                                 <circle id="fsHeroArcDotHit" cx="${heroDotX}" cy="${heroDotY}" r="24" fill="transparent" class="cursor-grab active:cursor-grabbing" />
                             </svg>
-                            <div class="pointer-events-none relative z-20 top-4 sm:top-6 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
+                            <div id="fsHeroSpriteWrap" data-sprite-id="${p.spriteId}" data-dex="${p.dex}" class="pointer-events-none relative z-20 top-4 sm:top-6 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
                                 ${activeFormAnim ? '<span class="form-switch-ring" aria-hidden="true"></span>' : ''}
                                 ${renderSpriteImg(p.spriteId, displayFormName, `w-28 h-28 sm:w-32 sm:h-32 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.42)]')}`, p.dex, isShinyActive, false, isFemaleActive)}
                             </div>
@@ -18619,7 +18687,7 @@
                             <div id="fsSpriteShowcaseSpotlight" class="absolute bottom-11 w-56 sm:w-64 h-9 rounded-full ${bgMode === 'light' || bgMode === 'checker' ? 'bg-slate-900/15' : 'bg-black/38'} blur-md pointer-events-none"></div>
 
                             <!-- Großes Pokémon-Artwork -->
-                            <div class="relative z-10 flex items-center justify-center -translate-y-2">
+                            <div id="fsShowcaseSpriteWrap" data-sprite-id="${p.spriteId}" data-dex="${p.dex}" class="relative z-10 flex items-center justify-center -translate-y-2">
                                 ${stageSpriteHtml}
                             </div>
                         </div>
@@ -18630,7 +18698,7 @@
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <h4 class="text-lg sm:text-xl font-black tracking-tight ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
-                                        ${isFemaleActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-500 border border-pink-400/30 text-[10px] font-black uppercase">♀ Weiblich</span>` : ''}
+                                        ${hasFemaleSprite ? `<span id="fsSpriteFemaleBadge" class="${isFemaleActive ? 'inline-flex' : 'hidden'} items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-500 border border-pink-400/30 text-[10px] font-black uppercase">♀ Weiblich</span>` : ''}
                                         ${isShinyActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 text-[10px] font-black uppercase">${renderShinyIconSvg('w-3 h-3')} Schillernd</span>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1.5 mt-1">
