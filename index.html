@@ -8081,7 +8081,7 @@
         // 2. ANWENDUNGS-ZUSTAND & NAVIGATION / THEME LOGIK
         // =========================================================================
 
-        const TAB_ORDER = ['pokedex', 'compare', 'tierlist', 'pvp', 'raids', 'events', 'rocket', 'typechart', 'changelog', 'regionals'];
+        const TAB_ORDER = ['pokedex', 'tierlist', 'pvp', 'raids', 'events', 'rocket', 'compare', 'typechart', 'changelog', 'regionals'];
 
         const appState = {
             activeTab: 'pokedex',
@@ -27884,10 +27884,13 @@
                             </div>
                             <h2 class="text-lg sm:text-xl font-black mt-0.5">Giovanni &amp; Rocket-Bosse</h2>
                         </div>
-                        <button type="button" onclick="loadLiveRocketLineups(true)"
-                            class="themed-sub w-9 h-9 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer hover:brightness-95 transition shrink-0"
-                            title="Aktuelle Rocket Lineups neu laden">
-                            ↻
+                        <button
+                            type="button"
+                            onclick="loadLiveRocketLineups(true)"
+                            class="px-3.5 py-2 rounded-2xl bg-emerald-500 hover:brightness-105 text-white text-xs font-extrabold cursor-pointer shadow-sm transition shrink-0"
+                            title="Aktuelle Rocket Lineups neu laden"
+                        >
+                            &#8635; Live-Sync
                         </button>
                     </div>
                     <div id="pogoRocketBossesBody"></div>
