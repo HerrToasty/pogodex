@@ -8122,6 +8122,7 @@
             fsIsDmax: false,
             fsIsShadow: false,
             fsIsShiny: false,
+            fsGender: 'male',
             fsMegaLevel: 4,
             fsSubTab: 'all', // 'all' | 'moves' | 'counters' | 'levelup'
             slotA: null, // Standard-Auswahl leer
@@ -8407,7 +8408,23 @@
             });
         }
 
-        function getSpriteUrlById(spriteId, isShiny = false, fallbackDex = 1) {
+        const HOME_FEMALE_SPRITE_IDS = new Set([
+            3, 12, 19, 20, 25, 26, 41, 42, 44, 45, 64, 65, 84, 85, 97, 111, 112, 118, 119, 123,
+            129, 130, 133, 154, 165, 166, 178, 185, 186, 190, 194, 195, 198, 202, 203, 207, 208,
+            212, 214, 215, 217, 221, 224, 229, 232, 255, 256, 257, 267, 269, 272, 274, 275, 307,
+            308, 315, 316, 317, 322, 323, 332, 350, 369, 396, 397, 398, 399, 400, 401, 402, 403,
+            404, 405, 407, 415, 417, 418, 419, 424, 443, 444, 445, 449, 450, 453, 454, 456, 457,
+            459, 460, 461, 464, 465, 473, 521, 592, 593, 668, 678, 876, 902, 916, 10235
+        ]);
+
+        function hasPokemonFemaleSprite(spriteId) {
+            if (typeof spriteId === 'string' && spriteId.startsWith('http')) return false;
+            const n = Number(spriteId);
+            return Number.isFinite(n) && HOME_FEMALE_SPRITE_IDS.has(n);
+        }
+
+        function getSpriteUrlById(spriteId, isShiny = false, fallbackDex = 1, isFemale = false) {
+            const useFemale = Boolean(isFemale) && hasPokemonFemaleSprite(spriteId);
             if (isShiny) {
                 if (typeof spriteId === 'string' && spriteId.startsWith('http')) {
                     if (spriteId.includes('/other/home/') && !spriteId.includes('/shiny/')) {
@@ -8418,25 +8435,26 @@
                     }
                     return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/${fallbackDex || 1}.png`;
                 }
-                return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/${spriteId}.png`;
+                return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/shiny/${useFemale ? 'female/' : ''}${spriteId}.png`;
             }
             if (typeof spriteId === 'string' && spriteId.startsWith('http')) {
                 return spriteId;
             }
-            return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${spriteId}.png`;
+            return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${useFemale ? 'female/' : ''}${spriteId}.png`;
         }
 
-        function getFallbackSpriteUrlById(spriteId, fallbackDex = 1, isShiny = false) {
+        function getFallbackSpriteUrlById(spriteId, fallbackDex = 1, isShiny = false, isFemale = false) {
+            const useFemale = Boolean(isFemale) && hasPokemonFemaleSprite(spriteId);
             if (isShiny) {
                 if (typeof spriteId === 'string' && spriteId.startsWith('http')) {
                     return spriteId;
                 }
-                return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${spriteId}.png`;
+                return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/${useFemale ? 'female/' : ''}${spriteId}.png`;
             }
             if (typeof spriteId === 'string' && spriteId.startsWith('http')) {
                 return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/${fallbackDex || 1}.png`;
             }
-            return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${spriteId}.png`;
+            return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${useFemale ? 'female/' : ''}${spriteId}.png`;
         }
 
         function splitSpriteSizeClasses(sizeClass = 'w-12 h-12') {
@@ -8955,16 +8973,17 @@
             imgs.forEach(img => obs.observe(img));
         }
 
-        function renderSpriteImg(spriteId, name, sizeClass = 'w-12 h-12', fallbackDex = 1, isShiny = false, deferLoad = false) {
+        function renderSpriteImg(spriteId, name, sizeClass = 'w-12 h-12', fallbackDex = 1, isShiny = false, deferLoad = false, isFemale = false) {
             const safeAlt = String(name || 'Pokemon').replace(/"/g, '&quot;');
-            const primaryUrl = getSpriteUrlById(spriteId, isShiny, fallbackDex);
-            const fallbackUrl = getFallbackSpriteUrlById(spriteId, fallbackDex, isShiny);
-            const normalFallbackUrl = getSpriteUrlById(spriteId, false, fallbackDex);
+            const useFemale = Boolean(isFemale) && hasPokemonFemaleSprite(spriteId);
+            const primaryUrl = getSpriteUrlById(spriteId, isShiny, fallbackDex, useFemale);
+            const fallbackUrl = getFallbackSpriteUrlById(spriteId, fallbackDex, isShiny, useFemale);
+            const normalFallbackUrl = getSpriteUrlById(spriteId, false, fallbackDex, false);
             const { src, isWarm } = getCachedSpriteSrc(primaryUrl);
             const safeOrig = String(primaryUrl).replace(/'/g, "\\'");
             const safeFb1 = String(SPRITE_BLOB_URLS.get(fallbackUrl) || fallbackUrl).replace(/'/g, "\\'");
             const safeFb2 = String(SPRITE_BLOB_URLS.get(normalFallbackUrl) || normalFallbackUrl).replace(/'/g, "\\'");
-            const onErr = isShiny
+            const onErr = (isShiny || useFemale)
                 ? `if(!this.dataset.fb1){this.dataset.fb1='1';this.src='${safeFb1}';}else if(!this.dataset.fb2){this.dataset.fb2='1';this.src='${safeFb2}';}else{this.onerror=null;this.parentElement&&this.parentElement.classList.add('is-error');}`
                 : `if(!this.dataset.fb1){this.dataset.fb1='1';this.src='${safeFb1}';}else{this.onerror=null;this.parentElement&&this.parentElement.classList.add('is-error');}`;
             const { wrapClass, imgClass } = splitSpriteSizeClasses(sizeClass);
@@ -15595,6 +15614,15 @@
             });
         }
 
+        function setFsGender(gender) {
+            const next = gender === 'female' ? 'female' : 'male';
+            if (appState.fsGender === next) return;
+            appState.fsGender = next;
+            scheduleAfterPaint('dexGenderToggle', () => {
+                renderFsDexDetail();
+            });
+        }
+
         function setFsSpriteBgMode(mode) {
             const next = ['type', 'dark', 'light', 'checker'].includes(mode) ? mode : 'type';
             if (appState.fsSpriteBgMode === next) return;
@@ -17433,6 +17461,26 @@
             `;
 
             const isShinyActive = Boolean(appState.fsIsShiny);
+            const hasFemaleSprite = hasPokemonFemaleSprite(p.spriteId);
+            const isFemaleActive = hasFemaleSprite && appState.fsGender === 'female';
+            const genderTogglePillHtml = hasFemaleSprite ? `
+                <div class="inline-flex items-center p-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 shadow-sm" role="group" aria-label="Geschlecht umschalten (Männlich / Weiblich)">
+                    <button
+                        type="button"
+                        onclick="setFsGender('male')"
+                        aria-pressed="${!isFemaleActive}"
+                        title="Männlich (♂)"
+                        class="w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer transition ${!isFemaleActive ? 'bg-sky-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                    >♂</button>
+                    <button
+                        type="button"
+                        onclick="setFsGender('female')"
+                        aria-pressed="${isFemaleActive}"
+                        title="Weiblich (♀)"
+                        class="w-7 h-6 rounded-full inline-flex items-center justify-center text-xs font-black cursor-pointer transition ${isFemaleActive ? 'bg-pink-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                    >♀</button>
+                </div>
+            ` : '';
             const dexWeatherBoosts = getPokemonWeatherBoosts(p.types);
             const dexWeatherIconsHtml = dexWeatherBoosts.length > 0 ? `
                 <div class="flex items-center gap-1.5 shrink-0 self-start" title="Wetterboost: ${dexWeatherBoosts.map(w => w.label).join(' / ')}">
@@ -17629,7 +17677,7 @@
                                         #${String(p.dex).padStart(4, '0')}
                                     </span>
                                     ${regionalHeroPillHtml}
-                                    ${isShinyActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-amber-400/25 text-amber-200 border border-amber-300/40 text-[10px] font-black uppercase">${renderShinyIconSvg('w-3 h-3')} Shiny</span>` : ''}
+                                    ${isShinyActive ? `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-black/45 backdrop-blur-sm border border-white/20 text-amber-300 text-[10px] font-black uppercase shadow-sm">${renderShinyIconSvg('w-3 h-3')} Shiny</span>` : ''}
                                     ${!isReleased ? `<span class="px-2 py-0.5 rounded-lg bg-slate-900/75 border border-white/15 backdrop-blur-sm text-white text-[10px] font-black uppercase">${formRelease.badgeLabel}</span>` : ''}
                                 </div>
                                 ${heroRankingPillsHtml}
@@ -17640,8 +17688,9 @@
                                 <div id="fsHeroCpValue" class="text-xl sm:text-2xl font-black font-mono leading-tight drop-shadow">${formatNum(heroCp, 0)}</div>
                             </div>
 
-                            <div class="justify-self-end">
+                            <div class="justify-self-end flex flex-col items-end gap-1.5">
                                 ${dexWeatherIconsHtml}
+                                ${genderTogglePillHtml}
                             </div>
                         </div>
 
@@ -17669,7 +17718,7 @@
                             </svg>
                             <div class="pointer-events-none relative z-20 top-4 sm:top-6 w-28 h-28 sm:w-32 sm:h-32 flex items-center justify-center ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}" ${activeFormAnim ? `style="--form-fx-color: ${formFxColor};"` : ''}>
                                 ${activeFormAnim ? '<span class="form-switch-ring" aria-hidden="true"></span>' : ''}
-                                ${renderSpriteImg(p.spriteId, displayFormName, `w-28 h-28 sm:w-32 sm:h-32 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.42)]')}`, p.dex, isShinyActive)}
+                                ${renderSpriteImg(p.spriteId, displayFormName, `w-28 h-28 sm:w-32 sm:h-32 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : 'drop-shadow-[0_10px_18px_rgba(0,0,0,0.42)]')}`, p.dex, isShinyActive, false, isFemaleActive)}
                             </div>
                         </div>
                     </div>
@@ -18510,7 +18559,7 @@
             if (subTab === 'sprite') {
                 const bgMode = appState.fsSpriteBgMode || 'type';
                 const stageSpriteClass = `w-56 h-56 sm:w-72 sm:h-72 ${isShadowActive ? 'sprite-glow-crypto' : ((p.isGmax || isDmaxActive) ? 'sprite-glow-dmax' : (isShinyActive ? 'drop-shadow-[0_18px_30px_rgba(250,204,21,0.4)]' : 'drop-shadow-[0_18px_28px_rgba(0,0,0,0.48)]'))} ${activeFormAnim ? 'form-switch-sprite-anim' : 'sprite-float'}`;
-                const stageSpriteHtml = renderSpriteImg(p.spriteId, displayFormName, stageSpriteClass, p.dex, isShinyActive);
+                const stageSpriteHtml = renderSpriteImg(p.spriteId, displayFormName, stageSpriteClass, p.dex, isShinyActive, false, isFemaleActive);
 
                 const arenaStageBgValue = (isShinyActive && !isShadowActive && !p.isGmax && !isDmaxActive)
                     ? 'radial-gradient(circle at 50% 34%, #f59e0bcc 0%, #7c3aedcc 55%, #0f172af0 100%)'
@@ -18539,27 +18588,30 @@
                         <div id="fsSpriteShowcaseStage" data-arena-bg="${arenaStageBgValue}" class="relative z-0 h-[340px] sm:h-[420px] flex flex-col items-center justify-center overflow-hidden transition-all duration-300 ${spriteStageBgCls}" style="${spriteStageBgStyle}">
                             <div id="fsSpriteStageTypeOverlay" class="contents ${bgMode === 'type' ? '' : 'hidden'}">${renderHeroStageTypeOverlaySvg(p.types?.[0], `spr_${p.dex}`, stageMode)}</div>
 
-                            <!-- Top Row: #Dex links | Floating Normal / Shiny Switch rechts -->
-                            <div class="absolute top-3.5 left-4 right-4 z-20 flex items-center justify-between gap-2">
+                            <!-- Top Row: #Dex links | Floating ♂/♀ + Normal / Shiny Switch rechts -->
+                            <div class="absolute top-3.5 left-4 right-4 z-20 flex items-center justify-between gap-2 flex-wrap">
                                 <span class="px-2.5 py-1 rounded-xl bg-black/40 backdrop-blur-sm text-white font-mono text-xs font-black shadow-sm">
                                     #${String(p.dex).padStart(4, '0')}
                                 </span>
 
-                                <div class="inline-flex items-center p-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 shadow-sm" role="group" aria-label="Normal oder Shiny umschalten">
-                                    <button
-                                        type="button"
-                                        onclick="onDexShinyToggle(false)"
-                                        class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition ${!isShinyActive ? 'bg-emerald-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
-                                    >
-                                        Normal
-                                    </button>
-                                    <button
-                                        type="button"
-                                        onclick="onDexShinyToggle(true)"
-                                        class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition ${isShinyActive ? 'bg-amber-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
-                                    >
-                                        ${renderShinyIconSvg('w-3 h-3')} Shiny
-                                    </button>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    ${genderTogglePillHtml}
+                                    <div class="inline-flex items-center p-0.5 rounded-full bg-black/40 backdrop-blur-md border border-white/15 shadow-sm" role="group" aria-label="Normal oder Shiny umschalten">
+                                        <button
+                                            type="button"
+                                            onclick="onDexShinyToggle(false)"
+                                            class="px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition ${!isShinyActive ? 'bg-emerald-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                                        >
+                                            Normal
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onclick="onDexShinyToggle(true)"
+                                            class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-[11px] font-black cursor-pointer transition ${isShinyActive ? 'bg-amber-500 text-white shadow-sm' : 'text-white/80 hover:text-white'}"
+                                        >
+                                            ${renderShinyIconSvg('w-3 h-3')} Shiny
+                                        </button>
+                                    </div>
                                 </div>
                             </div>
 
@@ -18578,6 +18630,7 @@
                                 <div class="min-w-0">
                                     <div class="flex items-center gap-2 flex-wrap">
                                         <h4 class="text-lg sm:text-xl font-black tracking-tight ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
+                                        ${isFemaleActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-pink-500/15 text-pink-500 border border-pink-400/30 text-[10px] font-black uppercase">♀ Weiblich</span>` : ''}
                                         ${isShinyActive ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-500 border border-amber-400/30 text-[10px] font-black uppercase">${renderShinyIconSvg('w-3 h-3')} Schillernd</span>` : ''}
                                     </div>
                                     <div class="flex items-center gap-1.5 mt-1">
