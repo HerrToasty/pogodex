@@ -5616,7 +5616,7 @@
                     "id": "enamorus-incarnate",
                     "dex": 905,
                     "spriteId": 905,
-                    "name": "Cupidos (Inkarnationsform)",
+                    "name": "Cupidos",
                     "types": [
                               "Fee",
                               "Flug"
@@ -8279,9 +8279,15 @@
             return id === 'zacian-crowned' || id === 'zamazenta-crowned';
         }
 
+        function isEntryTherianForm(p) {
+            if (!p) return false;
+            const id = String(p.id || '').toLowerCase();
+            return id === 'tornadus-therian' || id === 'thundurus-therian' || id === 'landorus-therian' || id === 'enamorus-therian';
+        }
+
         function isSpecialNonBaseForm(p) {
             if (!p) return false;
-            if (p.isMega || p.isGmax || p.isRegionForm || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm || p.isStyleForm) return true;
+            if (p.isMega || p.isGmax || p.isRegionForm || isEntryFusionForm(p) || isEntryCrownedForm(p) || isEntryTherianForm(p) || p.isSeasonForm || p.isStyleForm) return true;
             const spNum = Number(p.spriteId);
             return Number.isFinite(spNum) && spNum > 10000 && spNum !== Number(p.dex);
         }
@@ -8812,6 +8818,7 @@
             const seasonByDex = new Map();
             const styleByDex = new Map();
             const crownedByDex = new Map();
+            const therianByDex = new Map();
             const megasByDex = new Map();
             const fusionsByDex = new Map();
             const gmaxByDex = new Map();
@@ -8835,6 +8842,7 @@
 
                 const isFusion = typeof isEntryFusionForm === 'function' && isEntryFusionForm(p);
                 const isCrowned = typeof isEntryCrownedForm === 'function' && isEntryCrownedForm(p);
+                const isTherian = typeof isEntryTherianForm === 'function' && isEntryTherianForm(p);
                 const isSpecial = typeof isSpecialNonBaseForm === 'function' && isSpecialNonBaseForm(p);
 
                 if (!p.isMega && !p.isGmax && !nonMegaGmaxByDex.has(p.dex)) {
@@ -8847,12 +8855,13 @@
                     const low = p.name.toLowerCase();
                     if (!nameLowerToBase.has(low)) nameLowerToBase.set(low, p);
                 }
-                if (p.isMega || p.isGmax || isFusion || isCrowned || p.isSeasonForm || p.isStyleForm) {
+                if (p.isMega || p.isGmax || isFusion || isCrowned || isTherian || p.isSeasonForm || p.isStyleForm) {
                     pushMapArr(relatedFormsByDex, p.dex, p);
                 }
                 if (p.isSeasonForm) pushMapArr(seasonByDex, p.dex, p);
                 if (p.isStyleForm) pushMapArr(styleByDex, p.dex, p);
                 if (isCrowned) pushMapArr(crownedByDex, p.dex, p);
+                if (isTherian) pushMapArr(therianByDex, p.dex, p);
                 if (p.isMega) {
                     pushMapArr(megasByDex, p.dex, p);
                     hasMegaByDex.add(p.dex);
@@ -8881,6 +8890,7 @@
                 seasonByDex,
                 styleByDex,
                 crownedByDex,
+                therianByDex,
                 megasByDex,
                 fusionsByDex,
                 gmaxByDex,
@@ -10720,12 +10730,13 @@
 
         function getSelectableFormsForDex(dexNum, currentBaseEntry = null) {
             const idx = getDexIndex();
-            const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry) && !isEntryCrownedForm(currentBaseEntry) && !currentBaseEntry.isSeasonForm && !currentBaseEntry.isStyleForm)
+            const base = (currentBaseEntry && !currentBaseEntry.isMega && !currentBaseEntry.isGmax && !isEntryFusionForm(currentBaseEntry) && !isEntryCrownedForm(currentBaseEntry) && !isEntryTherianForm(currentBaseEntry) && !currentBaseEntry.isSeasonForm && !currentBaseEntry.isStyleForm)
                 ? currentBaseEntry
                 : (idx.baseByDex.get(dexNum) || null);
             const seasonForms = idx.seasonByDex.get(dexNum) || [];
             const styleForms = idx.styleByDex.get(dexNum) || [];
             const crownedForms = idx.crownedByDex.get(dexNum) || [];
+            const therianForms = idx.therianByDex.get(dexNum) || [];
             const forms = [];
             if (base) {
                 const baseLabel = seasonForms.length > 0
@@ -10832,6 +10843,18 @@
                     fullName: cf.name,
                     badge: 'Formwechsel',
                     entry: cf,
+                    isFusionMode: true,
+                    isDmaxMode: false,
+                    isShadowMode: false
+                });
+            });
+            therianForms.forEach(tf => {
+                forms.push({
+                    key: tf.id,
+                    label: 'Tiergeistform',
+                    fullName: tf.name,
+                    badge: 'Formwechsel',
+                    entry: tf,
                     isFusionMode: true,
                     isDmaxMode: false,
                     isShadowMode: false
@@ -14562,7 +14585,7 @@
                 return;
             }
             const currentP = getCurrentFsPokemon();
-            const matchBase = Boolean(currentP && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm));
+            const matchBase = Boolean(currentP && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || isEntryTherianForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm));
 
             let nextSelected = null;
             if (currentP) {
@@ -14604,7 +14627,7 @@
                 const targetEntry = getDexIndex().byId.get(appState.fsSelectedDex);
                 const animKind = appState.fsIsShadow
                     ? 'crypto'
-                    : ((targetEntry?.isMega || isEntryFusionForm(targetEntry) || isEntryCrownedForm(targetEntry))
+                    : ((targetEntry?.isMega || isEntryFusionForm(targetEntry) || isEntryCrownedForm(targetEntry) || isEntryTherianForm(targetEntry))
                         ? 'mega'
                         : ((appState.fsIsDmax || targetEntry?.isGmax) ? 'max' : 'base'));
                 appState.formSwitchAnim = { ts: Date.now(), kind: animKind };
@@ -15088,8 +15111,8 @@
             const idx = getDexIndex();
 
             const filtered = FULL_DEX_LIST.filter(p => {
-                // Mega-, Fusions- (Necrozma/Kyurem), Formwechsel- (Zacian/Zamazenta), Jahreszeiten- (Sesokitz/Kronjuwild), Stil- (Choreogel) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar
-                if (p.isMega || p.isGmax || isEntryFusionForm(p) || isEntryCrownedForm(p) || p.isSeasonForm || p.isStyleForm) return false;
+                // Mega-, Fusions- (Necrozma/Kyurem), Formwechsel- (Zacian/Zamazenta), Tiergeist- (Boreos/Voltolos/Demeteros/Cupidos), Jahreszeiten- (Sesokitz/Kronjuwild), Stil- (Choreogel) und Gigadynamax-Formen sind direkt bei der Basis-Form wählbar
+                if (p.isMega || p.isGmax || isEntryFusionForm(p) || isEntryCrownedForm(p) || isEntryTherianForm(p) || p.isSeasonForm || p.isStyleForm) return false;
                 const relatedForms = idx.relatedFormsByDex.get(p.dex) || EMPTY_FORMS_ARR;
                 if (onlyForms && !isSpecialNonBaseForm(p) && relatedForms.length === 0) return false;
                 if (!onlyForms && (p.dex < minDex || p.dex > maxDex)) return false;
@@ -15726,7 +15749,7 @@
         }
 
         function renderEmbeddedDexCardHtml(p, currentP, isShinyMode) {
-            const isSelected = currentP && (currentP.id === p.id || (currentP.dex === p.dex && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm) && !p.isRegionForm));
+            const isSelected = currentP && (currentP.id === p.id || (currentP.dex === p.dex && (currentP.isMega || currentP.isGmax || isEntryFusionForm(currentP) || isEntryCrownedForm(currentP) || isEntryTherianForm(currentP) || currentP.isSeasonForm || currentP.isStyleForm) && !p.isRegionForm));
             const isReleased = isEntryReleasedInPogo(p);
             return `
                 <div
@@ -17435,7 +17458,7 @@
             const dialgaShadow = (!p.isMega && !p.isGmax && !isFusionForm && !isDmaxActive) ? (findBestDialgaDexMoveset(p, { level: 40, isShadow: true }) || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, { level: 40, isShadow: true })) : null;
             const dialgaPrimary = (isShadowActive && dialgaShadow) ? dialgaShadow : dialgaBase;
 
-            const selectableForms = getSelectableFormsForDex(p.dex, (!p.isMega && !p.isGmax && !isFusionForm) ? p : null);
+            const selectableForms = getSelectableFormsForDex(p.dex, (!p.isMega && !p.isGmax && !isFusionForm && !isEntryCrownedForm(p) && !isEntryTherianForm(p)) ? p : null);
             const activeInspectorKey = isShadowActive ? `${p.id}__crypto` : (isDmaxActive ? `${p.id}__dmax` : p.id);
             const displayFormName = isShadowActive ? `Crypto-${p.name}` : (isDmaxActive ? `Dynamax-${p.name}` : p.name);
             const formRelease = getFormReleaseStatus(p, { isShadow: isShadowActive, isDmax: isDmaxActive });
@@ -19011,7 +19034,7 @@
         //    INKL. ALLER MOVESETS, MEGA-ENTWICKLUNGEN, REGIONALFORMEN & EVOLUTIONEN
         // =========================================================================
 
-        const COMBAT_FORM_FILTER_REGEX = /PIKACHU_|CASTFORM|BURMY|WORMADAM|CHERRIM|SHELLOS|GASTRODON|ARCEUS|BASULIN|BASCULIN|DEERLING|SAWSBUCK|KELDEO|GENESECT|VIVILLON|SCATTERBUG|SPEWPA|FLABEBE|FLOETTE|FLORGES|FURFROU|PUMPKABOO|GOURGEIST|XERNEAS|ZYGARDE|ORICORIO|SILVALLY|MINIOR|MIMIKYU|MAGEARNA|CRAMORANT|TOXTRICITY|SINISTEA|POLTEAGEIST|ALCREMIE|MORPEKO|ZARUDE|MAUSHOLD|SQUAWKABILLY|TATSUGIRI|DUDUNSPARCE|GIMMIGHOUL|POLTCHAGEIST|SINISTCHA|OGERPON|TERAPAGOS|UNOWN_|SPINDA_|_FEMALE|_MALE|ROCKRUFF_DUSK|SHAYMIN_LAND|GIRATINA_ALTERED|HOOPA_CONFINED|MELOETTA_ARIA|ZACIAN_HERO|ZAMAZENTA_HERO|ENAMORUS_INCARNATE|DARMANITAN_STANDARD|WISHIWASHI_SOLO|EISCUE_NOICE|PALAFIN_ZERO|ETERNATUS_ETERNAMAX|NECROZMA_ULTRA/i;
+        const COMBAT_FORM_FILTER_REGEX = /PIKACHU_|CASTFORM|BURMY|WORMADAM|CHERRIM|SHELLOS|GASTRODON|ARCEUS|BASULIN|BASCULIN|DEERLING|SAWSBUCK|KELDEO|GENESECT|VIVILLON|SCATTERBUG|SPEWPA|FLABEBE|FLOETTE|FLORGES|FURFROU|PUMPKABOO|GOURGEIST|XERNEAS|ZYGARDE|ORICORIO|SILVALLY|MINIOR|MIMIKYU|MAGEARNA|CRAMORANT|TOXTRICITY|SINISTEA|POLTEAGEIST|ALCREMIE|MORPEKO|ZARUDE|MAUSHOLD|SQUAWKABILLY|TATSUGIRI|DUDUNSPARCE|GIMMIGHOUL|POLTCHAGEIST|SINISTCHA|OGERPON|TERAPAGOS|UNOWN_|SPINDA_|_FEMALE|_MALE|ROCKRUFF_DUSK|SHAYMIN_LAND|GIRATINA_ALTERED|HOOPA_CONFINED|MELOETTA_ARIA|ZACIAN_HERO|ZAMAZENTA_HERO|TORNADUS_INCARNATE|THUNDURUS_INCARNATE|LANDORUS_INCARNATE|ENAMORUS_INCARNATE|DARMANITAN_STANDARD|WISHIWASHI_SOLO|EISCUE_NOICE|PALAFIN_ZERO|ETERNATUS_ETERNAMAX|NECROZMA_ULTRA/i;
 
         function extractMovesFromGmObj(gmObj) {
             const fastMoves = [];
