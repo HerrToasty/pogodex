@@ -20019,21 +20019,73 @@
             return rawEn || 'Raidboss';
         }
 
+        let _dexNameSlugCacheLen = -1;
+        let _dexNameSlugCache = null;
+
+        function getDexNumberByAnyName(term) {
+            if (!term) return null;
+            const low = String(term).trim().toLowerCase();
+            if (!low) return null;
+            if (typeof EN_NAME_TO_DEX_MAP === 'object' && EN_NAME_TO_DEX_MAP[low]) {
+                return EN_NAME_TO_DEX_MAP[low];
+            }
+            const deMatch = typeof getDexIndex === 'function' ? getDexIndex().nameLowerToBase.get(low) : null;
+            if (deMatch) return deMatch.dex;
+            if (Array.isArray(FULL_DEX_LIST) && FULL_DEX_LIST.length > 0) {
+                if (!_dexNameSlugCache || _dexNameSlugCacheLen !== FULL_DEX_LIST.length) {
+                    const map = new Map();
+                    for (let i = 0; i < FULL_DEX_LIST.length; i++) {
+                        const p = FULL_DEX_LIST[i];
+                        if (!p || !p.dex) continue;
+                        const dexNum = Number(p.dex);
+                        if (p.en) {
+                            const enLow = String(p.en).toLowerCase().trim();
+                            if (!map.has(enLow)) map.set(enLow, dexNum);
+                        }
+                        if (p.id) {
+                            const idLow = String(p.id).toLowerCase().trim();
+                            if (!map.has(idLow)) map.set(idLow, dexNum);
+                            const baseSlug = idLow.split('-')[0];
+                            if (baseSlug && !map.has(baseSlug)) map.set(baseSlug, dexNum);
+                        }
+                        if (p.name) {
+                            const nmLow = String(p.name).toLowerCase().trim();
+                            if (!map.has(nmLow)) map.set(nmLow, dexNum);
+                        }
+                    }
+                    _dexNameSlugCache = map;
+                    _dexNameSlugCacheLen = FULL_DEX_LIST.length;
+                }
+                const hit = _dexNameSlugCache.get(low) || _dexNameSlugCache.get(low.replace(/[\s'.]+/g, '-').replace(/-+/g, '-'));
+                if (hit) return hit;
+            }
+            return null;
+        }
+
         function guessDexFromBossName(rawName, fallbackId) {
             if (fallbackId && Number(fallbackId) >= 1 && Number(fallbackId) <= 9999) {
                 return Number(fallbackId);
             }
             const cleaned = String(rawName || '')
-                .replace(/^(Shadow|Crypto-|Mega-|Mega|Primal|Proto-|Gigantamax|Gigadynamax-|Dynamax-|Dynamax|Alolan|Alola-|Galarian|Galar-|Hisuian|Hisui-|Paldean|Paldea-)\s*/gi, '')
-                .replace(/\s+(X|Y|Z|Origin|Altered|Therian|Incarnate|Forme|Form|\(.*\))$/gi, '')
+                .replace(/^(?:(?:Shadow|Crypto|Mega|Primal|Proto|Gigantamax|Gigadynamax|Dynamax|Alolan|Alola|Galarian|Galar|Hisuian|Hisui|Paldean|Paldea|Winter\s+Attire|Holiday\s+Attire|Holiday|Festive|Winter|Summer|Spring|Autumn|Costume|Event|Party\s+Hat|Flower\s+Crown|Detective|Sunglasses|Scarf|Bow|Hat|Clone|Klon|Armored|Rüstungs?)[\s-]+)+/gi, '')
+                .replace(/\s+(?:X|Y|Z|Origin|Altered|Therian|Incarnate|Forme|Form|\(.*\))$/gi, '')
                 .trim()
                 .toLowerCase();
-            if (EN_NAME_TO_DEX_MAP[cleaned]) return EN_NAME_TO_DEX_MAP[cleaned];
-            const deMatch = getDexIndex().nameLowerToBase.get(cleaned);
-            if (deMatch) return deMatch.dex;
-            const firstWord = cleaned.split(/\s+/)[0];
-            if (EN_NAME_TO_DEX_MAP[firstWord]) return EN_NAME_TO_DEX_MAP[firstWord];
-            return 150;
+            if (!cleaned) return null;
+            const direct = getDexNumberByAnyName(cleaned);
+            if (direct) return direct;
+            const words = cleaned.split(/\s+/).filter(Boolean);
+            if (words.length >= 2) {
+                const lastTwo = getDexNumberByAnyName(`${words[words.length - 2]} ${words[words.length - 1]}`);
+                if (lastTwo) return lastTwo;
+            }
+            if (words.length >= 1) {
+                const lastOne = getDexNumberByAnyName(words[words.length - 1]);
+                if (lastOne) return lastOne;
+                const firstOne = getDexNumberByAnyName(words[0]);
+                if (firstOne) return firstOne;
+            }
+            return null;
         }
 
         function setRaidBossTab(tab) {
@@ -21329,6 +21381,10 @@
             const wantGmax = /\b(gigantamax|gigadynamax|g-?max)\b/i.test(rawName);
             const wantMega = /\b(mega|primal|proto)\b/i.test(rawName);
             const wantArmored = /\b(armored|r[uü]stungs?)\b/i.test(rawName);
+            const wantAlola = /\balolan?\b/i.test(rawName);
+            const wantGalar = /\bgalar(?:ian)?\b/i.test(rawName);
+            const wantHisui = /\bhisui(?:an)?\b/i.test(rawName);
+            const wantPaldea = /\bpaldea(?:n)?\b/i.test(rawName);
             const isClone = /\b(clone|klon)\b/i.test(rawName);
             const isGmaxEntry = (p) => Boolean(p?.isGmax || /gmax|gigadynamax/i.test(`${p?.id || ''} ${p?.name || ''}`));
             const isSpecialFormEntry = (p) => Boolean(p?.isMega || isGmaxEntry(p) || /(alola|galar|hisui|paldea|armored|origin|therian|crowned|dawn|dusk|white|black|mega|gmax)/i.test(String(p?.id || '')));
@@ -21343,6 +21399,14 @@
                         entry = sameDex.find(isGmaxEntry) || sameDex[0];
                     } else if (wantMega) {
                         entry = sameDex.find(p => p.isMega) || sameDex[0];
+                    } else if (wantPaldea) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /paldea/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantAlola) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /alola/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantGalar) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /galar/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantHisui) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /hisui/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
                     } else {
                         entry = sameDex.find(p => !isSpecialFormEntry(p))
                             || sameDex.find(p => !p.isMega && !isGmaxEntry(p))
