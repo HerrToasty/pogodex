@@ -20042,21 +20042,73 @@
             return rawEn || 'Raidboss';
         }
 
+        let _dexNameSlugCacheLen = -1;
+        let _dexNameSlugCache = null;
+
+        function getDexNumberByAnyName(term) {
+            if (!term) return null;
+            const low = String(term).trim().toLowerCase();
+            if (!low) return null;
+            if (typeof EN_NAME_TO_DEX_MAP === 'object' && EN_NAME_TO_DEX_MAP[low]) {
+                return EN_NAME_TO_DEX_MAP[low];
+            }
+            const deMatch = typeof getDexIndex === 'function' ? getDexIndex().nameLowerToBase.get(low) : null;
+            if (deMatch) return deMatch.dex;
+            if (Array.isArray(FULL_DEX_LIST) && FULL_DEX_LIST.length > 0) {
+                if (!_dexNameSlugCache || _dexNameSlugCacheLen !== FULL_DEX_LIST.length) {
+                    const map = new Map();
+                    for (let i = 0; i < FULL_DEX_LIST.length; i++) {
+                        const p = FULL_DEX_LIST[i];
+                        if (!p || !p.dex) continue;
+                        const dexNum = Number(p.dex);
+                        if (p.en) {
+                            const enLow = String(p.en).toLowerCase().trim();
+                            if (!map.has(enLow)) map.set(enLow, dexNum);
+                        }
+                        if (p.id) {
+                            const idLow = String(p.id).toLowerCase().trim();
+                            if (!map.has(idLow)) map.set(idLow, dexNum);
+                            const baseSlug = idLow.split('-')[0];
+                            if (baseSlug && !map.has(baseSlug)) map.set(baseSlug, dexNum);
+                        }
+                        if (p.name) {
+                            const nmLow = String(p.name).toLowerCase().trim();
+                            if (!map.has(nmLow)) map.set(nmLow, dexNum);
+                        }
+                    }
+                    _dexNameSlugCache = map;
+                    _dexNameSlugCacheLen = FULL_DEX_LIST.length;
+                }
+                const hit = _dexNameSlugCache.get(low) || _dexNameSlugCache.get(low.replace(/[\s'.]+/g, '-').replace(/-+/g, '-'));
+                if (hit) return hit;
+            }
+            return null;
+        }
+
         function guessDexFromBossName(rawName, fallbackId) {
             if (fallbackId && Number(fallbackId) >= 1 && Number(fallbackId) <= 9999) {
                 return Number(fallbackId);
             }
             const cleaned = String(rawName || '')
-                .replace(/^(Shadow|Crypto-|Mega-|Mega|Primal|Proto-|Gigantamax|Gigadynamax-|Dynamax-|Dynamax|Alolan|Alola-|Galarian|Galar-|Hisuian|Hisui-|Paldean|Paldea-)\s*/gi, '')
-                .replace(/\s+(X|Y|Z|Origin|Altered|Therian|Incarnate|Forme|Form|\(.*\))$/gi, '')
+                .replace(/^(?:(?:Shadow|Crypto|Mega|Primal|Proto|Gigantamax|Gigadynamax|Dynamax|Alolan|Alola|Galarian|Galar|Hisuian|Hisui|Paldean|Paldea|Winter\s+Attire|Holiday\s+Attire|Holiday|Festive|Winter|Summer|Spring|Autumn|Costume|Event|Party\s+Hat|Flower\s+Crown|Detective|Sunglasses|Scarf|Bow|Hat|Clone|Klon|Armored|Rüstungs?)[\s-]+)+/gi, '')
+                .replace(/\s+(?:X|Y|Z|Origin|Altered|Therian|Incarnate|Forme|Form|\(.*\))$/gi, '')
                 .trim()
                 .toLowerCase();
-            if (EN_NAME_TO_DEX_MAP[cleaned]) return EN_NAME_TO_DEX_MAP[cleaned];
-            const deMatch = getDexIndex().nameLowerToBase.get(cleaned);
-            if (deMatch) return deMatch.dex;
-            const firstWord = cleaned.split(/\s+/)[0];
-            if (EN_NAME_TO_DEX_MAP[firstWord]) return EN_NAME_TO_DEX_MAP[firstWord];
-            return 150;
+            if (!cleaned) return null;
+            const direct = getDexNumberByAnyName(cleaned);
+            if (direct) return direct;
+            const words = cleaned.split(/\s+/).filter(Boolean);
+            if (words.length >= 2) {
+                const lastTwo = getDexNumberByAnyName(`${words[words.length - 2]} ${words[words.length - 1]}`);
+                if (lastTwo) return lastTwo;
+            }
+            if (words.length >= 1) {
+                const lastOne = getDexNumberByAnyName(words[words.length - 1]);
+                if (lastOne) return lastOne;
+                const firstOne = getDexNumberByAnyName(words[0]);
+                if (firstOne) return firstOne;
+            }
+            return null;
         }
 
         function setRaidBossTab(tab) {
@@ -21352,6 +21404,10 @@
             const wantGmax = /\b(gigantamax|gigadynamax|g-?max)\b/i.test(rawName);
             const wantMega = /\b(mega|primal|proto)\b/i.test(rawName);
             const wantArmored = /\b(armored|r[uü]stungs?)\b/i.test(rawName);
+            const wantAlola = /\balolan?\b/i.test(rawName);
+            const wantGalar = /\bgalar(?:ian)?\b/i.test(rawName);
+            const wantHisui = /\bhisui(?:an)?\b/i.test(rawName);
+            const wantPaldea = /\bpaldea(?:n)?\b/i.test(rawName);
             const isClone = /\b(clone|klon)\b/i.test(rawName);
             const isGmaxEntry = (p) => Boolean(p?.isGmax || /gmax|gigadynamax/i.test(`${p?.id || ''} ${p?.name || ''}`));
             const isSpecialFormEntry = (p) => Boolean(p?.isMega || isGmaxEntry(p) || /(alola|galar|hisui|paldea|armored|origin|therian|crowned|dawn|dusk|white|black|mega|gmax)/i.test(String(p?.id || '')));
@@ -21366,6 +21422,14 @@
                         entry = sameDex.find(isGmaxEntry) || sameDex[0];
                     } else if (wantMega) {
                         entry = sameDex.find(p => p.isMega) || sameDex[0];
+                    } else if (wantPaldea) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /paldea/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantAlola) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /alola/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantGalar) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /galar/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
+                    } else if (wantHisui) {
+                        entry = sameDex.find(p => !p.isMega && !isGmaxEntry(p) && /hisui/i.test(`${p.id || ''} ${p.name || ''}`)) || sameDex[0];
                     } else {
                         entry = sameDex.find(p => !isSpecialFormEntry(p))
                             || sameDex.find(p => !p.isMega && !isGmaxEntry(p))
@@ -21382,6 +21446,7 @@
             if (isClone && entry?.name && !/^klon/i.test(displayName)) {
                 displayName = `Klon-${entry.name}`;
             }
+            const isCostume = Boolean(rawItem?.isCostume || EVENT_COSTUME_NAME_RE.test(rawName));
             return {
                 id: entry?.id || null,
                 dex: entry?.dex || dexGuess || null,
@@ -21389,8 +21454,15 @@
                 name: displayName,
                 types: Array.isArray(entry?.types) && entry.types.length > 0 ? entry.types : ['Normal'],
                 canBeShiny: Boolean(rawItem?.canBeShiny),
+                isCostume,
                 rare: Boolean(rawItem?.rare)
             };
+        }
+
+        const EVENT_COSTUME_NAME_RE = /\b(?:attire|holiday|festive|winter|summer|spring|autumn|costume|wearing|party\s+hat|flower\s+crown|detective|sunglasses|scarf|beanie|cap|hat|ribbon|bowtie|bow\s+tie|tiara|visor|shirt|kurta|saree|balloon|libre|pop\s+star|rock\s+star|fashion|halloween|spooky|witch|pumpkin|santa|new\s+year|cherry\s+blossom|sakura|carnival|safari|explorer|captain|pilot|chef|doctor|scientist|sun\s+crown|moon\s+crown|studs|jacket|vest|cloak|cape|sweater|coat)\b/i;
+
+        function renderCostumeIconSvg(sizeClass = 'w-[17px] h-[17px]', title = 'Kostüm-Pokémon') {
+            return `<svg class="${sizeClass} inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${title ? ` title="${title}"` : ''}><path d="M9.6 7.4a2.5 2.5 0 1 1 4.1 1.9L12 10.7"/><path d="M12 10.7 3.2 16.4a1.4 1.4 0 0 0 .8 2.6h16a1.4 1.4 0 0 0 .8-2.6L12 10.7Z"/></svg>`;
         }
 
         function renderEventMiniStageTile(rawItem, uid) {
@@ -21400,7 +21472,7 @@
             const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
             const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `ev_${uid}`, 'normal');
             const inspectorArg = p.id ? `'${String(p.id).replace(/'/g, "\\'")}'` : (p.dex ? String(p.dex) : '');
-            const titleText = `${p.name}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
+            const titleText = `${p.name}${p.isCostume ? ' • Kostüm' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
 
             return `
                 <button type="button"
@@ -21414,6 +21486,7 @@
                             ${overlaySvg}
                             ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-9 h-9 relative z-10', p.dex || p.spriteId, false, true) : ''}
                         </span>
+                        ${p.isCostume ? `<span class="absolute -top-[3px] -left-[2px] z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.45));" title="Kostüm-Pokémon">${renderCostumeIconSvg('w-[17px] h-[17px]', 'Kostüm-Pokémon')}</span>` : ''}
                         ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
                         ${p.rare ? '<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-violet-600 text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap">Selten</span>' : ''}
                     </span>
