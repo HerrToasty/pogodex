@@ -22440,7 +22440,7 @@
                             ` : ''}
                         </div>
 
-                        <div class="flex flex-row-reverse md:flex-col items-center md:items-end justify-between md:self-stretch gap-2 pt-2 md:pt-0 border-t md:border-t-0 shrink-0" style="border-color: var(--border-color);">
+                        <div class="flex flex-row md:flex-col items-center md:items-end justify-between md:self-stretch gap-2 pt-2 md:pt-0 border-t md:border-t-0 shrink-0" style="border-color: var(--border-color);">
                             <a
                                 href="${ev.url || 'https://leekduck.com/events/'}"
                                 target="_blank"
@@ -22987,8 +22987,9 @@
                 .filter(b => b && (b.tier === '5★' || b.tier === 'Mega'))
                 .slice(0, 3)
                 .map(b => {
-                    const entry = (b.dex ? getDexIndex().byDex.get(b.dex)?.[0] : null)
-                        || (typeof resolveEventPokemonMeta === 'function' ? resolveEventPokemonMeta({ name: b.name, dex: b.dex })?.entry : null);
+                    const dexNum = Number(b.dex || b.spriteId) || 0;
+                    const entry = (dexNum ? getDexIndex().byDex.get(dexNum)?.[0] : null)
+                        || (typeof resolveEventPokemonMeta === 'function' ? resolveEventPokemonMeta({ name: b.name, dex: dexNum })?.entry : null);
                     const cp20 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 20, 15, 15, 15) : null;
                     const cp25 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 25, 15, 15, 15) : null;
                     return { tier: b.tier, name: b.name, cp20, cp25 };
@@ -23016,13 +23017,13 @@
                 if (activeBonusPills.length >= 6) break;
             }
 
-            // Top-Mega-Empfehlung für das nächste kommende Event (oder das aktuelle Haupt-Event)
-            const megaRefEv = nextUp || primaryLive;
-            const topMegaName = (() => {
-                if (!megaRefEv) return '';
-                const det = buildMergedEventDetails(megaRefEv);
-                const recs = computeEventMegaRecommendations(det, 'both')?.recs || [];
-                return recs[0]?.name || '';
+            // Top-Mega-Empfehlung (Bonbon-Boost) für das nächste kommende Event
+            const topMegaInfo = (() => {
+                if (!nextUp) return null;
+                const det = buildMergedEventDetails(nextUp);
+                const res = computeEventMegaRecommendations(det, 'both');
+                const top = res?.recs?.[0];
+                return top ? { name: top.name, hits: top.hits.length, total: res.totalTargets } : null;
             })();
 
             const todayStr = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-digit', month: 'short' }).format(new Date(now));
@@ -23043,9 +23044,6 @@
                         <div class="font-black text-xs sm:text-sm leading-snug">${escapeHtml(getLocalizedEventTitle(primaryLive))}</div>
                         ${primaryLive.dateRangeLabel ? `<div class="text-[11px] opacity-75 font-semibold">${escapeHtml(primaryLive.dateRangeLabel)}</div>` : ''}
                     </div>
-                    <button type="button" onclick="jumpToEventCardById('${escId(primaryLive)}')" class="text-left text-[11px] font-extrabold ${endingSoon ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'} hover:underline cursor-pointer">
-                        Zur Event-Karte ↓
-                    </button>
                 </div>
             ` : '';
 
@@ -23081,7 +23079,7 @@
                         ${nextUp.dateRangeLabel ? `<div class="text-[11px] opacity-75 font-semibold">${escapeHtml(nextUp.dateRangeLabel)}</div>` : ''}
                     </div>
                     <div class="flex items-center justify-between gap-2 pt-1 border-t" style="border-color: var(--border-color);">
-                        ${topMegaName ? `<span class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-pink-600 dark:text-pink-400 truncate">${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}<span class="truncate">${escapeHtml(topMegaName)}</span></span>` : '<span></span>'}
+                        ${topMegaInfo ? `<span class="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-pink-600 dark:text-pink-400 truncate" title="Beste Mega-Entwicklung für Bonbon-Boost (${topMegaInfo.hits} von ${topMegaInfo.total} Event-Pokémon)">${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}<span class="truncate"><span class="opacity-75 font-bold">Bonbon-Boost:</span> ${escapeHtml(topMegaInfo.name)} <span class="font-mono opacity-75">(${topMegaInfo.hits}/${topMegaInfo.total})</span></span></span>` : '<span></span>'}
                         <button type="button" onclick="jumpToEventCardById('${escId(nextUp)}')" class="text-[11px] font-extrabold text-sky-600 dark:text-sky-400 hover:underline cursor-pointer shrink-0">
                             Details ↓
                         </button>
@@ -23160,7 +23158,6 @@
                             <span class="font-black text-xs sm:text-sm">Heute in Pokémon GO</span>
                             <span class="text-[11px] font-mono opacity-65">${escapeHtml(todayStr)}</span>
                             ${dailyDiscovery ? `<span class="px-2 py-0.5 rounded-full ${dailyDiscovery.cls} text-[10px] font-black">${escapeHtml(dailyDiscovery.name)}</span>` : ''}
-                            ${endingSoon ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[10px] font-black">${clockIconSvg}<span>Endet bald</span></span>` : ''}
                         </div>
                         <span class="text-[11px] font-bold opacity-70 shrink-0">${expanded ? 'Ausblenden ▴' : 'Anzeigen ▾'}</span>
                     </button>
