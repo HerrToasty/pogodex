@@ -251,21 +251,19 @@
     "tropical-paradise-2026": {
       "freeBonuses": [
         "2× Raid-EP",
-        "5× Mega-Energie für die Erkundung mit Flegmon, Lahmus oder Laschoking als Kumpel nach mindestens einer Mega-Entwicklung von Lahmus"
-      ],
-      "deluxeBonuses": [
+        "5× Mega-Energie für die Erkundung mit Flegmon, Lahmus oder Laschoking als Kumpel nach mindestens einer Mega-Entwicklung von Lahmus",
         "Begegnungen mit Event-Pokémon",
         "Glücks-Ei",
         "Sonderbonbon",
         "Lahmus Mega-Energie",
-        "Zusätzliche Belohnungen",
+        "Zusätzliche Belohnungen"
+      ],
+      "deluxeBonuses": [
         "Zusätzliche Begegnungen mit Event-Pokémon",
         "Rauch",
+        "Lahmus Mega-Energie",
         "Premium-Kampf-Pässe",
-        "Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
-        "Deluxe Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
-        "Gewinne einen Raid – 100 Pkt.",
-        "Brüte ein Ei aus – 40 Pkt."
+        "Zusätzliche Belohnungen"
       ],
       "spawns": [
         {
@@ -392,7 +390,12 @@
         "Fange 10 Wasser-Typ-Pokémon POSSIBLE REWARDS Psyduck Max CP 474 Min CP 439 Shellder Max CP 463 Min CP 428 Tentacool Max CP 446 Min CP 411",
         "Fange 20 Gras- oder Wasser-Typ-Pokémon POSSIBLE REWARDS Breloom Max CP 1126 Min CP 1071 Ludicolo Max CP 995 Min CP 944 Slowbro Max CP 1090 Min CP 1037",
         "Verstärke Wasser-Typ-Pokémon 10 Mal REWARD ×25 Slowbro Mega Energy ×25",
-        "Gewinne einen Raid POSSIBLE REWARDS Cloyster Max CP 1092 Min CP 1037 Shellder Max CP 463 Min CP 428 Starmie Max CP 1107 Min CP 1053 Staryu Max CP 495 Min CP 459"
+        "Gewinne einen Raid POSSIBLE REWARDS Cloyster Max CP 1092 Min CP 1037 Shellder Max CP 463 Min CP 428 Starmie Max CP 1107 Min CP 1053 Staryu Max CP 495 Min CP 459",
+        "Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
+        "Deluxe: Fange 10 Wasser-Typ-Pokémon – 100 Pkt.",
+        "Gewinne einen Raid – 100 Pkt.",
+        "Brüte ein Ei aus – 40 Pkt.",
+        "Fange ein Pokémon – 5 Pkt."
       ],
       "titleDe": "Tropisches Paradies"
     },
@@ -1253,27 +1256,34 @@
       "freeBonuses": [
         "Begegnung mit Kyurem*",
         "Sonderbonbon-XL",
+        "Premium-Kampf-Pass",
         "Glücks-Ei",
         "Und noch mehr Extras!",
-        "Ein zeitgesteuerter Inkubator",
-        "Ein Super-Brutmaschinen",
-        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
         "1,5× EP durch steigende Freundschaftsstufen",
         "2× Freundschaftsbonusschaden bei Raids",
         "Öffne bis zu 40 Geschenke pro Tag",
         "Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
-        "Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf"
+        "Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
+        "2× Dauer für Abenteuerrauch",
+        "Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
       ],
       "deluxeBonuses": [
-        "Premium-Kampf-Pass",
-        "Gewinne einen Raid – 100 Pkt.",
-        "Brüte ein Ei aus – 40 Pkt.",
-        "Fange ein Pokémon – 5 Pkt."
+        "Eine zeitgesteuerte Brutmaschine",
+        "Eine Super-Brutmaschine",
+        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
+        "Und noch mehr Extras!",
+        "Öffne bis zu 50 Geschenke pro Tag",
+        "Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "Bewahre bis zu 20 weitere Geschenke in deiner Gegenstandstasche auf"
       ],
       "spawns": [],
       "raids": [],
       "eggs": [],
-      "research": [],
+      "research": [
+        "Gewinne einen Raid – 100 Pkt.",
+        "Brüte ein Ei aus – 40 Pkt.",
+        "Fange ein Pokémon – 5 Pkt."
+      ],
       "titleDe": "GO Pass: Dezember"
     },
     "shadow-dialga-in-shadow-raids-december-2026": {

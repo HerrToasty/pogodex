@@ -13,7 +13,8 @@ const OUT_PATH = path.resolve(process.cwd(), 'data/event-details.json');
 const MAX_EVENTS = 80;
 const CONCURRENCY = 4;
 
-const DELUXE_RE = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass|add-?on|premium|web\s*store|usd|\$\d|€\d|paid\s+timed)\b/i;
+const DELUXE_RE = /\b(deluxe|ticket|paid|pass\s*deluxe|go\s*pass\s*deluxe|add-?on|premium(?!\s*[- ]?(?:battle|kampf|raid)\s*[- ]?pass)|web\s*store|usd|\$\d|€\d|paid\s+timed)\b/i;
+const PASS_TASK_PTS_RE = /\b\d+\s*(?:PTS|Pkt\.?)\b/i;
 const RARE_RE = /\b(if you['’]?re lucky|rare|rarer|uncommon)\b/i;
 
 function decodeHtml(str) {
@@ -199,30 +200,46 @@ function parseLeekDuckHtml(html) {
       }
     } else if (/bonus|ticket|pass|deluxe|add-?on|feature/.test(secKey)) {
       const DELUXE_LEAD_RE = /\b(optional\s+us?\$|us?\$[\d.,]+\s+ticket|paid\s+ticket|event\s+ticket|ticketed\s+bonus|go\s+pass\s+deluxe|upgrade\s+to\s+(?:the\s+)?go\s+pass\s+deluxe|purchase\s+a\s+ticket|for\s+us?\$[\d.,]+)\b/i;
+      const FREE_LEAD_RE = /\b(complete\s+pass\s+tasks\s+to\s+rank\s+up|the\s+event\s+go\s+pass\s+features|reach\s+major\s+milestones\s+on\s+your\s+go\s+pass|free\s+(?:go\s+pass|version|track)|all\s+trainers\s+will\s+(?:receive|enjoy))\b/i;
+      const TIER_TITLE_RE = /^tier\s+\d+|rank\s+\d+/i;
+      let sectionDeluxeMode = DELUXE_RE.test(sec.title);
       for (const ch of chunks) {
-        const firstBonusIdx = ch.html.search(/bonus-text|<li(?![^>]*pkmn-list-item)/i);
-        const leadText = stripTags(firstBonusIdx > 0 ? ch.html.slice(0, firstBonusIdx) : '').slice(0, 420);
-        const isDeluxe = DELUXE_RE.test(sec.title) || DELUXE_RE.test(ch.title) || DELUXE_LEAD_RE.test(leadText);
-        const found = [];
-        // LeekDuck bonus-item cards
-        const bRe = /<div[^>]*class="[^"]*bonus-text[^"]*"[^>]*>([\s\S]*?)<\/div>/gi;
-        let bm;
-        while ((bm = bRe.exec(ch.html)) !== null) {
-          const txt = stripTags(bm[1]);
-          if (txt) found.push(txt);
+        const isTierChunk = TIER_TITLE_RE.test(String(ch.title || '').trim());
+        const chunkTitleIsDeluxe = DELUXE_RE.test(ch.title);
+        // Reset carry-over deluxe mode when entering a brand new non-tier subsection
+        if (!isTierChunk && ch.title && ch.title !== sec.title && !chunkTitleIsDeluxe) {
+          sectionDeluxeMode = DELUXE_RE.test(sec.title);
         }
-        // Fallback: plain list items (excluding pkmn-list-item)
-        if (found.length === 0) {
-          const liRe = /<li(?![^>]*pkmn-list-item)[^>]*>([\s\S]*?)<\/li>/gi;
-          let lm;
-          while ((lm = liRe.exec(ch.html)) !== null) {
-            const txt = stripTags(lm[1]);
-            if (txt && txt.length <= 220) found.push(txt);
+        let curDeluxe = chunkTitleIsDeluxe || sectionDeluxeMode;
+        const hasBonusCards = /class="[^"]*bonus-text[^"]*"/i.test(ch.html);
+        const tokenRe = hasBonusCards
+          ? /<(p)\b[^>]*>([\s\S]*?)<\/p>|<div[^>]*class="[^"]*(bonus-text)[^"]*"[^>]*>([\s\S]*?)<\/div>/gi
+          : /<(p)\b[^>]*>([\s\S]*?)<\/p>|<(li)(?![^>]*pkmn-list-item)[^>]*>([\s\S]*?)<\/li>/gi;
+        let tm;
+        while ((tm = tokenRe.exec(ch.html)) !== null) {
+          if (tm[1]) {
+            const pTxt = stripTags(tm[2]);
+            if (!pTxt) continue;
+            if (DELUXE_LEAD_RE.test(pTxt)) {
+              curDeluxe = true;
+              if (/strengthen\s+the\s+following\s+bonus|following\s+bonus/i.test(pTxt)) {
+                sectionDeluxeMode = true;
+              }
+            } else if (FREE_LEAD_RE.test(pTxt)) {
+              curDeluxe = false;
+              sectionDeluxeMode = false;
+            }
+          } else {
+            const txt = stripTags(tm[4]);
+            if (!txt || txt.length > 220) continue;
+            if (PASS_TASK_PTS_RE.test(txt)) {
+              result.research.push(txt);
+            } else if (curDeluxe || DELUXE_RE.test(txt)) {
+              result.deluxeBonuses.push(txt);
+            } else {
+              result.freeBonuses.push(txt);
+            }
           }
-        }
-        for (const txt of found) {
-          if (isDeluxe || DELUXE_RE.test(txt)) result.deluxeBonuses.push(txt);
-          else result.freeBonuses.push(txt);
         }
       }
     } else if (/research/.test(secKey)) {
@@ -233,7 +250,7 @@ function parseLeekDuckHtml(html) {
         while ((pm = pRe.exec(ch.html)) !== null) {
           const txt = stripTags(pm[1]);
           if (txt && txt.length >= 6 && txt.length <= 180) {
-            if (isDeluxe) result.deluxeBonuses.push(txt);
+            if (isDeluxe && !PASS_TASK_PTS_RE.test(txt)) result.deluxeBonuses.push(txt);
             else result.research.push(txt);
           }
         }
@@ -242,10 +259,10 @@ function parseLeekDuckHtml(html) {
   }
 
   const isIsolatedAttackPower = (s) => /^(?:Trainer\s*Battles?|Raid\s*Battles?|Gyms?\s*(?:and|&)\s*Raids?|Trainerk[aä]mpfe?|Raid-?K[aä]mpfe?|Arenen?\s*(?:und|&)\s*Raids?)\s*:\s*\d+\s*(?:power|St[aä]rke|Leistung|Schaden)\b/i.test(String(s || '').trim());
-  result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 12);
-  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 12);
+  result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 18);
+  result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s)).slice(0, 18);
   result.spawns = dedupeByName(result.spawns).slice(0, 24);
-  result.research = dedupeStrings(result.research).slice(0, 10);
+  result.research = dedupeStrings(result.research).slice(0, 14);
   return result;
 }
 
@@ -313,10 +330,10 @@ function mergeScrapedDuckExtra(ev, parsed) {
     }
   }
 
-  parsed.freeBonuses = dedupeStrings(parsed.freeBonuses).slice(0, 12);
-  parsed.deluxeBonuses = dedupeStrings(parsed.deluxeBonuses).slice(0, 12);
+  parsed.freeBonuses = dedupeStrings(parsed.freeBonuses).slice(0, 18);
+  parsed.deluxeBonuses = dedupeStrings(parsed.deluxeBonuses).slice(0, 18);
   parsed.spawns = dedupeByName(parsed.spawns).slice(0, 24);
-  parsed.research = dedupeStrings(parsed.research).slice(0, 10);
+  parsed.research = dedupeStrings(parsed.research).slice(0, 14);
   return parsed;
 }
 
@@ -394,8 +411,11 @@ const POGO_GLOSSARY_EN_DE = [
   [/\bRainy Lure Modules?\b/gi, 'Regen-Lockmodul'],
   [/\bGolden Lure Modules?\b/gi, 'Gold-Lockmodul'],
   [/\bLure Modules?\b/gi, 'Lockmodule'],
-  [/\bSuper Incubators?\b/gi, 'Super-Brutmaschinen'],
-  [/\bEgg Incubators?\b/gi, 'Ei-Brutmaschinen'],
+  [/\bTimed Incubators?\b/gi, 'Zeitgesteuerte Brutmaschine'],
+  [/\bSuper Incubators\b/gi, 'Super-Brutmaschinen'],
+  [/\bSuper Incubator\b/gi, 'Super-Brutmaschine'],
+  [/\bEgg Incubators\b/gi, 'Ei-Brutmaschinen'],
+  [/\bEgg Incubator\b/gi, 'Ei-Brutmaschine'],
   [/\bElite Charged TMs?\b/gi, 'Top-Lade-TM'],
   [/\bElite Fast TMs?\b/gi, 'Top-Sofort-TM'],
   [/\bCharged TMs?\b/gi, 'Lade-TM'],
@@ -727,6 +747,9 @@ function postCleanGermanText(text) {
     .replace(/\bIncarnate\s+Forme\b/gi, 'Inkarnationsform')
     .replace(/\bOrigin\s+Formes\b/gi, 'Urformen')
     .replace(/\bOrigin\s+Forme\b/gi, 'Urform')
+    .replace(/\bEin\s+Super-Brutmaschine\b/gi, 'Eine Super-Brutmaschine')
+    .replace(/\bEin\s+Ei-Brutmaschine\b/gi, 'Eine Ei-Brutmaschine')
+    .replace(/\bEin\s+Zeitgesteuerte\s+Brutmaschine\b/gi, 'Eine zeitgesteuerte Brutmaschine')
     .replace(/\s+(?:[–—-]\s*)?(\d+)\s*PTS\b/gi, ' – $1 Pkt.')
     .replace(/\s+/g, ' ')
     .trim();
