@@ -702,6 +702,7 @@ function postCleanGermanText(text) {
     .replace(/\bnach\s+mindestens\s+einmal\s+Mega\s+Evolving\b/gi, 'nach mindestens einer Mega-Entwicklung von')
     .replace(/\bMega\s+Evolving\b/gi, 'Mega-Entwicklung von')
     .replace(/\beinen\s+glänzenden\b/gi, 'ein Schillerndes')
+    .replace(/\b(glänzend)([a-zäöüß]*)\b/gi, (_, stem, suf) => `${/^[A-ZÄÖÜ]/.test(stem) ? 'Schillernd' : 'schillernd'}${suf}`)
     .replace(/\bGreat\s+League\b/gi, 'Superliga')
     .replace(/\bGroße\s+Liga\b/gi, 'Superliga')
     .replace(/\bUltra\s+League\b/gi, 'Hyperliga')
