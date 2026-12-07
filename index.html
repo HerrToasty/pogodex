@@ -18617,14 +18617,48 @@
             blue: 'Blau'
         };
 
+        const POKEAPI_VERSION_ORDER = Object.keys(POKEAPI_VERSION_DE_MAP);
+        let _staticDexFlavorMap = null;
+        let _staticDexFlavorPromise = null;
+
+        function loadStaticDexFlavorMap() {
+            if (_staticDexFlavorMap) return Promise.resolve(_staticDexFlavorMap);
+            if (_staticDexFlavorPromise) return _staticDexFlavorPromise;
+            _staticDexFlavorPromise = (async () => {
+                try {
+                    const resp = await fetch('./data/pokedex-flavor-de.json');
+                    if (!resp.ok) return null;
+                    const data = await resp.json();
+                    if (data && typeof data === 'object') {
+                        _staticDexFlavorMap = data;
+                        return data;
+                    }
+                } catch {}
+                return null;
+            })();
+            return _staticDexFlavorPromise;
+        }
+
+        function readStaticDexFlavorEntry(dex) {
+            if (!_staticDexFlavorMap) return null;
+            const row = _staticDexFlavorMap[String(dex)];
+            if (Array.isArray(row) && row[2]) {
+                return { genus: row[0] || '', versionDe: row[1] || '', text: row[2] };
+            }
+            return null;
+        }
+
         function readPokeApiFlavorCache(dex) {
+            const staticHit = readStaticDexFlavorEntry(dex);
+            if (staticHit) return staticHit;
             const key = String(dex);
-            if (_pokeApiFlavorMemCache.has(key)) return _pokeApiFlavorMemCache.get(key);
+            const mem = _pokeApiFlavorMemCache.get(key);
+            if (mem && mem.text) return mem;
             try {
                 const raw = localStorage.getItem(POKEAPI_FLAVOR_LS_KEY);
                 if (raw) {
                     const obj = JSON.parse(raw);
-                    if (obj && obj[key]) {
+                    if (obj && obj[key] && obj[key].text) {
                         _pokeApiFlavorMemCache.set(key, obj[key]);
                         return obj[key];
                     }
@@ -18634,6 +18668,7 @@
         }
 
         function writePokeApiFlavorCache(dex, entry) {
+            if (!entry || !entry.text) return;
             const key = String(dex);
             _pokeApiFlavorMemCache.set(key, entry);
             try {
@@ -18657,6 +18692,23 @@
                 .trim();
         }
 
+        function pickNewestPokeApiFlavorEntry(entries, lang) {
+            const list = entries.filter(e => e?.language?.name === lang && e?.flavor_text);
+            if (list.length === 0) return null;
+            let best = list[list.length - 1];
+            let bestRank = POKEAPI_VERSION_ORDER.indexOf(String(best?.version?.name || '').toLowerCase());
+            if (bestRank === -1) bestRank = 9999;
+            for (let i = 0; i < list.length; i++) {
+                const item = list[i];
+                const r = POKEAPI_VERSION_ORDER.indexOf(String(item?.version?.name || '').toLowerCase());
+                if (r !== -1 && r < bestRank) {
+                    bestRank = r;
+                    best = item;
+                }
+            }
+            return best;
+        }
+
         function buildDexFlavorV1InnerHtml(entry, typeColor) {
             const genusLabel = entry.genus
                 ? `<span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">${escapeHtml(entry.genus)}</span>`
@@ -18673,19 +18725,31 @@
             `;
         }
 
+        function resolveDexSpeciesNumber(p) {
+            const direct = Number(p?.dex || 0);
+            if (Number.isFinite(direct) && direct > 0 && direct <= 1025) return direct;
+            const spriteNum = Number(p?.spriteId || 0);
+            if (Number.isFinite(spriteNum) && spriteNum > 0 && spriteNum <= 1025) return spriteNum;
+            const idMatch = String(p?.id || '').match(/(\d{1,4})/);
+            if (idMatch) {
+                const n = Number(idMatch[1]);
+                if (n > 0 && n <= 1025) return n;
+            }
+            return 0;
+        }
+
         function renderDexFlavorSlotHtml(p) {
-            const dex = Number(p?.dex || 0);
-            if (!dex || dex <= 0) return '';
+            const dex = resolveDexSpeciesNumber(p);
+            if (!dex) return '';
             const typeColor = TYPE_META[p?.types?.[0]]?.color || '#10b981';
             const cached = readPokeApiFlavorCache(dex);
             if (cached && cached.text) {
-                return `<div id="fsDexFlavorSlot" data-dex="${dex}" class="themed-sub rounded-3xl px-4 sm:px-5 py-3.5 border space-y-2" style="border-color: var(--border-color);">${buildDexFlavorV1InnerHtml(cached, typeColor)}</div>`;
+                return `<div id="fsDexFlavorSlot" data-dex="${dex}" data-dex-flavor-slot="${dex}" class="themed-sub rounded-3xl px-4 sm:px-5 py-3.5 border space-y-2" style="border-color: var(--border-color);">${buildDexFlavorV1InnerHtml(cached, typeColor)}</div>`;
             }
             return `
-                <div id="fsDexFlavorSlot" data-dex="${dex}" class="themed-sub rounded-3xl px-4 sm:px-5 py-3.5 border space-y-2" style="border-color: var(--border-color);">
+                <div id="fsDexFlavorSlot" data-dex="${dex}" data-dex-flavor-slot="${dex}" class="themed-sub rounded-3xl px-4 sm:px-5 py-3.5 border space-y-2" style="border-color: var(--border-color);">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">Pokédex-Eintrag</span>
-                        <span class="text-[10px] font-bold opacity-55">Lade…</span>
+                        <span class="text-[10px] font-black uppercase tracking-wider" style="color: ${typeColor};">Lade Info…</span>
                     </div>
                     <div class="pl-3 space-y-1.5" style="border-left: 3px solid ${typeColor};">
                         <div class="h-3.5 rounded bg-slate-400/20 animate-pulse w-11/12"></div>
@@ -18698,32 +18762,45 @@
         async function fetchPokeApiFlavorDe(dex) {
             const key = String(dex);
             const cached = readPokeApiFlavorCache(dex);
-            if (cached) return cached;
+            if (cached && cached.text) return cached;
             if (_pokeApiFlavorInFlight.has(key)) return _pokeApiFlavorInFlight.get(key);
 
             const job = (async () => {
                 try {
-                    const resp = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${dex}`);
-                    if (!resp.ok) return null;
-                    const data = await resp.json();
-                    const entries = Array.isArray(data?.flavor_text_entries) ? data.flavor_text_entries : [];
-                    const deEntries = entries.filter(e => e?.language?.name === 'de' && e?.flavor_text);
-                    const picked = deEntries.length > 0
-                        ? deEntries[deEntries.length - 1]
-                        : entries.filter(e => e?.language?.name === 'en' && e?.flavor_text).slice(-1)[0];
-                    if (!picked) return null;
-                    const genera = Array.isArray(data?.genera) ? data.genera : [];
-                    const genusObj = genera.find(g => g?.language?.name === 'de') || genera.find(g => g?.language?.name === 'en');
-                    const verKey = String(picked?.version?.name || '').toLowerCase();
-                    const versionDe = POKEAPI_VERSION_DE_MAP[verKey] || (verKey ? verKey.replace(/-/g, ' ') : '');
-                    const result = {
-                        text: cleanPokeApiFlavorText(picked.flavor_text),
-                        genus: genusObj?.genus ? String(genusObj.genus).trim() : '',
-                        versionDe
-                    };
-                    if (result.text) writePokeApiFlavorCache(dex, result);
-                    return result.text ? result : null;
-                } catch {
+                    await loadStaticDexFlavorMap();
+                    const staticHit = readStaticDexFlavorEntry(dex);
+                    if (staticHit && staticHit.text) return staticHit;
+
+                    for (let attempt = 0; attempt < 2; attempt++) {
+                        if (attempt > 0) await new Promise(r => setTimeout(r, 400));
+                        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                        const timer = ctrl ? setTimeout(() => ctrl.abort(), 8000) : null;
+                        try {
+                            const resp = await fetch(`https://pokeapi.co/api/v2/pokemon-species/${dex}`, ctrl ? { signal: ctrl.signal } : undefined);
+                            if (timer) clearTimeout(timer);
+                            if (!resp.ok) continue;
+                            const data = await resp.json();
+                            const entries = Array.isArray(data?.flavor_text_entries) ? data.flavor_text_entries : [];
+                            const picked = pickNewestPokeApiFlavorEntry(entries, 'de') || pickNewestPokeApiFlavorEntry(entries, 'en');
+                            if (!picked) return null;
+                            const genera = Array.isArray(data?.genera) ? data.genera : [];
+                            const genusObj = genera.find(g => g?.language?.name === 'de') || genera.find(g => g?.language?.name === 'en');
+                            const verKey = String(picked?.version?.name || '').toLowerCase();
+                            const versionDe = POKEAPI_VERSION_DE_MAP[verKey] || (verKey ? verKey.replace(/-/g, ' ') : '');
+                            const result = {
+                                text: cleanPokeApiFlavorText(picked.flavor_text),
+                                genus: genusObj?.genus ? String(genusObj.genus).trim() : '',
+                                versionDe
+                            };
+                            if (result.text) {
+                                writePokeApiFlavorCache(dex, result);
+                                return result;
+                            }
+                            return null;
+                        } catch {
+                            if (timer) clearTimeout(timer);
+                        }
+                    }
                     return null;
                 } finally {
                     _pokeApiFlavorInFlight.delete(key);
@@ -18735,18 +18812,20 @@
         }
 
         function hydrateDexFlavorSlot(p) {
-            const dex = Number(p?.dex || 0);
-            if (!dex || dex <= 0) return;
+            const dex = resolveDexSpeciesNumber(p);
+            if (!dex) return;
             if (readPokeApiFlavorCache(dex)) return;
             const typeColor = TYPE_META[p?.types?.[0]]?.color || '#10b981';
             fetchPokeApiFlavorDe(dex).then(entry => {
-                const slot = document.getElementById('fsDexFlavorSlot');
-                if (!slot || slot.dataset.dex !== String(dex)) return;
-                if (!entry || !entry.text) {
-                    slot.remove();
-                    return;
-                }
-                slot.innerHTML = buildDexFlavorV1InnerHtml(entry, typeColor);
+                const slots = document.querySelectorAll(`[data-dex-flavor-slot="${dex}"]`);
+                if (!slots || slots.length === 0) return;
+                slots.forEach(slot => {
+                    if (!entry || !entry.text) {
+                        slot.remove();
+                        return;
+                    }
+                    slot.innerHTML = buildDexFlavorV1InnerHtml(entry, typeColor);
+                });
             });
         }
 
@@ -28006,6 +28085,7 @@
         // =========================================================================
 
         window.addEventListener('DOMContentLoaded', () => {
+            loadStaticDexFlavorMap();
             const isDark = loadThemePreference();
             document.body.classList.toggle('dark-mode', isDark);
             updateThemeIcon(isDark);
