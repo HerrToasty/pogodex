@@ -17198,14 +17198,14 @@
             });
 
             const summaryInlineHtml = leagueRows.map(({ lg, rank, rankColorCls }) => `
-                <span class="inline-flex items-center gap-1">
-                    ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-3.5 h-3.5', title: lg.name })}
+                <span class="inline-flex items-center gap-1 whitespace-nowrap shrink-0 tabular-nums">
+                    ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-3.5 h-3.5 shrink-0', title: lg.name })}
                     <span>${lg.short}</span>
                     ${rank > 0
                         ? `<strong class="${rankColorCls}">#${rank}</strong>`
                         : `<span class="opacity-55">&gt;${lg.cap}</span>`}
                 </span>
-            `).join('<span class="opacity-35">·</span>');
+            `).join('<span class="opacity-35 shrink-0">·</span>');
 
             const detailsHtml = expanded ? `
                 <div class="space-y-1 pt-1.5">
@@ -17215,9 +17215,9 @@
                                 ${renderPvpLeagueSvg(lg.iconKey, { sizeClass: 'w-4 h-4', title: lg.name })}
                                 <span class="font-bold shrink-0">${lg.short}</span>
                                 ${rank > 0 ? `
-                                    <span class="font-black ${rankColorCls} shrink-0">#${rank}</span>
-                                    <span class="opacity-65 shrink-0">${pctStr}%</span>
-                                    <span class="opacity-65 truncate">${formatNum(cp, 0)} WP · L${lvlStr}</span>
+                                    <span class="font-black ${rankColorCls} shrink-0 tabular-nums">#${rank}</span>
+                                    <span class="opacity-65 shrink-0 tabular-nums">${pctStr}%</span>
+                                    <span class="opacity-65 truncate tabular-nums">${formatNum(cp, 0)} WP · L${lvlStr}</span>
                                 ` : `
                                     <span class="opacity-55 font-sans text-[10px]">Zu hohe Basis-WP (&gt;${lg.cap})</span>
                                 `}
@@ -17238,18 +17238,17 @@
             ` : '';
 
             return `
-                <div class="pt-2 mt-1 border-t" style="border-color: var(--border-color);">
+                <div class="-ml-8 pt-2 mt-1 border-t" style="border-color: var(--border-color);">
                     <button
                         type="button"
                         onclick="toggleFsIvPvpDetails()"
                         aria-expanded="${expanded ? 'true' : 'false'}"
-                        class="w-full flex items-center justify-between gap-2 text-[11px] font-mono opacity-80 hover:opacity-100 cursor-pointer transition"
+                        class="w-full flex items-center justify-between gap-1.5 text-[11px] font-mono opacity-80 hover:opacity-100 cursor-pointer transition"
                     >
-                        <span class="flex items-center gap-2 flex-wrap">
-                            <span class="font-sans text-[10px] font-black uppercase tracking-wider opacity-65">PvP</span>
+                        <span class="flex items-center gap-1.5 flex-nowrap whitespace-nowrap min-w-0 overflow-hidden">
                             ${summaryInlineHtml}
                         </span>
-                        <span class="font-sans text-[10px] font-bold opacity-65 shrink-0">${expanded ? 'Weniger ▴' : 'Details ▾'}</span>
+                        <span class="font-sans text-[10px] font-bold opacity-65 shrink-0 whitespace-nowrap">${expanded ? 'Weniger ▴' : 'Details ▾'}</span>
                     </button>
                     ${detailsHtml}
                 </div>
