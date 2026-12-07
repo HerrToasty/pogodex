@@ -22876,8 +22876,10 @@
             if (/^aktuelles pokémon go event/i.test(norm)) return false;
             // Kontextlose Attacken-Schadenswerte (ohne Attacken-Namen) ausblenden
             if (/^(?:trainer\s*battles?|raid\s*battles?|gyms?\s*(?:and|&)\s*raids?|trainerk[aä]mpfe?|raid-?k[aä]mpfe?|arenen?\s*(?:und|&)\s*raids?)\s*:\s*\d+\s*(?:power|st[aä]rke|leistung|schaden)\b/i.test(s)) return false;
-            // Sehr kurze Einträge ohne Ziffer/Multiplikator (z.B. reine Label-Wörter) ausblenden
-            if (norm.length < 14 && !/[\d×½¼%+]/.test(norm)) return false;
+            // Sehr kurze Einträge ohne Ziffer/Multiplikator (z.B. reine Label-Wörter) ausblenden,
+            // aber echte Pokémon-GO-Belohnungs-Items (Glücks-Ei, Rauch, Sonderbonbon, Sternenstück etc.) behalten
+            const isKnownItemReward = Array.isArray(EVENT_ITEM_ICON_RULES) && EVENT_ITEM_ICON_RULES.some(r => r.re.test(s));
+            if (norm.length < 14 && !/[\d×½¼%+]/.test(norm) && !isKnownItemReward) return false;
             return true;
         }
 
