@@ -17363,6 +17363,41 @@
                     liveStatsEl.textContent = `${formatNum(Math.round(effStats.atk), 0)} ANG • ${formatNum(Math.round(effStats.def), 0)} VERT • ${formatNum(effStats.hp, 0)} KP`;
                 }
 
+                const liveCombat = findBestDialgaDexMoveset(p, {
+                    level: clamped,
+                    ivAtk,
+                    ivDef,
+                    ivHp,
+                    isShadow: isShadowActive,
+                    megaLevel: fsMegaLvl
+                }) || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, {
+                    level: clamped,
+                    ivAtk,
+                    ivDef,
+                    ivHp,
+                    isShadow: isShadowActive,
+                    megaLevel: fsMegaLvl
+                });
+                if (liveCombat) {
+                    const heroEdpsEl = document.getElementById('fsHeroEdpsVal');
+                    if (heroEdpsEl) heroEdpsEl.textContent = formatNum(liveCombat.eDps, 2);
+                    const heroEdpsSubEl = document.getElementById('fsHeroEdpsSub');
+                    if (heroEdpsSubEl) heroEdpsSubEl.textContent = `eDPS (Lvl ${lvlStr}${megaLvlBoost ? '+2' : ''})`;
+                    const heroTdoEl = document.getElementById('fsHeroTdoVal');
+                    if (heroTdoEl) heroTdoEl.textContent = formatNum(liveCombat.tdo, 0);
+
+                    const combatTitleEl = document.getElementById('fsCombatTitle');
+                    if (combatTitleEl) combatTitleEl.textContent = `Kampfleistung (${isShadowActive ? 'Crypto • ' : ''}Lvl ${lvlStr}${megaLvlBoost ? '+2' : ''} • ${ivAtk}/${ivDef}/${ivHp})`;
+                    const combatEdpsEl = document.getElementById('fsCombatEdpsVal');
+                    if (combatEdpsEl) combatEdpsEl.textContent = formatNum(liveCombat.eDps, 2);
+                    const combatDpsEl = document.getElementById('fsCombatDpsVal');
+                    if (combatDpsEl) combatDpsEl.textContent = formatNum(liveCombat.cycleDps, 2);
+                    const combatTdoEl = document.getElementById('fsCombatTdoVal');
+                    if (combatTdoEl) combatTdoEl.textContent = formatNum(liveCombat.tdo, 0);
+                    const combatTofEl = document.getElementById('fsCombatTofVal');
+                    if (combatTofEl) combatTofEl.textContent = formatNum(liveCombat.tof, 1);
+                }
+
                 const svgEl = (cached && cached.svgEl) || document.getElementById('fsHeroArcSvg');
                 if (svgEl) svgEl.setAttribute('aria-valuenow', String(clamped));
             }
@@ -17482,8 +17517,16 @@
             const cp50 = calculatePokemonCp(p.atk, p.def, p.hp, Math.min(53, 50 + megaLvlBoost), 15, 15, 15);
 
             const isFusionForm = isEntryFusionForm(p);
-            const dialgaBase = findBestDialgaDexMoveset(p, { level: 40, isShadow: false, megaLevel: fsMegaLvl }) || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, { level: 40, megaLevel: fsMegaLvl });
-            const dialgaShadow = (!p.isMega && !p.isGmax && !isFusionForm && !isDmaxActive) ? (findBestDialgaDexMoveset(p, { level: 40, isShadow: true }) || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, { level: 40, isShadow: true })) : null;
+            const fsIvs = getFsIvs();
+            const heroLvl = (typeof appState.fsHeroLevel === 'number' && !isNaN(appState.fsHeroLevel))
+                ? Math.max(1, Math.min(50, Math.round(appState.fsHeroLevel * 2) / 2))
+                : 50;
+            const dialgaBase = findBestDialgaDexMoveset(p, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, isShadow: false, megaLevel: fsMegaLvl })
+                || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, megaLevel: fsMegaLvl });
+            const dialgaShadow = (!p.isMega && !p.isGmax && !isFusionForm && !isDmaxActive)
+                ? (findBestDialgaDexMoveset(p, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, isShadow: true })
+                    || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, isShadow: true }))
+                : null;
             const dialgaPrimary = (isShadowActive && dialgaShadow) ? dialgaShadow : dialgaBase;
 
             const selectableForms = getSelectableFormsForDex(p.dex, (!p.isMega && !p.isGmax && !isFusionForm && !isEntryCrownedForm(p) && !isEntryTherianForm(p)) ? p : null);
@@ -17652,7 +17695,6 @@
             const stageBgStyle = buildDualTypeStageBg(tMeta1.color, tMeta2.color, stageMode);
             const stageArcColor = '#ffffff';
 
-            const fsIvs = getFsIvs();
             const renderFsIvRow = (label, statKey, val) => {
                 const statCol = getIvStatColor(val);
                 return `
@@ -17713,9 +17755,6 @@
                 </div>
             `;
 
-            const heroLvl = (typeof appState.fsHeroLevel === 'number' && !isNaN(appState.fsHeroLevel))
-                ? Math.max(1, Math.min(50, Math.round(appState.fsHeroLevel * 2) / 2))
-                : 50;
             const effHeroLvl = Math.min(53, heroLvl + megaLvlBoost);
             const heroCp = calculatePokemonCp(p.atk, p.def, p.hp, effHeroLvl, fsIvs.ivAtk, fsIvs.ivDef, fsIvs.ivHp);
             const heroStats = calculatePokemonEffectiveStats(p, effHeroLvl, fsIvs.ivAtk, fsIvs.ivDef, fsIvs.ivHp, isShadowActive);
@@ -17889,15 +17928,15 @@
                         <!-- In-Game 3-Spalten-Zeile: eDPS | Typen | TDO -->
                         <div class="grid grid-cols-3 items-center text-center py-1 border-b" style="border-color: var(--border-color);">
                             <div class="px-1.5 pb-2 border-r" style="border-color: var(--border-color);">
-                                <div class="text-sm sm:text-base font-black font-mono ${isShadowActive ? 'text-purple-500' : 'text-emerald-600 dark:text-emerald-400'}">${formatNum(dialgaPrimary.eDps, 2)}</div>
-                                <div class="text-[10px] font-extrabold uppercase opacity-65">eDPS (Lvl 40${megaLvlBoost ? '+2' : ''})</div>
+                                <div id="fsHeroEdpsVal" class="text-sm sm:text-base font-black font-mono ${isShadowActive ? 'text-purple-500' : 'text-emerald-600 dark:text-emerald-400'}">${formatNum(dialgaPrimary.eDps, 2)}</div>
+                                <div id="fsHeroEdpsSub" class="text-[10px] font-extrabold uppercase opacity-65">eDPS (Lvl ${heroLvlLabel}${megaLvlBoost ? '+2' : ''})</div>
                             </div>
                             <div class="px-1.5 pb-2 flex flex-col items-center justify-center">
                                 <div class="flex items-center justify-center gap-1.5">${renderTypeBadges(p.types, false)}</div>
                                 ${renderCenteredDualTypeLabel(p.types, 'text-[10px] font-extrabold uppercase opacity-70 mt-1')}
                             </div>
                             <div class="px-1.5 pb-2 border-l" style="border-color: var(--border-color);">
-                                <div class="text-sm sm:text-base font-black font-mono text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
+                                <div id="fsHeroTdoVal" class="text-sm sm:text-base font-black font-mono text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
                                 <div class="text-[10px] font-extrabold uppercase opacity-65">TDO Schaden</div>
                             </div>
                         </div>
@@ -17921,7 +17960,7 @@
                         <!-- Links: Kampfleistung -->
                         <div class="themed-card rounded-2xl p-3 space-y-2.5 border" style="border-color: var(--border-color);">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Kampfleistung ${isShadowActive ? '(Crypto • Lvl 40)' : '(Lvl 40)'}</span>
+                                <span id="fsCombatTitle" class="text-[10px] font-extrabold uppercase tracking-wider opacity-70">Kampfleistung (${isShadowActive ? 'Crypto • ' : ''}Lvl ${heroLvlLabel}${megaLvlBoost ? '+2' : ''} • ${fsIvs.ivAtk}/${fsIvs.ivDef}/${fsIvs.ivHp})</span>
                                 <span class="text-[10px] font-mono font-bold opacity-60">DialgaDex</span>
                             </div>
                             <div class="grid grid-cols-2 gap-2">
@@ -17930,7 +17969,7 @@
                                         <span class="w-2 h-2 rounded-full shrink-0" style="background:${edpsCol};"></span>
                                         <span class="text-[10px] font-extrabold uppercase opacity-70">eDPS</span>
                                     </div>
-                                    <div class="text-base font-black font-mono mt-0.5 tabular-nums ${isShadowActive ? 'text-purple-500' : 'text-emerald-600 dark:text-emerald-400'}">${formatNum(dialgaPrimary.eDps, 2)}</div>
+                                    <div id="fsCombatEdpsVal" class="text-base font-black font-mono mt-0.5 tabular-nums ${isShadowActive ? 'text-purple-500' : 'text-emerald-600 dark:text-emerald-400'}">${formatNum(dialgaPrimary.eDps, 2)}</div>
                                     <div class="text-[10px] font-semibold opacity-60 truncate">DialgaDex</div>
                                 </div>
                                 <div class="themed-sub rounded-xl p-2 border" style="border-color: var(--border-color);">
@@ -17938,7 +17977,7 @@
                                         <span class="w-2 h-2 rounded-full shrink-0" style="background:${dpsCol};"></span>
                                         <span class="text-[10px] font-extrabold uppercase opacity-70">DPS</span>
                                     </div>
-                                    <div class="text-base font-black font-mono mt-0.5 tabular-nums ${isShadowActive ? 'text-purple-500' : 'text-teal-500'}">${formatNum(dialgaPrimary.cycleDps, 2)}</div>
+                                    <div id="fsCombatDpsVal" class="text-base font-black font-mono mt-0.5 tabular-nums ${isShadowActive ? 'text-purple-500' : 'text-teal-500'}">${formatNum(dialgaPrimary.cycleDps, 2)}</div>
                                     <div class="text-[10px] font-semibold opacity-60 truncate">Comprehensive</div>
                                 </div>
                                 <div class="themed-sub rounded-xl p-2 border" style="border-color: var(--border-color);">
@@ -17946,7 +17985,7 @@
                                         <span class="w-2 h-2 rounded-full shrink-0" style="background:#f59e0b;"></span>
                                         <span class="text-[10px] font-extrabold uppercase opacity-70">TDO</span>
                                     </div>
-                                    <div class="text-base font-black font-mono mt-0.5 tabular-nums text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
+                                    <div id="fsCombatTdoVal" class="text-base font-black font-mono mt-0.5 tabular-nums text-amber-500">${formatNum(dialgaPrimary.tdo, 0)}</div>
                                     <div class="text-[10px] font-semibold opacity-60 truncate">Gesamtschaden</div>
                                 </div>
                                 <div class="themed-sub rounded-xl p-2 border" style="border-color: var(--border-color);">
@@ -17957,7 +17996,7 @@
                                     ${isMaxCard
                                         ? `<div class="text-xs font-black font-mono mt-1 tabular-nums text-rose-500">${p.isGmax ? '350 / 400 / 450' : '250 / 300 / 350'}</div>
                                            <div class="text-[10px] font-semibold opacity-60 truncate">${p.isGmax ? 'G-Max Spezial' : `D-Max (${dialgaBase.fMove.type})`}</div>`
-                                        : `<div class="text-base font-black font-mono mt-0.5 tabular-nums text-indigo-500">${formatNum(dialgaPrimary.tof, 1)}<span class="text-xs font-bold opacity-75">s</span></div>
+                                        : `<div class="text-base font-black font-mono mt-0.5 tabular-nums text-indigo-500"><span id="fsCombatTofVal">${formatNum(dialgaPrimary.tof, 1)}</span><span class="text-xs font-bold opacity-75">s</span></div>
                                            <div class="text-[10px] font-semibold opacity-60 truncate">Standzeit</div>`}
                                 </div>
                             </div>
@@ -18217,7 +18256,7 @@
                 const allCombos = [];
                 fastList.forEach(fRaw => {
                     chargedList.forEach(cRaw => {
-                        const cm = computeDialgaDexMetrics(p, fRaw, cRaw, { level: 40, isShadow: false, megaLevel: fsMegaLvl });
+                        const cm = computeDialgaDexMetrics(p, fRaw, cRaw, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, isShadow: isShadowActive, megaLevel: fsMegaLvl });
                         if (cm) allCombos.push(cm);
                     });
                 });
