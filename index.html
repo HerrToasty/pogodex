@@ -22615,7 +22615,7 @@
                 if (extra.researchbreakthrough?.name) collectFeatured([{ name: extra.researchbreakthrough.name, canBeShiny: extra.researchbreakthrough.canBeShiny }], 'Durchbruch');
                 if (Array.isArray(extra.researchbreakthrough?.list)) collectFeatured(extra.researchbreakthrough.list, 'Durchbruch');
 
-                if (featuredDexIds.length === 0) {
+                if (featuredDexIds.length === 0 && category !== 'GO Kampfliga') {
                     const words = String(item.name || '').split(/[\s:,-]+/);
                     words.forEach(w => {
                         const d = EN_NAME_TO_DEX_MAP[w.toLowerCase()];
@@ -22705,13 +22705,20 @@
             if (!Array.isArray(events) || events.length === 0) return events;
             const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9äöüß]+/g, ' ').trim();
 
-            // 1. Mit LilyDex-Beschreibungen & Dex-Nummern anreichern, wenn ScrapedDuck generisch ist
+            // 1. Mit LilyDex-Beschreibungen anreichern (nur bei engem Titel-Match; keine Fallback-Sprites injizieren)
             if (Array.isArray(lilyEventsRaw) && lilyEventsRaw.length > 0) {
                 events.forEach(ev => {
                     const evNorm = norm(ev.title);
+                    if (!evNorm) return;
                     const match = lilyEventsRaw.find(le => {
                         const lNorm = norm(le.title || le.summary);
-                        return lNorm && (lNorm === evNorm || lNorm.includes(evNorm) || evNorm.includes(lNorm));
+                        if (!lNorm) return false;
+                        if (lNorm === evNorm) return true;
+                        if (lNorm.includes(evNorm) || evNorm.includes(lNorm)) {
+                            const ratio = Math.min(lNorm.length, evNorm.length) / Math.max(lNorm.length, evNorm.length);
+                            return ratio >= 0.75;
+                        }
+                        return false;
                     });
                     if (!match) return;
                     const descLines = String(match.description || '')
@@ -22723,9 +22730,6 @@
                         descLines.forEach(tr => {
                             if (tr && !ev.bonuses.includes(tr)) ev.bonuses.push(tr);
                         });
-                    }
-                    if (Array.isArray(match.pokemonDexNrs) && match.pokemonDexNrs.length > 0 && (!ev.featuredEntries || ev.featuredEntries.length === 0)) {
-                        ev.featuredSprites = [...new Set([...match.pokemonDexNrs, ...(ev.featuredSprites || [])])].slice(0, 4);
                     }
                 });
             }
