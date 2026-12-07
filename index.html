@@ -21746,23 +21746,29 @@
                         <div class="space-y-2.5">
                             ${details.raids.map((grp, gi) => {
                                 const rawTier = String(grp.tier || '').trim();
-                                const isCryptoTier = /crypto|shadow/i.test(rawTier);
-                                const isMegaTier = /mega|proto|primal/i.test(rawTier);
+                                const grpPokes = Array.isArray(grp.pokemon) ? grp.pokemon : [];
+                                const allMegaPokes = grpPokes.length > 0 && grpPokes.every(pk => /\b(mega|proto|primal)\b/i.test(String(pk?.name || '')));
+                                const allCryptoPokes = grpPokes.length > 0 && grpPokes.every(pk => /\b(crypto|shadow)\b/i.test(String(pk?.name || '')));
+                                const isCryptoTier = /crypto|shadow/i.test(rawTier) || ((!rawTier || rawTier === 'Raids') && allCryptoPokes);
+                                const isMegaTier = /mega|proto|primal/i.test(rawTier) || ((!rawTier || rawTier === 'Raids') && allMegaPokes);
+                                const displayTier = isCryptoTier
+                                    ? (rawTier && rawTier !== 'Raids' ? rawTier : 'Crypto')
+                                    : (isMegaTier ? (rawTier && rawTier !== 'Raids' ? rawTier : 'Mega') : rawTier);
                                 const tierCls = isCryptoTier
                                     ? 'bg-purple-500/15 text-purple-600 dark:text-purple-400'
                                     : (isMegaTier
                                         ? 'bg-pink-500/15 text-pink-600 dark:text-pink-400'
                                         : 'bg-rose-500/15 text-rose-600 dark:text-rose-400');
                                 const tierLabel = isCryptoTier
-                                    ? `${renderShadowSvg({ sizeClass: 'w-3.5 h-3.5', monochrome: true, title: rawTier })}<span>${escapeHtml(rawTier)}</span>`
+                                    ? `${renderShadowSvg({ sizeClass: 'w-3.5 h-3.5', monochrome: true, title: displayTier })}<span>${escapeHtml(displayTier)}</span>`
                                     : (isMegaTier
-                                        ? `${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}<span>${escapeHtml(rawTier)}</span>`
-                                        : (rawTier && rawTier !== 'Raids' ? escapeHtml(rawTier) : renderRaidIconSvg('w-4 h-4', 'Raids')));
+                                        ? `${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}<span>${escapeHtml(displayTier)}</span>`
+                                        : (displayTier && displayTier !== 'Raids' ? escapeHtml(displayTier) : renderRaidIconSvg('w-4 h-4', 'Raids')));
                                 return `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black min-w-[44px] text-center mt-2 shrink-0" title="${escapeHtml(rawTier || 'Raids')}">${tierLabel}</span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black min-w-[44px] text-center mt-2 shrink-0" title="${escapeHtml(displayTier || 'Raids')}">${tierLabel}</span>
                                     <div class="flex flex-wrap gap-2 flex-1">
-                                        ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_rb_${gi}_${pi}`)).join('')}
+                                        ${grpPokes.map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_rb_${gi}_${pi}`)).join('')}
                                     </div>
                                 </div>
                             `;
