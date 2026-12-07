@@ -12094,6 +12094,29 @@
             sechs: '6', sieben: '7', acht: '8', neun: '9', zehn: '10'
         };
 
+        const EVENT_BONUS_MULT_RE = /(?<![\p{L}\p{N}\/])(\d+(?:[.,]\d+)?\s*[×xX]|[×xX]\s*\d+(?:[.,]\d+)?|1\/[234]|[½¼⅓]|\+?\d+(?:[.,]\d+)?\s*%)(?![\p{L}\p{N}\/])/gu;
+
+        function formatEventPlainTextSegmentHtml(text) {
+            const s = String(text || '');
+            if (!s) return '';
+            let res = '';
+            let lastIdx = 0;
+            EVENT_BONUS_MULT_RE.lastIndex = 0;
+            let m;
+            while ((m = EVENT_BONUS_MULT_RE.exec(s)) !== null) {
+                if (m.index > lastIdx) {
+                    res += escapeHtml(s.slice(lastIdx, m.index));
+                }
+                const norm = m[0].replace(/\s*[xX]$/, '×').replace(/^[xX]\s*/, '×');
+                res += `<strong class="font-extrabold">${escapeHtml(norm)}</strong>`;
+                lastIdx = m.index + m[0].length;
+            }
+            if (lastIdx < s.length) {
+                res += escapeHtml(s.slice(lastIdx));
+            }
+            return res;
+        }
+
         function formatEventTextWithItemIconsHtml(rawText, sizeClass = 'w-4 h-4') {
             const src = String(rawText || '');
             if (!src) return '';
@@ -12117,7 +12140,7 @@
                 }
 
                 if (!bestMatch) {
-                    out += escapeHtml(sub);
+                    out += formatEventPlainTextSegmentHtml(sub);
                     break;
                 }
 
@@ -12162,7 +12185,7 @@
                     consumeEnd += trailM[0].length;
                 }
 
-                out += escapeHtml(prefix);
+                out += formatEventPlainTextSegmentHtml(prefix);
 
                 if (bestRule.badgeType === 'ep') {
                     const epChipHtml = `<span class="inline-flex items-center justify-center px-[5px] py-[1px] rounded-full text-white text-[10.5px] font-black leading-[1.2] tracking-[0.03em]" style="background:#f19e38;">EP</span>`;
