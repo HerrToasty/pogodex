@@ -22994,15 +22994,18 @@
                     return { tier: b.tier, name: b.name, cp20, cp25 };
                 });
 
-            // Kombinierte aktive Gratis-Boni aus allen laufenden Events (kompakt & dedupliziert)
+            // Kombinierte echte Gameplay-Boni aus allen laufenden Events (nur Multiplikatoren, Limits & aktive Boosts)
+            const REAL_ACTIVE_BONUS_RE = /(\b\d+(?:[.,]\d+)?\s*(?:×|x\b)|\b1\/[234]\b|\b\d+\s*%|\bbis zu \d+\b|\b(?:schlüpf-?distanz|dauer|spezialtausch|geschenke?\s+pro\s+tag|weitere\s+geschenke|raid-?p[aä]sse?\s+pro\s+tag|fern-?raid|erhöhte[rns]?\s+(?:ep|sternenstaub|chance|limits?))\b)/i;
+            const NON_ACTIVE_BONUS_RE = /\b(duolingo|melde dich|nimm bis|absolviere|beende die quest|beginn:|ende:|ortszeit|web\s*store|angebotscode)\b/i;
             const activeBonusPills = [];
             const seenBonus = new Set();
             for (const ev of liveEvents) {
                 const det = buildMergedEventDetails(ev);
                 for (const b of (det.freeBonuses || [])) {
                     const clean = String(b || '').trim();
-                    if (!clean || clean.length > 68) continue;
-                    if (/^(und noch mehr|zusätzliche|begegnung)/i.test(clean)) continue;
+                    if (!clean || clean.length > 78) continue;
+                    if (NON_ACTIVE_BONUS_RE.test(clean)) continue;
+                    if (!REAL_ACTIVE_BONUS_RE.test(clean)) continue;
                     const k = clean.toLowerCase();
                     if (!seenBonus.has(k)) {
                         seenBonus.add(k);
