@@ -25441,6 +25441,20 @@
 
             card.innerHTML = `
             <div class="space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full bg-fuchsia-500/15 text-fuchsia-600 dark:text-fuchsia-400 text-[10px] font-extrabold uppercase tracking-wider">
+                                Mega- &amp; Proto-Entwicklungen • Lv. 1–4
+                            </span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black mt-0.5 inline-flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-full inline-flex items-center justify-center text-white shrink-0" style="background: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);">${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}</span>
+                            <span>Mega-Level- &amp; Energie-Planer</span>
+                        </h2>
+                    </div>
+                </div>
+
                 <!-- Zeile 1: Kopf-Paar (Pokémon-Auswahl | Fehlende Mega-Energie) -->
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
                     <div role="button" tabindex="0" onclick="openMegaPlannerPickerModal()" onkeydown="if(event.key==='Enter'||event.key===' ')openMegaPlannerPickerModal()" title="Klicken, um Mega- oder Proto-Pokémon auszuwählen" class="group w-full flex items-center gap-3 px-4 py-3 rounded-2xl themed-sub border text-left cursor-pointer hover:border-emerald-400 transition" style="border-color: var(--border-color);">
@@ -25699,6 +25713,20 @@
             const saveTip = cost > bestCost ? `Spart ${formatNum(cost - bestCost, 0)} Staub ab 4♥!` : '';
 
             card.innerHTML = `
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider">
+                                Sternenstaub • Glücks-Chance • IV-Floor
+                            </span>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black mt-0.5 inline-flex items-center gap-2">
+                            ${renderTradeIconSvg('w-5 h-5')}
+                            <span>Tauschkosten- &amp; Glücks-Rechner</span>
+                        </h2>
+                    </div>
+                </div>
+
                 <!-- 1. Offizielle 5 Pokémon GO Freundschafts-Herzen -->
                 <div class="text-center space-y-2.5 pt-0.5">
                     <div class="text-[11px] font-extrabold uppercase tracking-widest opacity-70">
