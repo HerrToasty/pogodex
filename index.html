@@ -21892,7 +21892,7 @@
                                         : (displayTier && displayTier !== 'Raids' ? escapeHtml(displayTier) : renderRaidIconSvg('w-4 h-4', 'Raids')));
                                 return `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black w-[72px] whitespace-nowrap text-center mt-2 shrink-0" title="${escapeHtml(displayTier || 'Raids')}">${tierLabel}</span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black w-[76px] whitespace-nowrap text-center mt-2 shrink-0" title="${escapeHtml(displayTier || 'Raids')}">${tierLabel}</span>
                                     <div class="flex flex-wrap gap-2 flex-1">
                                         ${grpPokes.map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_rb_${gi}_${pi}`)).join('')}
                                     </div>
@@ -21909,7 +21909,7 @@
                         <div class="space-y-2.5">
                             ${details.eggs.map((grp, gi) => `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black w-[72px] whitespace-nowrap text-center mt-2 shrink-0">${renderPokemonEggSvg(grp.dist || '2 km', 'w-4 h-4')}<span>${escapeHtml(grp.dist || 'Eier')}</span></span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10.5px] font-black w-[76px] whitespace-nowrap text-center mt-2 shrink-0">${renderPokemonEggSvg(grp.dist || '2 km', 'w-4 h-4')}<span>${escapeHtml(grp.dist || 'Eier')}</span></span>
                                     <div class="flex flex-wrap gap-2 flex-1">
                                         ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_eg_${gi}_${pi}`)).join('')}
                                     </div>
