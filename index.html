@@ -21745,10 +21745,22 @@
                         <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-70">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>Event-Raidbosse &amp; Kämpfe</span></div>
                         <div class="space-y-2.5">
                             ${details.raids.map((grp, gi) => {
-                                const tierLabel = grp.tier && grp.tier !== 'Raids' ? escapeHtml(grp.tier) : renderRaidIconSvg('w-4 h-4', 'Raids');
+                                const rawTier = String(grp.tier || '').trim();
+                                const isCryptoTier = /crypto|shadow/i.test(rawTier);
+                                const isMegaTier = /mega|proto|primal/i.test(rawTier);
+                                const tierCls = isCryptoTier
+                                    ? 'bg-purple-500/15 text-purple-600 dark:text-purple-400'
+                                    : (isMegaTier
+                                        ? 'bg-pink-500/15 text-pink-600 dark:text-pink-400'
+                                        : 'bg-rose-500/15 text-rose-600 dark:text-rose-400');
+                                const tierLabel = isCryptoTier
+                                    ? `${renderShadowSvg({ sizeClass: 'w-3.5 h-3.5', monochrome: true, title: rawTier })}<span>${escapeHtml(rawTier)}</span>`
+                                    : (isMegaTier
+                                        ? `${renderIngameMegaHelixIconSvg('w-3.5 h-3.5')}<span>${escapeHtml(rawTier)}</span>`
+                                        : (rawTier && rawTier !== 'Raids' ? escapeHtml(rawTier) : renderRaidIconSvg('w-4 h-4', 'Raids')));
                                 return `
                                 <div class="flex items-start gap-2.5 flex-wrap">
-                                    <span class="inline-flex items-center justify-center px-2 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10.5px] font-black min-w-[44px] text-center mt-2 shrink-0" title="${escapeHtml(grp.tier || 'Raids')}">${tierLabel}</span>
+                                    <span class="inline-flex items-center justify-center gap-1 px-2 py-1 rounded-lg ${tierCls} text-[10.5px] font-black min-w-[44px] text-center mt-2 shrink-0" title="${escapeHtml(rawTier || 'Raids')}">${tierLabel}</span>
                                     <div class="flex flex-wrap gap-2 flex-1">
                                         ${(grp.pokemon || []).map((pk, pi) => renderEventMiniStageTile(pk, `${safeDomId}_rb_${gi}_${pi}`)).join('')}
                                     </div>
