@@ -2045,6 +2045,15 @@
                             <button type="button" onclick="setFsDexSubTab('sprite')" data-fstab="sprite" class="fs-subtab-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer shrink-0">
                                 Sprite
                             </button>
+                            <button
+                                type="button"
+                                onclick="copyCurrentInspectorShareLink(this)"
+                                class="ml-auto p-1.5 rounded-lg opacity-40 hover:opacity-90 hover:bg-black/5 dark:hover:bg-white/10 transition cursor-pointer inline-flex items-center justify-center shrink-0"
+                                title="Direktlink zu diesem Pokémon kopieren"
+                                aria-label="Direktlink zu diesem Pokémon kopieren"
+                            >
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            </button>
                         </div>
                     </div>
 
@@ -17949,20 +17958,9 @@
 
                     <!-- IN-GAME BOTTOM SHEET -->
                     <div class="relative z-10 -mt-7 rounded-t-[2rem] themed-card px-4 sm:px-5 pt-7 pb-4 sm:pb-5 space-y-4" style="box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);">
-                        <button
-                            type="button"
-                            onclick="copyCurrentInspectorShareLink(this)"
-                            class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl themed-sub border hover:border-emerald-500/60 text-[11px] font-extrabold opacity-75 hover:opacity-100 transition cursor-pointer"
-                            style="border-color: var(--border-color);"
-                            title="Direktlink zu diesem Pokémon kopieren"
-                            aria-label="Direktlink zu diesem Pokémon kopieren"
-                        >
-                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                            <span data-share-label class="hidden sm:inline">Teilen</span>
-                        </button>
                         <!-- Name + Mint KP-Balken + Dynamische Kampfwerte -->
                         <div class="text-center space-y-1.5 ${activeFormAnim ? 'form-switch-info-anim' : ''}">
-                            <h4 class="text-xl sm:text-2xl font-black tracking-tight px-10 sm:px-20 ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
+                            <h4 class="text-xl sm:text-2xl font-black tracking-tight ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
                             <div class="max-w-[280px] mx-auto">
                                 <div class="h-2 rounded-full bg-emerald-500/20 overflow-hidden">
                                     <div class="h-full w-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-400"></div>
@@ -22486,12 +22484,11 @@
                                 <button
                                     type="button"
                                     onclick="copyEventShareLink('${safeRawIdArg}', this)"
-                                    class="p-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center justify-center opacity-75 hover:opacity-100 transition cursor-pointer"
-                                    style="border-color: var(--border-color);"
+                                    class="p-1.5 rounded-lg opacity-40 hover:opacity-90 hover:bg-black/5 dark:hover:bg-white/10 inline-flex items-center justify-center transition cursor-pointer"
                                     title="Direktlink zu diesem Event kopieren"
                                     aria-label="Direktlink zu diesem Event kopieren"
                                 >
-                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                                 </button>
                             </div>
                             ${details.hasDetails ? `
@@ -29069,15 +29066,14 @@
                 if (!btnEl) return;
                 if (btnEl._shareResetTimer) clearTimeout(btnEl._shareResetTimer);
                 if (!btnEl.dataset.origHtml) btnEl.dataset.origHtml = btnEl.innerHTML;
-                const hasLabel = Boolean(btnEl.querySelector('[data-share-label]'));
-                btnEl.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400', 'opacity-100');
-                btnEl.innerHTML = hasLabel
-                    ? '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-share-label>Kopiert</span>'
-                    : '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+                const origSvg = btnEl.querySelector('svg');
+                const sizeCls = origSvg && origSvg.classList.contains('w-4') ? 'w-4 h-4' : 'w-3.5 h-3.5';
+                btnEl.classList.add('text-emerald-500', 'opacity-100');
+                btnEl.innerHTML = `<svg class="${sizeCls} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
                 btnEl._shareResetTimer = setTimeout(() => {
-                    btnEl.classList.remove('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400', 'opacity-100');
+                    btnEl.classList.remove('text-emerald-500', 'opacity-100');
                     if (btnEl.dataset.origHtml) btnEl.innerHTML = btnEl.dataset.origHtml;
-                }, 1800);
+                }, 1600);
             };
 
             if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
