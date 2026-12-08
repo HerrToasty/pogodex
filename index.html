@@ -16457,6 +16457,9 @@
                 DEX_RANKING_CACHE.stamp = '';
                 DEX_RANKING_CACHE.raidOverall = null;
                 DEX_RANKING_CACHE.raidByType = {};
+                if (typeof pendingDeepLinkDexParams !== 'undefined' && pendingDeepLinkDexParams) {
+                    setTimeout(() => tryApplyPendingDexDeepLink(), 0);
+                }
             }
         }
 
@@ -19772,9 +19775,81 @@
             }
         }
 
+        const LIVE_DEX_CACHE_KEY = 'pogoLiveDexCache_v1';
+        const LIVE_DEX_CACHE_TTL_MS = 15 * 60 * 1000;
+
+        function saveLiveDexCache(gmSourceName) {
+            try {
+                const payload = {
+                    ts: Date.now(),
+                    source: gmSourceName || 'GameMaster',
+                    dex: FULL_DEX_LIST,
+                    evo: EVOLUTION_CHAINS_DATA,
+                    enMap: EN_NAME_TO_DEX_MAP,
+                    megaEn: MEGA_ENERGY_LVL1_BY_DEX,
+                    superMax: SUPER_MAX_MEGA_PLUS_MOVES,
+                    sets: {
+                        rel: [...LIVE_RELEASED_DEX_SET],
+                        mega: [...LIVE_RELEASED_MEGA_SET],
+                        megaKeys: [...LIVE_RELEASED_MEGA_KEYS],
+                        shadow: [...LIVE_RELEASED_SHADOW_SET],
+                        formIds: [...LIVE_RELEASED_FORM_IDS],
+                        dmaxElig: [...LIVE_DMAX_ELIGIBLE_DEX_SET],
+                        dmaxRel: [...LIVE_DMAX_RELEASED_DEX_SET],
+                        gmaxRel: [...LIVE_RELEASED_GMAX_DEX_SET]
+                    }
+                };
+                localStorage.setItem(LIVE_DEX_CACHE_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function tryRestoreLiveDexCache() {
+            try {
+                const raw = localStorage.getItem(LIVE_DEX_CACHE_KEY);
+                if (!raw) return false;
+                const c = JSON.parse(raw);
+                if (!c || !Array.isArray(c.dex) || c.dex.length < 100 || !Number.isFinite(c.ts)) return false;
+                if ((Date.now() - c.ts) >= LIVE_DEX_CACHE_TTL_MS) return false;
+
+                FULL_DEX_LIST.splice(0, FULL_DEX_LIST.length, ...c.dex);
+                if (c.evo && typeof c.evo === 'object') Object.assign(EVOLUTION_CHAINS_DATA, c.evo);
+                if (c.enMap && typeof c.enMap === 'object') Object.assign(EN_NAME_TO_DEX_MAP, c.enMap);
+                if (c.megaEn && typeof c.megaEn === 'object') Object.assign(MEGA_ENERGY_LVL1_BY_DEX, c.megaEn);
+                if (c.superMax && typeof c.superMax === 'object') Object.assign(SUPER_MAX_MEGA_PLUS_MOVES, c.superMax);
+                if (c.sets && typeof c.sets === 'object') {
+                    if (Array.isArray(c.sets.rel)) LIVE_RELEASED_DEX_SET = new Set(c.sets.rel);
+                    if (Array.isArray(c.sets.mega)) LIVE_RELEASED_MEGA_SET = new Set(c.sets.mega);
+                    if (Array.isArray(c.sets.megaKeys)) LIVE_RELEASED_MEGA_KEYS = new Set(c.sets.megaKeys);
+                    if (Array.isArray(c.sets.shadow)) LIVE_RELEASED_SHADOW_SET = new Set(c.sets.shadow);
+                    if (Array.isArray(c.sets.formIds)) LIVE_RELEASED_FORM_IDS = new Set(c.sets.formIds);
+                    if (Array.isArray(c.sets.dmaxElig)) LIVE_DMAX_ELIGIBLE_DEX_SET = new Set(c.sets.dmaxElig);
+                    if (Array.isArray(c.sets.dmaxRel)) LIVE_DMAX_RELEASED_DEX_SET = new Set(c.sets.dmaxRel);
+                    if (Array.isArray(c.sets.gmaxRel)) LIVE_RELEASED_GMAX_DEX_SET = new Set(c.sets.gmaxRel);
+                }
+
+                invalidateDexRankingCache(false);
+                appState.gmDexLoaded = true;
+                appState.lastDexSyncTs = c.ts;
+                const timeStr = new Date(c.ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+                updateDexLiveBadge('live', `Live ${c.source || 'GameMaster'} • ${timeStr} Uhr`);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
         async function loadAll1025NationalDexPokemon(forceRefresh = false) {
             if (!forceRefresh && appState.dexSyncPromise) {
                 return appState.dexSyncPromise;
+            }
+            if (!forceRefresh) {
+                if (appState.gmDexLoaded && (Date.now() - (appState.lastDexSyncTs || 0)) < LIVE_DEX_CACHE_TTL_MS) {
+                    return;
+                }
+                if (tryRestoreLiveDexCache()) {
+                    refreshOpenUiAfterDexSync(false);
+                    return;
+                }
             }
 
             const statusEl = document.getElementById('dexCountStatus');
@@ -20233,6 +20308,7 @@
                     invalidateDexRankingCache(false);
                     appState.gmDexLoaded = true;
                     appState.lastDexSyncTs = Date.now();
+                    saveLiveDexCache(gmSourceName);
                     const nowStr = new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
                     updateDexLiveBadge('live', `Live ${gmSourceName} • ${nowStr} Uhr`);
                     refreshOpenUiAfterDexSync(true);
@@ -29111,6 +29187,39 @@
             copyTextToClipboardWithFeedback(buildEventShareUrl(rawEventId), btnEl);
         }
 
+        let pendingDeepLinkDexParams = null;
+
+        function resolveDeepLinkPokemon(rawId) {
+            if (!rawId) return null;
+            const idx = typeof getDexIndex === 'function' ? getDexIndex() : null;
+            if (idx && idx.byId.has(rawId)) return idx.byId.get(rawId);
+            const lower = rawId.toLowerCase();
+            const exactCi = FULL_DEX_LIST.find(p => String(p.id).toLowerCase() === lower);
+            if (exactCi) return exactCi;
+            const asNum = /^\d+$/.test(rawId) ? Number(rawId) : null;
+            if (asNum !== null) {
+                return idx?.nonMegaGmaxByDex?.get(asNum)
+                    || idx?.byDex?.get(asNum)?.[0]
+                    || FULL_DEX_LIST.find(p => Number(p.dex) === asNum && !p.isMega && !p.isGmax)
+                    || FULL_DEX_LIST.find(p => Number(p.dex) === asNum)
+                    || FULL_DEX_LIST.find(p => Number(p.spriteId) === asNum)
+                    || null;
+            }
+            return null;
+        }
+
+        function tryApplyPendingDexDeepLink() {
+            if (!pendingDeepLinkDexParams) return false;
+            const cfg = pendingDeepLinkDexParams;
+            const match = resolveDeepLinkPokemon(cfg.rawId);
+            if (!match) return false;
+            pendingDeepLinkDexParams = null;
+            appState.fsIsShiny = cfg.wantShiny;
+            appState.fsGender = cfg.wantFemale ? 'female' : 'male';
+            openPokemonInInspector(match.id || match.dex, cfg.subTab, cfg.wantShadow, cfg.wantDmax);
+            return true;
+        }
+
         function applyInitialUrlDeepLink() {
             const params = new URLSearchParams(window.location.search || '');
             if (![...params.keys()].length) return false;
@@ -29132,16 +29241,16 @@
             }
 
             if (rawId) {
-                const asNum = /^\d+$/.test(rawId) ? Number(rawId) : null;
-                const match = POKEMON_DB.find(p => String(p.id).toLowerCase() === rawId.toLowerCase())
-                    || (asNum !== null ? POKEMON_DB.find(p => Number(p.dex) === asNum && !p.isMega && !p.isGmax) || POKEMON_DB.find(p => Number(p.dex) === asNum) : null);
+                const subTab = validSubTabs.includes(rawSubTab) ? rawSubTab : 'all';
+                const match = resolveDeepLinkPokemon(rawId);
                 if (match) {
                     appState.fsIsShiny = wantShiny;
                     appState.fsGender = wantFemale ? 'female' : 'male';
-                    const subTab = validSubTabs.includes(rawSubTab) ? rawSubTab : 'all';
                     openPokemonInInspector(match.id || match.dex, subTab, wantShadow, wantDmax);
                     return true;
                 }
+                pendingDeepLinkDexParams = { rawId, subTab, wantShadow, wantDmax, wantShiny, wantFemale };
+                return false;
             }
 
             if (rawTab && TAB_ORDER.includes(rawTab) && rawTab !== appState.activeTab) {
@@ -29178,11 +29287,14 @@
             if (cmpT2) cmpT2.value = 'NONE';
             renderCmpBossTypeButtons();
 
-            // Init Ansichten: Nur den aktiven Pokédex-Tab sofort rendern (inaktive Tabs werden bei Bedarf in switchTab gerendert)
-            renderFsDexDetail();
+            // Init Ansichten: Gecachten Live-Dex (15 Min TTL) sofort wiederherstellen, damit Direktlinks & Reloads ohne erneuten Sync starten
+            tryRestoreLiveDexCache();
             renderEmbeddedDex(false);
+            const handledByDeepLink = applyInitialUrlDeepLink();
+            if (!handledByDeepLink) {
+                renderFsDexDetail();
+            }
             markTabClean('pokedex');
-            applyInitialUrlDeepLink();
             initTabSwipeGestures();
             initCookieNoticeBanner();
 
