@@ -21108,9 +21108,12 @@
         }
 
         function extractLiveMaxBossesFromEvents() {
-            const curatedMaxFallback = CURATED_RAID_BOSSES_FALLBACK.filter(b => b.tier === 'Max');
             const eventMaxBosses = [];
             (EVENTS_DATA || []).forEach((ev, idx) => {
+                const rt = typeof computeEventRealtimeState === 'function'
+                    ? computeEventRealtimeState(ev.startIso, ev.endIso, ev.status)
+                    : { status: ev.status };
+                if (rt.status !== 'LIVE') return;
                 const title = String(ev.title || '');
                 if (!/dynamax|gigantamax|eternamax|max-montag|max monday|max battle/i.test(title + ' ' + ev.category)) return;
                 const isGmax = /gigantamax|g-max/i.test(title);
@@ -21145,11 +21148,7 @@
                     endIso: ev.endIso || null
                 });
             });
-            const merged = [...eventMaxBosses];
-            curatedMaxFallback.forEach(fb => {
-                if (!merged.some(m => m.spriteId === fb.spriteId)) merged.push(fb);
-            });
-            return merged;
+            return eventMaxBosses;
         }
 
         function refreshRaidBossGermanNames() {
@@ -21184,7 +21183,7 @@
 
             // Optional als schnelle Sofort-Vorschau (< 30 Min alt), blockiert aber NIEMALS den frischen API-Abruf
             try {
-                const cached = JSON.parse(localStorage.getItem('pogoLiveRaidsCache_v4') || 'null');
+                const cached = JSON.parse(localStorage.getItem('pogoLiveRaidsCache_v5') || 'null');
                 if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.ts < 24 * 60 * 60 * 1000)) {
                     recentCache = cached;
                     if (!forceRefresh && (Date.now() - cached.ts < 30 * 60 * 1000)) {
@@ -21281,7 +21280,7 @@
                     if (badge) badge.textContent = `Quelle: Live ${sourceLabel} (${finalBosses.length} aktive Bosse)`;
                     if (syncTimeEl) syncTimeEl.textContent = `Live: ${nowStr} Uhr`;
                     try {
-                        localStorage.setItem('pogoLiveRaidsCache_v4', JSON.stringify({
+                        localStorage.setItem('pogoLiveRaidsCache_v5', JSON.stringify({
                             ts: Date.now(),
                             sourceLabel,
                             items: finalBosses
