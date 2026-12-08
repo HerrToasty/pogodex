@@ -12224,11 +12224,15 @@
         function formatEventTextWithItemIconsHtml(rawText, sizeClass = 'w-4 h-4') {
             const fullSrc = String(rawText || '');
             if (!fullSrc) return '';
-            const rankBadgeM = fullSrc.match(/^\((Ab\s+Pass-Rang\s+\d+|GO-Pass\s+Meilenstein)\)\s*(.+)$/i);
+            const rankBadgeM = fullSrc.match(/^\((?:Ab\s+Pass-Rang\s+(\d+)|GO-Pass\s+Meilenstein)\)\s*(.+)$/i);
             const src = rankBadgeM ? rankBadgeM[2] : fullSrc;
-            let out = rankBadgeM
-                ? `<span class="inline-flex items-center px-1.5 py-[1px] mr-1 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-mono text-[10px] font-black align-middle whitespace-nowrap">${escapeHtml(rankBadgeM[1])}</span>`
-                : '';
+            let out = '';
+            if (rankBadgeM) {
+                const rankNum = rankBadgeM[1];
+                const badgeLabel = rankNum ? `${rankNum}+` : 'Pass';
+                const badgeTitle = rankNum ? `Ab GO-Pass-Rang ${rankNum}` : 'GO-Pass Meilenstein';
+                out = `<span class="inline-flex items-center gap-0.5 px-1.5 py-[1px] mr-1 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35 font-mono text-[10px] font-black leading-none align-middle whitespace-nowrap" title="${badgeTitle}">${renderPassIconSvg('w-3 h-3', '')}<span>${badgeLabel}</span></span>`;
+            }
             let pos = 0;
 
             while (pos < src.length) {
@@ -15208,12 +15212,12 @@
         }
 
         const EMBEDDED_DEX_SORT_OPTIONS = [
-            { key: 'DEX',  label: 'Pokédex-Nummer',        shortAsc: '#0001', shortDesc: '#1025', ascVal: 'DEX',      descVal: 'DEX_DESC', defaultDir: 'asc',  icon: '#' },
-            { key: 'NAME', label: 'Alphabetisch',          shortAsc: 'A–Z',   shortDesc: 'Z–A',   ascVal: 'AZ',       descVal: 'ZA',       defaultDir: 'asc',  icon: 'Az' },
-            { key: 'EDPS', label: 'DialgaDex eDPS (Meta)', shortAsc: 'eDPS',  shortDesc: 'eDPS',  ascVal: 'EDPS_ASC', descVal: 'EDPS',     defaultDir: 'desc', icon: '⚡' },
-            { key: 'TDO',  label: 'DialgaDex TDO',         shortAsc: 'TDO',   shortDesc: 'TDO',   ascVal: 'TDO_ASC',  descVal: 'TDO',      defaultDir: 'desc', icon: '🛡' },
-            { key: 'CP',   label: 'WP (Lvl 40)',           shortAsc: 'WP',    shortDesc: 'WP',    ascVal: 'CP_ASC',   descVal: 'CP',       defaultDir: 'desc', icon: '★' },
-            { key: 'ATK',  label: 'Angriff (ATK)',         shortAsc: 'ATK',   shortDesc: 'ATK',   ascVal: 'ATK_ASC',  descVal: 'ATK',      defaultDir: 'desc', icon: '⚔' }
+            { key: 'DEX',  label: 'Pokédex-Nummer',           shortAsc: '#0001', shortDesc: '#1025', ascVal: 'DEX',      descVal: 'DEX_DESC', defaultDir: 'asc',  icon: '#' },
+            { key: 'NAME', label: 'Alphabetisch',             shortAsc: 'A–Z',   shortDesc: 'Z–A',   ascVal: 'AZ',       descVal: 'ZA',       defaultDir: 'asc',  icon: 'Az' },
+            { key: 'EDPS', label: 'DialgaDex eDPS (Meta)',    shortAsc: 'eDPS',  shortDesc: 'eDPS',  ascVal: 'EDPS_ASC', descVal: 'EDPS',     defaultDir: 'desc', icon: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4.5 13.5h6L9.5 22 19.5 10.5h-6L13 2z"/></svg>' },
+            { key: 'TDO',  label: 'DialgaDex TDO',            shortAsc: 'TDO',   shortDesc: 'TDO',   ascVal: 'TDO_ASC',  descVal: 'TDO',      defaultDir: 'desc', icon: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5L4.5 5.5v6c0 4.6 3.2 8.8 7.5 10 4.3-1.2 7.5-5.4 7.5-10v-6L12 2.5z"/></svg>' },
+            { key: 'CP',   label: 'Wettkampfpunkte (Lvl 40)', shortAsc: 'WP',    shortDesc: 'WP',    ascVal: 'CP_ASC',   descVal: 'CP',       defaultDir: 'desc', icon: '<span class="text-[9.5px] font-black tracking-tight leading-none">WP</span>' },
+            { key: 'ATK',  label: 'Angriff (ATK)',            shortAsc: 'ATK',   shortDesc: 'ATK',   ascVal: 'ATK_ASC',  descVal: 'ATK',      defaultDir: 'desc', icon: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M9.5 17.5L21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/></svg>' }
         ];
         let embeddedDexSortKey = 'DEX';
         let embeddedDexSortDir = 'asc';
@@ -23117,11 +23121,11 @@
                     ]
                 },
                 2: {
-                    name: 'Showcases-Dienstag',
+                    name: 'Showcase-Dienstag',
                     time: '10:00–20:00 Uhr',
                     cls: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
                     bonuses: [
-                        'Bis zu 5 PokéStop-Showcases gleichzeitig teilnehmen'
+                        'An bis zu 5 PokéStop-Showcases gleichzeitig teilnehmen'
                     ]
                 },
                 3: {
