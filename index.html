@@ -2077,7 +2077,7 @@
                             </button>
                         </div>
                         <h2 id="tierlistHeaderTitle" class="text-lg sm:text-xl font-black mt-0.5">
-                            Top-6 Angreifer (18 Typen)
+                            Top-6 Angreifer
                         </h2>
                         <p id="tierlistModeSub" class="hidden text-xs font-semibold mt-0.5" style="color: var(--text-muted);"></p>
                     </div>
@@ -14210,7 +14210,7 @@
             if (headerTitle) {
                 headerTitle.textContent = isMaxTankMode
                     ? 'Top-6 Max-Tanks (Generalisten & 18 Boss-Typen)'
-                    : (isMaxMode ? 'Top-6 Max-Angreifer (18 Typen)' : 'Top-6 Angreifer (18 Typen)');
+                    : (isMaxMode ? 'Top-6 Max-Angreifer' : 'Top-6 Angreifer');
             }
             if (modeSub) {
                 if (isMaxTankMode) {
@@ -15424,14 +15424,14 @@
                 title: 'Region / Zone filtern',
                 onChange: () => renderRegionalsView(),
                 options: [
-                    { val: 'ALL',         badge: '🌍', label: 'Alle Regionen & Zonen',     short: 'Alle Regionen & Zonen' },
+                    { val: 'ALL',         badge: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>', label: 'Alle Regionen & Zonen',     short: 'Alle Regionen & Zonen' },
                     { val: 'Europa',      badge: 'EU', label: 'Europa',                    short: 'Europa' },
                     { val: 'Nordamerika', badge: 'NA', label: 'Nordamerika',               short: 'Nordamerika' },
                     { val: 'Südamerika',  badge: 'SA', label: 'Mittel- & Südamerika',      short: 'Mittel- & Südamerika' },
                     { val: 'Asien',       badge: 'AS', label: 'Asien',                     short: 'Asien' },
                     { val: 'Afrika',      badge: 'AF', label: 'Afrika & Naher Osten',      short: 'Afrika & Naher Osten' },
                     { val: 'Ozeanien',    badge: 'OC', label: 'Australien & Ozeanien',     short: 'Australien & Ozeanien' },
-                    { val: 'Hemisphäre',  badge: '🌐', label: 'Hemisphären / Global-Split', short: 'Hemisphären / Global-Split' }
+                    { val: 'Hemisphäre',  badge: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3 12h18"/></svg>', label: 'Hemisphären / Global-Split', short: 'Hemisphären / Global-Split' }
                 ]
             },
             regionalSourceFilter: {
@@ -15441,8 +15441,8 @@
                 onChange: () => renderRegionalsView(),
                 options: [
                     { val: 'ALL',     badge: 'All', label: 'Alle Verfügbarkeiten',   short: 'Alle Verfügbarkeiten' },
-                    { val: 'Wildnis', badge: '🌿',  label: 'Wildnis',                short: 'Wildnis' },
-                    { val: 'Raid',    badge: '⚔',   label: '5★ Raid / Ultrabestie',  short: '5★ Raid / Ultrabestie' },
+                    { val: 'Wildnis', badge: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c8 0 14-5 14-14-9 0-14 6-14 14Z"/><path d="M5 19l7-7"/></svg>',  label: 'Wildnis',                short: 'Wildnis' },
+                    { val: 'Raid',    badge: '<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/><path d="M9.5 17.5 21 6V3h-3L6.5 14.5"/><path d="M11 19l-6-6"/><path d="M8 16l-4 4"/><path d="M5 21l-2-2"/></svg>',   label: '5★ Raid / Ultrabestie',  short: '5★ Raid / Ultrabestie' },
                     { val: 'Spezial', badge: '✦',   label: 'Eier / Formwechsel',     short: 'Eier / Formwechsel' }
                 ]
             }
@@ -17881,7 +17881,7 @@
                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-sky-500/35 hover:bg-sky-500/55 border border-sky-200/50 backdrop-blur-sm text-white text-[10px] font-black cursor-pointer transition shadow-sm"
                     title="Regionales Pokémon: ${escReg(regionalEntry.regionLabel)} (${escReg(regionalEntry.source)}) – Auf Weltkarte anzeigen"
                 >
-                    <span aria-hidden="true">🌍</span>
+                    <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18"/><path d="M12 3a13.5 13.5 0 0 0 0 18"/></svg>
                     <span>Regional · ${escReg(regionalEntry.zone)}</span>
                     <span class="opacity-80" aria-hidden="true">↗</span>
                 </button>
@@ -17949,9 +17949,20 @@
 
                     <!-- IN-GAME BOTTOM SHEET -->
                     <div class="relative z-10 -mt-7 rounded-t-[2rem] themed-card px-4 sm:px-5 pt-7 pb-4 sm:pb-5 space-y-4" style="box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);">
+                        <button
+                            type="button"
+                            onclick="copyCurrentInspectorShareLink(this)"
+                            class="absolute top-3.5 right-3.5 sm:top-4 sm:right-4 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl themed-sub border hover:border-emerald-500/60 text-[11px] font-extrabold opacity-75 hover:opacity-100 transition cursor-pointer"
+                            style="border-color: var(--border-color);"
+                            title="Direktlink zu diesem Pokémon kopieren"
+                            aria-label="Direktlink zu diesem Pokémon kopieren"
+                        >
+                            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                            <span data-share-label class="hidden sm:inline">Teilen</span>
+                        </button>
                         <!-- Name + Mint KP-Balken + Dynamische Kampfwerte -->
                         <div class="text-center space-y-1.5 ${activeFormAnim ? 'form-switch-info-anim' : ''}">
-                            <h4 class="text-xl sm:text-2xl font-black tracking-tight ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
+                            <h4 class="text-xl sm:text-2xl font-black tracking-tight px-10 sm:px-20 ${isShadowActive ? 'text-purple-500' : ''}">${displayFormName}</h4>
                             <div class="max-w-[280px] mx-auto">
                                 <div class="h-2 rounded-full bg-emerald-500/20 overflow-hidden">
                                     <div class="h-full w-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-400"></div>
@@ -18104,7 +18115,7 @@
                     <div class="relative z-10 grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div class="themed-card rounded-xl p-2.5 px-3 flex items-center justify-between gap-2 border" style="border-color: var(--border-color);">
                             <div class="flex items-center gap-2 min-w-0">
-                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0 text-sm font-black" aria-hidden="true">👣</span>
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/15 text-emerald-500 flex items-center justify-center shrink-0" aria-hidden="true">${renderMegaWalkIconSvg('w-4 h-4')}</span>
                                 <div class="min-w-0">
                                     <div class="text-[10px] font-extrabold uppercase opacity-70">Kumpel-Distanz</div>
                                     <div class="text-xs font-black inline-flex items-center gap-1"><span>1</span>${renderPokemonCandySvg(p.dex, { sizeClass: 'w-3.5 h-3.5 shrink-0', title: `${p.name}-Bonbon` })}<span>pro Laufzyklus</span></div>
@@ -22461,16 +22472,28 @@
                         </div>
 
                         <div class="flex flex-row md:flex-col items-center md:items-end justify-between md:self-stretch gap-2 pt-2 md:pt-0 border-t md:border-t-0 shrink-0" style="border-color: var(--border-color);">
-                            <a
-                                href="${ev.url || 'https://leekduck.com/events/'}"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center gap-1 transition"
-                                style="border-color: var(--border-color);"
-                            >
-                                <span>LeekDuck</span>
-                                <span>&#8599;</span>
-                            </a>
+                            <div class="inline-flex items-center gap-1.5">
+                                <a
+                                    href="${ev.url || 'https://leekduck.com/events/'}"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="px-3 py-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center gap-1 transition"
+                                    style="border-color: var(--border-color);"
+                                >
+                                    <span>LeekDuck</span>
+                                    <span>&#8599;</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    onclick="copyEventShareLink('${safeRawIdArg}', this)"
+                                    class="p-1.5 rounded-xl themed-card border hover:border-emerald-500/50 text-xs font-extrabold inline-flex items-center justify-center opacity-75 hover:opacity-100 transition cursor-pointer"
+                                    style="border-color: var(--border-color);"
+                                    title="Direktlink zu diesem Event kopieren"
+                                    aria-label="Direktlink zu diesem Event kopieren"
+                                >
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                                </button>
+                            </div>
                             ${details.hasDetails ? `
                                 <button
                                     type="button"
@@ -23295,6 +23318,12 @@
             }
 
             container.innerHTML = list.map(ev => renderEventCardHtml(ev)).join('');
+
+            if (pendingDeepLinkEventId && EVENTS_CARD_LOOKUP[pendingDeepLinkEventId]) {
+                const targetEventId = pendingDeepLinkEventId;
+                pendingDeepLinkEventId = null;
+                setTimeout(() => jumpToEventCardById(targetEventId), 40);
+            }
         }
 
         function translateEventBonusToGerman(rawText) {
@@ -29003,6 +29032,128 @@
         }
 
         // =========================================================================
+        // 6b. TEILBARE DIREKTLINKS (URL DEEP-LINKS)
+        // =========================================================================
+        let pendingDeepLinkEventId = null;
+
+        function buildShareBaseUrl() {
+            return `${window.location.origin}${window.location.pathname}`;
+        }
+
+        function buildInspectorShareUrl() {
+            const p = typeof getCurrentFsPokemon === 'function' ? getCurrentFsPokemon() : null;
+            const params = new URLSearchParams();
+            params.set('tab', 'pokedex');
+            if (p) {
+                params.set('id', String(p.id || p.dex));
+            } else if (appState.fsSelectedDex != null) {
+                params.set('id', String(appState.fsSelectedDex));
+            }
+            if (appState.fsIsShadow) params.set('shadow', '1');
+            if (appState.fsIsDmax) params.set('dmax', '1');
+            if (appState.fsIsShiny) params.set('shiny', '1');
+            if (appState.fsGender === 'female') params.set('female', '1');
+            if (appState.fsSubTab && appState.fsSubTab !== 'all') params.set('subtab', appState.fsSubTab);
+            return `${buildShareBaseUrl()}?${params.toString()}`;
+        }
+
+        function buildEventShareUrl(rawEventId) {
+            const params = new URLSearchParams();
+            params.set('tab', 'events');
+            if (rawEventId) params.set('event', String(rawEventId));
+            return `${buildShareBaseUrl()}?${params.toString()}`;
+        }
+
+        function copyTextToClipboardWithFeedback(text, btnEl) {
+            const finishFeedback = () => {
+                if (!btnEl) return;
+                if (btnEl._shareResetTimer) clearTimeout(btnEl._shareResetTimer);
+                if (!btnEl.dataset.origHtml) btnEl.dataset.origHtml = btnEl.innerHTML;
+                const hasLabel = Boolean(btnEl.querySelector('[data-share-label]'));
+                btnEl.classList.add('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400', 'opacity-100');
+                btnEl.innerHTML = hasLabel
+                    ? '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-share-label>Kopiert</span>'
+                    : '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+                btnEl._shareResetTimer = setTimeout(() => {
+                    btnEl.classList.remove('border-emerald-500', 'text-emerald-600', 'dark:text-emerald-400', 'opacity-100');
+                    if (btnEl.dataset.origHtml) btnEl.innerHTML = btnEl.dataset.origHtml;
+                }, 1800);
+            };
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+                navigator.clipboard.writeText(text).then(finishFeedback).catch(() => {
+                    fallbackCopyShareText(text);
+                    finishFeedback();
+                });
+            } else {
+                fallbackCopyShareText(text);
+                finishFeedback();
+            }
+        }
+
+        function fallbackCopyShareText(text) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            } catch (e) {}
+        }
+
+        function copyCurrentInspectorShareLink(btnEl) {
+            copyTextToClipboardWithFeedback(buildInspectorShareUrl(), btnEl);
+        }
+
+        function copyEventShareLink(rawEventId, btnEl) {
+            copyTextToClipboardWithFeedback(buildEventShareUrl(rawEventId), btnEl);
+        }
+
+        function applyInitialUrlDeepLink() {
+            const params = new URLSearchParams(window.location.search || '');
+            if (![...params.keys()].length) return false;
+
+            const rawTab = (params.get('tab') || '').trim().toLowerCase();
+            const rawId = (params.get('id') || params.get('dex') || '').trim();
+            const rawEvent = (params.get('event') || '').trim();
+            const wantShadow = params.get('shadow') === '1' || params.get('shadow') === 'true';
+            const wantDmax = params.get('dmax') === '1' || params.get('dmax') === 'true';
+            const wantShiny = params.get('shiny') === '1' || params.get('shiny') === 'true';
+            const wantFemale = params.get('female') === '1' || params.get('female') === 'true';
+            const rawSubTab = (params.get('subtab') || '').trim().toLowerCase();
+            const validSubTabs = ['all', 'moves', 'levelup', 'counters', 'sprite'];
+
+            if (rawEvent) {
+                pendingDeepLinkEventId = rawEvent;
+                switchTab('events', null, { immediateRender: true, skipScrollReset: true });
+                return true;
+            }
+
+            if (rawId) {
+                const asNum = /^\d+$/.test(rawId) ? Number(rawId) : null;
+                const match = POKEMON_DB.find(p => String(p.id).toLowerCase() === rawId.toLowerCase())
+                    || (asNum !== null ? POKEMON_DB.find(p => Number(p.dex) === asNum && !p.isMega && !p.isGmax) || POKEMON_DB.find(p => Number(p.dex) === asNum) : null);
+                if (match) {
+                    appState.fsIsShiny = wantShiny;
+                    appState.fsGender = wantFemale ? 'female' : 'male';
+                    const subTab = validSubTabs.includes(rawSubTab) ? rawSubTab : 'all';
+                    openPokemonInInspector(match.id || match.dex, subTab, wantShadow, wantDmax);
+                    return true;
+                }
+            }
+
+            if (rawTab && TAB_ORDER.includes(rawTab) && rawTab !== appState.activeTab) {
+                switchTab(rawTab, null, { immediateRender: true, skipScrollReset: true });
+                return true;
+            }
+            return false;
+        }
+
+        // =========================================================================
         // 7. INITIALISIERUNG BEIM SEITENSTART (INKL. AUTO-LIVE-SYNC & TIMER)
         // =========================================================================
 
@@ -29033,6 +29184,7 @@
             renderFsDexDetail();
             renderEmbeddedDex(false);
             markTabClean('pokedex');
+            applyInitialUrlDeepLink();
             initTabSwipeGestures();
             initCookieNoticeBanner();
 
