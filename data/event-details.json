@@ -250,8 +250,8 @@
     },
     "tropical-paradise-2026": {
       "freeBonuses": [
-        "2× Raid-EP",
-        "5× Mega-Energie für die Erkundung mit Flegmon, Lahmus oder Laschoking als Kumpel nach mindestens einer Mega-Entwicklung von Lahmus",
+        "(Ab Pass-Rang 10) 2× Raid-EP",
+        "(Ab Pass-Rang 20) 5× Mega-Energie für die Erkundung mit Flegmon, Lahmus oder Laschoking als Kumpel nach mindestens einer Mega-Entwicklung von Lahmus",
         "Begegnungen mit Event-Pokémon",
         "Glücks-Ei",
         "Sonderbonbon",
@@ -477,9 +477,9 @@
     "pokemon-champions-celebration-event-2026": {
       "freeBonuses": [
         "Erhöhte Chance, Kecleon an PokéStops zu treffen",
-        "7× GO-Transporter-Energie pro Stunde gewonnen, um ein Pokémon von Pokémon GO zu Pokémon HOME zu schicken",
-        "2× Bonbons für das Fangen von Pokémon*",
-        "3.000 zusätzliche EP durch Abschluss von Raid-Kämpfen",
+        "(Ab Pass-Rang 1) 7× GO-Transporter-Energie pro Stunde gewonnen, um ein Pokémon von Pokémon GO zu Pokémon HOME zu schicken",
+        "(Ab Pass-Rang 10) 2× Bonbons für das Fangen von Pokémon*",
+        "(Ab Pass-Rang 20) 3.000 zusätzliche EP durch Abschluss von Raid-Kämpfen",
         "Begegnungen mit Event-Pokémon",
         "Goldene Himmihbeere",
         "Silberne Sananabeere",
@@ -487,7 +487,7 @@
         "Und noch mehr Extras!"
       ],
       "deluxeBonuses": [
-        "Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen",
+        "(Ab Pass-Rang 20) Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen",
         "Zusätzliche Begegnungen mit noch mehr Pokémon!",
         "Premium-Kampf-Pässe",
         "Top-Lade-TM",
@@ -1011,8 +1011,8 @@
     },
     "winter-holiday-2026": {
       "freeBonuses": [
-        "1/2 Schlüpf-Distanz, wenn während des Events Eier in eine Brutmaschine gelegt werden",
-        "1,5× EP von Raid-Kämpfen",
+        "(Ab Pass-Rang 1) 1/2 Schlüpf-Distanz, wenn während des Events Eier in eine Brutmaschine gelegt werden",
+        "(Ab Pass-Rang 20) 1,5× EP von Raid-Kämpfen",
         "Begegnungen mit Event-Pokémon",
         "Premium-Kampf-Pass",
         "Goldene Himmihbeere",
@@ -1020,8 +1020,8 @@
         "Zusätzliche Belohnungen"
       ],
       "deluxeBonuses": [
-        "2× Sternenstaub beim Öffnen von Geschenken",
-        "Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen",
+        "(Ab Pass-Rang 1) 2× Sternenstaub beim Öffnen von Geschenken",
+        "(Ab Pass-Rang 20) Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen",
         "Zusätzliche Begegnungen mit Event-Pokémon",
         "Ein Event-Avatar-Artikel",
         "Firnontor Mega-Energie",
@@ -1259,22 +1259,22 @@
         "Premium-Kampf-Pass",
         "Glücks-Ei",
         "Und noch mehr Extras!",
-        "1,5× EP durch steigende Freundschaftsstufen",
-        "2× Freundschaftsbonusschaden bei Raids",
-        "Öffne bis zu 40 Geschenke pro Tag",
-        "Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
-        "Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
-        "2× Dauer für Abenteuerrauch",
-        "Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
+        "(Ab Pass-Rang 1) 1,5× EP durch steigende Freundschaftsstufen",
+        "(Ab Pass-Rang 1) 2× Freundschaftsbonusschaden bei Raids",
+        "(Ab Pass-Rang 25) Öffne bis zu 40 Geschenke pro Tag",
+        "(Ab Pass-Rang 25) Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "(Ab Pass-Rang 25) Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
+        "(Ab Pass-Rang 50) 2× Dauer für Abenteuerrauch",
+        "(Ab Pass-Rang 75) Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
       ],
       "deluxeBonuses": [
         "Eine zeitgesteuerte Brutmaschine",
         "Eine Super-Brutmaschine",
         "Zusätzliche Begegnungen mit noch mehr Pokémon!",
         "Und noch mehr Extras!",
-        "Öffne bis zu 50 Geschenke pro Tag",
-        "Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
-        "Bewahre bis zu 20 weitere Geschenke in deiner Gegenstandstasche auf"
+        "(Ab Pass-Rang 25) Öffne bis zu 50 Geschenke pro Tag",
+        "(Ab Pass-Rang 25) Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "(Ab Pass-Rang 25) Bewahre bis zu 20 weitere Geschenke in deiner Gegenstandstasche auf"
       ],
       "spawns": [],
       "raids": [],
@@ -2741,11 +2741,11 @@
     },
     "season-25-daydream-destinations": {
       "freeBonuses": [
-        "Erhöhte EP durch das Aufsteigen einer Freundschaftsstufe",
-        "2× Freundschaftsbonusschaden bei Raids",
-        "Erhöhte Limits für das Öffnen, Erhalten und Aufbewahren von Geschenken",
-        "2× Dauer für Täglichen Abenteuerrauch",
-        "Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
+        "(GO-Pass Meilenstein) Erhöhte EP durch das Aufsteigen einer Freundschaftsstufe",
+        "(GO-Pass Meilenstein) 2× Freundschaftsbonusschaden bei Raids",
+        "(GO-Pass Meilenstein) Erhöhte Limits für das Öffnen, Erhalten und Aufbewahren von Geschenken",
+        "(GO-Pass Meilenstein) 2× Dauer für Täglichen Abenteuerrauch",
+        "(GO-Pass Meilenstein) Erhöhte EP und Sternenstaub beim Ausbrüten von Eiern"
       ],
       "deluxeBonuses": [],
       "spawns": [],

@@ -205,6 +205,8 @@ function parseLeekDuckHtml(html) {
       let sectionDeluxeMode = DELUXE_RE.test(sec.title);
       for (const ch of chunks) {
         const isTierChunk = TIER_TITLE_RE.test(String(ch.title || '').trim());
+        const rankM = String(ch.title || '').match(/\bRank\s+(\d+)\b/i);
+        const rankPrefix = rankM ? `(Ab Pass-Rang ${rankM[1]}) ` : '';
         const chunkTitleIsDeluxe = DELUXE_RE.test(ch.title);
         // Reset carry-over deluxe mode when entering a brand new non-tier subsection
         if (!isTierChunk && ch.title && ch.title !== sec.title && !chunkTitleIsDeluxe) {
@@ -234,10 +236,13 @@ function parseLeekDuckHtml(html) {
             if (!txt || txt.length > 220) continue;
             if (PASS_TASK_PTS_RE.test(txt)) {
               result.research.push(txt);
-            } else if (curDeluxe || DELUXE_RE.test(txt)) {
-              result.deluxeBonuses.push(txt);
             } else {
-              result.freeBonuses.push(txt);
+              const tagged = rankPrefix && !/^\(Ab\s+Pass-Rang/i.test(txt) ? `${rankPrefix}${txt}` : txt;
+              if (curDeluxe || DELUXE_RE.test(txt)) {
+                result.deluxeBonuses.push(tagged);
+              } else {
+                result.freeBonuses.push(tagged);
+              }
             }
           }
         }
@@ -808,22 +813,26 @@ function dedupeSingularPluralBonuses(list) {
 }
 
 async function translateTextEnToDe(rawText, cache) {
-  const src = String(rawText || '').replace(/\s+/g, ' ').trim();
-  if (!src) return '';
+  const fullSrc = String(rawText || '').replace(/\s+/g, ' ').trim();
+  if (!fullSrc) return '';
+  const rankPrefM = fullSrc.match(/^(\((?:Ab\s+Pass-Rang\s+\d+|GO-Pass\s+Meilenstein)\)\s*)(.+)$/i);
+  const rankPrefix = rankPrefM ? rankPrefM[1] : '';
+  const src = rankPrefM ? rankPrefM[2].trim() : fullSrc;
+  if (!src) return fullSrc;
 
   // 1) Exakte kuratierte Pokémon-GO-Phrasen haben immer Vorrang (überschreiben auch alten Cache)
   const exactPhrase = applyPogoPhraseRulesDe(src);
   if (exactPhrase) {
     cache[src] = exactPhrase;
-    return exactPhrase;
+    return rankPrefix + exactPhrase;
   }
 
   if (cache[src]) {
     const cleaned = postCleanGermanText(cache[src]);
     cache[src] = cleaned;
-    return cleaned;
+    return rankPrefix + cleaned;
   }
-  if (inFlightTranslations.has(src)) return inFlightTranslations.get(src);
+  if (inFlightTranslations.has(src)) return rankPrefix + (await inFlightTranslations.get(src));
 
   const job = (async () => {
     // Punkte-Suffix wie "Catch 10 Water-type Pokémon 100 PTS" sauber abtrennen -> "… – 100 Pkt."
@@ -874,7 +883,7 @@ async function translateTextEnToDe(rawText, cache) {
 
   inFlightTranslations.set(src, job);
   try {
-    return await job;
+    return rankPrefix + (await job);
   } finally {
     inFlightTranslations.delete(src);
   }
