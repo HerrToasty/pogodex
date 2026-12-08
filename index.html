@@ -12222,9 +12222,13 @@
         }
 
         function formatEventTextWithItemIconsHtml(rawText, sizeClass = 'w-4 h-4') {
-            const src = String(rawText || '');
-            if (!src) return '';
-            let out = '';
+            const fullSrc = String(rawText || '');
+            if (!fullSrc) return '';
+            const rankBadgeM = fullSrc.match(/^\((Ab\s+Pass-Rang\s+\d+|GO-Pass\s+Meilenstein)\)\s*(.+)$/i);
+            const src = rankBadgeM ? rankBadgeM[2] : fullSrc;
+            let out = rankBadgeM
+                ? `<span class="inline-flex items-center px-1.5 py-[1px] mr-1 rounded-md bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/30 font-mono text-[10px] font-black align-middle whitespace-nowrap">${escapeHtml(rankBadgeM[1])}</span>`
+                : '';
             let pos = 0;
 
             while (pos < src.length) {
@@ -22998,13 +23002,16 @@
             // Kombinierte echte Gameplay-Boni aus allen laufenden Events (nur Multiplikatoren, Limits & aktive Boosts)
             const REAL_ACTIVE_BONUS_RE = /(\b\d+(?:[.,]\d+)?\s*(?:×|x\b)|\b1\/[234]\b|\b\d+\s*%|\bbis zu \d+\b|\b(?:schlüpf-?distanz|dauer|spezialtausch|geschenke?\s+pro\s+tag|weitere\s+geschenke|raid-?p[aä]sse?\s+pro\s+tag|fern-?raid|erhöhte[rns]?\s+(?:ep|sternenstaub|chance|limits?))\b)/i;
             const NON_ACTIVE_BONUS_RE = /\b(duolingo|melde dich|nimm bis|absolviere|beende die quest|beginn:|ende:|ortszeit|web\s*store|angebotscode)\b/i;
+            const hasConcreteGoPassLive = liveEvents.some(ev => /go-?pass/i.test(String(ev.id || '')) || /\bgo\s*pass\b/i.test(String(ev.title || '')));
             const activeBonusPills = [];
             const seenBonus = new Set();
             for (const ev of liveEvents) {
+                const isSeasonSummary = /^season-/i.test(String(ev.id || ''));
                 const det = buildMergedEventDetails(ev);
                 for (const b of (det.freeBonuses || [])) {
                     const clean = String(b || '').trim();
-                    if (!clean || clean.length > 78) continue;
+                    if (!clean || clean.length > 98) continue;
+                    if (isSeasonSummary && hasConcreteGoPassLive && /^\(GO-Pass\s+Meilenstein\)/i.test(clean)) continue;
                     if (NON_ACTIVE_BONUS_RE.test(clean)) continue;
                     if (!REAL_ACTIVE_BONUS_RE.test(clean)) continue;
                     const k = clean.toLowerCase();
