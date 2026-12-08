@@ -16457,6 +16457,9 @@
                 DEX_RANKING_CACHE.stamp = '';
                 DEX_RANKING_CACHE.raidOverall = null;
                 DEX_RANKING_CACHE.raidByType = {};
+                if (typeof pendingDeepLinkDexParams !== 'undefined' && pendingDeepLinkDexParams) {
+                    setTimeout(() => tryApplyPendingDexDeepLink(), 0);
+                }
             }
         }
 
@@ -29111,6 +29114,39 @@
             copyTextToClipboardWithFeedback(buildEventShareUrl(rawEventId), btnEl);
         }
 
+        let pendingDeepLinkDexParams = null;
+
+        function resolveDeepLinkPokemon(rawId) {
+            if (!rawId) return null;
+            const idx = typeof getDexIndex === 'function' ? getDexIndex() : null;
+            if (idx && idx.byId.has(rawId)) return idx.byId.get(rawId);
+            const lower = rawId.toLowerCase();
+            const exactCi = FULL_DEX_LIST.find(p => String(p.id).toLowerCase() === lower);
+            if (exactCi) return exactCi;
+            const asNum = /^\d+$/.test(rawId) ? Number(rawId) : null;
+            if (asNum !== null) {
+                return idx?.nonMegaGmaxByDex?.get(asNum)
+                    || idx?.byDex?.get(asNum)?.[0]
+                    || FULL_DEX_LIST.find(p => Number(p.dex) === asNum && !p.isMega && !p.isGmax)
+                    || FULL_DEX_LIST.find(p => Number(p.dex) === asNum)
+                    || FULL_DEX_LIST.find(p => Number(p.spriteId) === asNum)
+                    || null;
+            }
+            return null;
+        }
+
+        function tryApplyPendingDexDeepLink() {
+            if (!pendingDeepLinkDexParams) return false;
+            const cfg = pendingDeepLinkDexParams;
+            const match = resolveDeepLinkPokemon(cfg.rawId);
+            if (!match) return false;
+            pendingDeepLinkDexParams = null;
+            appState.fsIsShiny = cfg.wantShiny;
+            appState.fsGender = cfg.wantFemale ? 'female' : 'male';
+            openPokemonInInspector(match.id || match.dex, cfg.subTab, cfg.wantShadow, cfg.wantDmax);
+            return true;
+        }
+
         function applyInitialUrlDeepLink() {
             const params = new URLSearchParams(window.location.search || '');
             if (![...params.keys()].length) return false;
@@ -29132,16 +29168,16 @@
             }
 
             if (rawId) {
-                const asNum = /^\d+$/.test(rawId) ? Number(rawId) : null;
-                const match = POKEMON_DB.find(p => String(p.id).toLowerCase() === rawId.toLowerCase())
-                    || (asNum !== null ? POKEMON_DB.find(p => Number(p.dex) === asNum && !p.isMega && !p.isGmax) || POKEMON_DB.find(p => Number(p.dex) === asNum) : null);
+                const subTab = validSubTabs.includes(rawSubTab) ? rawSubTab : 'all';
+                const match = resolveDeepLinkPokemon(rawId);
                 if (match) {
                     appState.fsIsShiny = wantShiny;
                     appState.fsGender = wantFemale ? 'female' : 'male';
-                    const subTab = validSubTabs.includes(rawSubTab) ? rawSubTab : 'all';
                     openPokemonInInspector(match.id || match.dex, subTab, wantShadow, wantDmax);
                     return true;
                 }
+                pendingDeepLinkDexParams = { rawId, subTab, wantShadow, wantDmax, wantShiny, wantFemale };
+                return false;
             }
 
             if (rawTab && TAB_ORDER.includes(rawTab) && rawTab !== appState.activeTab) {
@@ -29179,10 +29215,12 @@
             renderCmpBossTypeButtons();
 
             // Init Ansichten: Nur den aktiven Pokédex-Tab sofort rendern (inaktive Tabs werden bei Bedarf in switchTab gerendert)
-            renderFsDexDetail();
             renderEmbeddedDex(false);
+            const handledByDeepLink = applyInitialUrlDeepLink();
+            if (!handledByDeepLink) {
+                renderFsDexDetail();
+            }
             markTabClean('pokedex');
-            applyInitialUrlDeepLink();
             initTabSwipeGestures();
             initCookieNoticeBanner();
 
