@@ -203,16 +203,18 @@ function parseLeekDuckHtml(html) {
       const FREE_LEAD_RE = /\b(complete\s+pass\s+tasks\s+to\s+rank\s+up|the\s+event\s+go\s+pass\s+features|reach\s+major\s+milestones\s+on\s+your\s+go\s+pass|free\s+(?:go\s+pass|version|track)|all\s+trainers\s+will\s+(?:receive|enjoy))\b/i;
       const TIER_TITLE_RE = /^tier\s+\d+|rank\s+\d+/i;
       let sectionDeluxeMode = DELUXE_RE.test(sec.title);
+      let sectionPassMilestoneMode = /major\s+milestone/i.test(sec.title);
       for (const ch of chunks) {
         const isTierChunk = TIER_TITLE_RE.test(String(ch.title || '').trim());
         const rankM = String(ch.title || '').match(/\bRank\s+(\d+)\b/i);
-        const rankPrefix = rankM ? `(Ab Pass-Rang ${rankM[1]}) ` : '';
         const chunkTitleIsDeluxe = DELUXE_RE.test(ch.title);
-        // Reset carry-over deluxe mode when entering a brand new non-tier subsection
-        if (!isTierChunk && ch.title && ch.title !== sec.title && !chunkTitleIsDeluxe) {
-          sectionDeluxeMode = DELUXE_RE.test(sec.title);
+        // Reset carry-over modes when entering a brand new non-tier subsection
+        if (!isTierChunk && ch.title && ch.title !== sec.title) {
+          if (!chunkTitleIsDeluxe) sectionDeluxeMode = DELUXE_RE.test(sec.title);
+          sectionPassMilestoneMode = /major\s+milestone/i.test(ch.title);
         }
         let curDeluxe = chunkTitleIsDeluxe || sectionDeluxeMode;
+        let curPassMilestone = sectionPassMilestoneMode || Boolean(rankM);
         const hasBonusCards = /class="[^"]*bonus-text[^"]*"/i.test(ch.html);
         const tokenRe = hasBonusCards
           ? /<(p)\b[^>]*>([\s\S]*?)<\/p>|<div[^>]*class="[^"]*(bonus-text)[^"]*"[^>]*>([\s\S]*?)<\/div>/gi
@@ -222,6 +224,10 @@ function parseLeekDuckHtml(html) {
           if (tm[1]) {
             const pTxt = stripTags(tm[2]);
             if (!pTxt) continue;
+            if (/major\s+milestones?\s+on\s+(?:your\s+)?(?:event\s+)?go\s+pass/i.test(pTxt)) {
+              curPassMilestone = true;
+              sectionPassMilestoneMode = true;
+            }
             if (DELUXE_LEAD_RE.test(pTxt)) {
               curDeluxe = true;
               if (/strengthen\s+the\s+following\s+bonus|following\s+bonus/i.test(pTxt)) {
@@ -237,7 +243,10 @@ function parseLeekDuckHtml(html) {
             if (PASS_TASK_PTS_RE.test(txt)) {
               result.research.push(txt);
             } else {
-              const tagged = rankPrefix && !/^\(Ab\s+Pass-Rang/i.test(txt) ? `${rankPrefix}${txt}` : txt;
+              const effectivePrefix = rankM
+                ? `(Ab Pass-Rang ${rankM[1]}) `
+                : (curPassMilestone ? '(GO-Pass Meilenstein) ' : '');
+              const tagged = effectivePrefix && !/^\((?:Ab\s+Pass-Rang|GO-Pass\s+Meilenstein)/i.test(txt) ? `${effectivePrefix}${txt}` : txt;
               if (curDeluxe || DELUXE_RE.test(txt)) {
                 result.deluxeBonuses.push(tagged);
               } else {
