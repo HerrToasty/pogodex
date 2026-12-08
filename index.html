@@ -22110,6 +22110,15 @@
                 }
             }
 
+            // Immer mindestens eine Budget-Alternative (max. Mega-Level 3) anzeigen, falls alle Top-3 Super-Max (Lv.4) wären
+            if (top3.length >= 3 && top3.every(m => m.isSuperMax)) {
+                const top2Sigs = new Set(top3.slice(0, 2).map(m => m.boostTypes.slice().sort().join('|')));
+                const budgetDistinct = ranked.find(m => !m.isSuperMax && !top2Sigs.has(m.boostTypes.slice().sort().join('|')));
+                const budgetAny = ranked.find(m => !m.isSuperMax);
+                const budgetPick = budgetDistinct || budgetAny;
+                if (budgetPick) top3[2] = budgetPick;
+            }
+
             return { totalTargets: targets.length, hasSpawns, hasRaids, effectiveScope, recs: top3 };
         }
 
