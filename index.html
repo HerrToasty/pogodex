@@ -22010,7 +22010,9 @@
 
         function getEventMegaMatcherCatalog() {
             const list = Array.isArray(FULL_DEX_LIST) && FULL_DEX_LIST.length > 0 ? FULL_DEX_LIST : (Array.isArray(POKEMON_DATA) ? POKEMON_DATA : []);
-            if (_eventMegaCatalogMemo && _eventMegaCatalogLen === list.length) return _eventMegaCatalogMemo;
+            const superMaxCount = typeof SUPER_MAX_MEGA_PLUS_MOVES === 'object' && SUPER_MAX_MEGA_PLUS_MOVES ? Object.keys(SUPER_MAX_MEGA_PLUS_MOVES).length : 0;
+            const memoKey = `${list.length}|${superMaxCount}`;
+            if (_eventMegaCatalogMemo && _eventMegaCatalogLen === memoKey) return _eventMegaCatalogMemo;
             const PRIMAL_THREE_TYPE_BOOSTS = {
                 382: ['Wasser', 'Elektro', 'Käfer'],  // Proto-Kyogre
                 383: ['Boden', 'Feuer', 'Pflanze'],   // Proto-Groudon
@@ -22036,12 +22038,13 @@
                     types: Array.isArray(p.types) ? p.types : boostTypes,
                     boostTypes,
                     atk: Number(p.atk) || 0,
+                    isSuperMax: typeof isEntrySuperMaxMega === 'function' ? isEntrySuperMaxMega(p) : false,
                     isTripleBoost: Boolean(PRIMAL_THREE_TYPE_BOOSTS[p.dex])
                 });
             }
-            out.sort((a, b) => (b.isTripleBoost - a.isTripleBoost) || (b.boostTypes.length - a.boostTypes.length) || (b.atk - a.atk));
+            out.sort((a, b) => (b.isTripleBoost - a.isTripleBoost) || (b.boostTypes.length - a.boostTypes.length) || (Number(b.isSuperMax) - Number(a.isSuperMax)) || (b.atk - a.atk));
             _eventMegaCatalogMemo = out;
-            _eventMegaCatalogLen = list.length;
+            _eventMegaCatalogLen = memoKey;
             return out;
         }
 
@@ -22088,7 +22091,7 @@
                     return { ...m, hits };
                 })
                 .filter(m => m.hits.length > 0)
-                .sort((a, b) => (b.hits.length - a.hits.length) || (b.atk - a.atk));
+                .sort((a, b) => (b.hits.length - a.hits.length) || (Number(b.isSuperMax) - Number(a.isSuperMax)) || (b.atk - a.atk));
 
             const top3 = [];
             const seenBoostSig = new Set();
@@ -22105,6 +22108,15 @@
                     if (!top3.some(x => x.id === m.id)) top3.push(m);
                     if (top3.length >= 3) break;
                 }
+            }
+
+            // Immer mindestens eine Budget-Alternative (max. Mega-Level 3) anzeigen, falls alle Top-3 Super-Max (Lv.4) wären
+            if (top3.length >= 3 && top3.every(m => m.isSuperMax)) {
+                const top2Sigs = new Set(top3.slice(0, 2).map(m => m.boostTypes.slice().sort().join('|')));
+                const budgetDistinct = ranked.find(m => !m.isSuperMax && !top2Sigs.has(m.boostTypes.slice().sort().join('|')));
+                const budgetAny = ranked.find(m => !m.isSuperMax);
+                const budgetPick = budgetDistinct || budgetAny;
+                if (budgetPick) top3[2] = budgetPick;
             }
 
             return { totalTargets: targets.length, hasSpawns, hasRaids, effectiveScope, recs: top3 };
@@ -22138,7 +22150,7 @@
                 const overlaySvg = renderHeroStageTypeOverlaySvg(m.types[0], `evmega_${safeDomId}_${idx}`, 'mega');
                 const inspectorArg = m.id ? `'${String(m.id).replace(/'/g, "\\'")}'` : String(m.dex);
                 const hitNames = m.hits.map(h => h.name).join(', ');
-                const titleText = `${m.name} – Bonbon-Boost für ${m.hits.length}/${res.totalTargets} (${m.boostTypes.join(' / ')}): ${hitNames} – im Pokédex öffnen`;
+                const titleText = `${m.name}${m.isSuperMax ? ' (Super-Max Lv.4)' : ''} – Bonbon-Boost für ${m.hits.length}/${res.totalTargets} (${m.boostTypes.join(' / ')}): ${hitNames} – im Pokédex öffnen`;
                 return `
                     <button type="button"
                         onclick="openPokemonInInspector(${inspectorArg})"
@@ -22152,8 +22164,9 @@
                                 ${renderSpriteImg(m.spriteId, m.name, 'w-10 h-10 relative z-10', m.dex, false, true)}
                             </span>
                             <span class="absolute -top-1.5 -right-2 z-20 px-1.5 py-[1px] rounded-full bg-pink-500 text-white text-[9px] font-mono font-black leading-tight shadow-sm whitespace-nowrap">${m.hits.length}/${res.totalTargets}</span>
+                            ${m.isSuperMax ? '<span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap" style="background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 55%, #f59e0b 100%);">Lv.4</span>' : ''}
                         </span>
-                        <span class="text-[10.5px] leading-tight font-bold text-center truncate w-full">${escapeHtml(m.name)}</span>
+                        <span class="text-[10.5px] leading-tight font-bold text-center truncate w-full ${m.isSuperMax ? 'mt-0.5' : ''}">${escapeHtml(m.name)}</span>
                         <span class="inline-flex flex-wrap items-center justify-center gap-0.5 text-[9.5px] font-bold opacity-80 leading-tight text-center">
                             ${m.boostTypes.map(t => `<span class="inline-flex items-center gap-0.5">${renderTypeIconImg(t, 'w-3 h-3', 'shrink-0')}<span>${escapeHtml(t)}</span></span>`).join('<span class="opacity-40">·</span>')}
                         </span>
