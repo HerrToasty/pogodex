@@ -10611,6 +10611,7 @@
             const hpMovesEl = document.getElementById(`slot${slotLetter}-hpMoves`);
             if (hpMovesEl) hpMovesEl.innerHTML = renderSlotHpMovesHtml(m);
             setTxt(`slot${slotLetter}-edps`, formatNum(m.eDps, 2));
+            setTxt(`slot${slotLetter}-effStats`, `${Math.round(m.effAtk)}/${Math.round(m.effDef)}/${m.effHp}`);
             setTxt(`slot${slotLetter}-sealStars`, starsLabel);
             setTxt(`slot${slotLetter}-sealPct`, `${ivPct}%`);
             setTxt(`slot${slotLetter}-ivAtkVal`, `${s.ivAtk}/15`);
@@ -11006,6 +11007,8 @@
                 effectiveLevel: active.effectiveLevel,
                 megaLevel: active.megaLevel,
                 isSuperMaxMega: active.isSuperMaxMega,
+                effAtk: active.effAtk,
+                effDef: active.effDef,
                 effHp: active.effHp,
                 cycleDps: active.cycleDps,
                 tdo: active.tdo,
@@ -13016,8 +13019,8 @@
 
                         <div class="grid grid-cols-3 text-center py-2 border-y text-xs" style="border-color: var(--border-color);">
                             <div>
-                                <div class="font-black font-mono">${p.atk}/${p.def}/${p.hp}</div>
-                                <div class="text-[10px] font-bold uppercase opacity-65">BASISWERTE</div>
+                                <div id="slot${slotLetter}-effStats" class="font-black font-mono tabular-nums ${s.isShadow ? 'text-purple-500' : ''}">${Math.round(m.effAtk)}/${Math.round(m.effDef)}/${m.effHp}</div>
+                                <div class="text-[10px] font-bold uppercase opacity-65">KAMPFWERTE</div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="flex gap-1">${renderTypeBadges(p.types, false)}</div>
