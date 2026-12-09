@@ -10981,53 +10981,96 @@
             renderCompareAll();
         }
 
+        function getSlotAvailableMoves(p, bestMetrics) {
+            if (!p) return { fastMoves: [], chargedMoves: [] };
+            const fastMoves = [];
+            const chargedMoves = [];
+            const pushUnique = (arr, raw) => {
+                const s = String(raw || '').trim();
+                if (s && !arr.includes(s)) arr.push(s);
+            };
+            (Array.isArray(p.fastMoves) ? p.fastMoves : []).forEach(m => pushUnique(fastMoves, m));
+            pushUnique(fastMoves, p.bestFast);
+            pushUnique(fastMoves, bestMetrics?.fastRaw);
+
+            (Array.isArray(p.chargedMoves) ? p.chargedMoves : []).forEach(m => pushUnique(chargedMoves, m));
+            pushUnique(chargedMoves, p.bestCharged);
+            pushUnique(chargedMoves, bestMetrics?.chargedRaw);
+            const plusMove = p.isMega ? (p.megaPlusMove || SUPER_MAX_MEGA_PLUS_MOVES?.[p.id]) : null;
+            if (plusMove) pushUnique(chargedMoves, plusMove);
+
+            return { fastMoves, chargedMoves };
+        }
+
+        function setSlotMove(slotLetter, kind, rawMove) {
+            const key = slotLetter === 'A' ? 'slotA' : 'slotB';
+            const s = appState[key];
+            if (!s || !s.entry) return;
+            if (kind === 'fast') s.selectedFast = rawMove || null;
+            if (kind === 'charged') s.selectedCharged = rawMove || null;
+            renderCompareAll();
+        }
+
+        function resetSlotMovesToBest(slotLetter) {
+            const key = slotLetter === 'A' ? 'slotA' : 'slotB';
+            const s = appState[key];
+            if (!s) return;
+            s.selectedFast = null;
+            s.selectedCharged = null;
+            renderCompareAll();
+        }
+
         function computeSlotCombatMetrics(slotState) {
             if (!slotState || !slotState.entry) return null;
             const p = slotState.entry;
             const defT1 = document.getElementById('cmpBossType1')?.value || 'Normal';
             const defT2 = document.getElementById('cmpBossType2')?.value || 'NONE';
             const effMegaLevel = p.isMega ? getEffectiveMegaLevel(p, slotState.megaLevel ?? 4) : 0;
+            const metricOpts = {
+                level: slotState.level,
+                ivAtk: slotState.ivAtk,
+                ivDef: slotState.ivDef,
+                ivHp: slotState.ivHp,
+                isShadow: slotState.isShadow,
+                megaLevel: effMegaLevel,
+                defType1: defT1,
+                defType2: defT2
+            };
 
-            const best = findBestDialgaDexMoveset(p, {
-                level: slotState.level,
-                ivAtk: slotState.ivAtk,
-                ivDef: slotState.ivDef,
-                ivHp: slotState.ivHp,
-                isShadow: slotState.isShadow,
-                megaLevel: effMegaLevel,
-                defType1: defT1,
-                defType2: defT2
-            }) || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, {
-                level: slotState.level,
-                ivAtk: slotState.ivAtk,
-                ivDef: slotState.ivDef,
-                ivHp: slotState.ivHp,
-                isShadow: slotState.isShadow,
-                megaLevel: effMegaLevel,
-                defType1: defT1,
-                defType2: defT2
-            });
+            const best = findBestDialgaDexMoveset(p, metricOpts) || computeDialgaDexMetrics(p, p.bestFast, p.bestCharged, metricOpts);
+            const { fastMoves, chargedMoves } = getSlotAvailableMoves(p, best);
+            const chosenFast = (slotState.selectedFast && fastMoves.includes(slotState.selectedFast)) ? slotState.selectedFast : best.fastRaw;
+            const chosenCharged = (slotState.selectedCharged && chargedMoves.includes(slotState.selectedCharged)) ? slotState.selectedCharged : best.chargedRaw;
+            const isCustomMoveset = chosenFast !== best.fastRaw || chosenCharged !== best.chargedRaw;
+            const active = isCustomMoveset
+                ? computeDialgaDexMetrics(p, chosenFast, chosenCharged, metricOpts)
+                : best;
 
             const maxBaseTable = p.isGmax ? [350, 400, 450] : [250, 300, 350];
             const maxPower = maxBaseTable[(slotState.maxMoveLevel || 1) - 1];
-            const fStab = (p.types || []).includes(best.fMove.type) ? 1.2 : 1.0;
-            const maxHitDmg = Math.floor(0.5 * maxPower * (best.effAtk / 180) * fStab * best.maxEff) + 1;
+            const fStab = (p.types || []).includes(active.fMove.type) ? 1.2 : 1.0;
+            const maxHitDmg = Math.floor(0.5 * maxPower * (active.effAtk / 180) * fStab * active.maxEff) + 1;
 
             return {
-                cp: best.effectiveCp,
-                baseCp: best.cp,
-                effectiveLevel: best.effectiveLevel,
-                megaLevel: best.megaLevel,
-                isSuperMaxMega: best.isSuperMaxMega,
-                effHp: best.effHp,
-                cycleDps: best.cycleDps,
-                tdo: best.tdo,
-                tof: best.tof,
-                eDps: best.eDps,
-                fastRaw: best.fastRaw,
-                chargedRaw: best.chargedRaw,
-                fastType: best.fMove?.type || p.types?.[0] || 'Normal',
-                chargedType: best.cMove?.type || p.types?.[0] || 'Normal',
+                cp: active.effectiveCp,
+                baseCp: active.cp,
+                effectiveLevel: active.effectiveLevel,
+                megaLevel: active.megaLevel,
+                isSuperMaxMega: active.isSuperMaxMega,
+                effHp: active.effHp,
+                cycleDps: active.cycleDps,
+                tdo: active.tdo,
+                tof: active.tof,
+                eDps: active.eDps,
+                fastRaw: active.fastRaw,
+                chargedRaw: active.chargedRaw,
+                bestFastRaw: best.fastRaw,
+                bestChargedRaw: best.chargedRaw,
+                isCustomMoveset,
+                fastMoves,
+                chargedMoves,
+                fastType: active.fMove?.type || p.types?.[0] || 'Normal',
+                chargedType: active.cMove?.type || p.types?.[0] || 'Normal',
                 maxPower,
                 maxHitDmg
             };
@@ -12965,6 +13008,52 @@
                             ` : ''}
                         </div>
 
+                        <!-- Attackenauswahl (Standardmäßig Bestes Moveset) -->
+                        <div class="themed-sub rounded-2xl p-2.5 space-y-2 border" style="border-color: var(--border-color);">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">Attacken</span>
+                                ${m.isCustomMoveset
+                                    ? `<button type="button" onclick="resetSlotMovesToBest('${slotLetter}')" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 text-[10px] font-black cursor-pointer transition" title="Auf das beste Moveset zurücksetzen">Auf Beste zurücksetzen</button>`
+                                    : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black">Auto · Beste</span>`
+                                }
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                <label class="themed-card rounded-xl px-2 py-1.5 border flex items-center gap-1.5 min-w-0" style="border-color: var(--border-color);">
+                                    ${renderTypeIconImg(m.fastType, 'w-4 h-4', 'shrink-0')}
+                                    <div class="min-w-0 flex-1">
+                                        <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none">Sofort-Attacke</span>
+                                        <select
+                                            aria-label="Sofort-Attacke für Slot ${slotLetter}"
+                                            onchange="setSlotMove('${slotLetter}', 'fast', this.value)"
+                                            class="w-full bg-transparent text-xs font-extrabold focus:outline-none cursor-pointer truncate pr-1"
+                                        >
+                                            ${(m.fastMoves || [m.fastRaw]).map(mv => {
+                                                const isBest = mv === m.bestFastRaw;
+                                                const isSel = mv === m.fastRaw;
+                                                return `<option value="${escapeHtml(mv)}" ${isSel ? 'selected' : ''} class="text-slate-900 bg-white">${escapeHtml(mv)}${isBest ? ' ★' : ''}</option>`;
+                                            }).join('')}
+                                        </select>
+                                    </div>
+                                </label>
+                                <label class="themed-card rounded-xl px-2 py-1.5 border flex items-center gap-1.5 min-w-0" style="border-color: var(--border-color);">
+                                    ${renderTypeIconImg(m.chargedType, 'w-4 h-4', 'shrink-0')}
+                                    <div class="min-w-0 flex-1">
+                                        <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none">Lade-Attacke</span>
+                                        <select
+                                            aria-label="Lade-Attacke für Slot ${slotLetter}"
+                                            onchange="setSlotMove('${slotLetter}', 'charged', this.value)"
+                                            class="w-full bg-transparent text-xs font-extrabold focus:outline-none cursor-pointer truncate pr-1"
+                                        >
+                                            ${(m.chargedMoves || [m.chargedRaw]).map(mv => {
+                                                const isBest = mv === m.bestChargedRaw;
+                                                const isSel = mv === m.chargedRaw;
+                                                return `<option value="${escapeHtml(mv)}" ${isSel ? 'selected' : ''} class="text-slate-900 bg-white">${escapeHtml(mv)}${isBest ? ' ★' : ''}</option>`;
+                                            }).join('')}
+                                        </select>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
 
                         <div class="grid grid-cols-3 text-center py-2 border-y text-xs" style="border-color: var(--border-color);">
                             <div>
@@ -13037,6 +13126,64 @@
             const searchDexes = [appState.slotA?.entry?.dex, appState.slotB?.entry?.dex].filter(Boolean);
             const boxString = searchDexes.length > 0 ? `${searchDexes.join(',')}&3*,4*` : '3*,4*';
 
+            const renderMetricTile = (label, rawA, rawB, decimals, unit = '') => {
+                const hasA = mA && Number.isFinite(rawA);
+                const hasB = mB && Number.isFinite(rawB);
+                const fmtA = hasA ? `${formatNum(rawA, decimals)}${unit}` : '–';
+                const fmtB = hasB ? `${formatNum(rawB, decimals)}${unit}` : '–';
+
+                let winner = 'NONE';
+                let pctA = 50;
+                let pctB = 50;
+                let leadHtml = '<div class="text-[10px] font-bold opacity-55 font-mono">–</div>';
+
+                if (hasA && hasB) {
+                    const diff = rawA - rawB;
+                    const eps = decimals >= 2 ? 0.005 : (decimals === 1 ? 0.05 : 0.5);
+                    const total = Math.max(0.0001, rawA + rawB);
+                    pctA = Math.max(8, Math.min(92, Math.round((rawA / total) * 100)));
+                    pctB = 100 - pctA;
+
+                    if (Math.abs(diff) <= eps) {
+                        winner = 'TIE';
+                        leadHtml = '<div class="text-[10px] font-extrabold opacity-65 font-mono">Gleichstand</div>';
+                    } else if (diff > 0) {
+                        winner = 'A';
+                        const deltaPct = rawB > 0 ? Math.round(((rawA - rawB) / rawB) * 100) : 100;
+                        leadHtml = `<div class="text-[10px] font-black text-emerald-500 font-mono">Links +${deltaPct}%</div>`;
+                    } else {
+                        winner = 'B';
+                        const deltaPct = rawA > 0 ? Math.round(((rawB - rawA) / rawA) * 100) : 100;
+                        leadHtml = `<div class="text-[10px] font-black text-amber-500 font-mono">Rechts +${deltaPct}%</div>`;
+                    }
+                }
+
+                const clsA = winner === 'A'
+                    ? 'text-base sm:text-lg font-black text-emerald-500'
+                    : (winner === 'B' ? 'text-xs sm:text-sm font-bold text-emerald-500/55' : 'text-base font-black text-emerald-500');
+                const clsB = winner === 'B'
+                    ? 'text-base sm:text-lg font-black text-amber-500'
+                    : (winner === 'A' ? 'text-xs sm:text-sm font-bold text-amber-500/55' : 'text-base font-black text-amber-500');
+                const barClsA = winner === 'B' ? 'bg-emerald-500/40' : 'bg-emerald-500';
+                const barClsB = winner === 'A' ? 'bg-amber-500/40' : 'bg-amber-500';
+
+                return `
+                    <div class="themed-sub rounded-2xl p-3 sm:p-3.5 border space-y-2" style="border-color: var(--border-color);">
+                        <div class="text-[10px] font-extrabold uppercase opacity-75 truncate">${label}</div>
+                        <div class="flex items-baseline justify-center gap-1.5 font-mono tabular-nums">
+                            <span class="${clsA}">${fmtA}</span>
+                            <span class="text-[10px] font-bold opacity-40">vs</span>
+                            <span class="${clsB}">${fmtB}</span>
+                        </div>
+                        <div class="h-1.5 w-full rounded-full overflow-hidden flex bg-black/10 dark:bg-white/10">
+                            <div class="h-full ${barClsA} transition-all duration-200" style="width:${pctA}%;"></div>
+                            <div class="h-full ${barClsB} transition-all duration-200" style="width:${pctB}%;"></div>
+                        </div>
+                        ${leadHtml}
+                    </div>
+                `;
+            };
+
             sec.innerHTML = `
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-3" style="border-color: var(--border-color);">
                     <div>
@@ -13049,38 +13196,10 @@
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-                    <div class="themed-sub rounded-2xl p-3.5">
-                        <div class="text-[10px] font-extrabold uppercase opacity-75">DialgaDex eDPS</div>
-                        <div class="text-base font-black font-mono mt-1">
-                            <span class="text-emerald-500">${mA ? formatNum(mA.eDps, 2) : '–'}</span>
-                            <span class="opacity-40 mx-1">vs</span>
-                            <span class="text-amber-500">${mB ? formatNum(mB.eDps, 2) : '–'}</span>
-                        </div>
-                    </div>
-                    <div class="themed-sub rounded-2xl p-3.5">
-                        <div class="text-[10px] font-extrabold uppercase opacity-75">Raid-DPS (Cycle)</div>
-                        <div class="text-base font-black font-mono mt-1">
-                            <span class="text-emerald-500">${mA ? formatNum(mA.cycleDps, 2) : '–'}</span>
-                            <span class="opacity-40 mx-1">vs</span>
-                            <span class="text-amber-500">${mB ? formatNum(mB.cycleDps, 2) : '–'}</span>
-                        </div>
-                    </div>
-                    <div class="themed-sub rounded-2xl p-3.5">
-                        <div class="text-[10px] font-extrabold uppercase opacity-75">Gesamtschaden (TDO)</div>
-                        <div class="text-base font-black font-mono mt-1">
-                            <span class="text-emerald-500">${mA ? formatNum(mA.tdo, 0) : '–'}</span>
-                            <span class="opacity-40 mx-1">vs</span>
-                            <span class="text-amber-500">${mB ? formatNum(mB.tdo, 0) : '–'}</span>
-                        </div>
-                    </div>
-                    <div class="themed-sub rounded-2xl p-3.5">
-                        <div class="text-[10px] font-extrabold uppercase opacity-75">Standzeit (TOF) / Max</div>
-                        <div class="text-base font-black font-mono mt-1">
-                            <span class="text-emerald-500">${mA ? `${formatNum(mA.tof, 1)}s` : '–'}</span>
-                            <span class="opacity-40 mx-1">vs</span>
-                            <span class="text-amber-500">${mB ? `${formatNum(mB.tof, 1)}s` : '–'}</span>
-                        </div>
-                    </div>
+                    ${renderMetricTile('DialgaDex eDPS', mA?.eDps, mB?.eDps, 2)}
+                    ${renderMetricTile('Raid-DPS (Cycle)', mA?.cycleDps, mB?.cycleDps, 2)}
+                    ${renderMetricTile('Gesamtschaden (TDO)', mA?.tdo, mB?.tdo, 0)}
+                    ${renderMetricTile('Standzeit (TOF) / Max', mA?.tof, mB?.tof, 1, 's')}
                 </div>
             `;
         }
