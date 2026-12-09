@@ -11924,6 +11924,19 @@
             if (el) el.classList.toggle('hidden');
         }
 
+        const ADVENTURE_EFFECT_OFFICIAL_BANNER_BASE = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/AdventureEffect/Banners/';
+        const ADVENTURE_EFFECT_OFFICIAL_BANNERS = {
+            'dynamax-cannon': 'tx_fieldmove_DynamaxCannon.png',
+            'moongeist-beam': 'tx_fieldmove_MoongeistBeam.png',
+            'roar-of-time': 'tx_fieldmove_RoarofTime.png',
+            'spacial-rend': 'tx_fieldmove_SpacialRend.png',
+            'sunsteel-strike': 'tx_fieldmove_SunsteelStrike.png',
+            'ice-burn': 'tx_fieldmove_IceBurn.png',
+            'freeze-shock': 'tx_fieldmove_FreezeShock.png',
+            'behemoth-blade': 'tx_fieldmove_BehemothBlade.png',
+            'behemoth-bash': 'tx_fieldmove_BehemothBash.png'
+        };
+
         function renderAdventureEffectCard(p) {
             const ae = getAdventureEffectForPokemon(p);
             if (!ae) return '';
@@ -11932,6 +11945,27 @@
                 ? renderMegaEnergySvg(p, { sizeClass: 'w-6 h-6', title: 'Mega-Energie' })
                 : renderStardustIconImg('h-6 w-auto', 'Sternenstaub');
             const candyIcon = renderPokemonCandySvg(p, { sizeClass: 'w-6 h-6', title: 'Bonbons' });
+            const officialFile = ADVENTURE_EFFECT_OFFICIAL_BANNERS[ae.key];
+            const fallbackSvgHtml = renderAdventureEffectBannerSvg(ae.key, uid);
+            const bannerMediaHtml = officialFile
+                ? `
+                    <div class="relative h-[116px] sm:h-[144px] w-full overflow-hidden bg-[#1da8b3]">
+                        <div class="absolute inset-0">${fallbackSvgHtml}</div>
+                        <img
+                            src="${ADVENTURE_EFFECT_OFFICIAL_BANNER_BASE}${officialFile}"
+                            alt="${escapeHtml(ae.nameDe)} Abenteuereffekt"
+                            loading="lazy"
+                            decoding="async"
+                            onerror="this.remove()"
+                            class="relative z-10 w-full h-full object-cover block select-none"
+                        >
+                    </div>
+                `
+                : `
+                    <div class="h-[116px] sm:h-[144px] w-full overflow-hidden bg-[#1da8b3]">
+                        ${fallbackSvgHtml}
+                    </div>
+                `;
 
             return `
                 <div class="themed-sub rounded-3xl p-4 sm:p-5 space-y-3">
@@ -11944,10 +11978,8 @@
                     </div>
 
                     <div class="w-full rounded-[22px] overflow-hidden shadow-md border border-emerald-200/80 dark:border-slate-700/70 bg-[#f2fbf7] dark:bg-[#182235] transition-colors">
-                        <!-- Hochauflösendes Vektor-Artwork-Banner -->
-                        <div class="h-[116px] sm:h-[144px] w-full overflow-hidden bg-[#1da8b3]">
-                            ${renderAdventureEffectBannerSvg(ae.key, uid)}
-                        </div>
+                        <!-- Offizielles Pokémon-GO-Abenteuereffekt-Banner (mit Vektor-Fallback) -->
+                        ${bannerMediaHtml}
 
                         <!-- Karten-Inhalt im originalen Pokémon-GO-Design -->
                         <div class="px-4 sm:px-6 pt-3.5 pb-4 sm:pb-5 text-[#436163] dark:text-slate-100">
