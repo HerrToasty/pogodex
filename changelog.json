@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T17:15:59.417Z",
+  "generatedAt": "2026-12-09T02:56:20.806Z",
   "source": "mgrann03/pokemon-resources + pvpoke",
   "entries": [
     {
@@ -58,7 +58,7 @@
           "mode": "PvP",
           "scope": "Superliga",
           "isNew": true,
-          "to": "#61"
+          "to": "#58"
         }
       ]
     },
@@ -110,7 +110,7 @@
           "mode": "PvP",
           "scope": "Pixi • Superliga",
           "isNew": true,
-          "to": "#3"
+          "to": "#7"
         },
         {
           "mode": "PvE",
@@ -479,7 +479,7 @@
           "mode": "PvP",
           "scope": "Trikephalo • Superliga",
           "isNew": true,
-          "to": "#12"
+          "to": "#15"
         },
         {
           "mode": "PvP",
@@ -525,7 +525,7 @@
           "mode": "PvP",
           "scope": "Machomei • Superliga",
           "isNew": true,
-          "to": "#39"
+          "to": "#36"
         },
         {
           "mode": "PvP",
@@ -572,7 +572,7 @@
           "mode": "PvP",
           "scope": "Grebbit • Superliga",
           "isNew": true,
-          "to": "#69"
+          "to": "#67"
         }
       ]
     },
