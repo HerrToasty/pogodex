@@ -77,6 +77,7 @@ function dedupeByName(list) {
       seen.set(key, item);
     } else {
       if (item.canBeShiny) prev.canBeShiny = true;
+      if (item.hasSpecialBackground) prev.hasSpecialBackground = true;
       if (item.rare && !prev.rare) prev.rare = true;
       if (!prev.dex && item.dex) prev.dex = item.dex;
     }
@@ -179,13 +180,25 @@ function parseLeekDuckHtml(html) {
         result.spawns.push(...parsePokemonItems(ch.html, isRare));
       }
     } else if (/raid|max-?battle|dynamax|gigantamax/.test(secKey)) {
+      const raidSecText = stripTags(body);
+      const raidSecHasSpecialBg = /\bspecial\s+background/i.test(raidSecText) ||
+        /(?:from|in)\s+(?:five-star\s+|mega\s+|primal\s+|max\s+)?raids?[^.]{0,140}special\s+background|special\s+background[^.]{0,140}(?:from|in)\s+(?:five-star\s+|mega\s+|primal\s+|max\s+)?raids?/i.test(stripTags(html));
+      const megaExplicitlyBg = /\bmega\s+raids?[^.]{0,120}special\s+background|special\s+background[^.]{0,120}mega\s+raids?/i.test(stripTags(html));
+      const shadowExplicitlyBg = /\bshadow\s+raids?[^.]{0,120}special\s+background|special\s+background[^.]{0,120}shadow\s+raids?/i.test(stripTags(html));
       for (const ch of chunks) {
         const list = dedupeByName(parsePokemonItems(ch.html, false));
         if (list.length > 0) {
           const tier = normalizeTierLabel(ch.title || sec.title);
+          const isMegaTier = /mega|proto|primal/i.test(tier);
+          const isShadowTier = /crypto|shadow/i.test(tier);
+          const chunkHasBg = /\bspecial\s+background/i.test(stripTags(ch.html)) ||
+            (raidSecHasSpecialBg && (!isMegaTier || megaExplicitlyBg) && (!isShadowTier || shadowExplicitlyBg));
+          const taggedList = chunkHasBg
+            ? list.map(item => ({ ...item, hasSpecialBackground: true }))
+            : list;
           const existing = result.raids.find(r => r.tier === tier);
-          if (existing) existing.pokemon = dedupeByName([...existing.pokemon, ...list]);
-          else result.raids.push({ tier, pokemon: list });
+          if (existing) existing.pokemon = dedupeByName([...existing.pokemon, ...taggedList]);
+          else result.raids.push({ tier, pokemon: taggedList });
         }
       }
     } else if (/egg/.test(secKey)) {

@@ -20932,6 +20932,37 @@
         let _upcomingRaidBossesMemoRef = null;
         let _upcomingRaidBossesMemoKey = '';
 
+        function buildRaidSpecialBackgroundLookup(isUpcomingTab = false) {
+            const out = { standard: new Set(), mega: new Set(), crypto: new Set(), max: new Set() };
+            if (!Array.isArray(EVENTS_DATA) || typeof LIVE_EVENT_DETAILS_MAP !== 'object' || !LIVE_EVENT_DETAILS_MAP) {
+                return out;
+            }
+            const targetStatus = isUpcomingTab ? 'UPCOMING' : 'LIVE';
+            EVENTS_DATA.forEach(ev => {
+                if (!ev) return;
+                const rt = typeof computeEventRealtimeState === 'function'
+                    ? computeEventRealtimeState(ev.startIso, ev.endIso, ev.status)
+                    : { status: ev.status };
+                if (rt.status !== targetStatus) return;
+                const details = LIVE_EVENT_DETAILS_MAP[ev.id] || LIVE_EVENT_DETAILS_MAP[String(ev.url || '').replace(/\/$/, '').split('/').pop()];
+                if (!details || !Array.isArray(details.raids)) return;
+                details.raids.forEach(grp => {
+                    const tierStr = String(grp?.tier || '');
+                    const bucket = /mega|proto|primal/i.test(tierStr)
+                        ? out.mega
+                        : (/crypto|shadow/i.test(tierStr)
+                            ? out.crypto
+                            : (/max|dynamax|gigadynamax/i.test(tierStr) ? out.max : out.standard));
+                    (grp?.pokemon || []).forEach(pk => {
+                        if (!pk || !pk.hasSpecialBackground) return;
+                        const d = Number(pk.dex);
+                        if (Number.isFinite(d) && d > 0) bucket.add(d);
+                    });
+                });
+            });
+            return out;
+        }
+
         function renderRaidBosses() {
             const grid = document.getElementById('raidBossesGrid');
             if (!grid) return;
@@ -20977,6 +21008,8 @@
                 return;
             }
 
+            const specialBgSets = buildRaidSpecialBackgroundLookup(isUpcomingTab);
+
             grid.innerHTML = list.map((b, idx) => {
                 const cp20Label = b.cp20Min
                     ? `WP ${formatNum(b.cp20Min, 0)} – ${formatNum(b.cp20, 0)}`
@@ -20988,6 +21021,15 @@
                 const isCryptoBoss = b.tier === 'Crypto';
                 const isMegaBoss = b.tier === 'Mega';
                 const isMaxBoss = b.tier === 'Max';
+                const bossDexNum = Number(b.dex || b.spriteId);
+                const hasSpecialBg = Boolean(b.hasSpecialBackground) || (
+                    Number.isFinite(bossDexNum) && bossDexNum > 0 && (
+                        isMegaBoss ? specialBgSets.mega.has(bossDexNum)
+                        : isCryptoBoss ? specialBgSets.crypto.has(bossDexNum)
+                        : isMaxBoss ? specialBgSets.max.has(bossDexNum)
+                        : specialBgSets.standard.has(bossDexNum)
+                    )
+                );
                 const bMeta1 = TYPE_META[b.types?.[0]] || TYPE_META.Normal;
                 const bMeta2 = (b.types?.[1] && TYPE_META[b.types[1]]) ? TYPE_META[b.types[1]] : bMeta1;
                 const bStageMode = isCryptoBoss ? 'shadow' : (isMegaBoss ? 'mega' : (isMaxBoss ? 'dmax' : 'normal'));
@@ -21032,10 +21074,18 @@
                                 <span class="px-1.5 py-0.5 rounded-lg backdrop-blur-sm ${tierBadgeColor} text-[9px] font-black leading-none shadow-sm inline-flex items-center gap-1 whitespace-nowrap">
                                     ${tierBadgeIcon}<span>${b.tierSubLabel || b.tier}</span>
                                 </span>
-                                ${b.shiny
-                                    ? `<span class="inline-flex items-center text-white leading-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-6 h-6', 'Als Shiny verfügbar')}</span>`
-                                    : ''
-                                }
+                                ${(hasSpecialBg || b.shiny) ? `
+                                    <div class="flex items-center gap-1">
+                                        ${hasSpecialBg
+                                            ? `<span class="inline-flex items-center text-white leading-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.5));" title="Spezialhintergrund möglich">${renderSpecialBackgroundIconSvg('w-5 h-5', 'Spezialhintergrund möglich')}</span>`
+                                            : ''
+                                        }
+                                        ${b.shiny
+                                            ? `<span class="inline-flex items-center text-white leading-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Als Shiny verfügbar">${renderShinyIconSvg('w-6 h-6', 'Als Shiny verfügbar')}</span>`
+                                            : ''
+                                        }
+                                    </div>
+                                ` : ''}
                             </div>
                             <button
                                 type="button"
@@ -21902,6 +21952,7 @@
                 name: displayName,
                 types: Array.isArray(entry?.types) && entry.types.length > 0 ? entry.types : ['Normal'],
                 canBeShiny: Boolean(rawItem?.canBeShiny),
+                hasSpecialBackground: Boolean(rawItem?.hasSpecialBackground),
                 isCostume,
                 isFemale,
                 rare: Boolean(rawItem?.rare)
@@ -21914,6 +21965,10 @@
             return `<svg class="${sizeClass} inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${title ? ` title="${title}"` : ''}><path d="M9.6 7.4a2.5 2.5 0 1 1 4.1 1.9L12 10.7"/><path d="M12 10.7 3.2 16.4a1.4 1.4 0 0 0 .8 2.6h16a1.4 1.4 0 0 0 .8-2.6L12 10.7Z"/></svg>`;
         }
 
+        function renderSpecialBackgroundIconSvg(sizeClass = 'w-5 h-5', title = 'Spezialhintergrund möglich') {
+            return `<svg class="${sizeClass} inline-block shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${title ? ` title="${title}"` : ''}><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 16l5-5 4 4 3-3 6 5"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor" stroke="none"/></svg>`;
+        }
+
         function renderEventMiniStageTile(rawItem, uid) {
             const p = resolveEventPokemonMeta(rawItem);
             const c1 = TYPE_META[p.types[0]]?.color || '#64748b';
@@ -21921,7 +21976,7 @@
             const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
             const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `ev_${uid}`, 'normal');
             const inspectorArg = p.id ? `'${String(p.id).replace(/'/g, "\\'")}'` : (p.dex ? String(p.dex) : '');
-            const titleText = `${p.name}${p.isFemale ? ' (♀)' : ''}${p.isCostume ? ' • Kostüm' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
+            const titleText = `${p.name}${p.isFemale ? ' (♀)' : ''}${p.isCostume ? ' • Kostüm' : ''}${p.canBeShiny ? ' • Shiny möglich' : ''}${p.hasSpecialBackground ? ' • Spezialhintergrund möglich' : ''}${p.rare ? ' • Selten' : ''}${inspectorArg ? ' – im Pokédex öffnen' : ''}`;
 
             return `
                 <button type="button"
@@ -21937,6 +21992,7 @@
                         </span>
                         ${p.isCostume ? `<span class="absolute -top-[3px] -left-[2px] z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.45));" title="Kostüm-Pokémon">${renderCostumeIconSvg('w-[17px] h-[17px]', 'Kostüm-Pokémon')}</span>` : ''}
                         ${p.canBeShiny ? `<span class="absolute -top-[3px] right-0 z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.55));" title="Shiny möglich">${renderShinyIconSvg('w-[20px] h-[20px]', 'Shiny möglich')}</span>` : ''}
+                        ${p.hasSpecialBackground ? `<span class="absolute -bottom-[2px] -right-[2px] z-20 text-white leading-none pointer-events-none" style="filter:drop-shadow(0 1px 2.5px rgba(0,0,0,0.92)) drop-shadow(0 0 3px rgba(255,255,255,0.5));" title="Spezialhintergrund möglich">${renderSpecialBackgroundIconSvg('w-[15px] h-[15px]', 'Spezialhintergrund möglich')}</span>` : ''}
                         ${p.rare ? '<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 px-1.5 py-[1px] rounded-full bg-violet-600 text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap">Selten</span>' : ''}
                     </span>
                     <span class="text-[10.5px] leading-tight font-bold text-center truncate w-full">${escapeHtml(p.name)}</span>

@@ -409,17 +409,20 @@
             {
               "name": "Bagon",
               "dex": 371,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Litten",
               "dex": 725,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Frigibax",
               "dex": 996,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             }
           ]
         },
@@ -429,17 +432,20 @@
             {
               "name": "Raichu",
               "dex": 26,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Garchomp",
               "dex": 445,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Rillaboom",
               "dex": 812,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             }
           ]
         },
@@ -449,42 +455,50 @@
             {
               "name": "Latias",
               "dex": 380,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Latios",
               "dex": 381,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Heatran",
               "dex": 485,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Cobalion",
               "dex": 638,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Terrakion",
               "dex": 639,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Virizion",
               "dex": 640,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Regieleki",
               "dex": 894,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Regidrago",
               "dex": 895,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             }
           ]
         }
@@ -644,42 +658,50 @@
             {
               "name": "Latias",
               "dex": 380,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Latios",
               "dex": 381,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Heatran",
               "dex": 485,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Cobalion",
               "dex": 638,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Terrakion",
               "dex": 639,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Virizion",
               "dex": 640,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Regieleki",
               "dex": 894,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             },
             {
               "name": "Regidrago",
               "dex": 895,
-              "canBeShiny": true
+              "canBeShiny": true,
+              "hasSpecialBackground": true
             }
           ]
         }
