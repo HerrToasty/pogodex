@@ -19156,7 +19156,10 @@
         function jumpToBossCounters(bossId) {
             const boss = RAID_BOSSES_DATA.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
             if (!boss) return;
-            const match = FULL_DEX_LIST.find(p => p.spriteId === boss.spriteId || p.name.toLowerCase() === boss.name.toLowerCase()) || FULL_DEX_LIST[0];
+            const byId = typeof getDexIndex === 'function' ? getDexIndex().byId : null;
+            const match = (boss.dexId && byId?.get(boss.dexId))
+                || FULL_DEX_LIST.find(p => p.spriteId === boss.spriteId || p.name.toLowerCase() === boss.name.toLowerCase())
+                || FULL_DEX_LIST[0];
             openPokemonInInspector(match.id, 'counters');
         }
 
@@ -19167,7 +19170,9 @@
             const isMax = boss.tier === 'Max';
             const isGmaxBoss = isMax && /g-max|gigadynamax/i.test(`${boss.tierSubLabel || ''} ${boss.name || ''}`);
             const bossNameLow = String(boss.name || '').toLowerCase();
-            const match = (isGmaxBoss && FULL_DEX_LIST.find(p => p.isGmax && (p.spriteId === boss.spriteId || p.dex === boss.spriteId || p.name.toLowerCase() === bossNameLow)))
+            const byId = typeof getDexIndex === 'function' ? getDexIndex().byId : null;
+            const match = (boss.dexId && byId?.get(boss.dexId))
+                || (isGmaxBoss && FULL_DEX_LIST.find(p => p.isGmax && (p.spriteId === boss.spriteId || p.dex === boss.spriteId || p.name.toLowerCase() === bossNameLow)))
                 || FULL_DEX_LIST.find(p => p.spriteId === boss.spriteId || p.name.toLowerCase() === bossNameLow)
                 || FULL_DEX_LIST.find(p => p.dex === boss.spriteId)
                 || FULL_DEX_LIST[0];
@@ -20638,6 +20643,55 @@
             };
         }
 
+        function resolveFormDexEntryForRaidBoss(dexNum, formHintText) {
+            const d = Number(dexNum);
+            if (!Number.isFinite(d) || d <= 0 || !Array.isArray(FULL_DEX_LIST)) return null;
+            const hint = String(formHintText || '');
+            if (!hint) return null;
+            const idx = typeof getDexIndex === 'function' ? getDexIndex() : null;
+            const sameDex = idx?.byDex?.get(d) || FULL_DEX_LIST.filter(p => Number(p.dex) === d);
+            if (!sameDex || sameDex.length === 0) return null;
+
+            const nonMegaGmax = sameDex.filter(p => !p.isMega && !p.isGmax);
+            if (/(?:^|[\s(_-])(therian|tiergeist)(?:[\s)_,-]|$)|_therian\b/i.test(hint)) {
+                return nonMegaGmax.find(p => (typeof isEntryTherianForm === 'function' && isEntryTherianForm(p)) || /therian|tiergeist/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/(?:^|[\s(_-])(origin|urform|ursprung)(?:[\s)_,-]|$)|_origin\b/i.test(hint)) {
+                return nonMegaGmax.find(p => /origin|urform/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/dusk[\s_-]*mane|abendm[äa]hne/i.test(hint)) {
+                return nonMegaGmax.find(p => /(?:dusk|dawn|abendm)/i.test(`${p.id || ''} ${p.name || ''}`) && !/wings|morgenschwingen/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/dawn[\s_-]*wings|morgenschwingen/i.test(hint)) {
+                return nonMegaGmax.find(p => /wings|morgenschwingen/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (d === 646 && /\b(black|schwarz)\b/i.test(hint)) {
+                return nonMegaGmax.find(p => /black|schwarz/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (d === 646 && /\b(white|wei[ßs])\b/i.test(hint)) {
+                return nonMegaGmax.find(p => /white|wei[ßs]/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/\b(crowned|k[öo]nig|schwert|schild)\b/i.test(hint)) {
+                return nonMegaGmax.find(p => (typeof isEntryCrownedForm === 'function' && isEntryCrownedForm(p)) || /crowned|k[öo]nig/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/\b(armored|r[üu]stungs?)\b/i.test(hint)) {
+                return nonMegaGmax.find(p => /armored|r[üu]stung/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/\balolan?\b|\(alola\)/i.test(hint)) {
+                return nonMegaGmax.find(p => /alola/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/\bgalar(?:ian)?\b|\(galar\)/i.test(hint)) {
+                return nonMegaGmax.find(p => /galar/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/\bhisui(?:an)?\b|\(hisui\)/i.test(hint)) {
+                return nonMegaGmax.find(p => /hisui/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            if (/\bpaldea(?:n)?\b|\(paldea\)/i.test(hint)) {
+                return nonMegaGmax.find(p => /paldea/i.test(`${p.id || ''} ${p.name || ''}`)) || null;
+            }
+            return null;
+        }
+
         function extractUpcomingRaidBossesFromEvents() {
             const nowMs = Date.now();
             const upcoming = [];
@@ -20725,11 +20779,12 @@
                     const baseEntry = getBaseEntryForDex(cand.dex);
                     if (!baseEntry) return;
                     const combText = `${cand.rawName} ${title} ${category}`;
+                    const formEntry = resolveFormDexEntryForRaidBoss(cand.dex, combText);
 
                     let tier = '5★';
                     let tierSubLabel = '5★ Raid';
-                    let displayEntry = baseEntry;
-                    let displayName = baseEntry.name;
+                    let displayEntry = formEntry || baseEntry;
+                    let displayName = displayEntry.name;
 
                     const wantsMega = isMegaEvent || /\b(mega|proto|primal)[\s-]/i.test(cand.rawName) || (/\b(mega|proto|primal)[\s-]/i.test(title) && idx.hasMegaByDex.has(cand.dex));
                     const wantsCrypto = isCryptoEvent || /\b(crypto|shadow)[\s-]/i.test(cand.rawName);
@@ -20751,7 +20806,7 @@
                     } else if (wantsCrypto) {
                         tier = 'Crypto';
                         tierSubLabel = 'Crypto-Raid';
-                        displayName = baseEntry.name.startsWith('Crypto-') ? baseEntry.name : `Crypto-${baseEntry.name}`;
+                        displayName = displayEntry.name.startsWith('Crypto-') ? displayEntry.name : `Crypto-${displayEntry.name}`;
                     } else if (wantsMax) {
                         tier = 'Max';
                         const isEternatus = cand.dex === 890;
@@ -20770,7 +20825,7 @@
                             }
                         } else {
                             tierSubLabel = /max[\s-]*montag|max[\s-]*monday/i.test(catTitle) ? 'Max-Montag' : 'Dynamax-Kampf';
-                            displayName = `Dynamax-${baseEntry.name}`;
+                            displayName = `Dynamax-${displayEntry.name}`;
                         }
                     } else if (/3★|3-star/i.test(combText)) {
                         tier = '3★';
@@ -20800,6 +20855,8 @@
 
                     upcoming.push({
                         id: `up-boss-${evIdx}-${cIdx}-${displayEntry.id}`,
+                        dexId: displayEntry.id,
+                        dex: Number(displayEntry.dex || baseEntry.dex),
                         enName: cand.rawName || title,
                         name: displayName,
                         spriteId: displayEntry.spriteId || baseEntry.dex,
@@ -21064,6 +21121,11 @@
                     const pmMatch = String(item.assets?.image || '').match(/pm(\d+)/i);
                     const rawDex = item.dexNr || item.pokedex_id || (pmMatch ? parseInt(pmMatch[1], 10) : null);
                     const dexGuess = guessDexFromBossName(enName, rawDex);
+                    const formHint = `${enName} ${item.id || ''} ${item.form || ''} ${item.assets?.image || ''}`;
+                    const formEntry = tier !== 'Mega' ? resolveFormDexEntryForRaidBoss(dexGuess, formHint) : null;
+                    const resolvedName = formEntry
+                        ? (tier === 'Crypto' && !formEntry.name.startsWith('Crypto-') ? `Crypto-${formEntry.name}` : formEntry.name)
+                        : resolveGermanBossName(formHint.includes('_') ? `${enName} ${item.form || item.id || ''}` : enName, dexGuess, deName, tier);
                     const typesDe = (item.types || []).map(t => {
                         if (t.names?.German) return t.names.German;
                         const rawT = String(t.type || t.name || t).toLowerCase().replace('pokemon_type_', '');
@@ -21074,14 +21136,16 @@
                     const cpBoost = Array.isArray(item.cpRangeBoost) ? item.cpRangeBoost : [];
 
                     results.push({
-                        id: `pogoapi-${key}-${idx}-${dexGuess}`,
+                        id: `pogoapi-${key}-${idx}-${formEntry ? formEntry.id : dexGuess}`,
+                        dexId: formEntry ? formEntry.id : null,
+                        dex: dexGuess,
                         enName,
-                        name: resolveGermanBossName(enName, dexGuess, deName, tier),
-                        spriteId: dexGuess,
+                        name: resolvedName,
+                        spriteId: formEntry?.spriteId || dexGuess,
                         customImage: item.assets?.image || null,
                         tier,
                         tierSubLabel: sub,
-                        types: typesDe.length ? typesDe : ['Normal'],
+                        types: typesDe.length ? typesDe : (formEntry?.types || ['Normal']),
                         shiny: Boolean(item.shiny),
                         cp20Min: cpRange[0] || null,
                         cp20: cpRange[1] || cpRange[0] || 2100,
@@ -21171,17 +21235,23 @@
                 const pmMatch = String(r.image || '').match(/(?:pm|pokemon_icon_)(\d+)/i);
                 const rawDex = pmMatch ? parseInt(pmMatch[1], 10) : null;
                 const dexGuess = guessDexFromBossName(enName, rawDex);
+                const formEntry = tier !== 'Mega' ? resolveFormDexEntryForRaidBoss(dexGuess, `${enName} ${r.image || ''}`) : null;
+                const resolvedName = formEntry
+                    ? (tier === 'Crypto' && !formEntry.name.startsWith('Crypto-') ? `Crypto-${formEntry.name}` : formEntry.name)
+                    : resolveGermanBossName(enName, dexGuess, null, tier);
                 const typesDe = (r.types || []).map(t => EN_TO_DE_TYPE[String(t.name || t).toLowerCase()] || 'Normal');
 
                 return {
-                    id: `sd-boss-${idx}-${dexGuess}`,
+                    id: `sd-boss-${idx}-${formEntry ? formEntry.id : dexGuess}`,
+                    dexId: formEntry ? formEntry.id : null,
+                    dex: dexGuess,
                     enName,
-                    name: resolveGermanBossName(enName, dexGuess, null, tier),
-                    spriteId: dexGuess,
+                    name: resolvedName,
+                    spriteId: formEntry?.spriteId || dexGuess,
                     customImage: r.image || null,
                     tier,
                     tierSubLabel: sub,
-                    types: typesDe.length ? typesDe : ['Normal'],
+                    types: typesDe.length ? typesDe : (formEntry?.types || ['Normal']),
                     shiny: Boolean(r.canBeShiny),
                     cp20Min: r.combatPower?.normal?.min || null,
                     cp20: r.combatPower?.normal?.max || 2100,
@@ -21269,7 +21339,7 @@
 
             // Optional als schnelle Sofort-Vorschau (< 30 Min alt), blockiert aber NIEMALS den frischen API-Abruf
             try {
-                const cached = JSON.parse(localStorage.getItem('pogoLiveRaidsCache_v5') || 'null');
+                const cached = JSON.parse(localStorage.getItem('pogoLiveRaidsCache_v6') || 'null');
                 if (cached && Array.isArray(cached.items) && cached.items.length > 0 && (Date.now() - cached.ts < 24 * 60 * 60 * 1000)) {
                     recentCache = cached;
                     if (!forceRefresh && (Date.now() - cached.ts < 30 * 60 * 1000)) {
@@ -21300,13 +21370,22 @@
                     const parsedPogo = parsePogoApiRaidList(pogoRaids, pogoMax);
 
                     if (parsedSd.length > 0 && parsedPogo.length > 0) {
-                        const pogoByDexTier = new Map();
-                        parsedPogo.forEach(p => pogoByDexTier.set(`${p.spriteId}-${p.tier}`, p));
+                        const pogoByKey = new Map();
+                        parsedPogo.forEach(p => {
+                            pogoByKey.set(`${p.dexId || p.spriteId}-${p.tier}`, p);
+                            if (p.dex) pogoByKey.set(`dex:${p.dex}-${p.tier}`, p);
+                        });
                         finalBosses = parsedSd.map(sd => {
-                            const match = pogoByDexTier.get(`${sd.spriteId}-${sd.tier}`);
-                            return match
-                                ? { ...sd, name: match.name, customImage: sd.customImage || match.customImage, endIso: sd.endIso || match.endIso || null }
-                                : sd;
+                            const exactMatch = pogoByKey.get(`${sd.dexId || sd.spriteId}-${sd.tier}`);
+                            const dexMatch = exactMatch || (sd.dex ? pogoByKey.get(`dex:${sd.dex}-${sd.tier}`) : null);
+                            if (!dexMatch) return sd;
+                            const keepSdFormName = Boolean(sd.dexId) || /\(|alola-|galar-|hisui-|paldea-/i.test(sd.name || '');
+                            return {
+                                ...sd,
+                                name: keepSdFormName ? sd.name : dexMatch.name,
+                                customImage: sd.customImage || dexMatch.customImage,
+                                endIso: sd.endIso || dexMatch.endIso || null
+                            };
                         });
                         parsedPogo.filter(p => p.tier === 'Max').forEach(m => {
                             if (!finalBosses.some(b => b.tier === 'Max' && b.spriteId === m.spriteId)) {
@@ -21366,7 +21445,7 @@
                     if (badge) badge.textContent = `Quelle: Live ${sourceLabel} (${finalBosses.length} aktive Bosse)`;
                     if (syncTimeEl) syncTimeEl.textContent = `Live: ${nowStr} Uhr`;
                     try {
-                        localStorage.setItem('pogoLiveRaidsCache_v5', JSON.stringify({
+                        localStorage.setItem('pogoLiveRaidsCache_v6', JSON.stringify({
                             ts: Date.now(),
                             sourceLabel,
                             items: finalBosses
