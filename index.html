@@ -1808,9 +1808,9 @@
             </div>
 
             <!-- Two Pokémon GO Cards Side-by-Side (Empty by Default) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div id="compareSlotAContainer"></div>
-                <div id="compareSlotBContainer"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+                <div id="compareSlotAContainer" class="flex flex-col"></div>
+                <div id="compareSlotBContainer" class="flex flex-col"></div>
             </div>
 
             <!-- Direct Head-to-Head Comparison Metrics & Search String -->
@@ -10611,6 +10611,7 @@
             const hpMovesEl = document.getElementById(`slot${slotLetter}-hpMoves`);
             if (hpMovesEl) hpMovesEl.innerHTML = renderSlotHpMovesHtml(m);
             setTxt(`slot${slotLetter}-edps`, formatNum(m.eDps, 2));
+            setTxt(`slot${slotLetter}-effStats`, `${Math.round(m.effAtk)}/${Math.round(m.effDef)}/${m.effHp}`);
             setTxt(`slot${slotLetter}-sealStars`, starsLabel);
             setTxt(`slot${slotLetter}-sealPct`, `${ivPct}%`);
             setTxt(`slot${slotLetter}-ivAtkVal`, `${s.ivAtk}/15`);
@@ -11006,6 +11007,8 @@
                 effectiveLevel: active.effectiveLevel,
                 megaLevel: active.megaLevel,
                 isSuperMaxMega: active.isSuperMaxMega,
+                effAtk: active.effAtk,
+                effDef: active.effDef,
                 effHp: active.effHp,
                 cycleDps: active.cycleDps,
                 tdo: active.tdo,
@@ -12876,8 +12879,8 @@
                 : buildDualTypeStageBg(cmpT1.color, cmpT2.color, cmpStageMode);
 
             container.innerHTML = `
-                <div class="pogo-card-shell overflow-hidden">
-                    <div class="relative z-0 pt-3.5 pb-14 px-4 sm:px-5 text-white overflow-hidden" style="background: ${cmpStageBgStyle};">
+                <div class="pogo-card-shell overflow-hidden flex-1 h-full flex flex-col">
+                    <div class="relative z-0 shrink-0 pt-3.5 pb-14 px-4 sm:px-5 text-white overflow-hidden" style="background: ${cmpStageBgStyle};">
                         ${renderHeroStageTypeOverlaySvg(p.types?.[0], `cmp_${slotLetter}_${p.dex}`, cmpStageMode)}
 
                         <div class="text-center z-10 relative">
@@ -12919,7 +12922,7 @@
                         </div>
                     </div>
 
-                    <div class="relative z-10 -mt-7 rounded-t-[2rem] themed-card px-4 sm:px-5 pt-7 pb-4 sm:pb-5 space-y-4" style="box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);">
+                    <div class="relative z-10 -mt-7 rounded-t-[2rem] themed-card px-4 sm:px-5 pt-7 pb-4 sm:pb-5 flex-1 flex flex-col gap-4" style="box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.14);">
                         <div id="slot${slotLetter}-lvlTag" class="absolute top-5 right-0 pogo-lvl-tag font-mono">
                             LVL ${s.level.toFixed(1)}${m.isSuperMaxMega ? ' (+2)' : ''}
                         </div>
@@ -12940,23 +12943,7 @@
                         ${slotUnreleasedNoticeHtml}
                         ${p.isMega ? renderMegaLevelSelectorHtml(p, s.megaLevel ?? 4, `((lv)=>setSlotMegaLevel('${slotLetter}',lv))`, true) : ''}
 
-                        <div class="grid ${(s.isDmax || p.isGmax) ? 'grid-cols-4' : 'grid-cols-3'} gap-1.5 text-center">
-                            <button type="button" onclick="openPokemonPickerModal('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-rose-400 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                Wechseln
-                            </button>
-                            <button type="button" onclick="powerUpSlotStep('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-emerald-500 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                Power Up
-                            </button>
-                            <button type="button" onclick="toggleSlotHundo('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-indigo-500 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                100% IV
-                            </button>
-                            ${(s.isDmax || p.isGmax) ? `
-                                <button type="button" onclick="toggleSlotSpecialPill('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-rose-500 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                    Max St.${s.maxMoveLevel || 1}
-                                </button>
-                            ` : ''}
-                        </div>
-
+                        <div class="mt-auto space-y-4">
                         <!-- Attackenauswahl (Standardmäßig Bestes Moveset) -->
                         ${(() => {
                             const renderMovePopover = (kind, label, activeMove, bestMove, moveList, fallbackType) => {
@@ -13032,8 +13019,8 @@
 
                         <div class="grid grid-cols-3 text-center py-2 border-y text-xs" style="border-color: var(--border-color);">
                             <div>
-                                <div class="font-black font-mono">${p.atk}/${p.def}/${p.hp}</div>
-                                <div class="text-[10px] font-bold uppercase opacity-65">BASISWERTE</div>
+                                <div id="slot${slotLetter}-effStats" class="font-black font-mono tabular-nums ${s.isShadow ? 'text-purple-500' : ''}">${Math.round(m.effAtk)}/${Math.round(m.effDef)}/${m.effHp}</div>
+                                <div class="text-[10px] font-bold uppercase opacity-65">KAMPFWERTE</div>
                             </div>
                             <div class="flex flex-col items-center">
                                 <div class="flex gap-1">${renderTypeBadges(p.types, false)}</div>
@@ -13060,6 +13047,7 @@
                                 ${renderIvRow('Verteidigungs-Wert', 'ivDef', s.ivDef)}
                                 ${renderIvRow('KP-Wert', 'ivHp', s.ivHp)}
                             </div>
+                        </div>
                         </div>
                     </div>
                 </div>
