@@ -1801,7 +1801,7 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <input type="hidden" id="cmpBossType1" value="Normal" />
+                    <input type="hidden" id="cmpBossType1" value="NONE" />
                     <input type="hidden" id="cmpBossType2" value="NONE" />
                     <div id="cmpBossTypeButtonsContainer" class="flex items-center gap-2.5"></div>
                 </div>
@@ -9835,7 +9835,7 @@
             if (opts.targetType) {
                 fEff = fMove.type === opts.targetType ? 1.6 : 1.0;
                 cEff = cMove.type === opts.targetType ? 1.6 : 1.0;
-            } else if (opts.defType1 && opts.defType1 !== 'NONE') {
+            } else if ((opts.defType1 && opts.defType1 !== 'NONE') || (opts.defType2 && opts.defType2 !== 'NONE')) {
                 fEff = getAttackMultiplierAgainstTypes(fMove.type, opts.defType1, opts.defType2);
                 cEff = getAttackMultiplierAgainstTypes(cMove.type, opts.defType1, opts.defType2);
             }
@@ -11002,28 +11002,50 @@
             return { fastMoves, chargedMoves };
         }
 
+        let openCompareMovePopoverKey = null;
+
+        function getCompareMoveType(rawMove, kind, fallbackType = 'Normal') {
+            const clean = String(rawMove || '').replace(/\*/g, '').trim();
+            const base = clean.replace(/\+$/, '').trim();
+            if (kind === 'fast') {
+                return FAST_MOVES_DATA[clean]?.type || FAST_MOVES_DATA[base]?.type || fallbackType || 'Normal';
+            }
+            return CHARGED_MOVES_DATA[clean]?.type || CHARGED_MOVES_DATA[base]?.type || fallbackType || 'Normal';
+        }
+
+        function toggleCompareMovePopover(popoverKey, ev) {
+            if (ev) ev.stopPropagation();
+            const next = openCompareMovePopoverKey === popoverKey ? null : popoverKey;
+            const prev = openCompareMovePopoverKey;
+            openCompareMovePopoverKey = next;
+            const touchedSlots = new Set();
+            if (prev) touchedSlots.add(prev.split('-')[0]);
+            if (next) touchedSlots.add(next.split('-')[0]);
+            touchedSlots.forEach(sl => renderSingleSlotCard(sl));
+        }
+
+        document.addEventListener('click', (ev) => {
+            if (!openCompareMovePopoverKey) return;
+            if (ev.target && ev.target.closest && ev.target.closest('[data-cmp-move-select]')) return;
+            const prevSlot = openCompareMovePopoverKey.split('-')[0];
+            openCompareMovePopoverKey = null;
+            renderSingleSlotCard(prevSlot);
+        });
+
         function setSlotMove(slotLetter, kind, rawMove) {
             const key = slotLetter === 'A' ? 'slotA' : 'slotB';
             const s = appState[key];
+            openCompareMovePopoverKey = null;
             if (!s || !s.entry) return;
             if (kind === 'fast') s.selectedFast = rawMove || null;
             if (kind === 'charged') s.selectedCharged = rawMove || null;
             renderCompareAll();
         }
 
-        function resetSlotMovesToBest(slotLetter) {
-            const key = slotLetter === 'A' ? 'slotA' : 'slotB';
-            const s = appState[key];
-            if (!s) return;
-            s.selectedFast = null;
-            s.selectedCharged = null;
-            renderCompareAll();
-        }
-
         function computeSlotCombatMetrics(slotState) {
             if (!slotState || !slotState.entry) return null;
             const p = slotState.entry;
-            const defT1 = document.getElementById('cmpBossType1')?.value || 'Normal';
+            const defT1 = document.getElementById('cmpBossType1')?.value || 'NONE';
             const defT2 = document.getElementById('cmpBossType2')?.value || 'NONE';
             const effMegaLevel = p.isMega ? getEffectiveMegaLevel(p, slotState.megaLevel ?? 4) : 0;
             const metricOpts = {
@@ -13009,51 +13031,77 @@
                         </div>
 
                         <!-- Attackenauswahl (Standardmäßig Bestes Moveset) -->
-                        <div class="themed-sub rounded-2xl p-2.5 space-y-2 border" style="border-color: var(--border-color);">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">Attacken</span>
-                                ${m.isCustomMoveset
-                                    ? `<button type="button" onclick="resetSlotMovesToBest('${slotLetter}')" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 text-[10px] font-black cursor-pointer transition" title="Auf das beste Moveset zurücksetzen">Auf Beste zurücksetzen</button>`
-                                    : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black">Auto · Beste</span>`
-                                }
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <label class="themed-card rounded-xl px-2 py-1.5 border flex items-center gap-1.5 min-w-0" style="border-color: var(--border-color);">
-                                    ${renderTypeIconImg(m.fastType, 'w-4 h-4', 'shrink-0')}
-                                    <div class="min-w-0 flex-1">
-                                        <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none">Sofort-Attacke</span>
-                                        <select
-                                            aria-label="Sofort-Attacke für Slot ${slotLetter}"
-                                            onchange="setSlotMove('${slotLetter}', 'fast', this.value)"
-                                            class="w-full bg-transparent text-xs font-extrabold focus:outline-none cursor-pointer truncate pr-1"
+                        ${(() => {
+                            const renderMovePopover = (kind, label, activeMove, bestMove, moveList, fallbackType) => {
+                                const popKey = `${slotLetter}-${kind}`;
+                                const isOpen = openCompareMovePopoverKey === popKey;
+                                const activeType = getCompareMoveType(activeMove, kind, fallbackType);
+                                const isActiveBest = activeMove === bestMove;
+                                const opts = (Array.isArray(moveList) && moveList.length ? moveList : [activeMove]).filter(Boolean);
+                                return `
+                                    <div class="relative min-w-0" data-cmp-move-select="${popKey}">
+                                        <button
+                                            type="button"
+                                            onclick="toggleCompareMovePopover('${popKey}', event)"
+                                            aria-haspopup="listbox"
+                                            aria-expanded="${isOpen ? 'true' : 'false'}"
+                                            class="w-full themed-card rounded-xl px-2.5 py-1.5 border text-left cursor-pointer transition min-w-0 ${isOpen ? 'ring-2 ring-emerald-500/20' : 'hover:brightness-98'}"
+                                            style="border-color: ${isOpen ? '#10b981' : 'var(--border-color)'};"
                                         >
-                                            ${(m.fastMoves || [m.fastRaw]).map(mv => {
-                                                const isBest = mv === m.bestFastRaw;
-                                                const isSel = mv === m.fastRaw;
-                                                return `<option value="${escapeHtml(mv)}" ${isSel ? 'selected' : ''} class="text-slate-900 bg-white">${escapeHtml(mv)}${isBest ? ' ★' : ''}</option>`;
-                                            }).join('')}
-                                        </select>
+                                            <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none mb-1">${label}</span>
+                                            <span class="flex items-center justify-between gap-1.5 min-w-0">
+                                                <span class="flex items-center gap-1.5 min-w-0">
+                                                    ${renderTypeIconImg(activeType, 'w-4 h-4', 'shrink-0')}
+                                                    <span class="text-xs font-extrabold truncate">${escapeHtml(activeMove)}${isActiveBest ? ' ★' : ''}</span>
+                                                </span>
+                                                <svg class="w-3 h-3 opacity-75 shrink-0 transition-transform duration-150" style="transform: rotate(${isOpen ? 180 : 0}deg);" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                                    <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        ${isOpen ? `
+                                            <div
+                                                role="listbox"
+                                                aria-label="${label} wählen"
+                                                class="dex-sort-popover-anim absolute left-0 right-0 sm:min-w-[200px] top-full mt-1.5 max-h-60 overflow-y-auto dex-scrollbox rounded-2xl themed-card border shadow-2xl p-1.5 z-50 space-y-0.5"
+                                                style="border-color: var(--border-color);"
+                                            >
+                                                ${opts.map(mv => {
+                                                    const mvType = getCompareMoveType(mv, kind, fallbackType);
+                                                    const isBest = mv === bestMove;
+                                                    const isSel = mv === activeMove;
+                                                    const safeArg = String(mv).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                                                    return `
+                                                        <button
+                                                            type="button"
+                                                            role="option"
+                                                            aria-selected="${isSel ? 'true' : 'false'}"
+                                                            onclick="setSlotMove('${slotLetter}', '${kind}', '${safeArg}')"
+                                                            class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition text-left ${isSel ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold' : 'hover:bg-black/5 dark:hover:bg-white/10 font-semibold'}"
+                                                        >
+                                                            <span class="flex items-center gap-2 min-w-0">
+                                                                ${renderTypeIconImg(mvType, 'w-4 h-4', 'shrink-0')}
+                                                                <span class="truncate">${escapeHtml(mv)}${isBest ? ' ★' : ''}</span>
+                                                            </span>
+                                                            ${isSel ? '<span class="text-emerald-500 font-black shrink-0">✓</span>' : ''}
+                                                        </button>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        ` : ''}
                                     </div>
-                                </label>
-                                <label class="themed-card rounded-xl px-2 py-1.5 border flex items-center gap-1.5 min-w-0" style="border-color: var(--border-color);">
-                                    ${renderTypeIconImg(m.chargedType, 'w-4 h-4', 'shrink-0')}
-                                    <div class="min-w-0 flex-1">
-                                        <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none">Lade-Attacke</span>
-                                        <select
-                                            aria-label="Lade-Attacke für Slot ${slotLetter}"
-                                            onchange="setSlotMove('${slotLetter}', 'charged', this.value)"
-                                            class="w-full bg-transparent text-xs font-extrabold focus:outline-none cursor-pointer truncate pr-1"
-                                        >
-                                            ${(m.chargedMoves || [m.chargedRaw]).map(mv => {
-                                                const isBest = mv === m.bestChargedRaw;
-                                                const isSel = mv === m.chargedRaw;
-                                                return `<option value="${escapeHtml(mv)}" ${isSel ? 'selected' : ''} class="text-slate-900 bg-white">${escapeHtml(mv)}${isBest ? ' ★' : ''}</option>`;
-                                            }).join('')}
-                                        </select>
+                                `;
+                            };
+                            return `
+                                <div class="themed-sub rounded-2xl p-2.5 space-y-2 border" style="border-color: var(--border-color);">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">Attacken</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                        ${renderMovePopover('fast', 'Sofort-Attacke', m.fastRaw, m.bestFastRaw, m.fastMoves, m.fastType)}
+                                        ${renderMovePopover('charged', 'Lade-Attacke', m.chargedRaw, m.bestChargedRaw, m.chargedMoves, m.chargedType)}
                                     </div>
-                                </label>
-                            </div>
-                        </div>
+                                </div>
+                            `;
+                        })()}
 
                         <div class="grid grid-cols-3 text-center py-2 border-y text-xs" style="border-color: var(--border-color);">
                             <div>
@@ -25137,14 +25185,15 @@
         function renderCmpBossTypeButtons() {
             const container = document.getElementById('cmpBossTypeButtonsContainer');
             if (!container) return;
-            const t1 = document.getElementById('cmpBossType1')?.value || 'Normal';
+            const t1 = document.getElementById('cmpBossType1')?.value || 'NONE';
             const t2 = document.getElementById('cmpBossType2')?.value || 'NONE';
 
             container.innerHTML =
                 renderBossTypeSquareHtml(t1, {
                     onClick: 'openBossTypePickerModal(1)',
                     slotBadge: '1',
-                    sizeCls: 'w-11 h-11 sm:w-12 sm:h-12'
+                    sizeCls: 'w-11 h-11 sm:w-12 sm:h-12',
+                    emptyTitle: 'Kein Ersttyp'
                 }) +
                 renderBossTypeSquareHtml(t2, {
                     onClick: 'openBossTypePickerModal(2)',
@@ -25183,7 +25232,7 @@
             const gridEl = document.getElementById('bossTypePickerGrid');
             if (!modal || !gridEl) return;
 
-            const currentVal = document.getElementById(activeBossTypePickerSlot === 2 ? 'cmpBossType2' : 'cmpBossType1')?.value || (activeBossTypePickerSlot === 2 ? 'NONE' : 'Normal');
+            const currentVal = document.getElementById(activeBossTypePickerSlot === 2 ? 'cmpBossType2' : 'cmpBossType1')?.value || 'NONE';
             if (titleEl) {
                 titleEl.textContent = activeBossTypePickerSlot === 2
                     ? 'Ziel-Boss Zweittyp wählen'
@@ -25191,14 +25240,12 @@
             }
 
             const tiles = [];
-            if (activeBossTypePickerSlot === 2) {
-                tiles.push(renderBossTypeSquareHtml('NONE', {
-                    onClick: "selectBossTypeFromModal('NONE')",
-                    isSelected: currentVal === 'NONE',
-                    sizeCls: 'w-11 h-11',
-                    emptyTitle: 'Kein Zweittyp'
-                }));
-            }
+            tiles.push(renderBossTypeSquareHtml('NONE', {
+                onClick: "selectBossTypeFromModal('NONE')",
+                isSelected: currentVal === 'NONE',
+                sizeCls: 'w-11 h-11',
+                emptyTitle: activeBossTypePickerSlot === 2 ? 'Kein Zweittyp' : 'Kein Ersttyp'
+            }));
             TYPES.forEach(t => {
                 tiles.push(renderBossTypeSquareHtml(t, {
                     onClick: `selectBossTypeFromModal('${t}')`,
@@ -29568,10 +29615,10 @@
             renderEmbeddedDexSortSplit();
             renderAllCustomPopoverSelects();
 
-            // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü)
+            // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü, Standard: keine)
             const cmpT1 = document.getElementById('cmpBossType1');
             const cmpT2 = document.getElementById('cmpBossType2');
-            if (cmpT1) cmpT1.value = 'Normal';
+            if (cmpT1) cmpT1.value = 'NONE';
             if (cmpT2) cmpT2.value = 'NONE';
             renderCmpBossTypeButtons();
 
