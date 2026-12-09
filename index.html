@@ -12941,23 +12941,6 @@
                         ${p.isMega ? renderMegaLevelSelectorHtml(p, s.megaLevel ?? 4, `((lv)=>setSlotMegaLevel('${slotLetter}',lv))`, true) : ''}
 
                         <div class="mt-auto space-y-4">
-                        <div class="grid ${(s.isDmax || p.isGmax) ? 'grid-cols-4' : 'grid-cols-3'} gap-1.5 text-center">
-                            <button type="button" onclick="openPokemonPickerModal('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-rose-400 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                Wechseln
-                            </button>
-                            <button type="button" onclick="powerUpSlotStep('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-emerald-500 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                Power Up
-                            </button>
-                            <button type="button" onclick="toggleSlotHundo('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-indigo-500 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                100% IV
-                            </button>
-                            ${(s.isDmax || p.isGmax) ? `
-                                <button type="button" onclick="toggleSlotSpecialPill('${slotLetter}')" class="py-1.5 px-2 rounded-full bg-rose-500 text-white text-[11px] font-black shadow-sm cursor-pointer">
-                                    Max St.${s.maxMoveLevel || 1}
-                                </button>
-                            ` : ''}
-                        </div>
-
                         <!-- Attackenauswahl (Standardmäßig Bestes Moveset) -->
                         ${(() => {
                             const renderMovePopover = (kind, label, activeMove, bestMove, moveList, fallbackType) => {
