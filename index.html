@@ -20775,18 +20775,18 @@
                     });
                 });
 
-                if (rawCandidates.length === 0 && Array.isArray(ev.featuredSprites) && ev.featuredSprites.length > 0) {
-                    ev.featuredSprites.forEach(sid => {
-                        const d = Number(sid);
-                        if (Number.isFinite(d) && d > 0) {
-                            rawCandidates.push({ dex: d, rawName: title, shiny: true, role: '' });
-                        }
-                    });
-                }
-
                 if (rawCandidates.length === 0) {
-                    const words = title.split(/[\s:,()–—-]+/).filter(w => w.length >= 3);
                     const matchedDexes = new Set();
+                    if (Array.isArray(ev.featuredSprites) && ev.featuredSprites.length > 0) {
+                        ev.featuredSprites.forEach(sid => {
+                            const d = Number(sid);
+                            if (Number.isFinite(d) && d > 0 && !matchedDexes.has(d)) {
+                                matchedDexes.add(d);
+                                rawCandidates.push({ dex: d, rawName: title, shiny: true, role: '' });
+                            }
+                        });
+                    }
+                    const words = title.split(/[\s:,()–—-]+/).filter(w => w.length >= 3);
                     const idx = getDexIndex();
                     words.forEach(w => {
                         const low = w.toLowerCase();
@@ -23766,9 +23766,11 @@
                 if (Array.isArray(extra.researchbreakthrough?.list)) collectFeatured(extra.researchbreakthrough.list, 'Durchbruch');
 
                 if (featuredDexIds.length === 0 && category !== 'GO Kampfliga') {
-                    const words = String(item.name || '').split(/[\s:,-]+/);
+                    const words = String(item.name || '').split(/[\s:,()–—-]+/).filter(w => w.length >= 3);
+                    const dexIdx = typeof getDexIndex === 'function' ? getDexIndex() : null;
                     words.forEach(w => {
-                        const d = EN_NAME_TO_DEX_MAP[w.toLowerCase()];
+                        const low = w.toLowerCase();
+                        const d = EN_NAME_TO_DEX_MAP[low] || dexIdx?.nameLowerToBase?.get(low)?.dex || null;
                         if (d && !featuredDexIds.includes(d)) featuredDexIds.push(d);
                     });
                 }
@@ -23805,7 +23807,7 @@
                     promoCodes,
                     featureFlags,
                     featuredEntries,
-                    featuredSprites: featuredDexIds.slice(0, 4),
+                    featuredSprites: featuredDexIds,
                     hasFieldResearchFlag: Boolean(extra.generic?.hasFieldResearchTasks),
                     bannerUrl: item.image || null,
                     url: item.link || 'https://leekduck.com/events/',
