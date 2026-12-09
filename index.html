@@ -1801,7 +1801,7 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2.5">
-                    <input type="hidden" id="cmpBossType1" value="Normal" />
+                    <input type="hidden" id="cmpBossType1" value="NONE" />
                     <input type="hidden" id="cmpBossType2" value="NONE" />
                     <div id="cmpBossTypeButtonsContainer" class="flex items-center gap-2.5"></div>
                 </div>
@@ -1815,79 +1815,6 @@
 
             <!-- Direct Head-to-Head Comparison Metrics & Search String -->
             <div id="compareMetricsSection" class="themed-card rounded-3xl p-5 shadow-sm space-y-4"></div>
-
-            <!-- DialgaDex Top 6 Ranking Per Type -->
-            <div class="themed-card rounded-3xl p-5 shadow-sm space-y-4">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                    <div class="shrink-0">
-                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider whitespace-nowrap">
-                            DialgaDex Meta-Rangliste pro Typ
-                        </span>
-                        <h3 id="top6SectionHeading" class="text-lg font-black mt-0.5 whitespace-nowrap">
-                            Beste 6 Angreifer pro Elementar-Typ
-                        </h3>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-2">
-                        <label id="top6MegaLabel" data-pill-tone="mega" class="pogo-pill-toggle cursor-pointer">
-                            <input type="checkbox" id="top6ToggleMega" checked onchange="onTop6FilterToggle('mega', this.checked)" />
-                            <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></span></span>
-                                <span>Mega / Proto</span>
-                            </span>
-                        </label>
-                        <div id="top6MegaLevelGroup" class="themed-sub rounded-full px-1.5 py-0 h-[34px] inline-flex items-center gap-1 border" style="border-color: var(--border-color);" title="Mega-Level für Rangliste &amp; DPS-Berechnung (Stufe 4 nur für Super-Max-Megas)">
-                            <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-70 pl-1 pr-0.5 leading-none">Mega-Lv.</span>
-                            <button type="button" data-mlvl="1" onclick="setRankingMegaLevel(1)" title="Basisstufe (Stufe 1)" aria-label="Mega-Level 1" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
-                            <button type="button" data-mlvl="2" onclick="setRankingMegaLevel(2)" title="Hohe Stufe (Stufe 2)" aria-label="Mega-Level 2" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
-                            <button type="button" data-mlvl="3" onclick="setRankingMegaLevel(3)" title="Maximalstufe (Stufe 3)" aria-label="Mega-Level 3" class="ranking-mega-lvl-btn mega-medallion-reached w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
-                            <button type="button" data-mlvl="4" onclick="setRankingMegaLevel(4)" title="Super-Max (Stufe 4): +2 Lvl &amp; +30% +-Attacke" aria-label="Mega-Level 4 (Super-Max)" class="ranking-mega-lvl-btn mega-medallion-lv4 w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition" style="box-shadow: 0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c;"><svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" viewBox="0 0 100 160" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M 59.2 0 C 24 10, 0 36, 0.2 63 C 0.5 92, 43 122, 42.5 160 C 76 150, 100 125, 99.8 100 C 99.5 68, 56 38, 59.2 0 Z M 47.6 19 C 39 23, 33 28, 30.5 32 C 40 39, 49 45, 58.2 50 C 52 38, 48.2 28, 47.6 19 Z M 20.5 38 C 16 44, 14 50, 15.5 54 C 34 65, 56 76, 81 84 C 81.5 76, 77 69, 73 64 C 52 57, 34 48, 20.5 38 Z M 11.8 64 C 12.2 74, 17 85, 25 94 C 46 105, 67 113, 86 119 C 87.5 113, 88.5 106, 87 101 C 63 94, 38 82, 11.8 64 Z M 42.5 111 C 48 122, 52 132, 53.5 141 C 62 137, 69 131, 73 125 C 62 121, 52 116, 42.5 111 Z"/></svg></button>
-                        </div>
-                        <label id="top6ShadowLabel" data-pill-tone="purple" class="pogo-pill-toggle cursor-pointer">
-                            <input type="checkbox" id="top6ToggleShadow" checked onchange="onTop6FilterToggle('shadow', this.checked)" />
-                            <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-icon-switch" aria-hidden="true"><span class="pogo-pill-icon-knob"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11.8 1.2C9.1 2.7 8.2 5.1 8.9 7.8 9.4 9.5 8.5 11.3 7.4 12.2 6.8 11.4 6.4 10.5 6.0 9.8 5.0 11.2 4.9 13.1 5.5 14.9 5.8 15.8 5.7 16.5 5.4 17.2 5.8 18.1 6.8 18.8 8.1 19.6 6.2 19.6 4.6 19.1 3.6 18.2 3.5 20.5 5.8 22.1 9.2 22.5 12.4 22.9 15.3 22.7 16.2 21.1 16.8 20.0 17.3 18.6 18.6 17.3 20.3 15.5 20.9 13.3 19.7 11.4 19.0 10.3 18.1 9.6 17.0 9.1 17.6 10.4 17.4 11.6 16.6 12.4 16.1 12.9 15.4 12.7 15.2 11.8 14.9 10.5 15.3 8.9 15.6 7.5 16.0 5.9 15.0 4.9 13.4 4.1 11.8 3.3 11.0 2.3 11.8 1.2Z"/><path d="M6.8 4.2C4.2 4.6 2.3 6.2 2.4 8.2 2.5 9.6 3.4 10.9 4.4 11.6 5.0 10.3 5.7 9.1 6.1 8.3 5.2 7.4 5.0 5.6 6.8 4.2Z"/><path d="M21.9 16.8C21.6 18.1 20.6 18.6 19.5 19.0 18.2 19.5 17.4 20.9 17.3 22.6 19.2 22.6 21.1 21.8 22.1 20.3 22.9 19.1 22.8 17.7 21.9 16.8Z"/></svg></span></span>
-                                <span>Crypto</span>
-                            </span>
-                        </label>
-                        <label data-pill-tone="emerald" class="pogo-pill-toggle cursor-pointer" title="Noch nicht in Pokémon GO erschienene Pokémon anzeigen">
-                            <input
-                                type="checkbox"
-                                id="top6ToggleHideUnreleased"
-                                onchange="onTop6FilterToggle('showUnreleased', this.checked)"
-                            />
-                            <span class="pogo-pill-face hover:brightness-95">
-                                <span class="pogo-pill-switch" aria-hidden="true"></span>
-                                <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                    <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zm-7-2a2 2 0 1 1 4 0v2h-4V7zm3 8.73V17a1 1 0 1 1-2 0v-1.27a1.75 1.75 0 1 1 2 0z"/>
-                                </svg>
-                                <span>Unreleaste</span>
-                            </span>
-                        </label>
-                        <span id="top6ModeBadge" class="px-3 h-[34px] inline-flex items-center rounded-xl text-xs font-extrabold themed-sub">
-                            Modus: Klassische Raids (DialgaDex eDPS)
-                        </span>
-                    </div>
-                </div>
-
-                <!-- 18 Official Type SVG Filter Buttons -->
-                <div id="top6TypeButtonsRow" class="pogo-type-grid-9 grid grid-cols-2 sm:grid-cols-6 lg:grid-cols-9 gap-1.5"></div>
-
-                <!-- Top 6 Cards Grid -->
-                <div id="top6RankingGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3"></div>
-
-                <div class="pt-2 border-t flex flex-col sm:flex-row sm:items-center justify-between gap-2" style="border-color: var(--border-color);">
-                    <span class="text-xs font-bold opacity-75">
-                        Die vollständige, scrollbare Rangliste aller 1.025+ Pokémon inkl. Attacken-Infos findest du direkt unterhalb der Top-6-Tierlist.
-                    </span>
-                    <button
-                        type="button"
-                        onclick="openFullRankingSection(appState.top6Type)"
-                        class="px-3.5 py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/25 text-xs font-black cursor-pointer transition shrink-0"
-                    >
-                        Gesamte 1.025+ Rangliste öffnen ↓
-                    </button>
-                </div>
-            </div>
         </section>
 
         <!-- ======================================================================= -->
@@ -9835,7 +9762,7 @@
             if (opts.targetType) {
                 fEff = fMove.type === opts.targetType ? 1.6 : 1.0;
                 cEff = cMove.type === opts.targetType ? 1.6 : 1.0;
-            } else if (opts.defType1 && opts.defType1 !== 'NONE') {
+            } else if ((opts.defType1 && opts.defType1 !== 'NONE') || (opts.defType2 && opts.defType2 !== 'NONE')) {
                 fEff = getAttackMultiplierAgainstTypes(fMove.type, opts.defType1, opts.defType2);
                 cEff = getAttackMultiplierAgainstTypes(cMove.type, opts.defType1, opts.defType2);
             }
@@ -11002,28 +10929,50 @@
             return { fastMoves, chargedMoves };
         }
 
+        let openCompareMovePopoverKey = null;
+
+        function getCompareMoveType(rawMove, kind, fallbackType = 'Normal') {
+            const clean = String(rawMove || '').replace(/\*/g, '').trim();
+            const base = clean.replace(/\+$/, '').trim();
+            if (kind === 'fast') {
+                return FAST_MOVES_DATA[clean]?.type || FAST_MOVES_DATA[base]?.type || fallbackType || 'Normal';
+            }
+            return CHARGED_MOVES_DATA[clean]?.type || CHARGED_MOVES_DATA[base]?.type || fallbackType || 'Normal';
+        }
+
+        function toggleCompareMovePopover(popoverKey, ev) {
+            if (ev) ev.stopPropagation();
+            const next = openCompareMovePopoverKey === popoverKey ? null : popoverKey;
+            const prev = openCompareMovePopoverKey;
+            openCompareMovePopoverKey = next;
+            const touchedSlots = new Set();
+            if (prev) touchedSlots.add(prev.split('-')[0]);
+            if (next) touchedSlots.add(next.split('-')[0]);
+            touchedSlots.forEach(sl => renderSingleSlotCard(sl));
+        }
+
+        document.addEventListener('click', (ev) => {
+            if (!openCompareMovePopoverKey) return;
+            if (ev.target && ev.target.closest && ev.target.closest('[data-cmp-move-select]')) return;
+            const prevSlot = openCompareMovePopoverKey.split('-')[0];
+            openCompareMovePopoverKey = null;
+            renderSingleSlotCard(prevSlot);
+        });
+
         function setSlotMove(slotLetter, kind, rawMove) {
             const key = slotLetter === 'A' ? 'slotA' : 'slotB';
             const s = appState[key];
+            openCompareMovePopoverKey = null;
             if (!s || !s.entry) return;
             if (kind === 'fast') s.selectedFast = rawMove || null;
             if (kind === 'charged') s.selectedCharged = rawMove || null;
             renderCompareAll();
         }
 
-        function resetSlotMovesToBest(slotLetter) {
-            const key = slotLetter === 'A' ? 'slotA' : 'slotB';
-            const s = appState[key];
-            if (!s) return;
-            s.selectedFast = null;
-            s.selectedCharged = null;
-            renderCompareAll();
-        }
-
         function computeSlotCombatMetrics(slotState) {
             if (!slotState || !slotState.entry) return null;
             const p = slotState.entry;
-            const defT1 = document.getElementById('cmpBossType1')?.value || 'Normal';
+            const defT1 = document.getElementById('cmpBossType1')?.value || 'NONE';
             const defT2 = document.getElementById('cmpBossType2')?.value || 'NONE';
             const effMegaLevel = p.isMega ? getEffectiveMegaLevel(p, slotState.megaLevel ?? 4) : 0;
             const metricOpts = {
@@ -11079,7 +11028,7 @@
         function renderSlotHpMovesHtml(m) {
             const fIcon = m.fastType ? renderTypeIconImg(m.fastType, 'w-3.5 h-3.5', 'shrink-0') : '';
             const cIcon = m.chargedType ? renderTypeIconImg(m.chargedType, 'w-3.5 h-3.5', 'shrink-0') : '';
-            return `<span>${m.effHp} / ${m.effHp} KP • Moveset:</span><span class="inline-flex items-center gap-1">${fIcon}<span>${m.fastRaw}</span></span><span>+</span><span class="inline-flex items-center gap-1">${cIcon}<span>${m.chargedRaw}</span></span>`;
+            return `<span class="whitespace-nowrap">${m.effHp} / ${m.effHp} KP •</span><span class="inline-flex items-center gap-1 whitespace-nowrap">${fIcon}<span>${m.fastRaw}</span></span><span>+</span><span class="inline-flex items-center gap-1 whitespace-nowrap">${cIcon}<span>${m.chargedRaw}</span></span>`;
         }
 
         function renderCompactMovesetWithIconsHtml(fastRaw, chargedRaw, fallbackType = 'Normal') {
@@ -12983,8 +12932,8 @@
                                 <div class="h-2 rounded-full bg-emerald-500/20 overflow-hidden">
                                     <div class="h-full w-full rounded-full ${barAccentClass}"></div>
                                 </div>
-                                <div id="slot${slotLetter}-hpMoves" class="mt-1 text-xs font-extrabold font-mono opacity-85 flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5">${renderSlotHpMovesHtml(m)}</div>
                             </div>
+                            <div id="slot${slotLetter}-hpMoves" class="text-xs font-extrabold font-mono opacity-85 flex flex-wrap items-center justify-center gap-x-1 gap-y-0.5">${renderSlotHpMovesHtml(m)}</div>
                         </div>
 
                         ${formSelectorHtml}
@@ -13009,51 +12958,77 @@
                         </div>
 
                         <!-- Attackenauswahl (Standardmäßig Bestes Moveset) -->
-                        <div class="themed-sub rounded-2xl p-2.5 space-y-2 border" style="border-color: var(--border-color);">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">Attacken</span>
-                                ${m.isCustomMoveset
-                                    ? `<button type="button" onclick="resetSlotMovesToBest('${slotLetter}')" class="px-2 py-0.5 rounded-full bg-amber-500/15 hover:bg-amber-500/25 text-amber-600 dark:text-amber-400 text-[10px] font-black cursor-pointer transition" title="Auf das beste Moveset zurücksetzen">Auf Beste zurücksetzen</button>`
-                                    : `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black">Auto · Beste</span>`
-                                }
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                                <label class="themed-card rounded-xl px-2 py-1.5 border flex items-center gap-1.5 min-w-0" style="border-color: var(--border-color);">
-                                    ${renderTypeIconImg(m.fastType, 'w-4 h-4', 'shrink-0')}
-                                    <div class="min-w-0 flex-1">
-                                        <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none">Sofort-Attacke</span>
-                                        <select
-                                            aria-label="Sofort-Attacke für Slot ${slotLetter}"
-                                            onchange="setSlotMove('${slotLetter}', 'fast', this.value)"
-                                            class="w-full bg-transparent text-xs font-extrabold focus:outline-none cursor-pointer truncate pr-1"
+                        ${(() => {
+                            const renderMovePopover = (kind, label, activeMove, bestMove, moveList, fallbackType) => {
+                                const popKey = `${slotLetter}-${kind}`;
+                                const isOpen = openCompareMovePopoverKey === popKey;
+                                const activeType = getCompareMoveType(activeMove, kind, fallbackType);
+                                const isActiveBest = activeMove === bestMove;
+                                const opts = (Array.isArray(moveList) && moveList.length ? moveList : [activeMove]).filter(Boolean);
+                                return `
+                                    <div class="relative min-w-0" data-cmp-move-select="${popKey}">
+                                        <button
+                                            type="button"
+                                            onclick="toggleCompareMovePopover('${popKey}', event)"
+                                            aria-haspopup="listbox"
+                                            aria-expanded="${isOpen ? 'true' : 'false'}"
+                                            class="w-full themed-card rounded-xl px-2.5 py-1.5 border text-left cursor-pointer transition min-w-0 ${isOpen ? 'ring-2 ring-emerald-500/20' : 'hover:brightness-98'}"
+                                            style="border-color: ${isOpen ? '#10b981' : 'var(--border-color)'};"
                                         >
-                                            ${(m.fastMoves || [m.fastRaw]).map(mv => {
-                                                const isBest = mv === m.bestFastRaw;
-                                                const isSel = mv === m.fastRaw;
-                                                return `<option value="${escapeHtml(mv)}" ${isSel ? 'selected' : ''} class="text-slate-900 bg-white">${escapeHtml(mv)}${isBest ? ' ★' : ''}</option>`;
-                                            }).join('')}
-                                        </select>
+                                            <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none mb-1">${label}</span>
+                                            <span class="flex items-center justify-between gap-1.5 min-w-0">
+                                                <span class="flex items-center gap-1.5 min-w-0">
+                                                    ${renderTypeIconImg(activeType, 'w-4 h-4', 'shrink-0')}
+                                                    <span class="text-xs font-extrabold truncate">${escapeHtml(activeMove)}${isActiveBest ? ' ★' : ''}</span>
+                                                </span>
+                                                <svg class="w-3 h-3 opacity-75 shrink-0 transition-transform duration-150" style="transform: rotate(${isOpen ? 180 : 0}deg);" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+                                                    <path d="M5 8l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                        ${isOpen ? `
+                                            <div
+                                                role="listbox"
+                                                aria-label="${label} wählen"
+                                                class="dex-sort-popover-anim absolute left-0 right-0 sm:min-w-[200px] top-full mt-1.5 max-h-60 overflow-y-auto dex-scrollbox rounded-2xl themed-card border shadow-2xl p-1.5 z-50 space-y-0.5"
+                                                style="border-color: var(--border-color);"
+                                            >
+                                                ${opts.map(mv => {
+                                                    const mvType = getCompareMoveType(mv, kind, fallbackType);
+                                                    const isBest = mv === bestMove;
+                                                    const isSel = mv === activeMove;
+                                                    const safeArg = String(mv).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                                                    return `
+                                                        <button
+                                                            type="button"
+                                                            role="option"
+                                                            aria-selected="${isSel ? 'true' : 'false'}"
+                                                            onclick="setSlotMove('${slotLetter}', '${kind}', '${safeArg}')"
+                                                            class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs cursor-pointer transition text-left ${isSel ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold' : 'hover:bg-black/5 dark:hover:bg-white/10 font-semibold'}"
+                                                        >
+                                                            <span class="flex items-center gap-2 min-w-0">
+                                                                ${renderTypeIconImg(mvType, 'w-4 h-4', 'shrink-0')}
+                                                                <span class="truncate">${escapeHtml(mv)}${isBest ? ' ★' : ''}</span>
+                                                            </span>
+                                                            ${isSel ? '<span class="text-emerald-500 font-black shrink-0">✓</span>' : ''}
+                                                        </button>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        ` : ''}
                                     </div>
-                                </label>
-                                <label class="themed-card rounded-xl px-2 py-1.5 border flex items-center gap-1.5 min-w-0" style="border-color: var(--border-color);">
-                                    ${renderTypeIconImg(m.chargedType, 'w-4 h-4', 'shrink-0')}
-                                    <div class="min-w-0 flex-1">
-                                        <span class="block text-[9px] font-extrabold uppercase opacity-60 leading-none">Lade-Attacke</span>
-                                        <select
-                                            aria-label="Lade-Attacke für Slot ${slotLetter}"
-                                            onchange="setSlotMove('${slotLetter}', 'charged', this.value)"
-                                            class="w-full bg-transparent text-xs font-extrabold focus:outline-none cursor-pointer truncate pr-1"
-                                        >
-                                            ${(m.chargedMoves || [m.chargedRaw]).map(mv => {
-                                                const isBest = mv === m.bestChargedRaw;
-                                                const isSel = mv === m.chargedRaw;
-                                                return `<option value="${escapeHtml(mv)}" ${isSel ? 'selected' : ''} class="text-slate-900 bg-white">${escapeHtml(mv)}${isBest ? ' ★' : ''}</option>`;
-                                            }).join('')}
-                                        </select>
+                                `;
+                            };
+                            return `
+                                <div class="themed-sub rounded-2xl p-2.5 space-y-2 border" style="border-color: var(--border-color);">
+                                    <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">Attacken</div>
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                        ${renderMovePopover('fast', 'Sofort-Attacke', m.fastRaw, m.bestFastRaw, m.fastMoves, m.fastType)}
+                                        ${renderMovePopover('charged', 'Lade-Attacke', m.chargedRaw, m.bestChargedRaw, m.chargedMoves, m.chargedType)}
                                     </div>
-                                </label>
-                            </div>
-                        </div>
+                                </div>
+                            `;
+                        })()}
 
                         <div class="grid grid-cols-3 text-center py-2 border-y text-xs" style="border-color: var(--border-color);">
                             <div>
@@ -13084,15 +13059,6 @@
                                 ${renderIvRow('Angriffs-Wert', 'ivAtk', s.ivAtk)}
                                 ${renderIvRow('Verteidigungs-Wert', 'ivDef', s.ivDef)}
                                 ${renderIvRow('KP-Wert', 'ivHp', s.ivHp)}
-                            </div>
-                        </div>
-
-                        <div class="themed-sub rounded-2xl p-3 space-y-1.5">
-                            <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">
-                                Entwicklungsreihe &amp; Bonbon-Kosten
-                            </div>
-                            <div class="flex flex-wrap items-center gap-1.5">
-                                ${renderEvolutionChainHtml(p.dex)}
                             </div>
                         </div>
                     </div>
@@ -25137,14 +25103,15 @@
         function renderCmpBossTypeButtons() {
             const container = document.getElementById('cmpBossTypeButtonsContainer');
             if (!container) return;
-            const t1 = document.getElementById('cmpBossType1')?.value || 'Normal';
+            const t1 = document.getElementById('cmpBossType1')?.value || 'NONE';
             const t2 = document.getElementById('cmpBossType2')?.value || 'NONE';
 
             container.innerHTML =
                 renderBossTypeSquareHtml(t1, {
                     onClick: 'openBossTypePickerModal(1)',
                     slotBadge: '1',
-                    sizeCls: 'w-11 h-11 sm:w-12 sm:h-12'
+                    sizeCls: 'w-11 h-11 sm:w-12 sm:h-12',
+                    emptyTitle: 'Kein Ersttyp'
                 }) +
                 renderBossTypeSquareHtml(t2, {
                     onClick: 'openBossTypePickerModal(2)',
@@ -25183,7 +25150,7 @@
             const gridEl = document.getElementById('bossTypePickerGrid');
             if (!modal || !gridEl) return;
 
-            const currentVal = document.getElementById(activeBossTypePickerSlot === 2 ? 'cmpBossType2' : 'cmpBossType1')?.value || (activeBossTypePickerSlot === 2 ? 'NONE' : 'Normal');
+            const currentVal = document.getElementById(activeBossTypePickerSlot === 2 ? 'cmpBossType2' : 'cmpBossType1')?.value || 'NONE';
             if (titleEl) {
                 titleEl.textContent = activeBossTypePickerSlot === 2
                     ? 'Ziel-Boss Zweittyp wählen'
@@ -25191,14 +25158,12 @@
             }
 
             const tiles = [];
-            if (activeBossTypePickerSlot === 2) {
-                tiles.push(renderBossTypeSquareHtml('NONE', {
-                    onClick: "selectBossTypeFromModal('NONE')",
-                    isSelected: currentVal === 'NONE',
-                    sizeCls: 'w-11 h-11',
-                    emptyTitle: 'Kein Zweittyp'
-                }));
-            }
+            tiles.push(renderBossTypeSquareHtml('NONE', {
+                onClick: "selectBossTypeFromModal('NONE')",
+                isSelected: currentVal === 'NONE',
+                sizeCls: 'w-11 h-11',
+                emptyTitle: activeBossTypePickerSlot === 2 ? 'Kein Zweittyp' : 'Kein Ersttyp'
+            }));
             TYPES.forEach(t => {
                 tiles.push(renderBossTypeSquareHtml(t, {
                     onClick: `selectBossTypeFromModal('${t}')`,
@@ -29568,10 +29533,10 @@
             renderEmbeddedDexSortSplit();
             renderAllCustomPopoverSelects();
 
-            // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü)
+            // Init Ziel-Boss-Typen im Vergleich (Quadrat-Buttons + Pop-Up Menü, Standard: keine)
             const cmpT1 = document.getElementById('cmpBossType1');
             const cmpT2 = document.getElementById('cmpBossType2');
-            if (cmpT1) cmpT1.value = 'Normal';
+            if (cmpT1) cmpT1.value = 'NONE';
             if (cmpT2) cmpT2.value = 'NONE';
             renderCmpBossTypeButtons();
 
