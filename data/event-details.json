@@ -320,7 +320,8 @@
         {
           "name": "Piplup",
           "dex": 393,
-          "canBeShiny": true
+          "canBeShiny": true,
+          "rare": true
         },
         {
           "name": "Zorua",
@@ -350,18 +351,109 @@
         {
           "name": "Gible",
           "dex": 443,
-          "canBeShiny": true
+          "canBeShiny": true,
+          "rare": true
         },
         {
           "name": "Deino",
           "dex": 633,
-          "canBeShiny": true
+          "canBeShiny": true,
+          "rare": true
         }
       ],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Dezember Community Day 2026"
+      "titleDe": "Dezember Community Day 2026",
+      "spawnGroups": [
+        {
+          "label": "Samstag, 12.12.",
+          "schedule": "14:00–17:00 Uhr",
+          "kind": "day",
+          "pokemon": [
+            {
+              "name": "Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Grookey",
+              "dex": 810,
+              "canBeShiny": true
+            },
+            {
+              "name": "Scorbunny",
+              "dex": 813,
+              "canBeShiny": true
+            },
+            {
+              "name": "Lechonk",
+              "dex": 915,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tinkatink",
+              "dex": 957,
+              "canBeShiny": true
+            },
+            {
+              "name": "Piplup",
+              "dex": 393,
+              "canBeShiny": true,
+              "rare": true
+            }
+          ]
+        },
+        {
+          "label": "Sonntag, 13.12.",
+          "schedule": "14:00–17:00 Uhr",
+          "kind": "day",
+          "pokemon": [
+            {
+              "name": "Zorua",
+              "dex": 570,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pawniard",
+              "dex": 624,
+              "canBeShiny": true
+            },
+            {
+              "name": "Sobble",
+              "dex": 816,
+              "canBeShiny": true
+            },
+            {
+              "name": "Nickit",
+              "dex": 827,
+              "canBeShiny": true
+            },
+            {
+              "name": "Frigibax",
+              "dex": 996,
+              "canBeShiny": true
+            },
+            {
+              "name": "Gible",
+              "dex": 443,
+              "canBeShiny": true,
+              "rare": true
+            },
+            {
+              "name": "Deino",
+              "dex": 633,
+              "canBeShiny": true,
+              "rare": true
+            }
+          ]
+        }
+      ]
     },
     "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
       "freeBonuses": [],
@@ -1613,6 +1705,128 @@
           "name": "Grubbin",
           "dex": 736,
           "canBeShiny": true
+        },
+        {
+          "name": "Sandygast",
+          "dex": 769,
+          "canBeShiny": true
+        },
+        {
+          "name": "Togedemaru",
+          "dex": 777,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mimikyu",
+          "dex": 778,
+          "canBeShiny": false
+        },
+        {
+          "name": "Alolan Diglett",
+          "dex": 50,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Exeggutor",
+          "dex": 103,
+          "canBeShiny": true
+        },
+        {
+          "name": "Cutiefly",
+          "dex": 742,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mudbray",
+          "dex": 749,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Bounsweet",
+          "dex": 761,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oranguru",
+          "dex": 765,
+          "canBeShiny": true
+        },
+        {
+          "name": "Jangmo-o",
+          "dex": 782,
+          "canBeShiny": true
+        },
+        {
+          "name": "Drampa",
+          "dex": 780,
+          "canBeShiny": true,
+          "rare": true
+        },
+        {
+          "name": "Dhelmise",
+          "dex": 781,
+          "canBeShiny": true,
+          "rare": true
+        },
+        {
+          "name": "Pikachu wearing Elio's cap",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Selene's beanie",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Elio's hat",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Selene's hat",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown M",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown N",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown O",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown S",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
         }
       ],
       "raids": [
@@ -1760,7 +1974,341 @@
         }
       ],
       "research": [],
-      "titleDe": "Pokémon GO Tour: Alola – Kaohsiung 2027"
+      "titleDe": "Pokémon GO Tour: Alola – Kaohsiung 2027",
+      "spawnGroups": [
+        {
+          "label": "Meisterhaftes Trainingsgelände",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Rattata",
+              "dex": 19,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Grimer",
+              "dex": 88,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikipek",
+              "dex": 731,
+              "canBeShiny": true
+            },
+            {
+              "name": "Yungoos",
+              "dex": 734,
+              "canBeShiny": true
+            },
+            {
+              "name": "Crabrawler",
+              "dex": 739,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stufful",
+              "dex": 759,
+              "canBeShiny": true
+            },
+            {
+              "name": "Passimian",
+              "dex": 766,
+              "canBeShiny": true
+            },
+            {
+              "name": "Komala",
+              "dex": 775,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Üppiges Felsenriff",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Geodude",
+              "dex": 74,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rockruff",
+              "dex": 744,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mareanie",
+              "dex": 747,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dewpider",
+              "dex": 751,
+              "canBeShiny": true
+            },
+            {
+              "name": "Fomantis",
+              "dex": 753,
+              "canBeShiny": true
+            },
+            {
+              "name": "Wimpod",
+              "dex": 767,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bruxish",
+              "dex": 779,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Unheimlicher Minimarkt",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Sandshrew",
+              "dex": 27,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Meowth",
+              "dex": 52,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Grubbin",
+              "dex": 736,
+              "canBeShiny": true
+            },
+            {
+              "name": "Sandygast",
+              "dex": 769,
+              "canBeShiny": true
+            },
+            {
+              "name": "Togedemaru",
+              "dex": 777,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mimikyu",
+              "dex": 778,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "label": "Paradies-Surfhütte",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Diglett",
+              "dex": 50,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Exeggutor",
+              "dex": 103,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Cutiefly",
+              "dex": 742,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mudbray",
+              "dex": 749,
+              "canBeShiny": true
+            },
+            {
+              "name": "Morelull",
+              "dex": 755,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bounsweet",
+              "dex": 761,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oranguru",
+              "dex": 765,
+              "canBeShiny": true
+            },
+            {
+              "name": "Jangmo-o",
+              "dex": 782,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Alle Habitate",
+          "pokemon": [
+            {
+              "name": "Drampa",
+              "dex": 780,
+              "canBeShiny": true,
+              "rare": true
+            },
+            {
+              "name": "Dhelmise",
+              "dex": 781,
+              "canBeShiny": true,
+              "rare": true
+            }
+          ]
+        },
+        {
+          "label": "Rauch-Begegnungen",
+          "kind": "incense",
+          "pokemon": [
+            {
+              "name": "Pikachu wearing Elio's cap",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Selene's beanie",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Elio's hat",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Selene's hat",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown A",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown L",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown M",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown N",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown O",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown S",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown U",
+              "dex": 201,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ]
     },
     "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
       "freeBonuses": [],
@@ -2055,6 +2603,128 @@
           "name": "Grubbin",
           "dex": 736,
           "canBeShiny": true
+        },
+        {
+          "name": "Sandygast",
+          "dex": 769,
+          "canBeShiny": true
+        },
+        {
+          "name": "Togedemaru",
+          "dex": 777,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mimikyu",
+          "dex": 778,
+          "canBeShiny": false
+        },
+        {
+          "name": "Alolan Diglett",
+          "dex": 50,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Exeggutor",
+          "dex": 103,
+          "canBeShiny": true
+        },
+        {
+          "name": "Cutiefly",
+          "dex": 742,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mudbray",
+          "dex": 749,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Bounsweet",
+          "dex": 761,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oranguru",
+          "dex": 765,
+          "canBeShiny": true
+        },
+        {
+          "name": "Jangmo-o",
+          "dex": 782,
+          "canBeShiny": true
+        },
+        {
+          "name": "Drampa",
+          "dex": 780,
+          "canBeShiny": true,
+          "rare": true
+        },
+        {
+          "name": "Dhelmise",
+          "dex": 781,
+          "canBeShiny": true,
+          "rare": true
+        },
+        {
+          "name": "Pikachu wearing Elio's cap",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Selene's beanie",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Elio's hat",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Selene's hat",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown M",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown N",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown O",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown S",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
         }
       ],
       "raids": [
@@ -2202,7 +2872,341 @@
         }
       ],
       "research": [],
-      "titleDe": "Pokémon GO Tour: Alola – Los Angeles 2027"
+      "titleDe": "Pokémon GO Tour: Alola – Los Angeles 2027",
+      "spawnGroups": [
+        {
+          "label": "Meisterhaftes Trainingsgelände",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Rattata",
+              "dex": 19,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Grimer",
+              "dex": 88,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikipek",
+              "dex": 731,
+              "canBeShiny": true
+            },
+            {
+              "name": "Yungoos",
+              "dex": 734,
+              "canBeShiny": true
+            },
+            {
+              "name": "Crabrawler",
+              "dex": 739,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stufful",
+              "dex": 759,
+              "canBeShiny": true
+            },
+            {
+              "name": "Passimian",
+              "dex": 766,
+              "canBeShiny": true
+            },
+            {
+              "name": "Komala",
+              "dex": 775,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Üppiges Felsenriff",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Geodude",
+              "dex": 74,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rockruff",
+              "dex": 744,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mareanie",
+              "dex": 747,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dewpider",
+              "dex": 751,
+              "canBeShiny": true
+            },
+            {
+              "name": "Fomantis",
+              "dex": 753,
+              "canBeShiny": true
+            },
+            {
+              "name": "Wimpod",
+              "dex": 767,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bruxish",
+              "dex": 779,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Unheimlicher Minimarkt",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Sandshrew",
+              "dex": 27,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Meowth",
+              "dex": 52,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Grubbin",
+              "dex": 736,
+              "canBeShiny": true
+            },
+            {
+              "name": "Sandygast",
+              "dex": 769,
+              "canBeShiny": true
+            },
+            {
+              "name": "Togedemaru",
+              "dex": 777,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mimikyu",
+              "dex": 778,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "label": "Paradies-Surfhütte",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Diglett",
+              "dex": 50,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Exeggutor",
+              "dex": 103,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Cutiefly",
+              "dex": 742,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mudbray",
+              "dex": 749,
+              "canBeShiny": true
+            },
+            {
+              "name": "Morelull",
+              "dex": 755,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bounsweet",
+              "dex": 761,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oranguru",
+              "dex": 765,
+              "canBeShiny": true
+            },
+            {
+              "name": "Jangmo-o",
+              "dex": 782,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Alle Habitate",
+          "pokemon": [
+            {
+              "name": "Drampa",
+              "dex": 780,
+              "canBeShiny": true,
+              "rare": true
+            },
+            {
+              "name": "Dhelmise",
+              "dex": 781,
+              "canBeShiny": true,
+              "rare": true
+            }
+          ]
+        },
+        {
+          "label": "Rauch-Begegnungen",
+          "kind": "incense",
+          "pokemon": [
+            {
+              "name": "Pikachu wearing Elio's cap",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Selene's beanie",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Elio's hat",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Selene's hat",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown A",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown L",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown M",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown N",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown O",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown S",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown U",
+              "dex": 201,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ]
     },
     "choose-your-path-daydream-destinations-2027-02-16": {
       "freeBonuses": [
@@ -2520,6 +3524,116 @@
           "name": "Grubbin",
           "dex": 736,
           "canBeShiny": true
+        },
+        {
+          "name": "Sandygast",
+          "dex": 769,
+          "canBeShiny": true
+        },
+        {
+          "name": "Togedemaru",
+          "dex": 777,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mimikyu",
+          "dex": 778,
+          "canBeShiny": false
+        },
+        {
+          "name": "Alolan Diglett",
+          "dex": 50,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Exeggutor",
+          "dex": 103,
+          "canBeShiny": true
+        },
+        {
+          "name": "Cutiefly",
+          "dex": 742,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mudbray",
+          "dex": 749,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Bounsweet",
+          "dex": 761,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oranguru",
+          "dex": 765,
+          "canBeShiny": true
+        },
+        {
+          "name": "Jangmo-o",
+          "dex": 782,
+          "canBeShiny": true
+        },
+        {
+          "name": "Tapu Koko",
+          "dex": 785,
+          "canBeShiny": true
+        },
+        {
+          "name": "Tapu Lele",
+          "dex": 786,
+          "canBeShiny": true
+        },
+        {
+          "name": "Tapu Bulu",
+          "dex": 787,
+          "canBeShiny": true
+        },
+        {
+          "name": "Tapu Fini",
+          "dex": 788,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown M",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown N",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown O",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown S",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
         }
       ],
       "raids": [
@@ -2707,7 +3821,334 @@
         }
       ],
       "research": [],
-      "titleDe": "Pokémon GO Tour: Alola – Global 2027"
+      "titleDe": "Pokémon GO Tour: Alola – Global 2027",
+      "spawnGroups": [
+        {
+          "label": "Meisterhaftes Trainingsgelände",
+          "schedule": "10:00–11:00 & 14:00–15:00 Uhr",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Rattata",
+              "dex": 19,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Grimer",
+              "dex": 88,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikipek",
+              "dex": 731,
+              "canBeShiny": true
+            },
+            {
+              "name": "Yungoos",
+              "dex": 734,
+              "canBeShiny": true
+            },
+            {
+              "name": "Crabrawler",
+              "dex": 739,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stufful",
+              "dex": 759,
+              "canBeShiny": true
+            },
+            {
+              "name": "Passimian",
+              "dex": 766,
+              "canBeShiny": true
+            },
+            {
+              "name": "Komala",
+              "dex": 775,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Üppiges Felsenriff",
+          "schedule": "11:00–12:00 & 15:00–16:00 Uhr",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Geodude",
+              "dex": 74,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rockruff",
+              "dex": 744,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mareanie",
+              "dex": 747,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dewpider",
+              "dex": 751,
+              "canBeShiny": true
+            },
+            {
+              "name": "Fomantis",
+              "dex": 753,
+              "canBeShiny": true
+            },
+            {
+              "name": "Wimpod",
+              "dex": 767,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bruxish",
+              "dex": 779,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Unheimlicher Minimarkt",
+          "schedule": "12:00–13:00 & 16:00–17:00 Uhr",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Sandshrew",
+              "dex": 27,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Meowth",
+              "dex": 52,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Grubbin",
+              "dex": 736,
+              "canBeShiny": true
+            },
+            {
+              "name": "Sandygast",
+              "dex": 769,
+              "canBeShiny": true
+            },
+            {
+              "name": "Togedemaru",
+              "dex": 777,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mimikyu",
+              "dex": 778,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "label": "Paradies-Surfhütte",
+          "schedule": "13:00–14:00 & 17:00–18:00 Uhr",
+          "kind": "habitat",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Diglett",
+              "dex": 50,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Exeggutor",
+              "dex": 103,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Cutiefly",
+              "dex": 742,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mudbray",
+              "dex": 749,
+              "canBeShiny": true
+            },
+            {
+              "name": "Morelull",
+              "dex": 755,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bounsweet",
+              "dex": 761,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oranguru",
+              "dex": 765,
+              "canBeShiny": true
+            },
+            {
+              "name": "Jangmo-o",
+              "dex": 782,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Rauch-Begegnungen",
+          "kind": "incense",
+          "pokemon": [
+            {
+              "name": "Tapu Koko",
+              "dex": 785,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tapu Lele",
+              "dex": 786,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tapu Bulu",
+              "dex": 787,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tapu Fini",
+              "dex": 788,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Rauch (Ticket)",
+          "kind": "ticket",
+          "pokemon": [
+            {
+              "name": "Unown A",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown L",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown M",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown N",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown O",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown S",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown U",
+              "dex": 201,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ]
     },
     "season-25-daydream-destinations": {
       "freeBonuses": [
