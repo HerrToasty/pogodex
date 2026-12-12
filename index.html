@@ -8173,6 +8173,262 @@
             regionalSelectedId: null
         };
 
+        const USER_FILTERS_LS_KEY = 'pogoUserFilters_v1';
+        let _suppressUserFilterSave = false;
+
+        function syncRankingMegaLevelButtonsUi() {
+            const clamped = Math.max(1, Math.min(4, Math.round(Number(appState.rankingMegaLevel || 4))));
+            document.querySelectorAll('.ranking-mega-lvl-btn').forEach(btn => {
+                const lv = Number(btn.getAttribute('data-mlvl'));
+                const isReached = lv <= clamped;
+                const isCurrent = lv === clamped;
+                const animCls = isReached ? (lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached') : '';
+                btn.className = `ranking-mega-lvl-btn ${animCls} text-white w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition`;
+                btn.style.background = isReached ? '' : 'rgba(148, 163, 184, 0.38)';
+                btn.style.boxShadow = isCurrent
+                    ? '0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c'
+                    : '';
+            });
+        }
+
+        function syncRaidBossFilterControlsUi() {
+            const nextTab = appState.raidBossTab === 'upcoming' ? 'upcoming' : 'current';
+            const sw = document.getElementById('raidBossSubTabSwitch');
+            const curBtn = document.getElementById('raidSubTabCurrentBtn');
+            const upBtn = document.getElementById('raidSubTabUpcomingBtn');
+            const curBadge = document.getElementById('raidCurrentCountBadge');
+            const upBadge = document.getElementById('raidUpcomingCountBadge');
+            if (sw) sw.setAttribute('data-mode', nextTab);
+            const activeCls = 'px-3.5 py-1.5 rounded-full text-xs font-black text-white cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+            const inactiveCls = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
+            if (curBtn) {
+                curBtn.setAttribute('aria-selected', nextTab === 'current' ? 'true' : 'false');
+                curBtn.className = nextTab === 'current' ? activeCls : inactiveCls;
+            }
+            if (upBtn) {
+                upBtn.setAttribute('aria-selected', nextTab === 'upcoming' ? 'true' : 'false');
+                upBtn.className = nextTab === 'upcoming' ? activeCls : inactiveCls;
+            }
+            if (curBadge) {
+                curBadge.className = nextTab === 'current'
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-150'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-150';
+            }
+            if (upBadge) {
+                upBadge.className = nextTab === 'upcoming'
+                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-150'
+                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-150';
+            }
+            const tier = appState.raidTierFilter || 'ALL';
+            document.querySelectorAll('.raid-tier-btn').forEach(btn => {
+                const active = btn.getAttribute('data-rtier') === tier;
+                btn.className = active
+                    ? 'raid-tier-btn filter-btn-pop px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer inline-flex items-center gap-1.5 shadow-sm'
+                    : 'raid-tier-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer inline-flex items-center gap-1.5';
+            });
+        }
+
+        function syncEventFilterControlsUi() {
+            const filter = appState.eventFilter || 'ALL';
+            document.querySelectorAll('.event-filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-evfilter') === filter;
+                btn.className = active
+                    ? 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer'
+                    : 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer';
+            });
+            const nextMode = appState.eventViewMode === 'calendar' ? 'calendar' : 'list';
+            const sw = document.getElementById('eventViewModeSwitch');
+            const listBtn = document.getElementById('eventViewListBtn');
+            const calBtn = document.getElementById('eventViewCalendarBtn');
+            const listEl = document.getElementById('eventsListContainer');
+            const calEl = document.getElementById('eventsCalendarContainer');
+            if (sw) sw.setAttribute('data-mode', nextMode);
+            if (listBtn) {
+                listBtn.setAttribute('aria-selected', nextMode === 'list' ? 'true' : 'false');
+                listBtn.className = nextMode === 'list'
+                    ? 'px-3 py-1 rounded-full text-xs font-black text-white cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5'
+                    : 'px-3 py-1 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5';
+            }
+            if (calBtn) {
+                calBtn.setAttribute('aria-selected', nextMode === 'calendar' ? 'true' : 'false');
+                calBtn.className = nextMode === 'calendar'
+                    ? 'px-3 py-1 rounded-full text-xs font-black text-white cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5'
+                    : 'px-3 py-1 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5';
+            }
+            if (listEl) listEl.classList.toggle('hidden', nextMode !== 'list');
+            if (calEl) calEl.classList.toggle('hidden', nextMode !== 'calendar');
+        }
+
+        function syncPvpLeagueButtonsUi() {
+            const activeLeague = appState.pvpLeagueFilter || 'ALL';
+            document.querySelectorAll('.pvp-league-pill').forEach(btn => {
+                const active = btn.getAttribute('data-pvp-league') === activeLeague;
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                btn.className = active
+                    ? 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer text-white'
+                    : 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100';
+            });
+        }
+
+        function buildUserFilterPreferencesPayload() {
+            const dexType1 = document.getElementById('embeddedDexTypeFilter')?.value || 'ALL';
+            const dexType2 = document.getElementById('embeddedDexTypeFilter2')?.value || 'ALL';
+            return {
+                activeTab: appState.activeTab,
+                compareMode: appState.compareMode,
+                top6IncludeMega: Boolean(appState.top6IncludeMega),
+                top6IncludeShadow: Boolean(appState.top6IncludeShadow),
+                top6HideUnreleased: Boolean(appState.top6HideUnreleased),
+                rankingMegaLevel: Number(appState.rankingMegaLevel || 4),
+                rankingPartyPower: Number(appState.rankingPartyPower || 0),
+                tierlistTypeFilter: appState.tierlistTypeFilter || 'ALL',
+                tierlistMaxRole: appState.tierlistMaxRole === 'tank' ? 'tank' : 'attacker',
+                pvpLeagueFilter: appState.pvpLeagueFilter || 'ALL',
+                pvpMegaEdition: Boolean(appState.pvpMegaEdition),
+                raidBossTab: appState.raidBossTab === 'upcoming' ? 'upcoming' : 'current',
+                raidTierFilter: appState.raidTierFilter || 'ALL',
+                eventFilter: appState.eventFilter || 'ALL',
+                eventCategoryFilter: appState.eventCategoryFilter || 'ALL',
+                eventViewMode: appState.eventViewMode === 'calendar' ? 'calendar' : 'list',
+                rocketTab: (typeof pogoRocketState !== 'undefined' && pogoRocketState.tab === 'grunts') ? 'grunts' : 'bosses',
+                rocketShinyOnly: Boolean(typeof pogoRocketState !== 'undefined' && pogoRocketState.shinyOnly),
+                counterIncludeMega: Boolean(appState.counterIncludeMega),
+                counterIncludeShadow: Boolean(appState.counterIncludeShadow),
+                fsIsShiny: Boolean(appState.fsIsShiny),
+                dexSortKey: typeof embeddedDexSortKey === 'string' ? embeddedDexSortKey : 'DEX',
+                dexSortDir: (typeof embeddedDexSortDir === 'string' && embeddedDexSortDir === 'desc') ? 'desc' : 'asc',
+                dexGenVal: typeof embeddedDexGenVal === 'string' ? embeddedDexGenVal : 'ALL',
+                dexType1,
+                dexType2
+            };
+        }
+
+        function saveUserFilterPreferences() {
+            if (_suppressUserFilterSave) return;
+            try {
+                const payload = buildUserFilterPreferencesPayload();
+                localStorage.setItem(USER_FILTERS_LS_KEY, JSON.stringify(payload));
+            } catch (e) {}
+        }
+
+        function restoreUserFilterPreferences() {
+            let saved = null;
+            try {
+                const raw = localStorage.getItem(USER_FILTERS_LS_KEY);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+                    saved = parsed;
+                }
+            } catch (e) {
+                return null;
+            }
+            if (!saved) return null;
+
+            const validRaidTiers = ['ALL', '5★', 'Mega', 'Crypto', 'Max', '3★', '1★'];
+            const validPvpLeagues = ['ALL', '1500', '2500', '10000'];
+            const validEventFilters = ['ALL', 'LIVE', 'UPCOMING'];
+            const validEventCats = (typeof EVENT_CATEGORY_FILTERS !== 'undefined' && Array.isArray(EVENT_CATEGORY_FILTERS))
+                ? EVENT_CATEGORY_FILTERS.map(c => c.key)
+                : ['ALL'];
+            const validSortKeys = (typeof EMBEDDED_DEX_SORT_OPTIONS !== 'undefined' && Array.isArray(EMBEDDED_DEX_SORT_OPTIONS))
+                ? EMBEDDED_DEX_SORT_OPTIONS.map(o => o.key)
+                : ['DEX'];
+            const validGenVals = (typeof EMBEDDED_DEX_GEN_OPTIONS !== 'undefined' && Array.isArray(EMBEDDED_DEX_GEN_OPTIONS))
+                ? EMBEDDED_DEX_GEN_OPTIONS.map(o => o.val)
+                : ['ALL'];
+
+            let restoredTab = null;
+            _suppressUserFilterSave = true;
+            try {
+                if (typeof saved.activeTab === 'string' && TAB_ORDER.includes(saved.activeTab)) {
+                    restoredTab = saved.activeTab;
+                }
+                if (saved.compareMode === 'raid' || saved.compareMode === 'max') {
+                    appState.compareMode = saved.compareMode;
+                }
+                if (typeof saved.top6IncludeMega === 'boolean') appState.top6IncludeMega = saved.top6IncludeMega;
+                if (typeof saved.top6IncludeShadow === 'boolean') appState.top6IncludeShadow = saved.top6IncludeShadow;
+                if (typeof saved.top6HideUnreleased === 'boolean') appState.top6HideUnreleased = saved.top6HideUnreleased;
+                if (Number.isInteger(saved.rankingMegaLevel) && saved.rankingMegaLevel >= 1 && saved.rankingMegaLevel <= 4) {
+                    appState.rankingMegaLevel = saved.rankingMegaLevel;
+                }
+                if ([0, 2, 3, 4].includes(saved.rankingPartyPower)) {
+                    appState.rankingPartyPower = saved.rankingPartyPower;
+                }
+                if (saved.tierlistTypeFilter === 'ALL' || (typeof saved.tierlistTypeFilter === 'string' && TYPES.includes(saved.tierlistTypeFilter))) {
+                    appState.tierlistTypeFilter = saved.tierlistTypeFilter;
+                }
+                if (saved.tierlistMaxRole === 'attacker' || saved.tierlistMaxRole === 'tank') {
+                    appState.tierlistMaxRole = saved.tierlistMaxRole;
+                }
+                if (typeof saved.pvpLeagueFilter === 'string' && validPvpLeagues.includes(saved.pvpLeagueFilter)) {
+                    appState.pvpLeagueFilter = saved.pvpLeagueFilter;
+                }
+                if (typeof saved.pvpMegaEdition === 'boolean') {
+                    appState.pvpMegaEdition = saved.pvpMegaEdition;
+                }
+                if (saved.raidBossTab === 'current' || saved.raidBossTab === 'upcoming') {
+                    appState.raidBossTab = saved.raidBossTab;
+                }
+                if (typeof saved.raidTierFilter === 'string' && validRaidTiers.includes(saved.raidTierFilter)) {
+                    appState.raidTierFilter = saved.raidTierFilter;
+                }
+                if (typeof saved.eventFilter === 'string' && validEventFilters.includes(saved.eventFilter)) {
+                    appState.eventFilter = saved.eventFilter;
+                }
+                if (typeof saved.eventCategoryFilter === 'string' && validEventCats.includes(saved.eventCategoryFilter)) {
+                    appState.eventCategoryFilter = saved.eventCategoryFilter;
+                }
+                if (saved.eventViewMode === 'list' || saved.eventViewMode === 'calendar') {
+                    appState.eventViewMode = saved.eventViewMode;
+                }
+                if (typeof pogoRocketState !== 'undefined') {
+                    if (saved.rocketTab === 'bosses' || saved.rocketTab === 'grunts') {
+                        pogoRocketState.tab = saved.rocketTab;
+                    }
+                    if (typeof saved.rocketShinyOnly === 'boolean') {
+                        pogoRocketState.shinyOnly = saved.rocketShinyOnly;
+                    }
+                }
+                if (typeof saved.counterIncludeMega === 'boolean') appState.counterIncludeMega = saved.counterIncludeMega;
+                if (typeof saved.counterIncludeShadow === 'boolean') appState.counterIncludeShadow = saved.counterIncludeShadow;
+                if (typeof saved.fsIsShiny === 'boolean') appState.fsIsShiny = saved.fsIsShiny;
+
+                if (typeof saved.dexSortKey === 'string' && validSortKeys.includes(saved.dexSortKey)) {
+                    embeddedDexSortKey = saved.dexSortKey;
+                }
+                if (saved.dexSortDir === 'asc' || saved.dexSortDir === 'desc') {
+                    embeddedDexSortDir = saved.dexSortDir;
+                }
+                if (typeof saved.dexGenVal === 'string' && validGenVals.includes(saved.dexGenVal)) {
+                    embeddedDexGenVal = saved.dexGenVal;
+                }
+                const dexTypeSel = document.getElementById('embeddedDexTypeFilter');
+                const dexTypeSel2 = document.getElementById('embeddedDexTypeFilter2');
+                if (dexTypeSel && (saved.dexType1 === 'ALL' || (typeof saved.dexType1 === 'string' && TYPES.includes(saved.dexType1)))) {
+                    dexTypeSel.value = saved.dexType1;
+                }
+                if (dexTypeSel2 && (saved.dexType2 === 'ALL' || (typeof saved.dexType2 === 'string' && TYPES.includes(saved.dexType2)))) {
+                    dexTypeSel2.value = saved.dexType2;
+                }
+
+                // Statische Filter-Controls sofort an wiederhergestellten Zustand anpassen (ohne Zusatz-Render)
+                setCompareBattleMode(appState.compareMode, { skipRender: true, skipPersist: true });
+                syncMaxModeFilterControls();
+                syncRankingMegaLevelButtonsUi();
+                syncRaidBossFilterControlsUi();
+                syncEventFilterControlsUi();
+                syncPvpLeagueButtonsUi();
+                if (typeof updatePvpEditionUi === 'function') updatePvpEditionUi(false);
+                const shinyChk = document.getElementById('dexListToggleShiny');
+                if (shinyChk) shinyChk.checked = Boolean(appState.fsIsShiny);
+            } finally {
+                _suppressUserFilterSave = false;
+            }
+            return restoredTab;
+        }
+
         // Vollständiges Pokédex-Array (#0001 - #1025+), wird direkt synchron mit echten GameMaster-Daten initialisiert
         let FULL_DEX_LIST = [...POKEMON_MASTER_DATA];
         const EN_NAME_TO_DEX_MAP = {};
@@ -8932,7 +9188,9 @@
                 renderTierlistView();
             } else if (tabId === 'pvp') {
                 renderPvpView();
-                if (!appState.pvpSyncedFromLive && !appState.pvpSyncInFlight) {
+                if (appState.pvpMegaEdition && !appState.pvpMegaSyncedFromLive && !appState.pvpMegaSyncInFlight) {
+                    syncLivePvPokeRankings(false, true);
+                } else if (!appState.pvpSyncedFromLive && !appState.pvpSyncInFlight) {
                     syncLivePvPokeRankings(false);
                 }
             } else if (tabId === 'raids') {
@@ -9146,6 +9404,9 @@
             if (!TAB_ORDER.includes(tabId)) return;
             const prevTab = appState.activeTab;
             appState.activeTab = tabId;
+            if (!opts.skipPersistTab) {
+                saveUserFilterPreferences();
+            }
 
             cancelScheduledPaint('tabSwitchRender');
 
@@ -9155,7 +9416,7 @@
                 if (isActive && typeof btn.scrollIntoView === 'function') {
                     const navParent = btn.parentElement;
                     if (navParent && navParent.scrollWidth > navParent.clientWidth + 4) {
-                        btn.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                        btn.scrollIntoView({ behavior: opts.noAnimation ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' });
                     }
                 }
             });
@@ -9188,7 +9449,7 @@
 
             clearTabSwipeAnimationState(null);
 
-            if (prevSec && nextSec && prevSec !== nextSec) {
+            if (!opts.noAnimation && prevSec && nextSec && prevSec !== nextSec) {
                 TAB_ORDER.forEach(id => {
                     const sec = document.getElementById(`view-${id}`);
                     if (!sec) return;
@@ -9605,17 +9866,8 @@
         function setRankingMegaLevel(level) {
             const clamped = Math.max(1, Math.min(4, Math.round(Number(level || 4))));
             appState.rankingMegaLevel = clamped;
-            document.querySelectorAll('.ranking-mega-lvl-btn').forEach(btn => {
-                const lv = Number(btn.getAttribute('data-mlvl'));
-                const isReached = lv <= clamped;
-                const isCurrent = lv === clamped;
-                const animCls = isReached ? (lv === 4 ? 'mega-medallion-lv4' : 'mega-medallion-reached') : '';
-                btn.className = `ranking-mega-lvl-btn ${animCls} text-white w-[22px] h-[22px] inline-flex items-center justify-center rounded-full cursor-pointer transition`;
-                btn.style.background = isReached ? '' : 'rgba(148, 163, 184, 0.38)';
-                btn.style.boxShadow = isCurrent
-                    ? '0 0 0 1.5px var(--card-sub), 0 0 0 3px #e8a95c'
-                    : '';
-            });
+            syncRankingMegaLevelButtonsUi();
+            saveUserFilterPreferences();
             markTabsDirty(['compare', 'tierlist', 'pokedex']);
             const curTab = appState.activeTab;
             scheduleAfterPaint('rankingMegaLvl', () => {
@@ -10342,6 +10594,9 @@
 
         function setCompareBattleMode(mode, opts = {}) {
             appState.compareMode = mode;
+            if (!opts.skipPersist) {
+                saveUserFilterPreferences();
+            }
             const cmpSwitch = document.getElementById('compareModeSwitch');
             const tlSwitch = document.getElementById('tierlistModeSwitch');
             const btnRaid = document.getElementById('btnModeRaid');
@@ -13306,6 +13561,7 @@
             if (key === 'shadow') appState.top6IncludeShadow = Boolean(checked);
             if (key === 'showUnreleased') appState.top6HideUnreleased = !Boolean(checked);
             if (key === 'hideUnreleased') appState.top6HideUnreleased = Boolean(checked);
+            saveUserFilterPreferences();
             syncMaxModeFilterControls();
             markTabsDirty(['compare', 'tierlist']);
             scheduleAfterPaint('top6FilterToggle', () => {
@@ -13415,6 +13671,7 @@
             appState.rankingPartyPower = val;
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
+            saveUserFilterPreferences();
             syncMaxModeFilterControls();
             markTabsDirty(['tierlist']);
             scheduleAfterPaint('rankingPartyPower', () => {
@@ -13429,6 +13686,7 @@
             appState.tierlistMaxRole = role === 'tank' ? 'tank' : 'attacker';
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
+            saveUserFilterPreferences();
             syncMaxModeFilterControls();
             scheduleAfterPaint('tierlistRoleSwitch', () => {
                 renderTierlistView();
@@ -13924,6 +14182,7 @@
             appState.tierlistTypeFilter = typeOrAll;
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
+            saveUserFilterPreferences();
             syncTierlistTypeButtonsDom(typeOrAll);
             scheduleAfterPaint('tierlistTypeFilter', () => {
                 renderTierlistView();
@@ -14467,8 +14726,8 @@
         function jumpToTypeTopAttackers(typeName, preferMaxMode = false) {
             if (!typeName || !TYPE_META[typeName]) return;
             const targetMode = preferMaxMode ? 'max' : 'raid';
-            if (appState.compareMode !== targetMode && typeof setCompareMode === 'function') {
-                setCompareMode(targetMode);
+            if (appState.compareMode !== targetMode && typeof setCompareBattleMode === 'function') {
+                setCompareBattleMode(targetMode, { skipRender: true });
             }
             if (preferMaxMode) {
                 appState.tierlistMaxRole = 'attacker';
@@ -14476,6 +14735,7 @@
             appState.tierlistTypeFilter = typeName;
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
+            saveUserFilterPreferences();
             const searchEl = document.getElementById('tierlistSearchInput');
             if (searchEl) searchEl.value = '';
             markTabsDirty(['tierlist']);
@@ -15003,6 +15263,7 @@
             appState.tierlistTypeFilter = typeOrAll || 'ALL';
             appState.fullRankingLimit = 80;
             appState.fullRankingHighlightKey = null;
+            saveUserFilterPreferences();
             const searchInput = document.getElementById('tierlistSearchInput');
             if (searchInput) searchInput.value = '';
 
@@ -15086,14 +15347,19 @@
             }, wasInTierlist ? 40 : 320);
         }
 
-        function openPokemonInInspector(idOrDex, subTab = null, forceShadow = false, forceDmax = false) {
+        function openPokemonInInspector(idOrDex, subTab = null, forceShadow = false, forceDmax = false, opts = {}) {
             appState.fsSelectedDex = idOrDex;
             appState.fsIsDmax = Boolean(forceDmax);
             appState.fsIsShadow = Boolean(forceShadow) && !forceDmax;
             if (subTab) appState.fsSubTab = subTab;
             const wasInPokedex = appState.activeTab === 'pokedex';
             if (!wasInPokedex) {
-                switchTab('pokedex', null, { skipInitialRender: true, skipScrollReset: true });
+                switchTab('pokedex', null, {
+                    skipInitialRender: true,
+                    skipScrollReset: true,
+                    skipPersistTab: Boolean(opts?.skipPersistTab),
+                    noAnimation: Boolean(opts?.noAnimation)
+                });
             }
             if (subTab || !wasInPokedex) {
                 updateFsSubTabButtons();
@@ -15603,6 +15869,7 @@
                 embeddedDexSortDir = opt.defaultDir;
             }
             embeddedDexSortOpen = false;
+            saveUserFilterPreferences();
             renderEmbeddedDexSortSplit();
             resetAndRenderEmbeddedDex();
         }
@@ -15610,6 +15877,7 @@
         function toggleEmbeddedDexSortDirection(ev) {
             if (ev) ev.stopPropagation();
             embeddedDexSortDir = embeddedDexSortDir === 'asc' ? 'desc' : 'asc';
+            saveUserFilterPreferences();
             renderEmbeddedDexSortSplit();
             resetAndRenderEmbeddedDex();
         }
@@ -15693,6 +15961,7 @@
             if (!opt) return;
             embeddedDexGenVal = opt.val;
             embeddedDexGenOpen = false;
+            saveUserFilterPreferences();
             renderEmbeddedDexGenPopover();
             resetAndRenderEmbeddedDex();
         }
@@ -16024,6 +16293,7 @@
 
         function onDexShinyToggle(checked) {
             appState.fsIsShiny = Boolean(checked);
+            saveUserFilterPreferences();
             const listChk = document.getElementById('dexListToggleShiny');
             if (listChk) listChk.checked = appState.fsIsShiny;
             scheduleAfterPaint('dexShinyToggle', () => {
@@ -16702,6 +16972,7 @@
         function onFsCounterFilterToggle(key, checked) {
             if (key === 'mega') appState.counterIncludeMega = checked;
             if (key === 'shadow') appState.counterIncludeShadow = checked;
+            saveUserFilterPreferences();
             scheduleAfterPaint('fsCounterToggle', () => {
                 renderFsDexDetail();
                 markTabClean('pokedex');
@@ -20802,34 +21073,8 @@
         function setRaidBossTab(tab) {
             const nextTab = tab === 'upcoming' ? 'upcoming' : 'current';
             appState.raidBossTab = nextTab;
-            const sw = document.getElementById('raidBossSubTabSwitch');
-            const curBtn = document.getElementById('raidSubTabCurrentBtn');
-            const upBtn = document.getElementById('raidSubTabUpcomingBtn');
-            const curBadge = document.getElementById('raidCurrentCountBadge');
-            const upBadge = document.getElementById('raidUpcomingCountBadge');
-            if (sw) {
-                sw.setAttribute('data-mode', nextTab);
-            }
-            const activeCls = 'px-3.5 py-1.5 rounded-full text-xs font-black text-white cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
-            const inactiveCls = 'px-3.5 py-1.5 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap';
-            if (curBtn) {
-                curBtn.setAttribute('aria-selected', nextTab === 'current' ? 'true' : 'false');
-                curBtn.className = nextTab === 'current' ? activeCls : inactiveCls;
-            }
-            if (upBtn) {
-                upBtn.setAttribute('aria-selected', nextTab === 'upcoming' ? 'true' : 'false');
-                upBtn.className = nextTab === 'upcoming' ? activeCls : inactiveCls;
-            }
-            if (curBadge) {
-                curBadge.className = nextTab === 'current'
-                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-150'
-                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-150';
-            }
-            if (upBadge) {
-                upBadge.className = nextTab === 'upcoming'
-                    ? 'px-1.5 py-0.2 rounded-full bg-white/20 text-[10px] font-mono font-black transition-colors duration-150'
-                    : 'px-1.5 py-0.2 rounded-full themed-card text-[10px] font-mono font-black transition-colors duration-150';
-            }
+            syncRaidBossFilterControlsUi();
+            saveUserFilterPreferences();
             scheduleAfterPaint('raidBossTab', () => {
                 renderRaidBosses();
                 markTabClean('raids');
@@ -20838,12 +21083,8 @@
 
         function setRaidTierFilter(tier) {
             appState.raidTierFilter = tier;
-            document.querySelectorAll('.raid-tier-btn').forEach(btn => {
-                const active = btn.getAttribute('data-rtier') === tier;
-                btn.className = active
-                    ? 'raid-tier-btn filter-btn-pop px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer inline-flex items-center gap-1.5 shadow-sm'
-                    : 'raid-tier-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer inline-flex items-center gap-1.5';
-            });
+            syncRaidBossFilterControlsUi();
+            saveUserFilterPreferences();
             scheduleAfterPaint('raidTierFilter', () => {
                 renderRaidBosses();
                 markTabClean('raids');
@@ -21948,12 +22189,8 @@
 
         function setEventFilter(filter) {
             appState.eventFilter = filter;
-            document.querySelectorAll('.event-filter-btn').forEach(btn => {
-                const active = btn.getAttribute('data-evfilter') === filter;
-                btn.className = active
-                    ? 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-500 text-white cursor-pointer'
-                    : 'event-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold themed-sub cursor-pointer';
-            });
+            syncEventFilterControlsUi();
+            saveUserFilterPreferences();
             scheduleAfterPaint('eventFilter', () => {
                 renderEventsSection();
                 markTabClean('events');
@@ -22004,6 +22241,7 @@
         function setEventCategoryFilter(catKey) {
             const nextKey = catKey || 'ALL';
             appState.eventCategoryFilter = nextKey;
+            saveUserFilterPreferences();
             document.querySelectorAll('#eventCategoryFilterRow [data-ev-cat]').forEach(btn => {
                 const k = btn.getAttribute('data-ev-cat');
                 const cf = EVENT_CATEGORY_FILTERS.find(x => x.key === k);
@@ -22025,28 +22263,8 @@
         function setEventViewMode(mode) {
             const nextMode = mode === 'calendar' ? 'calendar' : 'list';
             appState.eventViewMode = nextMode;
-
-            const sw = document.getElementById('eventViewModeSwitch');
-            const listBtn = document.getElementById('eventViewListBtn');
-            const calBtn = document.getElementById('eventViewCalendarBtn');
-            const listEl = document.getElementById('eventsListContainer');
-            const calEl = document.getElementById('eventsCalendarContainer');
-
-            if (sw) sw.setAttribute('data-mode', nextMode);
-            if (listBtn) {
-                listBtn.setAttribute('aria-selected', nextMode === 'list' ? 'true' : 'false');
-                listBtn.className = nextMode === 'list'
-                    ? 'px-3 py-1 rounded-full text-xs font-black text-white cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5'
-                    : 'px-3 py-1 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5';
-            }
-            if (calBtn) {
-                calBtn.setAttribute('aria-selected', nextMode === 'calendar' ? 'true' : 'false');
-                calBtn.className = nextMode === 'calendar'
-                    ? 'px-3 py-1 rounded-full text-xs font-black text-white cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5'
-                    : 'px-3 py-1 rounded-full text-xs font-extrabold opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-1.5';
-            }
-            if (listEl) listEl.classList.toggle('hidden', nextMode !== 'list');
-            if (calEl) calEl.classList.toggle('hidden', nextMode !== 'calendar');
+            syncEventFilterControlsUi();
+            saveUserFilterPreferences();
 
             scheduleAfterPaint('eventViewMode', () => {
                 renderEventsSection();
@@ -24993,15 +25211,10 @@
             const next = leagueKey || 'ALL';
             const changed = appState.pvpLeagueFilter !== next;
             appState.pvpLeagueFilter = next;
-            document.querySelectorAll('.pvp-league-pill').forEach(btn => {
-                const active = btn.getAttribute('data-pvp-league') === appState.pvpLeagueFilter;
-                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-                btn.className = active
-                    ? 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer text-white'
-                    : 'pvp-league-pill inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black cursor-pointer opacity-75 hover:opacity-100';
-            });
+            syncPvpLeagueButtonsUi();
             updatePvpLeagueThumb(false);
             if (!changed) return;
+            saveUserFilterPreferences();
             scheduleAfterPaint('pvpLeagueFilter', () => {
                 renderPvpView(true);
                 markTabClean('pvp');
@@ -25056,6 +25269,7 @@
             const next = forceVal === null ? !appState.pvpMegaEdition : Boolean(forceVal);
             if (appState.pvpMegaEdition === next) return;
             appState.pvpMegaEdition = next;
+            saveUserFilterPreferences();
             updatePvpEditionUi(true);
             requestAnimationFrame(() => updatePvpLeagueThumb(false));
             scheduleAfterPaint('pvpMegaEdition', () => {
@@ -25572,6 +25786,7 @@
                 if (inp) {
                     inp.value = typeVal || 'ALL';
                 }
+                saveUserFilterPreferences();
                 renderEmbeddedDexTypeButtons();
                 closeBossTypePickerModal();
                 resetAndRenderEmbeddedDex();
@@ -29290,6 +29505,7 @@
 
         function setRocketLineupsTab(tab) {
             pogoRocketState.tab = tab === 'grunts' ? 'grunts' : 'bosses';
+            saveUserFilterPreferences();
             renderRocketLineupsBody();
         }
 
@@ -29300,6 +29516,7 @@
 
         function toggleRocketShinyOnly() {
             pogoRocketState.shinyOnly = !pogoRocketState.shinyOnly;
+            saveUserFilterPreferences();
             renderRocketLineupsBody();
         }
 
@@ -30020,8 +30237,10 @@
             if (!match) return false;
             pendingDeepLinkDexParams = null;
             appState.fsIsShiny = cfg.wantShiny;
+            const listChk = document.getElementById('dexListToggleShiny');
+            if (listChk) listChk.checked = appState.fsIsShiny;
             appState.fsGender = cfg.wantFemale ? 'female' : 'male';
-            openPokemonInInspector(match.id || match.dex, cfg.subTab, cfg.wantShadow, cfg.wantDmax);
+            openPokemonInInspector(match.id || match.dex, cfg.subTab, cfg.wantShadow, cfg.wantDmax, { skipPersistTab: true, noAnimation: true });
             return true;
         }
 
@@ -30041,7 +30260,7 @@
 
             if (rawEvent) {
                 pendingDeepLinkEventId = rawEvent;
-                switchTab('events', null, { immediateRender: true, skipScrollReset: true });
+                switchTab('events', null, { immediateRender: true, skipScrollReset: true, skipPersistTab: true, noAnimation: true });
                 return true;
             }
 
@@ -30050,16 +30269,22 @@
                 const match = resolveDeepLinkPokemon(rawId);
                 if (match) {
                     appState.fsIsShiny = wantShiny;
+                    const listChk = document.getElementById('dexListToggleShiny');
+                    if (listChk) listChk.checked = appState.fsIsShiny;
                     appState.fsGender = wantFemale ? 'female' : 'male';
-                    openPokemonInInspector(match.id || match.dex, subTab, wantShadow, wantDmax);
+                    openPokemonInInspector(match.id || match.dex, subTab, wantShadow, wantDmax, { skipPersistTab: true, noAnimation: true });
                     return true;
                 }
                 pendingDeepLinkDexParams = { rawId, subTab, wantShadow, wantDmax, wantShiny, wantFemale };
                 return false;
             }
 
-            if (rawTab && TAB_ORDER.includes(rawTab) && rawTab !== appState.activeTab) {
-                switchTab(rawTab, null, { immediateRender: true, skipScrollReset: true });
+            if (rawTab && TAB_ORDER.includes(rawTab)) {
+                if (rawTab !== appState.activeTab) {
+                    switchTab(rawTab, null, { immediateRender: true, skipScrollReset: true, skipPersistTab: true, noAnimation: true });
+                } else {
+                    renderTabContentNow(rawTab);
+                }
                 return true;
             }
             return false;
@@ -30075,11 +30300,12 @@
             document.body.classList.toggle('dark-mode', isDark);
             updateThemeIcon(isDark);
 
-            // Init Dual-Typ-Icon-Buttons im Pokédex
+            // Init Dual-Typ-Icon-Buttons im Pokédex & gespeicherte Filter-Einstellungen wiederherstellen
             const dexTypeSel = document.getElementById('embeddedDexTypeFilter');
             const dexTypeSel2 = document.getElementById('embeddedDexTypeFilter2');
             if (dexTypeSel) dexTypeSel.value = 'ALL';
             if (dexTypeSel2) dexTypeSel2.value = 'ALL';
+            const restoredTab = restoreUserFilterPreferences();
             renderEmbeddedDexTypeButtons();
             renderEmbeddedDexGenPopover();
             renderEmbeddedDexSortSplit();
@@ -30094,12 +30320,16 @@
 
             // Init Ansichten: Gecachten Live-Dex (15 Min TTL) sofort wiederherstellen, damit Direktlinks & Reloads ohne erneuten Sync starten
             tryRestoreLiveDexCache();
-            renderEmbeddedDex(false);
             const handledByDeepLink = applyInitialUrlDeepLink();
-            if (!handledByDeepLink) {
-                renderFsDexDetail();
+            if (!handledByDeepLink && !pendingDeepLinkDexParams && restoredTab && restoredTab !== 'pokedex' && TAB_ORDER.includes(restoredTab)) {
+                switchTab(restoredTab, null, { immediateRender: true, skipScrollReset: true, skipPersistTab: true, noAnimation: true });
+            } else if (appState.activeTab === 'pokedex') {
+                renderEmbeddedDex(false);
+                if (!handledByDeepLink) {
+                    renderFsDexDetail();
+                }
+                markTabClean('pokedex');
             }
-            markTabClean('pokedex');
             initTabSwipeGestures();
             initCookieNoticeBanner();
 
