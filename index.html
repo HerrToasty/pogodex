@@ -22048,6 +22048,12 @@
             if (isClone && entry?.name && !/^klon/i.test(displayName)) {
                 displayName = `Klon-${entry.name}`;
             }
+            if (Number(entry?.dex || dexGuess) === 201) {
+                const unownM = rawName.match(/^(?:unown|icognito)\s+([A-Z!?])$/i);
+                if (unownM && !/\s[A-Z!?]$/.test(displayName)) {
+                    displayName = `${displayName} ${unownM[1].toUpperCase()}`;
+                }
+            }
             const isCostume = Boolean(rawItem?.isCostume || EVENT_COSTUME_NAME_RE.test(rawName));
             const isFemale = Boolean(rawItem?.isFemale || /\bfemale\b|\bweiblich\b|♀/i.test(rawName));
             return {
@@ -22300,11 +22306,27 @@
             freeBonuses.length = 0; freeBonuses.push(...finalFreeBonuses);
             deluxeBonuses.length = 0; deluxeBonuses.push(...finalDeluxeBonuses);
 
-            const spawns = Array.isArray(scraped?.spawns) && scraped.spawns.length > 0
+            const spawnGroups = Array.isArray(scraped?.spawnGroups) && scraped.spawnGroups.length >= 2
+                ? scraped.spawnGroups.filter(g => g && Array.isArray(g.pokemon) && g.pokemon.length > 0)
+                : [];
+
+            const rawSpawns = Array.isArray(scraped?.spawns) && scraped.spawns.length > 0
                 ? scraped.spawns
                 : (Array.isArray(ev.featuredEntries)
                     ? ev.featuredEntries.filter(fp => !/raid/i.test(fp.role || '')).map(fp => ({ name: fp.name, dex: fp.dex, canBeShiny: fp.canBeShiny }))
                     : []);
+
+            const spawns = [];
+            const seenSpNames = new Set();
+            const pushUniqueSpawn = (sp) => {
+                if (!sp || !sp.name) return;
+                const k = String(sp.name).trim().toLowerCase();
+                if (!k || seenSpNames.has(k)) return;
+                seenSpNames.add(k);
+                spawns.push(sp);
+            };
+            rawSpawns.forEach(pushUniqueSpawn);
+            spawnGroups.forEach(g => (g.pokemon || []).forEach(pushUniqueSpawn));
 
             const raids = Array.isArray(scraped?.raids) && scraped.raids.length > 0
                 ? scraped.raids
@@ -22331,9 +22353,9 @@
             });
 
             const disclaimers = Array.isArray(ev.disclaimers) ? ev.disclaimers : [];
-            const hasDetails = freeBonuses.length > 0 || deluxeBonuses.length > 0 || spawns.length > 0 || raids.length > 0 || eggs.length > 0 || research.length > 0 || disclaimers.length > 0;
+            const hasDetails = freeBonuses.length > 0 || deluxeBonuses.length > 0 || spawns.length > 0 || spawnGroups.length > 0 || raids.length > 0 || eggs.length > 0 || research.length > 0 || disclaimers.length > 0;
 
-            return { freeBonuses, deluxeBonuses, spawns, raids, eggs, research, disclaimers, hasDetails };
+            return { freeBonuses, deluxeBonuses, spawns, spawnGroups, raids, eggs, research, disclaimers, hasDetails };
         }
 
         const EVENT_MEGA_MATCHER_UI_STATE = {};
@@ -22535,6 +22557,65 @@
             if (updated && typeof hydrateLazySpritesIn === 'function') hydrateLazySpritesIn(updated);
         }
 
+        function renderSpawnClockIconSvg(sizeClass = 'w-3 h-3') {
+            return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+        }
+
+        function renderSpawnGroupIconSvg(kind, sizeClass = 'w-3.5 h-3.5') {
+            if (kind === 'day') return renderCalendarSvgIcon(sizeClass);
+            if (kind === 'habitat') {
+                return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
+            }
+            if (kind === 'incense') {
+                return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.2 1.8-2.2 4.2 0 6s2.2 4.2 0 6"/><path d="M7.5 6.5c-1.6 1.4-1.6 3.2 0 4.6s1.6 3.2 0 4.6"/><path d="M16.5 6.5c-1.6 1.4-1.6 3.2 0 4.6s1.6 3.2 0 4.6"/><path d="M6 20h12"/></svg>`;
+            }
+            if (kind === 'ticket') return renderPassIconSvg(sizeClass, 'Ticket');
+            return renderWildSpawnIconSvg(sizeClass, 'Gruppe');
+        }
+
+        function isEventSpawnGroupActiveNow(ev, grp, nowDate = new Date()) {
+            if (!ev || ev.status !== 'LIVE' || !grp) return false;
+            const label = String(grp.label || '').trim();
+            const schedule = String(grp.schedule || '').trim();
+            let hasConstraint = false;
+
+            const dateM = label.match(/\b(\d{1,2})\.(\d{1,2})\./);
+            if (dateM) {
+                hasConstraint = true;
+                const d = Number(dateM[1]);
+                const m = Number(dateM[2]);
+                if (nowDate.getDate() !== d || (nowDate.getMonth() + 1) !== m) return false;
+            } else {
+                const wdMap = { sonntag: 0, montag: 1, dienstag: 2, mittwoch: 3, donnerstag: 4, freitag: 5, samstag: 6 };
+                const wdM = label.match(/\b(Sonntag|Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag)\b/i);
+                if (wdM) {
+                    hasConstraint = true;
+                    const expectedWd = wdMap[wdM[1].toLowerCase()];
+                    if (nowDate.getDay() !== expectedWd) return false;
+                }
+            }
+
+            if (schedule) {
+                const ranges = [];
+                const re = /(\d{1,2}):(\d{2})\s*[–—-]\s*(\d{1,2}):(\d{2})/g;
+                let rm;
+                while ((rm = re.exec(schedule)) !== null) {
+                    const startMin = Number(rm[1]) * 60 + Number(rm[2]);
+                    const endMin = Number(rm[3]) * 60 + Number(rm[4]);
+                    if (Number.isFinite(startMin) && Number.isFinite(endMin) && endMin > startMin) {
+                        ranges.push([startMin, endMin]);
+                    }
+                }
+                if (ranges.length > 0) {
+                    hasConstraint = true;
+                    const nowMin = nowDate.getHours() * 60 + nowDate.getMinutes();
+                    if (!ranges.some(([s, e]) => nowMin >= s && nowMin < e)) return false;
+                }
+            }
+
+            return hasConstraint;
+        }
+
         function renderEventDetailsInnerHtml(ev, safeDomId) {
             const details = buildMergedEventDetails(ev);
             if (!details.hasDetails) return '';
@@ -22546,6 +22627,12 @@
                 ? 'Pass-Aufgaben (GO-Punkte)'
                 : (hasPassPointTasks ? 'Forschungen &amp; Pass-Aufgaben' : 'Forschungen &amp; Aufgaben');
             const megaMatcherHtml = renderEventMegaMatcherHtml(ev, details, safeDomId);
+            const hasSpawnGroups = Array.isArray(details.spawnGroups) && details.spawnGroups.length >= 2;
+            const spawnGroupCountLabel = hasSpawnGroups
+                ? (details.spawnGroups.every(g => g.kind === 'day')
+                    ? `${details.spawnGroups.length} Tage`
+                    : `${details.spawnGroups.length} Gruppen`)
+                : '';
 
             return `
                 ${(details.freeBonuses.length > 0 || details.deluxeBonuses.length > 0) ? `
@@ -22572,12 +22659,60 @@
                     </div>
                 ` : ''}
 
-                ${details.spawns.length > 0 ? `
-                    <div class="themed-card rounded-2xl p-3 border space-y-2" style="border-color: var(--border-color);">
-                        <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-70">${renderWildSpawnIconSvg('w-4 h-4', 'Wild-Spawns')}<span>Wild-Spawns</span></div>
-                        <div class="flex flex-wrap gap-2">
-                            ${details.spawns.map((sp, i) => renderEventMiniStageTile(sp, `${safeDomId}_sp_${i}`)).join('')}
+                ${(hasSpawnGroups || details.spawns.length > 0) ? `
+                    <div class="themed-card rounded-2xl p-3 border space-y-2.5" style="border-color: var(--border-color);">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-70">${renderWildSpawnIconSvg('w-4 h-4', 'Wild-Spawns')}<span>Wild-Spawns</span></div>
+                            ${spawnGroupCountLabel ? `<span class="text-[10px] font-extrabold opacity-60">${escapeHtml(spawnGroupCountLabel)}</span>` : ''}
                         </div>
+                        ${hasSpawnGroups ? `
+                            <div class="space-y-2">
+                                ${details.spawnGroups.map((grp, gi) => {
+                                    const kind = String(grp.kind || 'group');
+                                    const isNowActive = isEventSpawnGroupActiveNow(ev, grp);
+                                    const pillCls = kind === 'day'
+                                        ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                                        : (kind === 'habitat'
+                                            ? 'bg-sky-500/15 text-sky-700 dark:text-sky-300'
+                                            : (kind === 'incense'
+                                                ? 'bg-violet-500/15 text-violet-700 dark:text-violet-300'
+                                                : (kind === 'ticket'
+                                                    ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
+                                                    : 'bg-slate-500/15 text-slate-700 dark:text-slate-300')));
+                                    return `
+                                        <div class="themed-sub rounded-xl p-2.5 border space-y-2 ${isNowActive ? 'border-emerald-500/60 bg-emerald-500/5' : ''}" ${isNowActive ? '' : 'style="border-color: var(--border-color);"'}>
+                                            <div class="flex flex-wrap items-center justify-between gap-1.5">
+                                                <div class="flex flex-wrap items-center gap-1.5 min-w-0">
+                                                    <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg ${pillCls} text-[11px] font-black">
+                                                        ${renderSpawnGroupIconSvg(kind, 'w-3.5 h-3.5')}
+                                                        <span>${escapeHtml(grp.label || 'Wild-Spawns')}</span>
+                                                    </span>
+                                                    ${grp.schedule ? `
+                                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg themed-card border text-[10.5px] font-mono font-bold opacity-90" style="border-color: var(--border-color);">
+                                                            ${renderSpawnClockIconSvg('w-3 h-3')}
+                                                            <span>${escapeHtml(grp.schedule)}</span>
+                                                        </span>
+                                                    ` : ''}
+                                                </div>
+                                                ${isNowActive ? `
+                                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500 text-white text-[10px] font-black uppercase tracking-wider shrink-0">
+                                                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                                                        <span>Jetzt aktiv</span>
+                                                    </span>
+                                                ` : ''}
+                                            </div>
+                                            <div class="flex flex-wrap gap-2">
+                                                ${(grp.pokemon || []).map((sp, pi) => renderEventMiniStageTile(sp, `${safeDomId}_sg_${gi}_${pi}`)).join('')}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        ` : `
+                            <div class="flex flex-wrap gap-2">
+                                ${details.spawns.map((sp, i) => renderEventMiniStageTile(sp, `${safeDomId}_sp_${i}`)).join('')}
+                            </div>
+                        `}
                     </div>
                 ` : ''}
 

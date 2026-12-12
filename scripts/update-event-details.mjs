@@ -126,11 +126,228 @@ function parsePokemonItems(blockHtml, isRareDefault = false) {
   return items;
 }
 
+const EN_WEEKDAY_DE = {
+  monday: 'Montag',
+  tuesday: 'Dienstag',
+  wednesday: 'Mittwoch',
+  thursday: 'Donnerstag',
+  friday: 'Freitag',
+  saturday: 'Samstag',
+  sunday: 'Sonntag'
+};
+
+const EN_MONTH_NUM = {
+  january: 1, jan: 1,
+  february: 2, feb: 2,
+  march: 3, mar: 3,
+  april: 4, apr: 4,
+  may: 5,
+  june: 6, jun: 6,
+  july: 7, jul: 7,
+  august: 8, aug: 8,
+  september: 9, sep: 9, sept: 9,
+  october: 10, oct: 10,
+  november: 11, nov: 11,
+  december: 12, dec: 12
+};
+
+function to24hTimeStr(hRaw, mRaw, ampmRaw) {
+  let h = Number(hRaw);
+  const m = Number(mRaw || 0);
+  const ampm = String(ampmRaw || '').toLowerCase().replace(/\./g, '');
+  if (!Number.isFinite(h)) return '';
+  if (ampm === 'pm' && h < 12) h += 12;
+  if (ampm === 'am' && h === 12) h = 0;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+}
+
+function extractTimeRangesDe(text) {
+  const s = String(text || '');
+  const re = /(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)\s*(?:to|–|—|-)\s*(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)/gi;
+  const ranges = [];
+  let m;
+  while ((m = re.exec(s)) !== null) {
+    const start = to24hTimeStr(m[1], m[2], m[3]);
+    const end = to24hTimeStr(m[4], m[5], m[6]);
+    if (start && end) {
+      const label = `${start}–${end}`;
+      if (!ranges.includes(label)) ranges.push(label);
+    }
+  }
+  return ranges;
+}
+
+function extractSingleDayLabelDe(text) {
+  const s = String(text || '').trim();
+  if (!s) return null;
+  // Ignore summary sentences referring to multiple days at once
+  if (/\b(?:both\s+(?:event\s+)?days|either\s+\w+\s+or|each\s+event\s+day)\b/i.test(s)) return null;
+  const dayMatches = s.match(/\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\b/gi) || [];
+  const uniqueDays = [...new Set(dayMatches.map(d => d.toLowerCase()))];
+  if (uniqueDays.length !== 1) return null;
+
+  const wdDe = EN_WEEKDAY_DE[uniqueDays[0]];
+  const dateM = s.match(/\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),?\s+([A-Za-z]+)\s+(\d{1,2})\b/i);
+  if (dateM) {
+    const mon = EN_MONTH_NUM[dateM[1].toLowerCase()];
+    const dayNum = Number(dateM[2]);
+    if (mon && Number.isFinite(dayNum) && dayNum >= 1 && dayNum <= 31) {
+      return `${wdDe}, ${String(dayNum).padStart(2, '0')}.${String(mon).padStart(2, '0')}.`;
+    }
+  }
+  return wdDe;
+}
+
+const GENERIC_SPAWN_HEADING_RE = /^(?:spawns?|wild\s+encounters?|wild\s+spawns?|rotating\s+habitats?(?:\s+hours?)?|explore\s+four\s+habitats?|featured\s+pok[eé]mon|event\s+spawns?)$/i;
+const RARE_CONTINUATION_RE = /(?:if\s+you['’]re\s+lucky|you\s+might\s+(?:even|also)\s+encounter|rarer?\s+encounters?|lucky\s+trainers)/i;
+
+function normalizeSpawnGroupLabel(rawLabel) {
+  const s = String(rawLabel || '').trim();
+  if (!s) return '';
+  if (/^ticket\s*holder\s+incense/i.test(s)) return 'Rauch (Ticket)';
+  if (/^incense\s+encounters?$/i.test(s)) return 'Rauch-Begegnungen';
+  if (/^across\s+the\s+habitats?$/i.test(s)) return 'Alle Habitate';
+  if (/^mighty\s+pok[eé]mon$/i.test(s)) return 'Mächtige Pokémon';
+  const dayOnly = extractSingleDayLabelDe(s);
+  if (dayOnly && s.length <= 42) return dayOnly;
+  return s;
+}
+
+function inferSpawnGroupKind(label, schedule, rawHint = '') {
+  const comb = `${label || ''} ${rawHint || ''}`;
+  if (/ticket|deluxe/i.test(comb)) return 'ticket';
+  if (/rauch|incense|lure|lockmodul/i.test(comb)) return 'incense';
+  if (/^(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i.test(label || '')) return 'day';
+  if (schedule && /\d{2}:\d{2}–\d{2}:\d{2}/.test(schedule)) return 'habitat';
+  return 'group';
+}
+
+function parseSpawnGroupsFromSection(secTitle, bodyHtml) {
+  const groups = [];
+  const tokenRe = /<(h[234])\b[^>]*>([\s\S]*?)<\/\1>|<ul\b[^>]*class="[^"]*\bpkmn-list[^"]*"[^>]*>([\s\S]*?)<\/ul>|<div\b[^>]*class="[^"]*\bpkmn-list[^"]*"[^>]*>([\s\S]*?)<\/div>|<(p|li)\b[^>]*>([\s\S]*?)<\/\5>/gi;
+
+  const cleanSecTitle = String(secTitle || '').trim();
+  const defaultSectionLabel = (cleanSecTitle && !GENERIC_SPAWN_HEADING_RE.test(cleanSecTitle))
+    ? normalizeSpawnGroupLabel(cleanSecTitle)
+    : '';
+
+  let pendingLabel = '';
+  let pendingTimes = [];
+  let pendingRare = false;
+  let pendingKindHint = '';
+  let sectionPrefix = '';
+
+  const flushGroup = (list) => {
+    if (!list.length) return;
+    const isRareContinuation = pendingRare && !pendingLabel && pendingTimes.length === 0 && groups.length > 0;
+    if (isRareContinuation) {
+      const prev = groups[groups.length - 1];
+      prev.pokemon = dedupeByName([...prev.pokemon, ...list.map(it => ({ ...it, rare: true }))]);
+      pendingRare = false;
+      return;
+    }
+
+    const baseLabel = pendingLabel || sectionPrefix || defaultSectionLabel || 'Wild-Spawns';
+    const fullLabel = sectionPrefix && pendingLabel && pendingLabel !== sectionPrefix && /^(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i.test(pendingLabel)
+      ? `${sectionPrefix} · ${pendingLabel}`
+      : baseLabel;
+    const schedule = pendingTimes.length > 0 ? `${pendingTimes.join(' & ')} Uhr` : '';
+    const kind = inferSpawnGroupKind(fullLabel, schedule, pendingKindHint || cleanSecTitle);
+    const taggedList = pendingRare ? list.map(it => ({ ...it, rare: true })) : list;
+
+    const existing = groups.find(g => g.label === fullLabel && (g.schedule || '') === schedule);
+    if (existing) {
+      existing.pokemon = dedupeByName([...existing.pokemon, ...taggedList]);
+    } else {
+      const entry = { label: fullLabel, pokemon: dedupeByName(taggedList) };
+      if (schedule) entry.schedule = schedule;
+      if (kind && kind !== 'group') entry.kind = kind;
+      groups.push(entry);
+    }
+    pendingLabel = '';
+    pendingTimes = [];
+    pendingRare = false;
+    pendingKindHint = '';
+  };
+
+  let tm;
+  while ((tm = tokenRe.exec(bodyHtml)) !== null) {
+    if (tm[1]) {
+      // Heading h2/h3/h4
+      const hText = stripTags(tm[2]);
+      if (!hText) continue;
+      if (GENERIC_SPAWN_HEADING_RE.test(hText)) {
+        sectionPrefix = '';
+        pendingLabel = '';
+        pendingTimes = [];
+        pendingRare = false;
+        pendingKindHint = '';
+        continue;
+      }
+      const norm = normalizeSpawnGroupLabel(hText);
+      const isContainerSection = /^Mächtige Pokémon$/i.test(norm);
+      if (isContainerSection) {
+        sectionPrefix = norm;
+        pendingLabel = '';
+      } else {
+        if (!/^(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b/i.test(norm)) {
+          sectionPrefix = '';
+        }
+        pendingLabel = norm;
+      }
+      pendingTimes = extractTimeRangesDe(hText);
+      pendingRare = RARE_CONTINUATION_RE.test(hText);
+      pendingKindHint = hText;
+    } else if (tm[3] !== undefined || tm[4] !== undefined) {
+      // Pokémon list block
+      const listHtml = tm[3] !== undefined ? tm[3] : tm[4];
+      const items = parsePokemonItems(listHtml, false);
+      flushGroup(items);
+    } else if (tm[5]) {
+      // <p> or non-pkmn <li>
+      const pHtml = tm[6] || '';
+      if (/pkmn-list-item|pkmn-name/i.test(pHtml)) continue;
+      const pText = stripTags(pHtml);
+      if (!pText) continue;
+
+      const times = extractTimeRangesDe(pText);
+      const dayLabel = extractSingleDayLabelDe(pText);
+      const isTicketIncense = /\bticket\s+holders?\b/i.test(pText) && /\bincense\b/i.test(pText);
+      const isRareText = RARE_CONTINUATION_RE.test(pText);
+
+      if (isTicketIncense) {
+        pendingLabel = 'Rauch (Ticket)';
+        pendingKindHint = pText;
+        pendingTimes = times;
+        pendingRare = false;
+      } else if (dayLabel) {
+        pendingLabel = dayLabel;
+        pendingTimes = times;
+        pendingRare = false;
+        pendingKindHint = pText;
+      } else if (times.length > 0) {
+        // Standalone schedule lines like "10:00 a.m. to 11:00 a.m." (ignore broad intro sentences)
+        const isBroadIntro = /\b(?:rotate\s+hourly|both\s+event\s+days|outside\s+of\s+these\s+times|each\s+event\s+day)\b/i.test(pText);
+        if (!isBroadIntro) {
+          for (const tr of times) {
+            if (!pendingTimes.includes(tr)) pendingTimes.push(tr);
+          }
+        }
+      } else if (isRareText && !pendingLabel) {
+        pendingRare = true;
+      }
+    }
+  }
+
+  return groups;
+}
+
 function parseLeekDuckHtml(html) {
   const result = {
     freeBonuses: [],
     deluxeBonuses: [],
     spawns: [],
+    spawnGroups: [],
     raids: [],
     eggs: [],
     research: []
@@ -175,9 +392,17 @@ function parseLeekDuckHtml(html) {
       : [{ title: sec.title, html: body }];
 
     if (/spawn|wild|incense|lure/.test(secKey) && !/raid|egg/.test(secKey)) {
-      for (const ch of chunks) {
-        const isRare = RARE_RE.test(ch.title) || RARE_RE.test(ch.html.slice(0, 260));
-        result.spawns.push(...parsePokemonItems(ch.html, isRare));
+      const parsedGroups = parseSpawnGroupsFromSection(sec.title, body);
+      if (parsedGroups.length > 0) {
+        for (const g of parsedGroups) {
+          result.spawns.push(...g.pokemon);
+        }
+        result.spawnGroups.push(...parsedGroups);
+      } else {
+        for (const ch of chunks) {
+          const isRare = RARE_RE.test(ch.title) || RARE_RE.test(ch.html.slice(0, 260));
+          result.spawns.push(...parsePokemonItems(ch.html, isRare));
+        }
       }
     } else if (/raid|max-?battle|dynamax|gigantamax/.test(secKey)) {
       const raidSecText = stripTags(body);
@@ -308,7 +533,8 @@ function parseLeekDuckHtml(html) {
   };
   result.freeBonuses = dedupeStrings(result.freeBonuses).filter(s => !isIsolatedAttackPower(s) && !isNonBonusNoiseLine(s)).slice(0, 18);
   result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s) && !isNonBonusNoiseLine(s)).slice(0, 18);
-  result.spawns = dedupeByName(result.spawns).slice(0, 24);
+  result.spawns = dedupeByName(result.spawns).slice(0, 64);
+  result.spawnGroups = Array.isArray(result.spawnGroups) && result.spawnGroups.length >= 2 ? result.spawnGroups : [];
   result.research = dedupeStrings(result.research).slice(0, 14);
   return result;
 }
@@ -379,7 +605,8 @@ function mergeScrapedDuckExtra(ev, parsed) {
 
   parsed.freeBonuses = dedupeStrings(parsed.freeBonuses).slice(0, 18);
   parsed.deluxeBonuses = dedupeStrings(parsed.deluxeBonuses).slice(0, 18);
-  parsed.spawns = dedupeByName(parsed.spawns).slice(0, 24);
+  parsed.spawns = dedupeByName(parsed.spawns).slice(0, 64);
+  parsed.spawnGroups = Array.isArray(parsed.spawnGroups) && parsed.spawnGroups.length >= 2 ? parsed.spawnGroups : [];
   parsed.research = dedupeStrings(parsed.research).slice(0, 14);
   return parsed;
 }
@@ -978,6 +1205,7 @@ async function main() {
         freeBonuses: [],
         deluxeBonuses: [],
         spawns: [],
+        spawnGroups: [],
         raids: [],
         eggs: [],
         research: []
@@ -994,6 +1222,7 @@ async function main() {
         parsed.freeBonuses.length > 0 ||
         parsed.deluxeBonuses.length > 0 ||
         parsed.spawns.length > 0 ||
+        (Array.isArray(parsed.spawnGroups) && parsed.spawnGroups.length >= 2) ||
         parsed.raids.length > 0 ||
         parsed.eggs.length > 0 ||
         parsed.research.length > 0;
@@ -1003,6 +1232,21 @@ async function main() {
         parsed.freeBonuses = dedupeSingularPluralBonuses(await Promise.all(parsed.freeBonuses.map(b => translateTextEnToDe(b, translationCache))));
         parsed.deluxeBonuses = dedupeSingularPluralBonuses(await Promise.all(parsed.deluxeBonuses.map(b => translateTextEnToDe(b, translationCache))));
         parsed.research = await Promise.all(parsed.research.map(r => translateResearchLineEnToDe(r, translationCache)));
+        if (Array.isArray(parsed.spawnGroups) && parsed.spawnGroups.length >= 2) {
+          const alreadyDeGroupRe = /^(?:(?:Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag)\b|Rauch(?:-Begegnungen|\s*\(Ticket\))?$|Alle Habitate$|Mächtige Pokémon(?:\s*·.*)?$|Wild-Spawns$)/i;
+          parsed.spawnGroups = await Promise.all(parsed.spawnGroups.map(async (g) => {
+            const rawLbl = String(g?.label || '').trim();
+            const labelDe = (!rawLbl || alreadyDeGroupRe.test(rawLbl))
+              ? rawLbl
+              : await translateTextEnToDe(rawLbl, translationCache);
+            const out = { label: labelDe || rawLbl, pokemon: Array.isArray(g.pokemon) ? g.pokemon : [] };
+            if (g.schedule) out.schedule = g.schedule;
+            if (g.kind) out.kind = g.kind;
+            return out;
+          }));
+        } else {
+          delete parsed.spawnGroups;
+        }
         eventsMap[id] = parsed;
       }
     }
