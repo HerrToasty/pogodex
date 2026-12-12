@@ -2138,6 +2138,16 @@
                             <span>Unreleaste</span>
                         </span>
                     </label>
+                    <div id="tierlistPartyPowerGroup" class="themed-sub rounded-full px-1.5 py-0 h-[34px] inline-flex items-center gap-0.5 border" style="border-color: var(--border-color);" title="Team-Power (Party Play) im Raid-Ranking: verdoppelt geladene Attacken nach Aufladung durch Sofort-Attacken (2er / 3er / 4er Gruppe)">
+                        <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider opacity-75 pl-1 pr-1 leading-none whitespace-nowrap">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.2" r="3.4"/><path d="M6.4 18.6c0-2.9 2.4-4.8 5.6-4.8s5.6 1.9 5.6 4.8c0 .8-.6 1.4-1.4 1.4H7.8c-.8 0-1.4-.6-1.4-1.4Z"/><circle cx="5.2" cy="9.4" r="2.4"/><path d="M1.2 18.2c0-2 1.6-3.4 4-3.6-.5.9-.8 2-.8 3.2 0 .5.1 1 .2 1.4H2.3c-.6 0-1.1-.4-1.1-1Z"/><circle cx="18.8" cy="9.4" r="2.4"/><path d="M22.8 18.2c0-2-1.6-3.4-4-3.6.5.9.8 2 .8 3.2 0 .5-.1 1-.2 1.4h2.3c.6 0 1.1-.4 1.1-1Z"/></svg>
+                            <span>Team-Power</span>
+                        </span>
+                        <button type="button" data-pp="0" onclick="setRankingPartyPower(0)" title="Ohne Team-Power (Solo / Standard)" class="ranking-pp-btn px-2 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition bg-sky-500 text-white shadow-sm">Aus</button>
+                        <button type="button" data-pp="2" onclick="setRankingPartyPower(2)" title="Team-Power mit 2 Trainern (Aufladung nach 9 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">2er</button>
+                        <button type="button" data-pp="3" onclick="setRankingPartyPower(3)" title="Team-Power mit 3 Trainern (Aufladung nach 6 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">3er</button>
+                        <button type="button" data-pp="4" onclick="setRankingPartyPower(4)" title="Team-Power mit 4 Trainern (Aufladung nach 4,5 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">4er</button>
+                    </div>
                 </div>
 
                 <!-- Schnellfilter: Alle 18 Typen oder einzelner Typ + Suche -->
@@ -2241,6 +2251,16 @@
                                 <span>Unreleaste</span>
                             </span>
                         </label>
+                        <div id="fullRankingPartyPowerGroup" class="themed-sub rounded-full px-1.5 py-0 h-[34px] inline-flex items-center gap-0.5 border" style="border-color: var(--border-color);" title="Team-Power (Party Play) im Raid-Ranking: verdoppelt geladene Attacken nach Aufladung durch Sofort-Attacken (2er / 3er / 4er Gruppe)">
+                            <span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider opacity-75 pl-1 pr-1 leading-none whitespace-nowrap">
+                                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="7.2" r="3.4"/><path d="M6.4 18.6c0-2.9 2.4-4.8 5.6-4.8s5.6 1.9 5.6 4.8c0 .8-.6 1.4-1.4 1.4H7.8c-.8 0-1.4-.6-1.4-1.4Z"/><circle cx="5.2" cy="9.4" r="2.4"/><path d="M1.2 18.2c0-2 1.6-3.4 4-3.6-.5.9-.8 2-.8 3.2 0 .5.1 1 .2 1.4H2.3c-.6 0-1.1-.4-1.1-1Z"/><circle cx="18.8" cy="9.4" r="2.4"/><path d="M22.8 18.2c0-2-1.6-3.4-4-3.6.5.9.8 2 .8 3.2 0 .5-.1 1-.2 1.4h2.3c.6 0 1.1-.4 1.1-1Z"/></svg>
+                                <span>Team-Power</span>
+                            </span>
+                            <button type="button" data-pp="0" onclick="setRankingPartyPower(0)" title="Ohne Team-Power (Solo / Standard)" class="ranking-pp-btn px-2 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition bg-sky-500 text-white shadow-sm">Aus</button>
+                            <button type="button" data-pp="2" onclick="setRankingPartyPower(2)" title="Team-Power mit 2 Trainern (Aufladung nach 9 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">2er</button>
+                            <button type="button" data-pp="3" onclick="setRankingPartyPower(3)" title="Team-Power mit 3 Trainern (Aufladung nach 6 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">3er</button>
+                            <button type="button" data-pp="4" onclick="setRankingPartyPower(4)" title="Team-Power mit 4 Trainern (Aufladung nach 4,5 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">4er</button>
+                        </div>
                     </div>
 
                     <div id="fullRankingTypeFilterRow" class="pogo-tierlist-block-grid grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 w-full pt-0.5"></div>
@@ -3172,9 +3192,14 @@
                 if (it.raw) {
                     return `<span class="inline-flex items-center px-2 py-0.5 rounded-full themed-card text-[10px] font-bold">${it.raw}</span>`;
                 }
-                const iconImgs = it.icons.map(u => `<img src="${u}" alt="${it.label}" class="${compact ? 'w-4 h-4' : 'w-5 h-5'} object-contain shrink-0 select-none" draggable="false" />`).join('');
-                return `<span class="inline-flex items-center justify-center gap-0.5 ${compact ? (it.icons.length > 1 ? 'h-7 px-2' : 'w-7 h-7') : (it.icons.length > 1 ? 'h-8 px-2.5' : 'w-8 h-8')} rounded-full shadow-sm shrink-0" style="background:${it.bg}" title="Wetter-Boost: ${it.label}" aria-label="Wetter-Boost: ${it.label}">${iconImgs}</span>`;
-            }).join(' ');
+                const isXs = compact === 'xs';
+                const imgCls = isXs ? 'w-3 h-3' : (compact ? 'w-4 h-4' : 'w-5 h-5');
+                const pillCls = isXs
+                    ? (it.icons.length > 1 ? 'h-[18px] px-1' : 'w-[18px] h-[18px]')
+                    : (compact ? (it.icons.length > 1 ? 'h-7 px-2' : 'w-7 h-7') : (it.icons.length > 1 ? 'h-8 px-2.5' : 'w-8 h-8'));
+                const iconImgs = it.icons.map(u => `<img src="${u}" alt="${it.label}" class="${imgCls} object-contain shrink-0 select-none" draggable="false" />`).join('');
+                return `<span class="inline-flex items-center justify-center gap-0.5 ${pillCls} rounded-full shadow-sm shrink-0" style="background:${it.bg}" title="Wetter-Boost: ${it.label}" aria-label="Wetter-Boost: ${it.label}">${iconImgs}</span>`;
+            }).join(compact === 'xs' ? '' : ' ');
         }
 
         const TYPE_CHART = {
@@ -8072,6 +8097,7 @@
             top6IncludeShadow: true,
             top6HideUnreleased: true,
             rankingMegaLevel: 4,
+            rankingPartyPower: 0, // 0 = Aus, 2 = 2er, 3 = 3er, 4 = 4er Team-Power
             tierlistTypeFilter: 'ALL',
             tierlistMaxRole: 'attacker', // 'attacker' | 'tank' (nur im Max-Battles-Modus)
             fullRankingLimit: 80,
@@ -9781,7 +9807,16 @@
             const cEng = Math.max(33, Number(cMove.energyCost) || 50);
 
             const fDmg = 0.5 * fMove.power * (effAtk / bossDef) * fStab * fEff + 0.5;
-            const cDmg = 0.5 * effectiveChargedPower * (effAtk / bossDef) * cStab * cEff + 0.5;
+            const partySize = Number(opts.partyPower || 0);
+            let partyPowerMult = 1.0;
+            if (partySize >= 2 && partySize <= 4) {
+                // Pokémon GO Team-Power: 18 Sofort-Attacken über alle Trainer laden 2× Lade-Attacken-Schaden auf
+                const fastMovesPerCharge = Math.max(1, (cEng * 0.72) / fEng);
+                const ppFastMovesNeeded = 18 / partySize;
+                const ppTriggerRate = Math.min(1.0, fastMovesPerCharge / (ppFastMovesNeeded + 0.6));
+                partyPowerMult = 1.0 + ppTriggerRate;
+            }
+            const cDmg = (0.5 * effectiveChargedPower * (effAtk / bossDef) * cStab * cEff + 0.5) * partyPowerMult;
 
             const fDps = fDmg / fDur;
             const fEps = fEng / fDur;
@@ -9821,6 +9856,8 @@
                 megaLevel: effMegaLevel,
                 isSuperMaxMega,
                 hasMegaPlusBoost: isSuperMaxMega && isPlusMove,
+                partyPower: partySize,
+                partyPowerMult,
                 effectiveLevel: level
             };
         }
@@ -12024,9 +12061,17 @@
             return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 100 100" fill="currentColor"${safeTitle}><path d="M24 1.7L31.5 17L46.5 24.5L31.5 32L24 47.3L16.5 32L1.5 24.5L16.5 17ZM75.5 27.2L83 42.5L98 50L83 57.5L75.5 72.8L68 57.5L53 50L68 42.5ZM37.5 52.2L45 67.5L60 75L45 82.5L37.5 97.8L30 82.5L15 75L30 67.5Z"/></svg>`;
         }
 
+        const OFFICIAL_TODAY_VIEW_ICON_BASE = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Today%20View/';
+
+        function renderOfficialTodayViewIcon(fileName, sizeClass = 'w-4 h-4', title = '') {
+            const url = `${OFFICIAL_TODAY_VIEW_ICON_BASE}${fileName}`;
+            const safeTitle = title ? String(title).replace(/"/g, '&quot;') : '';
+            const ariaAttr = safeTitle ? ` role="img" aria-label="${safeTitle}" title="${safeTitle}"` : ' aria-hidden="true"';
+            return `<span class="${sizeClass} inline-block shrink-0 align-middle" style="background-color:currentColor;-webkit-mask-image:url('${url}');mask-image:url('${url}');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;"${ariaAttr}></span>`;
+        }
+
         function renderRaidIconSvg(sizeClass = 'w-3.5 h-3.5', title = '') {
-            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
-            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"${safeTitle}><path fill-rule="evenodd" d="M12 4.1 10.7 6.8 7.3 4.0 5.9 5.3 7.3 8.7 5.3 7.7 4.2 9.1 3.1 9.2 3.5 10.7 4.3 11.4 3.9 12.7 5.5 12.9 5.9 15.2Q8.6 19.9 12 20.1Q15.4 19.9 18.1 15.2L18.5 12.9 20.1 12.7 19.7 11.4 20.5 10.7 20.9 9.2 19.8 9.1 18.7 7.7 16.7 8.7 18.1 5.3 16.7 4.0 13.3 6.8 12 4.1ZM7.5 11.2Q8.2 9.1 9.5 9.6Q10.5 10.5 10.2 12.8Q8.6 12.2 7.5 11.2ZM16.5 11.2Q15.8 9.1 14.5 9.6Q13.5 10.5 13.8 12.8Q15.4 12.2 16.5 11.2ZM12 10.2Q13.3 11.6 13.1 12.8Q12 13.8 10.9 12.8Q10.7 11.6 12 10.2ZM7.7 13.6 8.5 15.5 9.6 14.3Q12 15.6 14.4 14.3L15.5 15.5 16.3 13.6Q17.0 15.2 16.1 16.3Q14.2 18.4 12 18.4Q9.8 18.4 7.9 16.3Q7.0 15.2 7.7 13.6Z"/></svg>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_Raid.png', sizeClass, title);
         }
 
         function renderPokemonEggSvg(distLabel = '2 km', sizeClass = 'w-4 h-4') {
@@ -12058,18 +12103,15 @@
         }
 
         function renderWildSpawnIconSvg(sizeClass = 'w-4 h-4', title = 'Wild-Spawns') {
-            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
-            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 64 64" fill="currentColor"${safeTitle}><path fill-rule="evenodd" d="M39 7l-4.5 11.2c-1.8-.3-3.7-.3-5.6.1L20.5 8.5l2.8 11.4c-5.6 2.8-9.5 8.6-9.5 15.3 0 3 .8 5.9 2.2 8.3l-5.8-7.5 1.8 11.2-4.6-4.2 5.4 13H24v-2.4c2.4.9 5.1 1.4 7.9 1.4 2.8 0 5.5-.5 7.9-1.4V56h11.8l5.8-11.2-6.6 3.8 5.2-19.2-8.2 7.2c.2-.5.2-1 .2-1.4 0-5.4-2.5-10.2-6.4-13.4L46 13.8l-6.4 5.5L39 7Zm-7.1 15.2c7.2 0 13 5.8 13 13s-5.8 13-13 13-13-5.8-13-13 5.8-13 13-13Z"/><path d="M32 25.8c-3.1 0-5.4 1.8-5.8 4.4h3.5c.3-1.1 1.1-1.7 2.2-1.7 1.2 0 2 .7 2 1.7 0 .9-.5 1.4-1.7 2.2-1.5 1-2.1 2-2.1 3.7v.9h3.4v-.7c0-1 .4-1.5 1.6-2.3 1.7-1.1 2.6-2.2 2.6-4 0-2.6-2.2-4.2-5.7-4.2Zm-1.8 13.4a2 2 0 1 0 4 0 2 2 0 0 0-4 0Z"/></svg>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_PokemonEncounter.png', sizeClass, title);
         }
 
         function renderResearchIconSvg(sizeClass = 'w-4 h-4', title = 'Forschungen') {
-            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
-            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"${safeTitle}><path d="M7.6 6.2a2.1 2.1 0 0 1 3.8-.6"/><path d="M16.4 6.2a2.1 2.1 0 0 0-3.8-.6"/><path d="M5.4 11.4 7.4 6.8a3.1 3.1 0 0 1 4.6.7 3.1 3.1 0 0 1 4.6-.7l2 4.6a4.4 4.4 0 1 1-6.6 5.6 4.4 4.4 0 1 1-6.6-5.6Z"/><line x1="12" y1="9.6" x2="12" y2="11.8"/><circle cx="8.1" cy="15.3" r="2.2" fill="currentColor" stroke="none"/><circle cx="15.9" cy="15.3" r="2.2" fill="currentColor" stroke="none"/></svg>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_Research.png', sizeClass, title);
         }
 
         function renderPassIconSvg(sizeClass = 'w-4 h-4', title = 'Pass / Ticket') {
-            const safeTitle = title ? ` aria-label="${String(title).replace(/"/g, '&quot;')}"` : ' aria-hidden="true"';
-            return `<svg class="${sizeClass} inline-block shrink-0 align-middle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"${safeTitle}><path d="M9.6 8.2 7.8 4.1 9.5 2.4h5l1.7 1.7-1.8 4.1"/><path d="M10.8 2.4 12 6.8l1.2-4.4"/><rect x="5" y="7.8" width="14" height="13.8" rx="2.1"/><line x1="9.8" y1="10.2" x2="14.2" y2="10.2"/><line x1="5" y1="18.6" x2="19" y2="18.6"/><circle cx="12" cy="14.4" r="2.8"/><line x1="9.2" y1="14.4" x2="11" y2="14.4"/><line x1="13" y1="14.4" x2="14.8" y2="14.4"/><circle cx="12" cy="14.4" r="1"/></svg>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_RaidPass.png', sizeClass, title);
         }
 
         const EVENT_ITEM_ICON_RULES = [
@@ -12697,6 +12739,42 @@
             return `${candyIcon}<span>${text}</span><span class="opacity-70">+</span>${itemIcon}`;
         }
 
+        function formatEvoLeagueCpPreviewHtml(cp, isFinalStage = false) {
+            const cpText = `${formatNum(cp, 0)} WP`;
+            let pill = '';
+            if (cp <= 1500) {
+                if (cp >= 1350) {
+                    pill = '<span class="px-1 py-[1px] rounded bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[9px] font-black leading-none" title="Passend für Superliga (≤ 1500 WP)">SL</span>';
+                }
+            } else if (cp <= 2500) {
+                if (isFinalStage && cp <= 1620) {
+                    pill = '<span class="px-1 py-[1px] rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[9px] font-black leading-none" title="Überschreitet das Superliga-Limit (1500 WP)">&gt;SL</span>';
+                } else if (cp >= 2300) {
+                    pill = '<span class="px-1 py-[1px] rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 text-[9px] font-black leading-none" title="Passend für Hyperliga (≤ 2500 WP)">HL</span>';
+                }
+            } else if (isFinalStage && cp <= 2620) {
+                pill = '<span class="px-1 py-[1px] rounded bg-amber-500/20 text-amber-600 dark:text-amber-400 text-[9px] font-black leading-none" title="Überschreitet das Hyperliga-Limit (2500 WP)">&gt;HL</span>';
+            }
+            return `<span class="font-mono font-extrabold text-[10px] opacity-85 whitespace-nowrap">${cpText}</span>${pill}`;
+        }
+
+        function updateFsEvolutionChainCpLive() {
+            const nodes = document.querySelectorAll('[data-evo-cp-id]');
+            if (!nodes || nodes.length === 0) return;
+            const lvl = (typeof appState.fsHeroLevel === 'number' && !isNaN(appState.fsHeroLevel)) ? appState.fsHeroLevel : 50;
+            const { ivAtk, ivDef, ivHp } = getFsIvs();
+            const dexIdx = getDexIndex();
+            nodes.forEach(el => {
+                const entryId = el.getAttribute('data-evo-cp-id');
+                const entryDex = Number(el.getAttribute('data-evo-cp-dex')) || 0;
+                const isFinal = el.getAttribute('data-evo-is-final') === '1';
+                const target = (entryId && dexIdx.byId.get(entryId)) || (entryDex ? getBaseEntryForDex(entryDex) : null);
+                if (!target || !target.atk) return;
+                const cp = calculatePokemonCp(target.atk, target.def, target.hp, lvl, ivAtk, ivDef, ivHp);
+                el.innerHTML = formatEvoLeagueCpPreviewHtml(cp, isFinal);
+            });
+        }
+
         function renderEvolutionChainHtml(dexNum, activeEntry = null) {
             const baseEntry = getBaseEntryForDex(dexNum);
             const fallbackName = baseEntry?.name || `#${String(dexNum).padStart(4, '0')}`;
@@ -12710,11 +12788,22 @@
             const activeSeasonKey = (activeEntry && activeEntry.seasonKey && activeEntry.seasonKey !== 'spring') ? activeEntry.seasonKey : null;
             const seasonLabels = { summer: 'Sommer', autumn: 'Herbst', winter: 'Winter' };
             const activeStyleKey = (activeEntry && activeEntry.isStyleForm && activeEntry.styleKey) ? activeEntry.styleKey : null;
+            const activeRegionKey = activeEntry?.id
+                ? (/-alola\b/i.test(activeEntry.id) ? 'alola'
+                    : (/-galar\b/i.test(activeEntry.id) ? 'galar'
+                        : (/-hisui\b/i.test(activeEntry.id) ? 'hisui'
+                            : (/-paldea\b/i.test(activeEntry.id) ? 'paldea' : null))))
+                : null;
             const dexIdx = getDexIndex();
+            const showLiveCp = chain.length >= 2;
+            const curLvl = (typeof appState.fsHeroLevel === 'number' && !isNaN(appState.fsHeroLevel)) ? appState.fsHeroLevel : 50;
+            const { ivAtk, ivDef, ivHp } = getFsIvs();
+
             return chain.map((step, idx) => {
                 let stepSpriteId = step.dex;
                 let stepName = step.name;
                 let stepClickArg = step.dex;
+                let stepEntry = getBaseEntryForDex(step.dex);
                 if (activeSeasonKey && (step.dex === 585 || step.dex === 586)) {
                     const slug = step.dex === 585 ? 'deerling' : 'sawsbuck';
                     const sTarget = dexIdx.byId.get(`${slug}-${activeSeasonKey}`);
@@ -12722,6 +12811,7 @@
                         stepSpriteId = sTarget.spriteId;
                         stepName = `${step.name} (${seasonLabels[activeSeasonKey] || activeSeasonKey})`;
                         stepClickArg = `'${sTarget.id}'`;
+                        stepEntry = sTarget;
                     }
                 } else if (activeStyleKey && (step.dex === 422 || step.dex === 423 || step.dex === 669 || step.dex === 670 || step.dex === 671)) {
                     const slugMap = { 422: 'shellos', 423: 'gastrodon', 669: 'flabebe', 670: 'floette', 671: 'florges' };
@@ -12730,9 +12820,20 @@
                         stepSpriteId = sTarget.spriteId;
                         stepName = sTarget.name;
                         stepClickArg = `'${sTarget.id}'`;
+                        stepEntry = sTarget;
+                    }
+                } else if (activeRegionKey) {
+                    const sameDex = dexIdx.byDex.get(step.dex) || [];
+                    const regTarget = sameDex.find(e => !e.isMega && !e.isGmax && new RegExp(`-${activeRegionKey}\\b`, 'i').test(String(e.id || '')));
+                    if (regTarget) {
+                        stepSpriteId = regTarget.spriteId || step.dex;
+                        stepName = regTarget.name || stepName;
+                        stepClickArg = `'${regTarget.id}'`;
+                        stepEntry = regTarget;
                     }
                 } else if (hasEnergyTransforms && step.dex === dexNum && baseEntry) {
                     stepClickArg = `'${baseEntry.id}'`;
+                    stepEntry = baseEntry;
                 }
                 const rawCost = String(step.cost || '');
                 const knownKey = KNOWN_EVO_ITEM_BY_TARGET_DEX[step.dex];
@@ -12741,14 +12842,20 @@
                     ? `${rawCost} + ${knownLabel}`
                     : rawCost;
                 const costInnerHtml = formatEvolutionStepCostHtml(rawCost, familyDex, familyName, step.dex);
+                const isCurrentStep = step.dex === dexNum;
+                const isFinalStage = idx === chain.length - 1;
+                const evoCpHtml = (showLiveCp && stepEntry && stepEntry.atk)
+                    ? `<div data-evo-cp-id="${escapeHtml(stepEntry.id || '')}" data-evo-cp-dex="${step.dex}" data-evo-is-final="${isFinalStage ? '1' : '0'}" class="inline-flex items-center gap-1 pt-0.5 leading-none">${formatEvoLeagueCpPreviewHtml(calculatePokemonCp(stepEntry.atk, stepEntry.def, stepEntry.hp, curLvl, ivAtk, ivDef, ivHp), isFinalStage)}</div>`
+                    : '';
                 return `
                     <div class="inline-flex items-center gap-1.5 shrink-0">
                         ${idx > 0 ? '<span class="text-xs font-black opacity-45 select-none">&#8594;</span>' : ''}
-                        <div onclick="openPokemonInInspector(${stepClickArg})" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer hover:border-emerald-500 transition" title="${stepName}: ${tooltipCost}">
+                        <div onclick="openPokemonInInspector(${stepClickArg})" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer transition ${isCurrentStep && showLiveCp ? 'border border-emerald-500/60' : 'hover:border-emerald-500'}" title="${stepName}: ${tooltipCost}">
                             ${renderSpriteImg(stepSpriteId, stepName, 'w-7 h-7', step.dex)}
                             <div>
                                 <div class="text-[11px] font-black leading-tight whitespace-nowrap">${stepName}</div>
                                 <div class="text-[11px] font-black font-mono text-emerald-600 dark:text-emerald-400 inline-flex items-center gap-1 whitespace-nowrap">${costInnerHtml}</div>
+                                ${evoCpHtml}
                             </div>
                         </div>
                     </div>
@@ -13245,6 +13352,21 @@
                 }
             });
 
+            const activePp = Number(appState.rankingPartyPower || 0);
+            ['tierlistPartyPowerGroup', 'fullRankingPartyPowerGroup'].forEach(grpId => {
+                const ppGrp = document.getElementById(grpId);
+                if (!ppGrp) return;
+                ppGrp.classList.toggle('hidden', isMax);
+                ppGrp.classList.toggle('inline-flex', !isMax);
+                ppGrp.querySelectorAll('.ranking-pp-btn').forEach(btn => {
+                    const v = Number(btn.getAttribute('data-pp') || 0);
+                    const isAct = v === activePp;
+                    const pad = v === 0 ? 'px-2' : 'px-1.5';
+                    btn.className = `ranking-pp-btn ${pad} h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition ${isAct ? 'bg-sky-500 text-white shadow-sm' : 'opacity-70 hover:opacity-100'}`;
+                    btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+                });
+            });
+
             const roleSwitch = document.getElementById('tierlistMaxRoleSwitch');
             const btnAtk = document.getElementById('tierlistBtnRoleAttacker');
             const btnTank = document.getElementById('tierlistBtnRoleTank');
@@ -13264,6 +13386,22 @@
                     ? 'px-3.5 h-full rounded-full text-xs font-black flex items-center justify-center gap-1.5 text-white cursor-pointer whitespace-nowrap leading-none'
                     : 'px-3.5 h-full rounded-full text-xs font-black flex items-center justify-center gap-1.5 opacity-75 hover:opacity-100 cursor-pointer whitespace-nowrap leading-none';
             }
+        }
+
+        function setRankingPartyPower(ppSize) {
+            const val = [0, 2, 3, 4].includes(Number(ppSize)) ? Number(ppSize) : 0;
+            if (appState.rankingPartyPower === val) return;
+            appState.rankingPartyPower = val;
+            appState.fullRankingLimit = 80;
+            appState.fullRankingHighlightKey = null;
+            syncMaxModeFilterControls();
+            markTabsDirty(['tierlist']);
+            scheduleAfterPaint('rankingPartyPower', () => {
+                if (appState.activeTab === 'tierlist') {
+                    renderTierlistView();
+                    markTabClean('tierlist');
+                }
+            });
         }
 
         function setTierlistMaxRole(role) {
@@ -13481,9 +13619,10 @@
             return getFullRankedMaxTanksList(incomingTypeOrAll).slice(0, 6);
         }
 
-        function _getSupersetRankedAttackersList(typeOrAll = 'ALL', isMaxMode = false, rankMegaLvlKey = 4) {
+        function _getSupersetRankedAttackersList(typeOrAll = 'ALL', isMaxMode = false, rankMegaLvlKey = 4, partyPower = 0) {
             const isAllTypes = !typeOrAll || typeOrAll === 'ALL';
-            const baseCacheKey = `atk_base|${isAllTypes ? 'ALL' : typeOrAll}|${isMaxMode ? 'max' : 'raid'}|${isMaxMode ? 0 : rankMegaLvlKey}`;
+            const effPartyPower = isMaxMode ? 0 : (Number(partyPower) || 0);
+            const baseCacheKey = `atk_base|${isAllTypes ? 'ALL' : typeOrAll}|${isMaxMode ? 'max' : 'raid'}|${isMaxMode ? 0 : rankMegaLvlKey}|pp${effPartyPower}`;
             const cachedBase = _readRankingMemo(baseCacheKey);
             if (cachedBase) return cachedBase;
 
@@ -13620,18 +13759,21 @@
                         ? findBestDialgaDexMoveset(p, {
                             level: 40,
                             isShadow: v.isShadow,
-                            megaLevel: rankMegaLvl
+                            megaLevel: rankMegaLvl,
+                            partyPower: effPartyPower
                         })
                         : (findBestDialgaDexMoveset(p, {
                             level: 40,
                             isShadow: v.isShadow,
                             megaLevel: rankMegaLvl,
+                            partyPower: effPartyPower,
                             targetType: typeOrAll,
                             requireChargedType: typeOrAll
                         }) || findBestDialgaDexMoveset(p, {
                             level: 40,
                             isShadow: v.isShadow,
                             megaLevel: rankMegaLvl,
+                            partyPower: effPartyPower,
                             targetType: typeOrAll
                         }));
 
@@ -13674,8 +13816,9 @@
             const includeMega = forcedIncludeMods ? Boolean(forcedIncludeMods.mega) : appState.top6IncludeMega;
             const includeShadow = forcedIncludeMods ? Boolean(forcedIncludeMods.shadow) : appState.top6IncludeShadow;
             const rankMegaLvlKey = appState.rankingMegaLevel || 4;
+            const partyPowerKey = (forcedMode === null && !isMaxMode) ? (appState.rankingPartyPower || 0) : 0;
 
-            const superset = _getSupersetRankedAttackersList(typeOrAll, isMaxMode, rankMegaLvlKey);
+            const superset = _getSupersetRankedAttackersList(typeOrAll, isMaxMode, rankMegaLvlKey, partyPowerKey);
             if (isMaxMode) {
                 return hideUnreleased ? superset.filter(item => item.isReleased) : superset;
             }
@@ -13696,8 +13839,9 @@
             const includeMega = appState.top6IncludeMega;
             const includeShadow = appState.top6IncludeShadow;
             const rankMegaLvlKey = appState.rankingMegaLevel || 4;
+            const partyPowerKey = isMaxMode ? 0 : (appState.rankingPartyPower || 0);
 
-            const superset = _getSupersetRankedAttackersList(targetType, isMaxMode, rankMegaLvlKey);
+            const superset = _getSupersetRankedAttackersList(targetType, isMaxMode, rankMegaLvlKey, partyPowerKey);
             const top6 = [];
             for (let i = 0; i < superset.length && top6.length < 6; i++) {
                 const item = superset[i];
@@ -14299,6 +14443,25 @@
             }
         }
 
+        function jumpToTypeTopAttackers(typeName, preferMaxMode = false) {
+            if (!typeName || !TYPE_META[typeName]) return;
+            const targetMode = preferMaxMode ? 'max' : 'raid';
+            if (appState.compareMode !== targetMode && typeof setCompareMode === 'function') {
+                setCompareMode(targetMode);
+            }
+            if (preferMaxMode) {
+                appState.tierlistMaxRole = 'attacker';
+            }
+            appState.tierlistTypeFilter = typeName;
+            appState.fullRankingLimit = 80;
+            appState.fullRankingHighlightKey = null;
+            const searchEl = document.getElementById('tierlistSearchInput');
+            if (searchEl) searchEl.value = '';
+            markTabsDirty(['tierlist']);
+            switchTab('tierlist', null, { forceRender: true, immediateRender: true });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
         function renderTierlistView() {
             const filterRow = document.getElementById('tierlistTypeFilterRow');
             const rowsBox = document.getElementById('tierlistRowsContainer');
@@ -14309,6 +14472,7 @@
 
             const isMaxMode = appState.compareMode === 'max';
             const isMaxTankMode = isMaxMode && appState.tierlistMaxRole === 'tank';
+            const activePp = (!isMaxMode && appState.rankingPartyPower >= 2) ? appState.rankingPartyPower : 0;
 
             if (headerBadge) {
                 if (isMaxTankMode) {
@@ -14317,6 +14481,9 @@
                 } else if (isMaxMode) {
                     headerBadge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/15 text-rose-500 text-[10px] font-extrabold uppercase tracking-wider';
                     headerBadge.textContent = 'Max-Battle Angreifer-Tierlist • Top 6 pro Max-Typ';
+                } else if (activePp) {
+                    headerBadge.className = 'px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-600 dark:text-sky-400 text-[10px] font-extrabold uppercase tracking-wider';
+                    headerBadge.textContent = `DialgaDex Meta-Tierlist • Team-Power (${activePp}er-Gruppe)`;
                 } else {
                     headerBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider';
                     headerBadge.textContent = 'DialgaDex Meta-Tierlist • Top 6 pro Elementar-Typ';
@@ -17515,6 +17682,7 @@
                 if (liveStatsEl) {
                     liveStatsEl.textContent = `${formatNum(Math.round(effStats.atk), 0)} ANG • ${formatNum(Math.round(effStats.def), 0)} VERT • ${formatNum(effStats.hp, 0)} KP`;
                 }
+                if (typeof updateFsEvolutionChainCpLive === 'function') updateFsEvolutionChainCpLive();
 
                 const liveCombat = findBestDialgaDexMoveset(p, {
                     level: clamped,
@@ -18326,6 +18494,40 @@
                 const fastList = p.fastMoves || ['Tackle'];
                 const chargedList = p.chargedMoves || ['Bodyslam'];
 
+                // Berechne alle Moveset-Kombinationen vorab nach DialgaDex eDPS (auch für Top-TM-Mehrwert-Delta)
+                const allCombos = [];
+                fastList.forEach(fRaw => {
+                    chargedList.forEach(cRaw => {
+                        const cm = computeDialgaDexMetrics(p, fRaw, cRaw, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, isShadow: isShadowActive, megaLevel: fsMegaLvl });
+                        if (cm) allCombos.push(cm);
+                    });
+                });
+                allCombos.sort((a, b) => b.eDps - a.eDps);
+                const topCombos = allCombos.slice(0, 6);
+                const maxEdps = topCombos[0]?.eDps || 1;
+
+                const regularCombos = allCombos.filter(c => !String(c.fastRaw || '').endsWith('*') && !String(c.chargedRaw || '').endsWith('*'));
+                const bestRegCombo = regularCombos[0] || null;
+
+                const renderTopTmDeltaBadge = (isFast, mRaw) => {
+                    if (!bestRegCombo || !(bestRegCombo.eDps > 0)) return '';
+                    const matching = allCombos.filter(c => isFast
+                        ? (c.fastRaw === mRaw && !String(c.chargedRaw || '').endsWith('*'))
+                        : (c.chargedRaw === mRaw && !String(c.fastRaw || '').endsWith('*')));
+                    const bestWithMove = matching[0] || allCombos.find(c => isFast ? c.fastRaw === mRaw : c.chargedRaw === mRaw);
+                    if (!bestWithMove) return '';
+                    const diffPct = ((bestWithMove.eDps - bestRegCombo.eDps) / bestRegCombo.eDps) * 100;
+                    const rounded = Math.round(diffPct * 10) / 10;
+                    const baseInfo = `${bestRegCombo.fastRaw} + ${bestRegCombo.chargedRaw}`;
+                    if (rounded >= 1.0) {
+                        return `<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-black leading-none" title="Top-TM-Mehrwert im Raid gegenüber bestem regulären Moveset (${escapeHtml(baseInfo)})">+${formatNum(rounded, 1)}% DPS</span>`;
+                    }
+                    if (rounded <= -1.0) {
+                        return `<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-600 dark:text-rose-400 text-[10px] font-mono font-black leading-none" title="Im Raid schwächer als bestes reguläres Moveset (${escapeHtml(baseInfo)})">${formatNum(rounded, 1)}% DPS</span>`;
+                    }
+                    return `<span class="px-1.5 py-0.5 rounded themed-sub text-[10px] font-mono font-bold opacity-75 leading-none" title="Im Raid etwa gleichauf mit bestem regulären Moveset (${escapeHtml(baseInfo)})">≈0% DPS</span>`;
+                };
+
                 const fastRows = fastList.map(mRaw => {
                     const isElite = mRaw.endsWith('*');
                     const clean = mRaw.replace('*', '');
@@ -18336,6 +18538,7 @@
                     const isBest = mRaw === dialgaBase.fastRaw;
                     const fastBadges = [
                         isElite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-extrabold leading-none">Top-TM*</span>' : '',
+                        isElite ? renderTopTmDeltaBadge(true, mRaw) : '',
                         isBest ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold leading-none">Optimal</span>' : ''
                     ].filter(Boolean).join('');
                     return `
@@ -18380,6 +18583,7 @@
                     const isBest = mRaw === dialgaBase.chargedRaw;
                     const chargedBadges = [
                         isElite ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 text-[10px] font-extrabold leading-none">Top-TM*</span>' : '',
+                        isElite ? renderTopTmDeltaBadge(false, mRaw) : '',
                         isPlusMove ? (isSuperMaxLv4Active ? '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/20 text-fuchsia-500 text-[10px] font-extrabold leading-none">Mega Lv.4 (+30%)</span>' : '<span class="px-1.5 py-0.5 rounded bg-fuchsia-500/15 text-fuchsia-500/85 text-[10px] font-extrabold leading-none">+-Attacke (+30% Lv.4)</span>') : '',
                         isBest ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500 text-white text-[10px] font-extrabold leading-none">Optimal</span>' : ''
                     ].filter(Boolean).join('');
@@ -18406,18 +18610,6 @@
                         </tr>
                     `;
                 }).join('');
-
-                // Berechne alle Moveset-Kombinationen nach DialgaDex eDPS (unter Berücksichtigung des gewählten Mega-Levels)
-                const allCombos = [];
-                fastList.forEach(fRaw => {
-                    chargedList.forEach(cRaw => {
-                        const cm = computeDialgaDexMetrics(p, fRaw, cRaw, { level: heroLvl, ivAtk: fsIvs.ivAtk, ivDef: fsIvs.ivDef, ivHp: fsIvs.ivHp, isShadow: isShadowActive, megaLevel: fsMegaLvl });
-                        if (cm) allCombos.push(cm);
-                    });
-                });
-                allCombos.sort((a, b) => b.eDps - a.eDps);
-                const topCombos = allCombos.slice(0, 6);
-                const maxEdps = topCombos[0]?.eDps || 1;
 
                 const comboRows = topCombos.map((c, idx) => {
                     const pct = Math.round((c.eDps / maxEdps) * 100);
@@ -18633,11 +18825,11 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                             <div class="themed-card rounded-2xl p-3 border-l-4 border-rose-500">
                                 <div class="text-[10px] font-black uppercase text-rose-500 mb-1.5">2.56&#215; Doppelschwäche</div>
-                                <div class="flex flex-wrap items-center gap-1.5">${weak256.length ? renderTypeBadges(weak256, false) : '<span class="text-xs opacity-60">Keine</span>'}</div>
+                                <div class="flex flex-wrap items-center gap-1.5">${weak256.length ? weak256.map(t => `<button type="button" onclick="jumpToTypeTopAttackers('${t}', ${isMaxBossView})" class="inline-flex items-center cursor-pointer transition-transform hover:scale-105 focus:outline-none" title="Top-${t}-Angreifer in der Rangliste öffnen">${renderTypeBadges([t], false)}</button>`).join('') : '<span class="text-xs opacity-60">Keine</span>'}</div>
                             </div>
                             <div class="themed-card rounded-2xl p-3 border-l-4 border-amber-500">
                                 <div class="text-[10px] font-black uppercase text-amber-500 mb-1.5">1.6&#215; Schwäche</div>
-                                <div class="flex flex-wrap items-center gap-1.5">${weak160.length ? renderTypeBadges(weak160, false) : '<span class="text-xs opacity-60">Keine</span>'}</div>
+                                <div class="flex flex-wrap items-center gap-1.5">${weak160.length ? weak160.map(t => `<button type="button" onclick="jumpToTypeTopAttackers('${t}', ${isMaxBossView})" class="inline-flex items-center cursor-pointer transition-transform hover:scale-105 focus:outline-none" title="Top-${t}-Angreifer in der Rangliste öffnen">${renderTypeBadges([t], false)}</button>`).join('') : '<span class="text-xs opacity-60">Keine</span>'}</div>
                             </div>
                             <div class="themed-card rounded-2xl p-3 border-l-4 border-slate-400">
                                 <div class="text-[10px] font-black uppercase opacity-70 mb-1.5">Resistenzen</div>
@@ -21216,18 +21408,22 @@
 
                                 <div class="grid grid-cols-2 gap-1.5 text-center">
                                     <div class="themed-sub rounded-xl p-1.5 border" style="border-color: var(--border-color);">
-                                        <div class="text-[9px] font-extrabold uppercase opacity-70 truncate">Lvl 20 (${formatNum(b.cp20, 0)})</div>
+                                        <div class="text-[9px] font-extrabold uppercase opacity-70 truncate leading-[18px]">Lvl 20 (${formatNum(b.cp20, 0)})</div>
                                         <div class="text-[11px] font-black font-mono text-emerald-600 dark:text-emerald-400">${cp20Label}</div>
                                     </div>
-                                    <div class="themed-sub rounded-xl p-1.5 border" style="border-color: var(--border-color);">
-                                        <div class="text-[9px] font-extrabold uppercase opacity-70 truncate">Lvl 25 (${formatNum(b.cp25, 0)})</div>
+                                    <div class="themed-sub rounded-xl p-1.5 border" style="border-color: var(--border-color);" title="Wetter-Boost (Lvl 25): ${escapeHtml(b.weather || '')}">
+                                        <div class="inline-flex items-center justify-center gap-1 max-w-full">
+                                            <span class="text-[9px] font-extrabold uppercase opacity-70 truncate">Lvl 25</span>
+                                            <span class="inline-flex items-center gap-0.5 shrink-0">${renderWeatherStringWithIcons(b.weather, 'xs')}</span>
+                                        </div>
                                         <div class="text-[11px] font-black font-mono text-amber-500">${cp25Label}</div>
                                     </div>
                                 </div>
 
                                 <div class="themed-sub rounded-xl px-2 py-1 flex items-center justify-between gap-1.5 text-[10px] border" style="border-color: var(--border-color);" title="${exp.title}">
-                                    <span class="font-bold truncate ${exp.hasDate ? 'opacity-95' : 'opacity-75'}">
-                                        &#128337; ${exp.label}
+                                    <span class="inline-flex items-center gap-1 font-bold truncate ${exp.hasDate ? 'opacity-95' : 'opacity-75'}">
+                                        ${renderOfficialTodayViewIcon('TodayView_Icon_TimerClock.png', 'w-3 h-3 opacity-80', '')}
+                                        <span class="truncate">${exp.label}</span>
                                     </span>
                                     ${exp.remainBadge
                                         ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-black shrink-0 ${badgeToneCls}">${exp.remainBadge}</span>`
@@ -21948,7 +22144,7 @@
         }
 
         function renderCalendarSvgIcon(sizeClass = 'w-3.5 h-3.5') {
-            return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_Event.png', sizeClass, '');
         }
 
         function normalizeEventBannerUrl(rawUrl) {
@@ -22558,23 +22754,17 @@
         }
 
         function renderSpawnClockIconSvg(sizeClass = 'w-3 h-3') {
-            return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_TimerClock.png', sizeClass, '');
         }
 
-        const OFFICIAL_TODAY_VIEW_INCENSE_ICON_URL = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Today%20View/TodayView_Icon_Incense.png';
-
         function renderOfficialIncenseIconSpan(sizeClass = 'w-4 h-4', title = 'Rauch') {
-            return `<span class="${sizeClass} inline-block shrink-0" style="background-color:currentColor;-webkit-mask-image:url('${OFFICIAL_TODAY_VIEW_INCENSE_ICON_URL}');mask-image:url('${OFFICIAL_TODAY_VIEW_INCENSE_ICON_URL}');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;" role="img" aria-label="${escapeHtml(title)}" title="${escapeHtml(title)}"></span>`;
+            return renderOfficialTodayViewIcon('TodayView_Icon_Incense.png', sizeClass, title);
         }
 
         function renderSpawnGroupIconSvg(kind, sizeClass = 'w-3.5 h-3.5') {
             if (kind === 'day') return renderCalendarSvgIcon(sizeClass);
-            if (kind === 'habitat') {
-                return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
-            }
-            if (kind === 'incense') {
-                return renderOfficialIncenseIconSpan('w-4 h-4', 'Rauch');
-            }
+            if (kind === 'habitat') return renderOfficialTodayViewIcon('TodayView_Icon_Location.png', 'w-4 h-4', 'Habitat');
+            if (kind === 'incense') return renderOfficialIncenseIconSpan('w-4 h-4', 'Rauch');
             if (kind === 'ticket') return renderPassIconSvg(sizeClass, 'Ticket');
             return renderWildSpawnIconSvg(sizeClass, 'Gruppe');
         }
@@ -23496,9 +23686,9 @@
                     const dexNum = Number(b.dex || b.spriteId) || 0;
                     const entry = (dexNum ? getDexIndex().byDex.get(dexNum)?.[0] : null)
                         || (typeof resolveEventPokemonMeta === 'function' ? resolveEventPokemonMeta({ name: b.name, dex: dexNum })?.entry : null);
-                    const cp20 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 20, 15, 15, 15) : null;
-                    const cp25 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 25, 15, 15, 15) : null;
-                    return { tier: b.tier, name: b.name, cp20, cp25 };
+                    const cp20 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 20, 15, 15, 15) : (b.cp20 || null);
+                    const cp25 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 25, 15, 15, 15) : (b.cp25 || null);
+                    return { tier: b.tier, name: b.name, cp20, cp25, weather: b.weather || '' };
                 });
 
             // Kombinierte echte Gameplay-Boni aus allen laufenden Events (nur Multiplikatoren, Limits & aktive Boosts)
@@ -23538,8 +23728,8 @@
             const todayStr = new Intl.DateTimeFormat('de-DE', { weekday: 'short', day: '2-digit', month: 'short' }).format(new Date(now));
             const expanded = isEventsTodayExpanded();
 
-            const clockIconSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>';
-            const calIconSvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>';
+            const clockIconSvg = renderOfficialTodayViewIcon('TodayView_Icon_TimerClock.png', 'w-3.5 h-3.5', '');
+            const calIconSvg = renderCalendarSvgIcon('w-3.5 h-3.5');
 
             const escId = (ev) => String(ev?.id || ev?.title || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
@@ -23568,7 +23758,7 @@
                                 ${topRaids.map(r => `
                                     <div class="flex items-center justify-between gap-2 text-[11px] themed-sub rounded-xl px-2.5 py-1">
                                         <span class="font-black truncate">${r.tier === 'Mega' ? '' : `${escapeHtml(r.tier)} `}${escapeHtml(r.name)}</span>
-                                        ${r.cp20 ? `<span class="font-mono shrink-0"><strong>${formatNum(r.cp20, 0)}</strong> <span class="opacity-65">/ ${formatNum(r.cp25, 0)}</span></span>` : ''}
+                                        ${r.cp20 ? `<span class="inline-flex items-center gap-1 font-mono shrink-0"><strong>${formatNum(r.cp20, 0)}</strong><span class="opacity-65">/</span><span class="text-amber-600 dark:text-amber-400 font-bold">${formatNum(r.cp25, 0)}</span>${r.weather ? `<span class="inline-flex items-center gap-0.5 ml-0.5">${renderWeatherStringWithIcons(r.weather, 'xs')}</span>` : ''}</span>` : ''}
                                     </div>
                                 `).join('')}
                             </div>
@@ -28262,7 +28452,193 @@
             return '';
         }
 
-        function renderChangelogChip(ch, entry, chipToneCls) {
+        function findPokemonLearningMove(rawMoveName) {
+            const clean = String(rawMoveName || '').replace(/[*]/g, '').trim();
+            if (!clean) return [];
+            const cleanLower = clean.toLowerCase();
+            const noPlusLower = cleanLower.replace(/\+$/, '').trim();
+            const results = [];
+            const seen = new Set();
+            const list = Array.isArray(FULL_DEX_LIST) ? FULL_DEX_LIST : [];
+            for (let i = 0; i < list.length; i++) {
+                const p = list[i];
+                if (!p || p.isGmax) continue;
+                const fasts = Array.isArray(p.fastMoves) ? p.fastMoves : [];
+                const chargeds = Array.isArray(p.chargedMoves) ? p.chargedMoves : [];
+                let matchedRaw = '';
+                let moveCat = '';
+                for (let j = 0; j < fasts.length; j++) {
+                    const fClean = String(fasts[j] || '').replace(/[*]/g, '').trim().toLowerCase();
+                    if (fClean === cleanLower || (noPlusLower && fClean === noPlusLower)) {
+                        matchedRaw = fasts[j];
+                        moveCat = 'fast';
+                        break;
+                    }
+                }
+                if (!matchedRaw) {
+                    for (let j = 0; j < chargeds.length; j++) {
+                        const cClean = String(chargeds[j] || '').replace(/[*]/g, '').trim().toLowerCase();
+                        if (cClean === cleanLower || (cleanLower.endsWith('+') && cClean === cleanLower)) {
+                            matchedRaw = chargeds[j];
+                            moveCat = 'charged';
+                            break;
+                        }
+                    }
+                }
+                if (!matchedRaw) continue;
+                const key = String(p.id || `${p.dex}_${p.name}`);
+                if (seen.has(key)) continue;
+                seen.add(key);
+                results.push({
+                    p,
+                    isLegacy: String(matchedRaw).endsWith('*'),
+                    moveCat
+                });
+            }
+            results.sort((a, b) => (Number(b.p.atk) || 0) - (Number(a.p.atk) || 0));
+            return results;
+        }
+
+        function computeChangelogMoveDeltaHtml(entry) {
+            if (!entry || !entry.diff) return '';
+            const metric = String(entry.diff.metric || '').trim();
+            const parseNum = (s) => {
+                const m = String(s || '').replace(',', '.').match(/-?\d+(?:\.\d+)?/);
+                return m ? Number(m[0]) : NaN;
+            };
+            const fromVal = parseNum(entry.diff.from);
+            const toVal = parseNum(entry.diff.to);
+            if (!Number.isFinite(fromVal) || !Number.isFinite(toVal) || fromVal <= 0 || toVal <= 0) return '';
+
+            const rawMove = String(entry.title || '').split('(')[0].replace(/[*]/g, '').trim();
+            const cm = CHARGED_MOVES_DATA[rawMove] || CHARGED_MOVES_DATA[rawMove.replace(/\+$/, '').trim()] || null;
+            const fm = FAST_MOVES_DATA[rawMove] || null;
+            if (!cm && !fm) return '';
+
+            let label = '';
+            let oldMetric = NaN;
+            let newMetric = NaN;
+            let decimals = 1;
+
+            if (/(?:raid|pve).*st[aä]rke/i.test(metric)) {
+                const mv = cm || fm;
+                const dur = Number(mv?.duration) || 0;
+                if (dur > 0) {
+                    label = 'PvE DPS';
+                    oldMetric = fromVal / dur;
+                    newMetric = toVal / dur;
+                    decimals = 1;
+                }
+            } else if (/(?:raid|pve).*dauer/i.test(metric)) {
+                const mv = cm || fm;
+                const pow = Number(mv?.power) || 0;
+                if (pow > 0) {
+                    label = 'PvE DPS';
+                    oldMetric = pow / fromVal;
+                    newMetric = pow / toVal;
+                    decimals = 1;
+                }
+            } else if (/pvp.*energie/i.test(metric) && cm && Number(cm.pvpPower) > 0) {
+                label = 'PvP DPE';
+                oldMetric = cm.pvpPower / fromVal;
+                newMetric = cm.pvpPower / toVal;
+                decimals = 2;
+            } else if (/pvp.*st[aä]rke/i.test(metric) && cm && Number(cm.pvpEnergy) > 0) {
+                label = 'PvP DPE';
+                oldMetric = fromVal / cm.pvpEnergy;
+                newMetric = toVal / cm.pvpEnergy;
+                decimals = 2;
+            } else if (/pvp.*st[aä]rke/i.test(metric) && fm) {
+                const turns = Math.max(1, Math.round((Number(fm.duration) || 1.0) * 2));
+                label = 'PvP DPT';
+                oldMetric = fromVal / turns;
+                newMetric = toVal / turns;
+                decimals = 2;
+            } else if (/pvp.*energie/i.test(metric) && fm) {
+                const turns = Math.max(1, Math.round((Number(fm.duration) || 1.0) * 2));
+                label = 'PvP EPT';
+                oldMetric = fromVal / turns;
+                newMetric = toVal / turns;
+                decimals = 2;
+            }
+
+            if (!label || !Number.isFinite(oldMetric) || !Number.isFinite(newMetric) || oldMetric <= 0) return '';
+            const pct = ((newMetric - oldMetric) / oldMetric) * 100;
+            const isUp = pct >= 0;
+            const toneCls = isUp
+                ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30'
+                : 'bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30';
+            const sign = isUp ? '+' : '';
+            const arrow = isUp ? '▲' : '▼';
+            return `
+                <span class="inline-flex items-center gap-1 px-2 py-1 rounded-xl border text-[11px] font-mono font-black ${toneCls}" title="${escapeHtml(label)}: ${formatNum(oldMetric, decimals)} → ${formatNum(newMetric, decimals)}">
+                    <span>${arrow}</span>
+                    <span>${escapeHtml(label)} ${formatNum(oldMetric, decimals)} → ${formatNum(newMetric, decimals)}</span>
+                    <span class="opacity-85">(${sign}${formatNum(pct, 1)}%)</span>
+                </span>`;
+        }
+
+        function toggleChangelogMoveLearners(uid, rawMoveName) {
+            const panel = document.querySelector(`[data-cl-learners="${uid}"]`);
+            if (!panel) return;
+            const clean = String(rawMoveName || '').replace(/[*]/g, '').trim();
+            if (!clean) return;
+            const isSameOpen = !panel.classList.contains('hidden') && panel.dataset.move === clean;
+            if (isSameOpen) {
+                panel.classList.add('hidden');
+                panel.innerHTML = '';
+                panel.dataset.move = '';
+                return;
+            }
+            const learners = findPokemonLearningMove(clean);
+            const moveType = lookupMoveTypeByName(clean);
+            const shown = learners.slice(0, 48);
+            const tilesHtml = shown.map((item, idx) => {
+                const p = item.p;
+                const c1 = TYPE_META[p.types?.[0]]?.color || '#64748b';
+                const c2 = p.types?.[1] ? (TYPE_META[p.types[1]]?.color || c1) : c1;
+                const stageMode = p.isMega ? 'mega' : 'normal';
+                const stageBg = buildDualTypeStageBg(c1, c2, stageMode);
+                const overlaySvg = renderHeroStageTypeOverlaySvg(p.types?.[0], `cl_lrn_${uid}_${idx}`, stageMode);
+                const safeIdArg = String(p.id || p.dex).replace(/'/g, "\\'");
+                const titleText = `${p.name}${item.isLegacy ? ' • Top-TM*' : ''} – im Pokédex öffnen`;
+                return `
+                    <button type="button"
+                        onclick="openPokemonInInspector('${safeIdArg}')"
+                        class="inline-flex flex-col items-center gap-1 group cursor-pointer focus:outline-none"
+                        style="width:64px;"
+                        title="${escapeHtml(titleText)}">
+                        <span class="relative inline-flex shrink-0 transition-transform group-hover:scale-105" style="width:44px;height:44px;">
+                            <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm w-full h-full" style="background:${stageBg};background-repeat:no-repeat;">
+                                ${overlaySvg}
+                                ${renderSpriteImg(p.spriteId || p.dex, p.name, 'w-9 h-9 relative z-10', p.dex, false, true)}
+                            </span>
+                            ${item.isLegacy ? '<span class="absolute -bottom-1 left-1/2 -translate-x-1/2 z-20 px-1 py-[1px] rounded-full bg-amber-500 text-white text-[8px] font-black leading-tight shadow-sm whitespace-nowrap">Top-TM</span>' : ''}
+                        </span>
+                        <span class="text-[10px] leading-tight font-bold text-center truncate w-full">${escapeHtml(p.name)}</span>
+                    </button>`;
+            }).join('');
+
+            panel.dataset.move = clean;
+            panel.innerHTML = `
+                <div class="flex items-center justify-between gap-2">
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-black">
+                        ${moveType && TYPE_META[moveType] ? renderTypeIconImg(moveType, 'w-4 h-4', 'shrink-0') : ''}
+                        <span>Pokémon mit ${escapeHtml(clean)}</span>
+                        <span class="px-1.5 py-0.5 rounded-md themed-card font-mono text-[10px] opacity-80">${learners.length}</span>
+                    </div>
+                    <button type="button" onclick="toggleChangelogMoveLearners('${uid}', '${clean.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg themed-card text-[10px] font-black opacity-75 hover:opacity-100 cursor-pointer" title="Schließen">Schließen</button>
+                </div>
+                ${shown.length > 0 ? `
+                    <div class="flex flex-wrap gap-2">${tilesHtml}</div>
+                    ${learners.length > shown.length ? `<div class="text-[10px] font-bold opacity-65">+ ${learners.length - shown.length} weitere Pokémon im Pokédex</div>` : ''}
+                ` : `<div class="text-xs font-semibold opacity-70">Aktuell keinem Pokémon im Pokédex zugeordnet.</div>`}
+            `;
+            panel.classList.remove('hidden');
+            if (typeof hydrateLazySpritesIn === 'function') hydrateLazySpritesIn(panel);
+        }
+
+        function renderChangelogChip(ch, entry, chipToneCls, uid = '') {
             const label = String(ch?.label || '').trim();
             if (!label) return '';
 
@@ -28287,14 +28663,17 @@
                 const meta = TYPE_META[moveType];
                 const isElite = movePart.endsWith('*');
                 const isPlus = movePart.endsWith('+');
+                const cleanMove = movePart.replace(/[*]/g, '').trim();
+                const safeMoveArg = cleanMove.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+                const clickAttr = uid ? ` onclick="toggleChangelogMoveLearners('${uid}', '${safeMoveArg}')"` : '';
                 return `
-                    <span class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-full border text-[11px] font-black shadow-sm" style="background: ${meta.color}1a; border-color: ${meta.color}55;" title="Attacke (${escapeHtml(moveType)}): ${escapeHtml(movePart)}">
+                    <button type="button"${clickAttr} class="inline-flex items-center gap-1.5 pl-1 pr-2.5 py-0.5 rounded-full border text-[11px] font-black shadow-sm cursor-pointer hover:brightness-95 dark:hover:brightness-110 transition" style="background: ${meta.color}1a; border-color: ${meta.color}55;" title="Attacke (${escapeHtml(moveType)}): ${escapeHtml(movePart)} – Klick zeigt alle Pokémon mit dieser Attacke">
                         ${renderTypeIconImg(moveType, 'w-4 h-4', 'shrink-0')}
                         ${prefixText ? `<span class="opacity-70 font-extrabold">${escapeHtml(prefixText)}</span>` : ''}
                         <span>${escapeHtml(movePart)}</span>
                         ${isElite ? '<span class="px-1 py-0.2 rounded bg-amber-500/20 text-amber-600 dark:text-amber-300 text-[9px] font-black leading-none">Top-TM</span>' : ''}
                         ${isPlus ? '<span class="px-1 py-0.2 rounded bg-fuchsia-500/20 text-fuchsia-600 dark:text-fuchsia-300 text-[9px] font-black leading-none">Plus</span>' : ''}
-                    </span>`;
+                    </button>`;
             }
 
             return `<span class="px-2 py-0.5 rounded-lg text-[11px] font-extrabold ${chipToneCls(ch.tone)}" ${ch.tone === 'neutral' ? 'style="border-color: var(--border-color);"' : ''}>${escapeHtml(label)}</span>`;
@@ -28376,7 +28755,7 @@
                         style="border-color: var(--border-color);"
                         title="${escapeHtml(titleText)}"
                     >
-                        ${CHANGELOG_RAID_ICON_SVG}
+                        ${renderRaidIconSvg('w-4 h-4 text-rose-500', 'Raid')}
                         ${hasType ? renderTypeIconImg(typeName, 'w-5 h-5', 'shrink-0') : ''}
                         ${pokeLabel ? `<span class="font-sans text-[11px] font-extrabold opacity-85">${escapeHtml(pokeLabel)}</span>` : ''}
                         ${rankHtml}
@@ -28426,6 +28805,15 @@
                 : '';
             const moveTypeBadgeHtml = moveTypeForTitle ? renderTypeBadges([moveTypeForTitle], false) : '';
 
+            const entryMoveName = moveTypeForTitle ? String(entry.title || '').split('(')[0].replace(/[*]/g, '').trim() : '';
+            const entryLearnersCount = entryMoveName ? findPokemonLearningMove(entryMoveName).length : 0;
+            const safeEntryMoveArg = entryMoveName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const learnersBtnHtml = (entryMoveName && entryLearnersCount > 0) ? `
+                <button type="button" onclick="toggleChangelogMoveLearners('${uid}', '${safeEntryMoveArg}')" class="inline-flex items-center gap-1 px-2 py-1 rounded-xl themed-card border hover:border-emerald-500/60 text-[11px] font-black cursor-pointer transition" style="border-color: var(--border-color);" title="Alle ${entryLearnersCount} Pokémon anzeigen, die ${escapeHtml(entryMoveName)} lernen">
+                    <span>Pokémon</span>
+                    <span class="px-1 py-0.2 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-mono text-[10px]">${entryLearnersCount}</span>
+                </button>` : '';
+
             const diffHtml = entry.diff ? `
                 <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl themed-card border text-[11px] font-mono" style="border-color: var(--border-color);">
                     <span class="opacity-70">${escapeHtml(entry.diff.metric)}:</span>
@@ -28435,7 +28823,8 @@
                     <span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-black">${escapeHtml(entry.diff.delta)}</span>
                 </div>` : '';
 
-            const chipsHtml = (entry.chips || []).map(ch => renderChangelogChip(ch, entry, chipToneCls)).join('');
+            const moveDeltaHtml = computeChangelogMoveDeltaHtml(entry);
+            const chipsHtml = (entry.chips || []).map(ch => renderChangelogChip(ch, entry, chipToneCls, uid)).join('');
 
             const impactsHtml = (Array.isArray(entry.impacts) && entry.impacts.length > 0) ? `
                 <div class="mt-2.5 pt-2.5 border-t" style="border-color: var(--border-color);">
@@ -28454,13 +28843,17 @@
                                 <div class="flex items-center gap-1.5 flex-wrap min-w-0">
                                     <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg border text-[10px] font-black uppercase tracking-wide ${m.pillCls}">${m.icon}<span>${m.short}</span></span>
                                     ${moveTypeBadgeHtml}
-                                    <span class="font-black text-sm leading-snug">${escapeHtml(entry.title)}</span>
+                                    ${(entryMoveName && entryLearnersCount > 0)
+                                        ? `<button type="button" onclick="toggleChangelogMoveLearners('${uid}', '${safeEntryMoveArg}')" class="font-black text-sm leading-snug text-left hover:text-emerald-500 transition cursor-pointer" title="Klick zeigt alle Pokémon mit ${escapeHtml(entryMoveName)}">${escapeHtml(entry.title)}</button>`
+                                        : `<span class="font-black text-sm leading-snug">${escapeHtml(entry.title)}</span>`
+                                    }
                                     ${entry.subtitle ? `<span class="text-[11px] font-bold opacity-65">${escapeHtml(entry.subtitle)}</span>` : ''}
                                 </div>
                                 ${isLatest ? '<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black uppercase tracking-wider shrink-0">Neueste Änderung</span>' : ''}
                             </div>
                             <p class="text-xs opacity-75 mt-1 leading-relaxed">${escapeHtml(entry.summary)}</p>
-                            ${(diffHtml || chipsHtml) ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">${diffHtml}${chipsHtml}</div>` : ''}
+                            ${(diffHtml || moveDeltaHtml || learnersBtnHtml || chipsHtml) ? `<div class="flex flex-wrap items-center gap-1.5 mt-2">${diffHtml}${moveDeltaHtml}${learnersBtnHtml}${chipsHtml}</div>` : ''}
+                            <div data-cl-learners="${uid}" class="hidden mt-2.5 pt-2.5 border-t space-y-2" style="border-color: var(--border-color);"></div>
                             ${impactsHtml}
                         </div>
                     </div>
