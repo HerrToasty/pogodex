@@ -12864,16 +12864,18 @@
                 const isCurrentStep = step.dex === dexNum;
                 const isFinalStage = idx === chain.length - 1;
                 const evoCpHtml = (showLiveCp && stepEntry && stepEntry.atk)
-                    ? `<div data-evo-cp-id="${escapeHtml(stepEntry.id || '')}" data-evo-cp-dex="${step.dex}" data-evo-is-final="${isFinalStage ? '1' : '0'}" class="flex items-center gap-1 pt-0.5 leading-none">${formatEvoLeagueCpPreviewHtml(calculatePokemonCp(stepEntry.atk, stepEntry.def, stepEntry.hp, curLvl, ivAtk, ivDef, ivHp), isFinalStage)}</div>`
+                    ? `<div data-evo-cp-id="${escapeHtml(stepEntry.id || '')}" data-evo-cp-dex="${step.dex}" data-evo-is-final="${isFinalStage ? '1' : '0'}" class="flex items-center gap-1 sm:pt-0.5 leading-none shrink-0">${formatEvoLeagueCpPreviewHtml(calculatePokemonCp(stepEntry.atk, stepEntry.def, stepEntry.hp, curLvl, ivAtk, ivDef, ivHp), isFinalStage)}</div>`
                     : '';
                 return `
-                    <div class="inline-flex items-center gap-1.5 shrink-0">
-                        ${idx > 0 ? '<span class="text-xs font-black opacity-45 select-none">&#8594;</span>' : ''}
-                        <div onclick="openPokemonInInspector(${stepClickArg})" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer transition ${isCurrentStep && showLiveCp ? 'border border-emerald-500/60' : 'hover:border-emerald-500'}" title="${stepName}: ${tooltipCost}">
+                    <div class="flex flex-col sm:inline-flex sm:flex-row items-center gap-1 sm:gap-1.5 w-full sm:w-auto shrink-0">
+                        ${idx > 0 ? '<span class="text-xs font-black opacity-45 select-none leading-none sm:hidden">&#8595;</span><span class="text-xs font-black opacity-45 select-none hidden sm:inline">&#8594;</span>' : ''}
+                        <div onclick="openPokemonInInspector(${stepClickArg})" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 w-full sm:w-auto cursor-pointer transition ${isCurrentStep && showLiveCp ? 'border border-emerald-500/60' : 'hover:border-emerald-500'}" title="${stepName}: ${tooltipCost}">
                             ${renderSpriteImg(stepSpriteId, stepName, 'w-7 h-7 shrink-0', step.dex)}
-                            <div class="flex flex-col gap-0.5 min-w-0">
-                                <div class="text-[11px] font-black leading-tight whitespace-nowrap">${stepName}</div>
-                                <div class="text-[11px] font-black font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1 leading-tight whitespace-nowrap">${costInnerHtml}</div>
+                            <div class="flex flex-1 sm:flex-initial items-center justify-between sm:flex-col sm:items-start gap-2 sm:gap-0.5 min-w-0">
+                                <div class="flex flex-col gap-0.5 min-w-0">
+                                    <div class="text-[11px] font-black leading-tight truncate sm:whitespace-nowrap">${stepName}</div>
+                                    <div class="text-[11px] font-black font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1 leading-tight whitespace-nowrap">${costInnerHtml}</div>
+                                </div>
                                 ${evoCpHtml}
                             </div>
                         </div>
@@ -18433,7 +18435,7 @@
                         <div class="text-[10px] font-extrabold uppercase tracking-wider opacity-75">
                             Entwicklungsreihe &amp; Kosten
                         </div>
-                        <div class="flex flex-wrap items-center gap-1.5">
+                        <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-1 sm:gap-1.5">
                             ${renderEvolutionChainHtml(p.dex, p)}
                             ${(() => {
                                 const megaInfo = getMegaLevel1InfoForPokemon(p, { isShadow: isShadowActive, isDmax: isDmaxActive });
@@ -18443,22 +18445,23 @@
                                     ? megaEntries
                                     : [{ id: p.id, spriteId: p.spriteId, name: megaInfo.megaName, dex: p.dex, types: p.types }];
                                 return `
-                                    <div class="inline-flex items-center gap-1.5 flex-wrap">
-                                        <span class="text-xs font-black text-amber-500/80 select-none">&#8594;</span>
+                                    <div class="flex flex-col sm:inline-flex sm:flex-row items-center gap-1 sm:gap-1.5 w-full sm:w-auto sm:flex-wrap">
+                                        <span class="text-xs font-black text-amber-500/80 select-none leading-none sm:hidden">&#8595;</span>
+                                        <span class="text-xs font-black text-amber-500/80 select-none hidden sm:inline">&#8594;</span>
                                         ${targets.map(m => {
                                             const mReleased = isEntryReleasedInPogo(m);
                                             const costRow = mReleased
-                                                ? `<div class="text-[11px] font-black font-mono text-amber-500 inline-flex items-center gap-1 whitespace-nowrap">
+                                                ? `<div class="text-[11px] font-black font-mono text-amber-500 flex items-center gap-1 whitespace-nowrap">
                                                         ${renderMegaEnergySvg(m, { sizeClass: 'w-4 h-4', title: `${m.name}-${megaInfo.unit}` })}<span>${megaInfo.cost}</span>
                                                    </div>`
-                                                : `<div class="inline-flex items-center gap-1 mt-0.5">
+                                                : `<div class="flex items-center gap-1 mt-0.5">
                                                         <span class="px-1.5 py-0.5 rounded bg-slate-600 text-white text-[9px] font-black uppercase leading-none">Unreleast</span>
                                                    </div>`;
                                             return `
-                                                <div onclick="openPokemonInInspector('${m.id}')" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer ${mReleased ? 'hover:border-amber-500' : 'hover:border-slate-400 opacity-90'} transition shadow-sm shrink-0" style="border-left: 3px solid ${mReleased ? '#f59e0b' : '#64748b'};" title="${mReleased ? `${m.name} (Mega-Level 1): ${megaInfo.cost} ${megaInfo.unit}` : `${m.name} – Noch nicht in Pokémon GO erschienen`}">
-                                                    ${renderSpriteImg(m.spriteId, m.name, 'w-7 h-7', m.dex, isShinyActive)}
-                                                    <div>
-                                                        <div class="text-[11px] font-black leading-tight whitespace-nowrap">${m.name}</div>
+                                                <div onclick="openPokemonInInspector('${m.id}')" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 w-full sm:w-auto cursor-pointer ${mReleased ? 'hover:border-amber-500' : 'hover:border-slate-400 opacity-90'} transition shadow-sm shrink-0" style="border-left: 3px solid ${mReleased ? '#f59e0b' : '#64748b'};" title="${mReleased ? `${m.name} (Mega-Level 1): ${megaInfo.cost} ${megaInfo.unit}` : `${m.name} – Noch nicht in Pokémon GO erschienen`}">
+                                                    ${renderSpriteImg(m.spriteId, m.name, 'w-7 h-7 shrink-0', m.dex, isShinyActive)}
+                                                    <div class="flex flex-col gap-0.5 min-w-0">
+                                                        <div class="text-[11px] font-black leading-tight truncate sm:whitespace-nowrap">${m.name}</div>
                                                         ${costRow}
                                                     </div>
                                                 </div>
@@ -18473,8 +18476,9 @@
                                 if (!energyForms.length) return '';
                                 const baseName = getBaseEntryForDex(p.dex)?.name || p.name;
                                 return `
-                                    <div class="inline-flex items-center gap-1.5 flex-wrap">
-                                        <span class="text-xs font-black text-amber-500/80 select-none">&#8594;</span>
+                                    <div class="flex flex-col sm:inline-flex sm:flex-row items-center gap-1 sm:gap-1.5 w-full sm:w-auto sm:flex-wrap">
+                                        <span class="text-xs font-black text-amber-500/80 select-none leading-none sm:hidden">&#8595;</span>
+                                        <span class="text-xs font-black text-amber-500/80 select-none hidden sm:inline">&#8594;</span>
                                         ${energyForms.map(ef => {
                                             const entry = FULL_DEX_LIST.find(x => x.id === ef.id) || { id: ef.id, spriteId: ef.dex, name: ef.name, dex: ef.dex };
                                             const energyMeta = EVOLUTION_ITEM_ICONS[ef.energyKey];
@@ -18487,11 +18491,11 @@
                                             const extraTip = ef.extraNote ? ` (${ef.extraNote})` : '';
                                             const tip = `${entry.name}: ${ef.energyCost} ${energyMeta?.label || 'Energie'} + ${ef.candyCost} ${baseName}-Bonbons${partnerTip}${extraTip}`;
                                             return `
-                                                <div onclick="openPokemonInInspector('${entry.id}')" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 cursor-pointer hover:border-amber-500 transition shadow-sm shrink-0" style="border-left: 3px solid #f59e0b;" title="${tip}">
-                                                    ${renderSpriteImg(entry.spriteId, entry.name, 'w-7 h-7', entry.dex, isShinyActive)}
-                                                    <div>
-                                                        <div class="text-[11px] font-black leading-tight whitespace-nowrap">${entry.name}</div>
-                                                        <div class="text-[11px] font-black font-mono text-amber-500 inline-flex items-center gap-1 whitespace-nowrap">
+                                                <div onclick="openPokemonInInspector('${entry.id}')" class="themed-card rounded-xl px-2.5 py-1.5 flex items-center gap-2 w-full sm:w-auto cursor-pointer hover:border-amber-500 transition shadow-sm shrink-0" style="border-left: 3px solid #f59e0b;" title="${tip}">
+                                                    ${renderSpriteImg(entry.spriteId, entry.name, 'w-7 h-7 shrink-0', entry.dex, isShinyActive)}
+                                                    <div class="flex flex-col gap-0.5 min-w-0">
+                                                        <div class="text-[11px] font-black leading-tight truncate sm:whitespace-nowrap">${entry.name}</div>
+                                                        <div class="text-[11px] font-black font-mono text-amber-500 flex items-center gap-1 whitespace-nowrap">
                                                             ${energyIcon}<span>${formatNum(ef.energyCost, 0)}</span><span class="opacity-70">+</span>${candyIcon}<span>${ef.candyCost}</span>${partnerPart}
                                                         </div>
                                                     </div>
