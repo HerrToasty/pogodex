@@ -22561,13 +22561,19 @@
             return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
         }
 
+        const OFFICIAL_TODAY_VIEW_INCENSE_ICON_URL = 'https://raw.githubusercontent.com/PokeMiners/pogo_assets/master/Images/Today%20View/TodayView_Icon_Incense.png';
+
+        function renderOfficialIncenseIconSpan(sizeClass = 'w-4 h-4', title = 'Rauch') {
+            return `<span class="${sizeClass} inline-block shrink-0" style="background-color:currentColor;-webkit-mask-image:url('${OFFICIAL_TODAY_VIEW_INCENSE_ICON_URL}');mask-image:url('${OFFICIAL_TODAY_VIEW_INCENSE_ICON_URL}');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;" role="img" aria-label="${escapeHtml(title)}" title="${escapeHtml(title)}"></span>`;
+        }
+
         function renderSpawnGroupIconSvg(kind, sizeClass = 'w-3.5 h-3.5') {
             if (kind === 'day') return renderCalendarSvgIcon(sizeClass);
             if (kind === 'habitat') {
                 return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10Z"/><circle cx="12" cy="11" r="2.2"/></svg>`;
             }
             if (kind === 'incense') {
-                return `<svg class="${sizeClass} shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c-2.2 1.8-2.2 4.2 0 6s2.2 4.2 0 6"/><path d="M7.5 6.5c-1.6 1.4-1.6 3.2 0 4.6s1.6 3.2 0 4.6"/><path d="M16.5 6.5c-1.6 1.4-1.6 3.2 0 4.6s1.6 3.2 0 4.6"/><path d="M6 20h12"/></svg>`;
+                return renderOfficialIncenseIconSpan('w-4 h-4', 'Rauch');
             }
             if (kind === 'ticket') return renderPassIconSvg(sizeClass, 'Ticket');
             return renderWildSpawnIconSvg(sizeClass, 'Gruppe');
