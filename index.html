@@ -12390,8 +12390,10 @@
 
         const EVENT_ITEM_ICON_RULES = [
             // Bonbons & Ressourcen
-            { re: /\b(sonderbonbon[\s-]*xl|rare\s*candy\s*xl)\b/i, file: 'rare-candy-xl.webp', alt: 'Sonderbonbon-XL' },
-            { re: /\b(sonderbonbon|rare\s*cand(?:y|ies))\b/i, file: 'rare-candy.webp', alt: 'Sonderbonbon' },
+            { re: /\b(sonderbonbons?[\s-]*xl|rare\s*cand(?:y|ies)\s*xl)\b/i, file: 'rare-candy-xl.webp', alt: 'Sonderbonbon-XL' },
+            { re: /\b(sonderbonbons?|rare\s*cand(?:y|ies))\b/i, file: 'rare-candy.webp', alt: 'Sonderbonbon' },
+            { re: /\b(?:(?:fang|verschick|schl[uü]pf|brut|tausch|raid|kumpel|entwicklungs)-)?(?:xl-?bonbons?|(?<!sonder)bonbons?[\s-]*xl)\b|\b(?:(?:catch|transfer|hatch|trade|raid|buddy)\s+)?(?:(?<!rare\s)cand(?:y|ies)\s*xl|xl\s*cand(?:y|ies))\b/i, badgeType: 'candyXl', alt: 'XL-Bonbon' },
+            { re: /\b(?:(?:fang|verschick|schl[uü]pf|brut|tausch|raid|kumpel|entwicklungs)-)?(?<!sonder)bonbons?\b|\b(?:(?:catch|transfer|hatch|trade|raid|buddy)\s+)?(?<!rare\s)cand(?:y|ies)\b/i, badgeType: 'candy', alt: 'Bonbon' },
             { re: /\b(sternenst[uü]ck(?:e[n]?)?|star\s*pieces?)\b/i, file: 'star-piece.webp', alt: 'Sternenstück' },
             { re: /\b(sternenstaub|stardust)\b/i, file: 'stardust.webp', alt: 'Sternenstaub' },
             { re: /\b(pok[eé]m[uü]nzen?|pok[eé]\s*coins?)\b/i, file: 'poke-coin.webp', alt: 'PokéMünzen' },
@@ -12515,6 +12517,12 @@
             return `<svg class="${cls}" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path fill="#52dec1" d="M46.4 13.6C48.4 11.7 51.6 11.7 53.6 13.6L87.8 46.2C90.7 48.9 88.8 53.8 84.8 53.8H71.5V65.2C71.5 68.4 68.9 71 65.7 71H34.3C31.1 71 28.5 68.4 28.5 65.2V53.8H15.2C11.2 53.8 9.3 48.9 12.2 46.2L46.4 13.6Z"/><rect fill="#52dec1" x="28.5" y="77.5" width="43" height="11.5" rx="4.5"/></svg>`;
         }
 
+        function renderEventCandyMonoIcon(isXl = false, sizeClass = 'w-4 h-4', extraClass = '') {
+            const fileName = isXl ? 'TodayView_Icon_CandyXL.png' : 'TodayView_Icon_Candy.png';
+            const cls = `${sizeClass} text-slate-900 dark:text-white ${extraClass}`.trim();
+            return renderOfficialTodayViewIcon(fileName, cls, '');
+        }
+
         function renderEventItemIconHtml(text, sizeClass = 'w-4 h-4') {
             const s = String(text || '');
             for (const rule of EVENT_ITEM_ICON_RULES) {
@@ -12536,6 +12544,9 @@
                     }
                     if (rule.badgeType === 'catchBonus') {
                         return renderCatchBonusIconSvg(sizeClass, 'align-middle');
+                    }
+                    if (rule.badgeType === 'candy' || rule.badgeType === 'candyXl') {
+                        return renderEventCandyMonoIcon(rule.badgeType === 'candyXl', sizeClass, 'align-middle');
                     }
                     return `<img src="assets/items/${rule.file}" alt="${rule.alt}" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-middle" />`;
                 }
@@ -12692,7 +12703,9 @@
                                 ? renderBuddyHeartsIconSvg(sizeClass)
                                 : (bestRule.badgeType === 'catchBonus'
                                     ? renderCatchBonusIconSvg(sizeClass)
-                                    : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`))));
+                                    : (bestRule.badgeType === 'candy' || bestRule.badgeType === 'candyXl'
+                                        ? renderEventCandyMonoIcon(bestRule.badgeType === 'candyXl', sizeClass)
+                                        : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain" />`)))));
                 if (qtyRaw) {
                     let qtyLabel = qtyRaw.replace(/^([×x])\s*/i, '').replace(/\s*[x×]$/i, '×');
                     const isFraction = /^\d+\/\d+$/.test(qtyLabel);
@@ -12712,7 +12725,9 @@
                                     ? renderBuddyHeartsIconSvg(sizeClass, 'align-[-0.2em] mr-1')
                                     : (bestRule.badgeType === 'catchBonus'
                                         ? renderCatchBonusIconSvg(sizeClass, 'align-[-0.2em] mr-1')
-                                        : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`))));
+                                        : (bestRule.badgeType === 'candy' || bestRule.badgeType === 'candyXl'
+                                            ? renderEventCandyMonoIcon(bestRule.badgeType === 'candyXl', sizeClass, 'align-[-0.2em] mr-1')
+                                            : `<img src="assets/items/${bestRule.file}" alt="" loading="lazy" decoding="async" class="${sizeClass} inline-block shrink-0 object-contain align-[-0.2em] mr-1" />`)))));
                     out += `<span class="whitespace-nowrap" title="${bestRule.alt}">${inlineImgHtml}${escapeHtml(matchedText)}</span>`;
                 }
 
