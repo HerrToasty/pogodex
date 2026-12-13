@@ -659,7 +659,17 @@
       ],
       "eggs": [],
       "research": [],
-      "titleDe": "Klon-Spezial-Raid-Tag"
+      "titleDe": "Klon-Spezial-Raid-Tag",
+      "featuredMoves": [
+        {
+          "pokemon": "Armored Mewtwo",
+          "dex": 150,
+          "move": "Psychostoß",
+          "moveType": "Psycho",
+          "moveKind": "charged",
+          "method": "raid"
+        }
+      ]
     },
     "choose-your-path-daydream-destinations-2026-12-15": {
       "freeBonuses": [
@@ -4696,7 +4706,121 @@
         "Dezember Community Day 2026 (3/4)",
         "Dezember Community Day 2026 (4/4)"
       ],
-      "titleDe": "Dezember Community Day 2026"
+      "titleDe": "Dezember Community Day 2026",
+      "featuredMoves": [
+        {
+          "pokemon": "Ninetales",
+          "dex": 38,
+          "move": "Energieball",
+          "moveType": "Pflanze",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Alolan Ninetales",
+          "dex": 38,
+          "move": "Kalte Dusche",
+          "moveType": "Wasser",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Empoleon",
+          "dex": 395,
+          "move": "Aquahaubitze",
+          "moveType": "Wasser",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Garchomp",
+          "dex": 445,
+          "move": "Erdkräfte",
+          "moveType": "Boden",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Zoroark",
+          "dex": 571,
+          "move": "Tiefschlag",
+          "moveType": "Unlicht",
+          "moveKind": "fast",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Hydreigon",
+          "dex": 635,
+          "move": "Wirbler",
+          "moveType": "Unlicht",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Rillaboom",
+          "dex": 812,
+          "move": "Flora-Statue",
+          "moveType": "Pflanze",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Cinderace",
+          "dex": 815,
+          "move": "Lohekanonade",
+          "moveType": "Feuer",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Inteleon",
+          "dex": 818,
+          "move": "Aquahaubitze",
+          "moveType": "Wasser",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Thievul",
+          "dex": 828,
+          "move": "Eissturm",
+          "moveType": "Eis",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Oinkologne",
+          "dex": 916,
+          "move": "Lehmschelle",
+          "moveType": "Boden",
+          "moveKind": "fast",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Tinkaton",
+          "dex": 959,
+          "move": "Riesenhammer",
+          "moveType": "Stahl",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Kingambit",
+          "dex": 983,
+          "move": "Kniefallspalter",
+          "moveType": "Unlicht",
+          "moveKind": "charged",
+          "method": "evolve"
+        },
+        {
+          "pokemon": "Baxcalibur",
+          "dex": 998,
+          "move": "Großklingenstoß",
+          "moveType": "Drache",
+          "moveKind": "charged",
+          "method": "evolve"
+        }
+      ]
     }
   }
 }

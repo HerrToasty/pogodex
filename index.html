@@ -22773,6 +22773,9 @@
                 })();
 
             const eggs = Array.isArray(scraped?.eggs) ? scraped.eggs : [];
+            const featuredMoves = Array.isArray(scraped?.featuredMoves)
+                ? scraped.featuredMoves.filter(m => m && m.pokemon && m.move)
+                : [];
 
             const research = [];
             const seenR = new Set();
@@ -22790,9 +22793,9 @@
             });
 
             const disclaimers = Array.isArray(ev.disclaimers) ? ev.disclaimers : [];
-            const hasDetails = freeBonuses.length > 0 || deluxeBonuses.length > 0 || spawns.length > 0 || spawnGroups.length > 0 || raids.length > 0 || eggs.length > 0 || research.length > 0 || disclaimers.length > 0;
+            const hasDetails = freeBonuses.length > 0 || deluxeBonuses.length > 0 || spawns.length > 0 || spawnGroups.length > 0 || featuredMoves.length > 0 || raids.length > 0 || eggs.length > 0 || research.length > 0 || disclaimers.length > 0;
 
-            return { freeBonuses, deluxeBonuses, spawns, spawnGroups, raids, eggs, research, disclaimers, hasDetails };
+            return { freeBonuses, deluxeBonuses, spawns, spawnGroups, featuredMoves, raids, eggs, research, disclaimers, hasDetails };
         }
 
         const EVENT_MEGA_MATCHER_UI_STATE = {};
@@ -23053,6 +23056,80 @@
             return hasConstraint;
         }
 
+        function renderEventFeaturedMovesSectionHtml(details, safeDomId) {
+            const list = Array.isArray(details?.featuredMoves) ? details.featuredMoves : [];
+            if (list.length === 0) return '';
+
+            const allEvolve = list.every(m => m.method === 'evolve');
+            const allRaid = list.every(m => m.method === 'raid');
+            const countLabel = list.length === 1 ? '1 Attacke' : `${list.length} Attacken`;
+            const metaHint = allEvolve
+                ? `Per Entwicklung · ${countLabel}`
+                : (allRaid ? `Aus Raids · ${countLabel}` : countLabel);
+
+            const cardsHtml = list.map((item, idx) => {
+                const p = resolveEventPokemonMeta({ name: item.pokemon, dex: item.dex });
+                const c1 = TYPE_META[p.types[0]]?.color || '#64748b';
+                const c2 = p.types[1] ? (TYPE_META[p.types[1]]?.color || c1) : c1;
+                const stageBg = buildDualTypeStageBg(c1, c2, 'normal');
+                const overlaySvg = renderHeroStageTypeOverlaySvg(p.types[0], `evmv_${safeDomId}_${idx}`, 'normal');
+                const inspectorArg = p.id ? `'${String(p.id).replace(/'/g, "\\'")}'` : (p.dex ? String(p.dex) : '');
+
+                const moveName = String(item.move || '').trim();
+                const moveType = (item.moveType && TYPE_META[item.moveType])
+                    ? item.moveType
+                    : ((typeof lookupMoveTypeByName === 'function' ? lookupMoveTypeByName(moveName) : '') || '');
+                const isFast = item.moveKind === 'fast' || (!item.moveKind && Boolean(FAST_MOVES_DATA[moveName]));
+                const kindLabel = isFast ? 'Sofort' : 'Lade';
+                const kindCls = isFast
+                    ? 'bg-sky-500/15 text-sky-600 dark:text-sky-300'
+                    : 'bg-amber-500/15 text-amber-600 dark:text-amber-300';
+                const methodText = item.method === 'evolve'
+                    ? 'Durch Entwicklung'
+                    : (item.method === 'raid' ? 'Aus Raids' : (item.method === 'egg' ? 'Aus Eiern' : 'Event-exklusiv'));
+                const titleText = `${p.name} • ${isFast ? 'Sofort-Attacke' : 'Lade-Attacke'}: ${moveName}${moveType ? ` (${moveType})` : ''} • ${methodText}${inspectorArg ? ' – Attacken im Pokédex öffnen' : ''}`;
+
+                return `
+                    <button type="button"
+                        ${inspectorArg ? `onclick="openPokemonInInspector(${inspectorArg}, 'moves')"` : ''}
+                        class="themed-sub hover:border-emerald-500/45 border rounded-xl px-2 py-1.5 flex items-center gap-2.5 text-left transition group ${inspectorArg ? 'cursor-pointer' : 'cursor-default'} min-w-0 focus:outline-none"
+                        style="border-color: var(--border-color);"
+                        title="${escapeHtml(titleText)}">
+                        <span class="relative inline-flex items-center justify-center rounded-xl overflow-hidden shadow-sm shrink-0 transition-transform ${inspectorArg ? 'group-hover:scale-105' : ''}"
+                            style="width:40px;height:40px;background:${stageBg};background-repeat:no-repeat;">
+                            ${overlaySvg}
+                            ${p.spriteId ? renderSpriteImg(p.spriteId, p.name, 'w-8 h-8 relative z-10', p.dex || p.spriteId, false, true, p.isFemale) : ''}
+                        </span>
+                        <span class="min-w-0 flex-1 flex flex-col gap-0.5">
+                            <span class="flex items-center justify-between gap-1.5 min-w-0">
+                                <span class="text-xs font-extrabold leading-tight truncate">${escapeHtml(p.name)}</span>
+                                <span class="px-1.5 py-[1px] rounded-md text-[9px] font-black leading-tight shrink-0 ${kindCls}">${kindLabel}</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 min-w-0 text-[11px] font-bold leading-tight opacity-90">
+                                ${moveType ? renderTypeIconImg(moveType, 'w-3.5 h-3.5', 'shrink-0') : ''}
+                                <span class="truncate">${escapeHtml(moveName)}</span>
+                            </span>
+                        </span>
+                    </button>
+                `;
+            }).join('');
+
+            return `
+                <div class="themed-card rounded-2xl p-3 border space-y-2.5" style="border-color: var(--border-color);">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider opacity-70">
+                            ${renderOfficialTodayViewIcon('TodayView_Icon_AttackMove.png', 'w-4 h-4', 'Exklusive Attacken')}
+                            <span>Exklusive Attacken</span>
+                        </div>
+                        <span class="text-[10px] font-extrabold opacity-65">${escapeHtml(metaHint)}</span>
+                    </div>
+                    <div class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-2">
+                        ${cardsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
         function renderEventDetailsInnerHtml(ev, safeDomId) {
             const details = buildMergedEventDetails(ev);
             if (!details.hasDetails) return '';
@@ -23063,6 +23140,7 @@
             const researchSectionTitle = allPassPointTasks
                 ? 'Pass-Aufgaben (GO-Punkte)'
                 : (hasPassPointTasks ? 'Forschungen &amp; Pass-Aufgaben' : 'Forschungen &amp; Aufgaben');
+            const featuredMovesHtml = renderEventFeaturedMovesSectionHtml(details, safeDomId);
             const megaMatcherHtml = renderEventMegaMatcherHtml(ev, details, safeDomId);
             const hasSpawnGroups = Array.isArray(details.spawnGroups) && details.spawnGroups.length >= 2;
             const spawnGroupCountLabel = hasSpawnGroups
@@ -23152,6 +23230,8 @@
                         `}
                     </div>
                 ` : ''}
+
+                ${featuredMovesHtml}
 
                 ${details.raids.length > 0 ? `
                     <div class="themed-card rounded-2xl p-3 border space-y-2.5" style="border-color: var(--border-color);">
@@ -23299,6 +23379,7 @@
             if (details.freeBonuses.length > 0) summaryChips.push(`<span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">${details.freeBonuses.length} Gratis-Boni</span>`);
             if (details.deluxeBonuses.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/35">${renderPassIconSvg('w-3.5 h-3.5', 'Pass')}<span>Deluxe-Pass</span></span>`);
             if (details.spawns.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black themed-card opacity-85" title="${details.spawns.length} Wild-Spawns">${renderWildSpawnIconSvg('w-3.5 h-3.5', 'Wild-Spawns')}<span>${details.spawns.length}</span></span>`);
+            if (details.featuredMoves.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-violet-500/15 text-violet-600 dark:text-violet-300 border border-violet-500/30" title="${details.featuredMoves.length} exklusive Event-Attacke${details.featuredMoves.length === 1 ? '' : 'n'}">${renderOfficialTodayViewIcon('TodayView_Icon_AttackMove.png', 'w-3.5 h-3.5', 'Exklusive Attacken')}<span>${details.featuredMoves.length === 1 ? '1 Attacke' : `${details.featuredMoves.length} Attacken`}</span></span>`);
             const raidCount = details.raids.reduce((acc, g) => acc + (g.pokemon?.length || 0), 0);
             if (raidCount > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-500/15 text-rose-600 dark:text-rose-400" title="${raidCount} Event-Raids">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>${raidCount}</span></span>`);
             if (details.eggs.length > 0) summaryChips.push(`<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-sky-500/15 text-sky-600 dark:text-sky-400" title="${escapeHtml(details.eggs.map(g => g.dist).filter(Boolean).join(', ') || `${details.eggs.length} Eierpools`)}">${details.eggs.slice(0, 3).map(g => renderPokemonEggSvg(g.dist || '2 km', 'w-3.5 h-3.5')).join('')}<span>${details.eggs.length === 1 && details.eggs[0]?.dist ? escapeHtml(details.eggs[0].dist) : `${details.eggs.length} Eierpools`}</span></span>`);

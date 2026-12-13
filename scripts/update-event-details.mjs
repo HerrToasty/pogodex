@@ -342,12 +342,143 @@ function parseSpawnGroupsFromSection(secTitle, bodyHtml) {
   return groups;
 }
 
+function normalizeMoveLookupKey(name) {
+  return String(name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+const MOVES_EN_DE_META = new Map([
+  ['energyball', { de: 'Energieball', type: 'Pflanze', kind: 'charged' }],
+  ['chillingwater', { de: 'Kalte Dusche', type: 'Wasser', kind: 'charged' }],
+  ['hydrocannon', { de: 'Aquahaubitze', type: 'Wasser', kind: 'charged' }],
+  ['earthpower', { de: 'Erdkräfte', type: 'Boden', kind: 'charged' }],
+  ['suckerpunch', { de: 'Tiefschlag', type: 'Unlicht', kind: 'fast' }],
+  ['brutalswing', { de: 'Wirbler', type: 'Unlicht', kind: 'charged' }],
+  ['frenzyplant', { de: 'Flora-Statue', type: 'Pflanze', kind: 'charged' }],
+  ['blastburn', { de: 'Lohekanonade', type: 'Feuer', kind: 'charged' }],
+  ['icywind', { de: 'Eissturm', type: 'Eis', kind: 'charged' }],
+  ['mudslap', { de: 'Lehmschelle', type: 'Boden', kind: 'fast' }],
+  ['gigatonhammer', { de: 'Riesenhammer', type: 'Stahl', kind: 'charged' }],
+  ['kowtowcleave', { de: 'Kniefallspalter', type: 'Unlicht', kind: 'charged' }],
+  ['glaiverush', { de: 'Großklingenstoß', type: 'Drache', kind: 'charged' }],
+  ['psystrike', { de: 'Psychostoß', type: 'Psycho', kind: 'charged' }]
+]);
+
+function resolveMoveMetaDe(moveNameEn, fallbackKind = 'charged') {
+  const cleanEn = String(moveNameEn || '').replace(/\s+/g, ' ').trim();
+  const key = normalizeMoveLookupKey(cleanEn);
+  const hit = key ? MOVES_EN_DE_META.get(key) : null;
+  if (hit) {
+    return {
+      move: hit.de || cleanEn,
+      moveType: hit.type || '',
+      moveKind: hit.kind || fallbackKind
+    };
+  }
+  return {
+    move: cleanEn,
+    moveType: '',
+    moveKind: fallbackKind
+  };
+}
+
+function parseMovesFromSection(bodyHtml) {
+  const out = [];
+  const seen = new Set();
+
+  const subRe = /<h[234][^>]*>([\s\S]*?)<\/h[234]>/gi;
+  const subs = [];
+  let sm;
+  while ((sm = subRe.exec(bodyHtml)) !== null) {
+    subs.push({ title: stripTags(sm[1]), start: sm.index + sm[0].length, tagStart: sm.index });
+  }
+  const chunks = subs.length > 0
+    ? [
+        { title: '', html: bodyHtml.slice(0, subs[0].tagStart) },
+        ...subs.map((s, idx) => ({
+          title: s.title,
+          html: bodyHtml.slice(s.start, idx + 1 < subs.length ? subs[idx + 1].tagStart : bodyHtml.length)
+        }))
+      ]
+    : [{ title: '', html: bodyHtml }];
+
+  const moveMentionRe = /\b(Fast|Charged)\s+Attack\s+([A-Za-z0-9'’\-]+(?:\s+[A-Za-z0-9'’\-]+){0,4}?)(?=\s*(?:[.,!;:\(\n]|\b(?:when|during|from|until|starting|if|by|after|that|which|in\s+trainer|in\s+gyms)\b|$))/i;
+
+  for (const ch of chunks) {
+    const pkmnItems = parsePokemonItems(ch.html, false);
+    const paraRe = /<(p|li)(?![^>]*pkmn-list-item)[^>]*>([\s\S]*?)<\/\1>/gi;
+    let pm;
+    while ((pm = paraRe.exec(ch.html)) !== null) {
+      const pText = stripTags(pm[2]);
+      if (!pText || !/\b(?:Fast|Charged)\s+Attack\b/i.test(pText)) continue;
+      const mvM = pText.match(moveMentionRe);
+      if (!mvM) continue;
+
+      const rawKind = mvM[1].toLowerCase() === 'fast' ? 'fast' : 'charged';
+      const moveEn = mvM[2].replace(/[.,!;:]+$/, '').trim();
+      if (!moveEn) continue;
+
+      let pokeEn = '';
+      const evolveTargetM = pText.match(/\bto\s+(?:get|obtain|receive)\s+(?:an?\s+)?(.+?)\s+that\s+knows\s+the\s+(?:Fast|Charged)\s+Attack\b/i);
+      const caughtTargetM = pText.match(/^(.+?)\s+(?:caught|encountered|hatched|obtained|rescued|defeated)\b[^.]*?\b(?:will\s+)?know(?:s)?\s+the\s+(?:Fast|Charged)\s+Attack\b/i);
+      const directTargetM = pText.match(/^(.+?)\s+(?:will|can)\s+(?:also\s+)?(?:know|learn)\s+the\s+(?:Fast|Charged)\s+Attack\b/i);
+
+      if (evolveTargetM) {
+        pokeEn = evolveTargetM[1].trim();
+      } else if (caughtTargetM) {
+        pokeEn = caughtTargetM[1].trim();
+      } else if (directTargetM) {
+        pokeEn = directTargetM[1].trim();
+      } else if (
+        ch.title &&
+        normalizeMoveLookupKey(ch.title) !== normalizeMoveLookupKey(moveEn) &&
+        !/^(?:moves?|featured\s+attacks?|exclusive\s+attacks?)$/i.test(ch.title)
+      ) {
+        pokeEn = ch.title.trim();
+      } else if (pkmnItems.length > 0) {
+        pokeEn = pkmnItems[pkmnItems.length - 1].name;
+      }
+
+      pokeEn = pokeEn.replace(/^(?:a|an|the)\s+/i, '').replace(/[.,!;:]+$/, '').trim();
+      if (!pokeEn || pokeEn.length > 60) continue;
+
+      const matchedPk =
+        pkmnItems.find(it => it.name.toLowerCase() === pokeEn.toLowerCase()) ||
+        (pkmnItems.length > 0 ? pkmnItems[pkmnItems.length - 1] : null);
+      const dex = matchedPk?.dex || null;
+
+      let method = 'event';
+      if (/\bevolv(?:e|ed|ing)\b/i.test(pText)) method = 'evolve';
+      else if (/\braids?\b/i.test(pText)) method = 'raid';
+      else if (/\bhatch(?:ed|ing)?\b|\beggs?\b/i.test(pText)) method = 'egg';
+      else if (/\bresearch\b/i.test(pText)) method = 'research';
+
+      const resolved = resolveMoveMetaDe(moveEn, rawKind);
+      const key = `${pokeEn.toLowerCase()}|${resolved.move.toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+
+      const entry = {
+        pokemon: pokeEn,
+        move: resolved.move,
+        moveKind: resolved.moveKind,
+        method
+      };
+      if (dex) entry.dex = dex;
+      if (resolved.moveType) entry.moveType = resolved.moveType;
+      out.push(entry);
+    }
+  }
+
+  return out;
+}
+
 function parseLeekDuckHtml(html) {
   const result = {
     freeBonuses: [],
     deluxeBonuses: [],
     spawns: [],
     spawnGroups: [],
+    featuredMoves: [],
     raids: [],
     eggs: [],
     research: []
@@ -435,6 +566,11 @@ function parseLeekDuckHtml(html) {
           if (existing) existing.pokemon = dedupeByName([...existing.pokemon, ...list]);
           else result.eggs.push({ dist, pokemon: list });
         }
+      }
+    } else if (/\bmoves?\b|\battacks?\b/.test(secKey)) {
+      const parsedMoves = parseMovesFromSection(body);
+      if (parsedMoves.length > 0) {
+        result.featuredMoves.push(...parsedMoves);
       }
     } else if (/bonus|ticket|pass|deluxe|add-?on|feature/.test(secKey)) {
       const DELUXE_LEAD_RE = /\b(optional\s+us?\$|optional\s+paid|us?\$[\d.,]+\s+ticket|paid\s+ticket|paid\s+(?:timed|special)\s+research(?:\s+ticket)?|event\s+ticket|ticketed\s+bonus|go\s+pass\s+deluxe|upgrade\s+to\s+(?:the\s+)?go\s+pass\s+deluxe|purchase\s+a\s+ticket|for\s+us?\$[\d.,]+)\b/i;
@@ -535,6 +671,7 @@ function parseLeekDuckHtml(html) {
   result.deluxeBonuses = dedupeStrings(result.deluxeBonuses).filter(s => !isIsolatedAttackPower(s) && !isNonBonusNoiseLine(s)).slice(0, 18);
   result.spawns = dedupeByName(result.spawns).slice(0, 64);
   result.spawnGroups = Array.isArray(result.spawnGroups) && result.spawnGroups.length >= 2 ? result.spawnGroups : [];
+  result.featuredMoves = Array.isArray(result.featuredMoves) ? result.featuredMoves.slice(0, 32) : [];
   result.research = dedupeStrings(result.research).slice(0, 14);
   return result;
 }
@@ -607,6 +744,7 @@ function mergeScrapedDuckExtra(ev, parsed) {
   parsed.deluxeBonuses = dedupeStrings(parsed.deluxeBonuses).slice(0, 18);
   parsed.spawns = dedupeByName(parsed.spawns).slice(0, 64);
   parsed.spawnGroups = Array.isArray(parsed.spawnGroups) && parsed.spawnGroups.length >= 2 ? parsed.spawnGroups : [];
+  parsed.featuredMoves = Array.isArray(parsed.featuredMoves) ? parsed.featuredMoves.slice(0, 32) : [];
   parsed.research = dedupeStrings(parsed.research).slice(0, 14);
   return parsed;
 }
@@ -955,17 +1093,39 @@ async function loadPokemonNamesEnToDe() {
     const list = JSON.parse(raw);
     if (!Array.isArray(list)) return;
     let added = 0;
+    let addedMoves = 0;
+    const registerMoveObj = (mvObj, kind) => {
+      if (!mvObj || typeof mvObj !== 'object') return;
+      const en = String(mvObj?.names?.English || '').trim();
+      const de = String(mvObj?.names?.German || '').trim();
+      const type = String(mvObj?.type?.names?.German || '').trim();
+      const key = normalizeMoveLookupKey(en);
+      if (!key || !de) return;
+      if (!MOVES_EN_DE_META.has(key)) {
+        MOVES_EN_DE_META.set(key, { de, type, kind });
+        addedMoves++;
+      } else if (type && !MOVES_EN_DE_META.get(key).type) {
+        MOVES_EN_DE_META.get(key).type = type;
+      }
+    };
     for (const p of list) {
       const en = String(p?.names?.English || '').trim();
       const de = String(p?.names?.German || '').trim();
-      if (!en || !de || en === de || en.length < 3 || POKEMON_NAME_EXCLUDE_DE.has(en)) continue;
-      if (!POKEMON_NAMES_EN_DE.has(en)) {
-        POKEMON_NAMES_EN_DE.set(en, de);
-        added++;
+      if (en && de && en !== de && en.length >= 3 && !POKEMON_NAME_EXCLUDE_DE.has(en)) {
+        if (!POKEMON_NAMES_EN_DE.has(en)) {
+          POKEMON_NAMES_EN_DE.set(en, de);
+          added++;
+        }
+      }
+      for (const mk of ['quickMoves', 'eliteQuickMoves']) {
+        if (p?.[mk] && typeof p[mk] === 'object') Object.values(p[mk]).forEach(m => registerMoveObj(m, 'fast'));
+      }
+      for (const mk of ['cinematicMoves', 'eliteCinematicMoves']) {
+        if (p?.[mk] && typeof p[mk] === 'object') Object.values(p[mk]).forEach(m => registerMoveObj(m, 'charged'));
       }
     }
     rebuildPokemonNamesRegex();
-    console.log(`Loaded ${POKEMON_NAMES_EN_DE.size} EN->DE Pokémon names (+${added} from pokedex.json).`);
+    console.log(`Loaded ${POKEMON_NAMES_EN_DE.size} EN->DE Pokémon names (+${added}) & ${MOVES_EN_DE_META.size} moves (+${addedMoves}) from pokedex.json.`);
   } catch {}
 }
 
@@ -1206,6 +1366,7 @@ async function main() {
         deluxeBonuses: [],
         spawns: [],
         spawnGroups: [],
+        featuredMoves: [],
         raids: [],
         eggs: [],
         research: []
@@ -1223,6 +1384,7 @@ async function main() {
         parsed.deluxeBonuses.length > 0 ||
         parsed.spawns.length > 0 ||
         (Array.isArray(parsed.spawnGroups) && parsed.spawnGroups.length >= 2) ||
+        (Array.isArray(parsed.featuredMoves) && parsed.featuredMoves.length > 0) ||
         parsed.raids.length > 0 ||
         parsed.eggs.length > 0 ||
         parsed.research.length > 0;
@@ -1246,6 +1408,9 @@ async function main() {
           }));
         } else {
           delete parsed.spawnGroups;
+        }
+        if (!Array.isArray(parsed.featuredMoves) || parsed.featuredMoves.length === 0) {
+          delete parsed.featuredMoves;
         }
         eventsMap[id] = parsed;
       }
