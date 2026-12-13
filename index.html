@@ -21945,10 +21945,13 @@
             const sourcePref = document.getElementById('raidApiSourceSelect')?.value || 'AUTO';
             let recentCache = null;
             const refreshRaidsIfVisible = () => {
-                markTabsDirty(['raids']);
+                markTabsDirty(['raids', 'events']);
                 if (appState.activeTab === 'raids') {
                     renderRaidBosses();
                     markTabClean('raids');
+                } else if (appState.activeTab === 'events') {
+                    renderEventsSection();
+                    markTabClean('events');
                 }
             };
 
@@ -24009,18 +24012,47 @@
             const primaryLive = endingSoon || liveEvents[0] || null;
             const nextUp = upcomingEvents[0] || null;
 
-            // Aktuelle Top-Raids (5★ & Mega) inkl. 100%-IV-WP (Lvl 20 & Wetterboost Lvl 25)
+            // Alle aktiven Top-Raids (5★, Mega, 5★ Crypto & G-Max/5★ Max) inkl. 100%-IV-WP (Lvl 20 & Wetterboost Lvl 25)
+            const dexIdx = typeof getDexIndex === 'function' ? getDexIndex() : null;
+            const isTodayTopRaid = (b) => {
+                if (!b || !b.name) return false;
+                if (b.tier === '5★' || b.tier === 'Mega') return true;
+                const sub = String(b.tierSubLabel || '');
+                if (b.tier === 'Crypto' && /5/.test(sub)) return true;
+                if (b.tier === 'Max' && /(?:g-?max|5|6)/i.test(sub)) return true;
+                return false;
+            };
+            const raidTierRank = (b) => {
+                if (b.tier === '5★') return 0;
+                if (b.tier === 'Mega') return 1;
+                if (b.tier === 'Crypto') return 2;
+                return 3;
+            };
+            const seenTodayRaid = new Set();
             const topRaids = (Array.isArray(RAID_BOSSES_DATA) ? RAID_BOSSES_DATA : [])
-                .filter(b => b && (b.tier === '5★' || b.tier === 'Mega'))
-                .slice(0, 3)
+                .filter(isTodayTopRaid)
+                .slice()
+                .sort((a, b) => raidTierRank(a) - raidTierRank(b))
+                .filter(b => {
+                    const k = `${b.tier}|${String(b.name || '').trim().toLowerCase()}`;
+                    if (seenTodayRaid.has(k)) return false;
+                    seenTodayRaid.add(k);
+                    return true;
+                })
                 .map(b => {
                     const dexNum = Number(b.dex || b.spriteId) || 0;
-                    const entry = (dexNum ? getDexIndex().byDex.get(dexNum)?.[0] : null)
-                        || (typeof resolveEventPokemonMeta === 'function' ? resolveEventPokemonMeta({ name: b.name, dex: dexNum })?.entry : null);
+                    const entry = (b.dexId && dexIdx?.byId?.get(b.dexId))
+                        || (dexNum && dexIdx?.nonMegaGmaxByDex?.get(dexNum))
+                        || (dexNum && dexIdx?.byDex?.get(dexNum)?.[0])
+                        || null;
                     const cp20 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 20, 15, 15, 15) : (b.cp20 || null);
                     const cp25 = entry && entry.atk ? calculatePokemonCp(entry.atk, entry.def, entry.hp, 25, 15, 15, 15) : (b.cp25 || null);
-                    return { tier: b.tier, name: b.name, cp20, cp25, weather: b.weather || '' };
+                    const label = b.tier === '5★'
+                        ? `5★ ${b.name}`
+                        : (b.tier === 'Crypto' ? `5★ ${b.name}` : b.name);
+                    return { tier: b.tier, label, name: b.name, cp20, cp25, weather: b.weather || '' };
                 });
+            const useWideRaidsLayout = topRaids.length >= 5;
 
             // Kombinierte echte Gameplay-Boni aus allen laufenden Events (nur Multiplikatoren, Limits & aktive Boosts)
             const REAL_ACTIVE_BONUS_RE = /(\b\d+(?:[.,]\d+)?\s*(?:×|x\b)|\b1\/[234]\b|\b\d+\s*%|\bbis zu \d+\b|\b(?:schlüpf-?distanz|dauer|spezialtausch|geschenke?\s+pro\s+tag|weitere\s+geschenke|raid-?p[aä]sse?\s+pro\s+tag|fern-?raid|erhöhte[rns]?\s+(?:ep|sternenstaub|chance|limits?))\b)/i;
@@ -24077,18 +24109,21 @@
                 </div>
             ` : '';
 
+            const raidsCardSpanCls = useWideRaidsLayout
+                ? ((primaryLive || nextUp) ? 'md:col-span-2' : 'md:col-span-3')
+                : '';
             const raidsCardHtml = `
-                <div class="themed-card rounded-2xl border p-3 flex flex-col justify-between gap-2" style="border-color: var(--border-color);">
+                <div class="themed-card rounded-2xl border p-3 flex flex-col justify-between gap-2 ${raidsCardSpanCls}" style="border-color: var(--border-color);">
                     <div class="space-y-1.5">
                         <div class="flex items-center justify-between gap-1 text-[10.5px] font-black text-rose-600 dark:text-rose-400">
-                            <span class="inline-flex items-center gap-1">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>HEUTE IN RAIDS</span></span>
+                            <span class="inline-flex items-center gap-1">${renderRaidIconSvg('w-3.5 h-3.5', 'Raids')}<span>HEUTE IN RAIDS</span>${topRaids.length > 0 ? `<span class="font-mono opacity-70">(${topRaids.length})</span>` : ''}</span>
                             <span class="font-mono opacity-70 text-[10px]">100% IV WP</span>
                         </div>
                         ${topRaids.length > 0 ? `
-                            <div class="space-y-1">
+                            <div class="${useWideRaidsLayout ? 'grid grid-cols-1 sm:grid-cols-2 gap-1' : 'space-y-1'}">
                                 ${topRaids.map(r => `
-                                    <div class="flex items-center justify-between gap-2 text-[11px] themed-sub rounded-xl px-2.5 py-1">
-                                        <span class="font-black truncate">${r.tier === 'Mega' ? '' : `${escapeHtml(r.tier)} `}${escapeHtml(r.name)}</span>
+                                    <div class="flex items-center justify-between gap-2 text-[11px] themed-sub rounded-xl px-2.5 py-1 min-w-0">
+                                        <span class="font-black truncate">${escapeHtml(r.label)}</span>
                                         ${r.cp20 ? `<span class="inline-flex items-center gap-1 font-mono shrink-0"><strong>${formatNum(r.cp20, 0)}</strong><span class="opacity-65">/</span><span class="text-amber-600 dark:text-amber-400 font-bold">${formatNum(r.cp25, 0)}</span>${r.weather ? `<span class="inline-flex items-center gap-0.5 ml-0.5">${renderWeatherStringWithIcons(r.weather, 'xs')}</span>` : ''}</span>` : ''}
                                     </div>
                                 `).join('')}
@@ -24180,6 +24215,21 @@
             const isGlobalMajorEventActive = liveEvents.some(ev => /\b(go\s*fest|go\s*tour|wild\s*area|naturzone)\b/i.test(`${ev.title || ''} ${ev.category || ''}`));
             const dailyDiscovery = !isGlobalMajorEventActive ? (DAILY_DISCOVERIES_BY_WEEKDAY[new Date(now).getDay()] || null) : null;
 
+            const topCardsGridHtml = useWideRaidsLayout
+                ? `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                        ${(liveCardHtml || nextCardHtml) ? `<div class="flex flex-col gap-2.5">${liveCardHtml}${nextCardHtml}</div>` : ''}
+                        ${raidsCardHtml}
+                    </div>
+                `
+                : `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                        ${liveCardHtml}
+                        ${raidsCardHtml}
+                        ${nextCardHtml}
+                    </div>
+                `;
+
             box.innerHTML = `
                 <div class="themed-sub rounded-3xl border overflow-hidden" style="border-color: var(--border-color);">
                     <button type="button" onclick="toggleEventsTodayDashboard()" class="w-full px-4 py-2.5 flex items-center justify-between gap-2 text-left cursor-pointer hover:brightness-95 transition">
@@ -24193,11 +24243,7 @@
                     </button>
                     ${expanded ? `
                         <div class="px-3.5 pb-3.5 pt-2.5 border-t space-y-2.5" style="border-color: var(--border-color);">
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                                ${liveCardHtml}
-                                ${raidsCardHtml}
-                                ${nextCardHtml}
-                            </div>
+                            ${topCardsGridHtml}
                             ${dailyDiscovery ? `
                                 <div class="themed-card rounded-2xl border px-3 py-2 space-y-1.5 text-[11px]" style="border-color: var(--border-color);">
                                     <div class="flex items-center justify-between gap-2 flex-wrap">
