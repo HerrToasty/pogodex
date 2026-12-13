@@ -77,7 +77,7 @@
     "Increased chance of encountering Shiny Pokémon": "Erhöhte Chance, auf schillernde Pokémon zu stoßen",
     "Pokémon GO Tour: Alola - Los Angeles 2027": "Pokémon GO Tour: Alola – Los Angeles 2027",
     "Additional 5,000 XP from completed raids": "Zusätzliche 5.000 EP durch abgeschlossene Raids",
-    "2× Candy for catching Pokémon": "2× Bonbons zum Fangen von Pokémon",
+    "2× Candy for catching Pokémon": "2× Bonbons beim Fangen von Pokémon",
     "Pokémon GO Tour: Alola - Global 2027": "Pokémon GO Tour: Alola – Global 2027",
     "Up to 6 Special Trades per day": "Bis zu 6 Spezialtausche pro Tag",
     "1/2 Hatch Distance for Eggs placed in Incubators during the event": "1/2 Schlüpf-Distanz für Eier, die während der Veranstaltung in Brutkästen gelegt werden",
@@ -121,8 +121,8 @@
     "Dynamax Eevee during Max Monday": "Dynamax-Evoli während Dyna-Montag",
     "Great League: Mega Edition and Mountain Cup: Great League Edition | Daydream Destinations": "Superliga: Mega Edition und Mountain Cup: Superliga Edition | Daydream-Reiseziele",
     "Increased Spawns": "Erhöhte Spawns",
-    "2x XP for catching Pokémon": "2x EP zum Fangen von Pokémon",
-    "2x Stardust for catching Pokémon": "2x Sternenstaub zum Fangen von Pokémon",
+    "2x XP for catching Pokémon": "2x EP beim Fangen von Pokémon",
+    "2x Stardust for catching Pokémon": "2x Sternenstaub beim Fangen von Pokémon",
     "1/2 Hatch Distance when Eggs are placed into Incubators during the event period": "1/2 Schlüpf-Distanz, wenn während des Eventzeitraums Eier in Brutkästen gelegt werden",
     "2x Chance for Trainers level 31 and up to receive Candy XL from catching Pokémon": "2x Chance für Trainer ab Level 31, XL-Bonbons beim Fangen von Pokémon zu erhalten",
     "3-hour Incense**": "3 Stunden Rauch**",
@@ -1384,7 +1384,7 @@
       "freeBonuses": [],
       "deluxeBonuses": [
         "Zusätzliche 5.000 EP durch abgeschlossene Raids",
-        "2× Bonbons zum Fangen von Pokémon"
+        "2× Bonbons beim Fangen von Pokémon"
       ],
       "spawns": [
         {
@@ -3131,7 +3131,7 @@
       "freeBonuses": [],
       "deluxeBonuses": [
         "Zusätzliche 5.000 EP durch abgeschlossene Raids",
-        "2× Bonbons zum Fangen von Pokémon"
+        "2× Bonbons beim Fangen von Pokémon"
       ],
       "spawns": [
         {
@@ -4523,8 +4523,8 @@
     "december-communityday2026": {
       "freeBonuses": [
         "Erhöhte Spawns",
-        "2x EP zum Fangen von Pokémon",
-        "2x Sternenstaub zum Fangen von Pokémon",
+        "2x EP beim Fangen von Pokémon",
+        "2x Sternenstaub beim Fangen von Pokémon",
         "1/2 Schlüpf-Distanz, wenn während des Eventzeitraums Eier in Brutkästen gelegt werden",
         "2x Fang-Bonbons",
         "2x Chance für Trainer ab Level 31, XL-Bonbons beim Fangen von Pokémon zu erhalten",

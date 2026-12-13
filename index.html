@@ -22681,7 +22681,8 @@
                 .replace(/\bIncarnate\s+Formes\b/gi, 'Inkarnationsformen')
                 .replace(/\bIncarnate\s+Forme\b/gi, 'Inkarnationsform')
                 .replace(/\bOrigin\s+Formes\b/gi, 'Urformen')
-                .replace(/\bOrigin\s+Forme\b/gi, 'Urform');
+                .replace(/\bOrigin\s+Forme\b/gi, 'Urform')
+                .replace(/\bzum\s+Fangen\b/gi, 'beim Fangen');
         }
 
         function buildMergedEventDetails(ev) {
@@ -24257,9 +24258,11 @@
                                 </div>
                             ` : ''}
                             ${activeBonusPills.length > 0 ? `
-                                <div class="themed-card rounded-2xl border px-3 py-2 flex flex-wrap items-center gap-1.5 text-[11px]" style="border-color: var(--border-color);">
-                                    <span class="font-black uppercase tracking-wider text-[10px] opacity-65 mr-0.5">Event-Boni aktiv:</span>
-                                    ${activeBonusPills.map(b => `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold leading-snug">${formatEventTextWithItemIconsHtml(b, 'w-3.5 h-3.5')}</span>`).join('')}
+                                <div class="themed-card rounded-2xl border px-3 py-2 space-y-1.5 text-[11px]" style="border-color: var(--border-color);">
+                                    <div class="inline-flex items-center gap-1.5 font-black uppercase tracking-wider text-[10px] opacity-75">${renderCalendarSvgIcon('w-3.5 h-3.5')}<span>Event-Boni aktiv</span></div>
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        ${activeBonusPills.map(b => `<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold leading-snug">${formatEventTextWithItemIconsHtml(b, 'w-3.5 h-3.5')}</span>`).join('')}
+                                    </div>
                                 </div>
                             ` : ''}
                         </div>
