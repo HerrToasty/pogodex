@@ -1486,7 +1486,7 @@
             content-visibility: auto;
             contain-intrinsic-size: auto 260px;
         }
-        #eventsListContainer > div,
+        #eventsListContainer > div:not([role="separator"]),
         #raidBossesGrid > div {
             content-visibility: auto;
             contain-intrinsic-size: auto 240px;
@@ -22208,6 +22208,15 @@
             { key: 'GBL', label: 'Kampfliga', dot: 'bg-indigo-500', activeCls: 'bg-indigo-600 text-white shadow-sm' }
         ];
 
+        function isPvpEvent(ev) {
+            if (!ev) return false;
+            const id = String(ev.id || '');
+            if (/^gbl[-_]/i.test(id)) return true;
+            const cat = String(ev.category || '');
+            const title = String(ev.title || '');
+            return /kampfliga|battle[\s-]*league|\bgbl\b|\bpvp\b/i.test(`${cat} ${title}`);
+        }
+
         function matchesEventCategoryFilter(ev, catKey) {
             if (!catKey || catKey === 'ALL') return true;
             const cat = String(ev?.category || '').toLowerCase();
@@ -22230,7 +22239,7 @@
                 return /max[\s-]*montag|max[\s-]*monday|max[\s-]*kämpf|max[\s-]*battle|dynamax|gigadynamax|gigantamax|unendynamax|eternamax/i.test(hay);
             }
             if (catKey === 'GBL') {
-                return /kampfliga|battle[\s-]*league|\bgbl\b|\bpvp\b/i.test(hay);
+                return isPvpEvent(ev);
             }
             if (catKey === 'SEASON_EVENTS') {
                 return /saison|season|in-game event|go fest|go tour|safari|naturzone|wild area|forschung|research|go[\s-]*pass/i.test(hay);
@@ -24211,7 +24220,32 @@
                 return;
             }
 
-            container.innerHTML = list.map(ev => renderEventCardHtml(ev)).join('');
+            const regularEvents = [];
+            const pvpEvents = [];
+            for (const ev of list) {
+                if (isPvpEvent(ev)) pvpEvents.push(ev);
+                else regularEvents.push(ev);
+            }
+
+            if (regularEvents.length > 0 && pvpEvents.length > 0) {
+                const pvpDividerHtml = `
+                    <div class="pt-4 pb-1 flex items-center gap-3" role="separator" aria-label="GO Kampfliga (PvP)">
+                        <div class="h-px flex-1" style="background: var(--border-color);"></div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-600 dark:text-indigo-300 text-[11px] font-black uppercase tracking-wider shrink-0">
+                            ${renderOfficialTodayViewIcon('TodayView_Icon_Battle.png', 'w-3.5 h-3.5', 'GO Kampfliga / PvP')}
+                            <span>GO Kampfliga · PvP</span>
+                            <span class="px-1.5 py-[1px] rounded-full bg-indigo-500/20 font-mono text-[10px]">${pvpEvents.length}</span>
+                        </div>
+                        <div class="h-px flex-1" style="background: var(--border-color);"></div>
+                    </div>
+                `;
+                container.innerHTML =
+                    regularEvents.map(ev => renderEventCardHtml(ev)).join('') +
+                    pvpDividerHtml +
+                    pvpEvents.map(ev => renderEventCardHtml(ev)).join('');
+            } else {
+                container.innerHTML = list.map(ev => renderEventCardHtml(ev)).join('');
+            }
 
             if (pendingDeepLinkEventId && EVENTS_CARD_LOOKUP[pendingDeepLinkEventId]) {
                 const targetEventId = pendingDeepLinkEventId;
