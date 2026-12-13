@@ -377,11 +377,74 @@
       line-height: 1.45;
     }
 
+    .credit-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .credit-card-static {
+      cursor: default;
+    }
+
+    .credit-card-static:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    .credit-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .credit-inline-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--emerald-soft-text);
+      background-color: var(--emerald-soft);
+      border: 1px solid var(--emerald-soft-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .credit-inline-link:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.06);
+    }
+
+    .credit-inline-link:focus-visible {
+      outline: 2px solid var(--accent-primary);
+      outline-offset: 2px;
+    }
+
+    .contact-body {
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-text {
+      color: var(--text-body);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.6;
+      max-width: 520px;
+    }
+
     @media (max-width: 760px) {
       .disclaimer-box { grid-template-columns: 1fr; }
       .disclaimer-sidebar { padding: 18px 22px; }
       .disclaimer-body { padding: 20px 22px; }
       .credits-body { padding: 20px 22px; }
+      .contact-body { padding: 20px 22px; }
     }
 
     @media (max-width: 600px) {
@@ -530,7 +593,53 @@
             </div>
             <p class="credit-desc">Hochauflösende Pokémon-GO-Item-Icons für Beeren, Bälle, Raid-Pässe, Entwicklungsitems und Belohnungen.</p>
           </a>
+          <div class="credit-card credit-card-wide credit-card-static">
+            <div class="credit-head">
+              <span class="credit-title">Niantic, Scopely &amp; The Pokémon Company</span>
+              <span class="credit-badge">Spiel &amp; Rechte</span>
+            </div>
+            <p class="credit-desc">
+              Entwicklung, Betrieb und Markenrechte von Pokémon GO sowie aller Pokémon-Namen, Charaktere, Attacken und Original-Spielinhalte liegen bei Niantic, Scopely und The Pokémon Company (sowie Nintendo, Creatures Inc. &amp; Game Freak Inc.).
+            </p>
+            <div class="credit-links-row">
+              <a class="credit-inline-link" href="https://pokemongolive.com/" target="_blank" rel="noopener noreferrer">Pokémon GO &#8599;</a>
+              <a class="credit-inline-link" href="https://nianticlabs.com/" target="_blank" rel="noopener noreferrer">Niantic &#8599;</a>
+              <a class="credit-inline-link" href="https://www.scopely.com/" target="_blank" rel="noopener noreferrer">Scopely &#8599;</a>
+              <a class="credit-inline-link" href="https://www.pokemon.com/de" target="_blank" rel="noopener noreferrer">The Pokémon Company &#8599;</a>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="disclaimer-box" aria-label="Kontakt">
+      <div class="disclaimer-sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+          </span>
+          <div>
+            <div class="sidebar-eyebrow">Feedback &amp; Fragen</div>
+            <h2>Kontakt</h2>
+          </div>
+        </div>
+        <div class="sidebar-divider"></div>
+        <span class="sidebar-tag">Direkt per E-Mail</span>
+      </div>
+      <div class="contact-body">
+        <p class="contact-text">
+          Fragen, Verbesserungsvorschläge oder einen Fehler auf der Seite gefunden? Schreib mir gerne direkt eine E-Mail.
+        </p>
+        <a href="mailto:herr.toasty@gmail.com?subject=GO-Dex%20Kontakt" class="btn-pill btn-emerald">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <span>Kontakt (herr.toasty@gmail.com)</span>
+        </a>
       </div>
     </section>
   </main>
