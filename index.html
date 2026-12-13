@@ -24112,6 +24112,7 @@
             const raidsCardSpanCls = useWideRaidsLayout
                 ? ((primaryLive || nextUp) ? 'md:col-span-2' : 'md:col-span-3')
                 : '';
+            const hasAnyRaidWeather = topRaids.some(r => Boolean(r.weather));
             const raidsCardHtml = `
                 <div class="themed-card rounded-2xl border p-3 flex flex-col justify-between gap-2 ${raidsCardSpanCls}" style="border-color: var(--border-color);">
                     <div class="space-y-1.5">
@@ -24124,7 +24125,7 @@
                                 ${topRaids.map(r => `
                                     <div class="flex items-center justify-between gap-2 text-[11px] themed-sub rounded-xl px-2.5 py-1 min-w-0">
                                         <span class="font-black truncate">${escapeHtml(r.label)}</span>
-                                        ${r.cp20 ? `<span class="inline-flex items-center gap-1 font-mono shrink-0"><strong>${formatNum(r.cp20, 0)}</strong><span class="opacity-65">/</span><span class="text-amber-600 dark:text-amber-400 font-bold">${formatNum(r.cp25, 0)}</span>${r.weather ? `<span class="inline-flex items-center gap-0.5 ml-0.5">${renderWeatherStringWithIcons(r.weather, 'xs')}</span>` : ''}</span>` : ''}
+                                        ${r.cp20 ? `<span class="inline-flex items-center gap-1 font-mono tabular-nums shrink-0"><strong class="min-w-[34px] text-right">${formatNum(r.cp20, 0)}</strong><span class="opacity-65">/</span><span class="min-w-[34px] text-right text-amber-600 dark:text-amber-400 font-bold">${formatNum(r.cp25, 0)}</span>${hasAnyRaidWeather ? `<span class="inline-flex items-center justify-start gap-0.5 ml-1 w-[38px] shrink-0">${r.weather ? renderWeatherStringWithIcons(r.weather, 'xs') : ''}</span>` : ''}</span>` : ''}
                                     </div>
                                 `).join('')}
                             </div>
