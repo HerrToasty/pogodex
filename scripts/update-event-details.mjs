@@ -1144,6 +1144,7 @@ function postCleanGermanText(text) {
     .replace(/\bBuddy-?Herzen\b/gi, 'Kumpel-Herzen')
     .replace(/\bKöder\b/gi, 'Lockmodule')
     .replace(/\bTrades\b/g, 'Tausche')
+    .replace(/\bzum\s+Fangen\b/gi, 'beim Fangen')
     .replace(/\bUnd noch mehr Leckereien!?/gi, 'Und noch mehr Extras!')
     .replace(/\bA\s+Premium[- ]Kampf-Pass\b/gi, 'Premium Kampf-Pass')
     .replace(/^(?:A|An)\s+(?=[A-ZÄÖÜ])/, '')
