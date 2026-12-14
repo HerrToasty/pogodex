@@ -19525,7 +19525,7 @@
             }
 
             const adventureEffectSectionHtml = subTab === 'all' ? renderAdventureEffectCard(p) : '';
-            const dexFlavorSectionHtml = (subTab === 'all' || subTab === 'counters') ? renderDexFlavorSlotHtml(p) : '';
+            const dexFlavorSectionHtml = subTab === 'all' ? renderDexFlavorSlotHtml(p) : '';
             box.innerHTML = overviewHtml + adventureEffectSectionHtml + movesSectionHtml + dexFlavorSectionHtml + countersSectionHtml + levelUpSectionHtml;
             if (dexFlavorSectionHtml) hydrateDexFlavorSlot(p);
         }
