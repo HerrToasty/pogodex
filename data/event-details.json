@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-13T12:00:31.494Z",
+  "updatedAt": "2026-12-14T07:25:54.622Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 61,
+  "count": 60,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -240,32 +240,6 @@
     "December Community Day 2026 (4/4)": "Dezember Community Day 2026 (4/4)"
   },
   "events": {
-    "max-mondays-2026-12-14": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Dynamax-Evoli während Dyna-Montag"
-    },
-    "pokemonspotlighthour2026-12-10": {
-      "freeBonuses": [
-        "2× Fang-Sternenstaub"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Starly",
-          "dex": 396,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Staralili Rampenlicht-Stunde"
-    },
     "pokemon-champions-celebration-event-2026": {
       "freeBonuses": [
         "Erhöhte Chance, Kecleon an PokéStops zu treffen",
@@ -466,6 +440,24 @@
         "Gewinne einen Raid REWARD ×2 Sonderbonbon ×2"
       ],
       "titleDe": "Pokémon-Champions-Feier 2026"
+    },
+    "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Superliga: Mega Edition und Mountain Cup: Superliga Edition | Daydream-Reiseziele"
+    },
+    "max-mondays-2026-12-14": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Dynamax-Evoli während Dyna-Montag"
     },
     "december-communityday2026": {
       "freeBonuses": [
@@ -769,15 +761,6 @@
       ],
       "titleDe": "Dezember Community Day 2026"
     },
-    "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Superliga: Mega Edition und Mountain Cup: Superliga Edition | Daydream-Reiseziele"
-    },
     "mega-gengar-in-mega-raids-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -797,15 +780,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "Mega-Gengar in Mega-Raids"
-    },
-    "raidhour20261216": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Ho-Oh-Raid-Stunde"
     },
     "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
@@ -862,6 +836,15 @@
       "research": [],
       "titleDe": "Pokémon Champions Celebration 5-Sterne Raid-Kämpfe"
     },
+    "raidhour20261216": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Ho-Oh-Raid-Stunde"
+    },
     "minior-showers-geminids-2026": {
       "freeBonuses": [
         "Sternenstaub für das Fangen von Minor erhöht",
@@ -905,14 +888,18 @@
       "research": [],
       "titleDe": "Arktip Rampenlicht-Stunde"
     },
-    "max-mondays-2026-12-21": {
-      "freeBonuses": [],
+    "choose-your-path-daydream-destinations-2026-12-15": {
+      "freeBonuses": [
+        "Erkunden",
+        "Fangen",
+        "Schlacht"
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Dynamax-Alola-Sandan während Dyna-Montag"
+      "titleDe": "Wähle deinen Weg: Daydream Destinations (15. Dezember 2026)"
     },
     "clone-special-raid-day-2026": {
       "freeBonuses": [
@@ -981,27 +968,14 @@
       "research": [],
       "titleDe": "Klon-Spezial-Raid-Tag"
     },
-    "choose-your-path-daydream-destinations-2026-12-15": {
-      "freeBonuses": [
-        "Erkunden",
-        "Fangen",
-        "Schlacht"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Wähle deinen Weg: Daydream Destinations (15. Dezember 2026)"
-    },
-    "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
+    "max-mondays-2026-12-21": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Hyperliga: Mega Edition und Holiday Cup: Superliga Edition | Daydream-Reiseziele"
+      "titleDe": "Dynamax-Alola-Sandan während Dyna-Montag"
     },
     "ho-oh-in-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
@@ -1043,6 +1017,15 @@
       "research": [],
       "titleDe": "Mega-Panzaeron in Mega-Raids"
     },
+    "raidhour20261223": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Lugia-Raid-Stunde"
+    },
     "pokemonspotlighthour2026-12-24": {
       "freeBonuses": [
         "2× Fang-EP"
@@ -1078,6 +1061,15 @@
       "eggs": [],
       "research": [],
       "titleDe": "Klingplim Schlüpf-Tag"
+    },
+    "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Hyperliga: Mega Edition und Holiday Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "winter-holiday-2026": {
       "freeBonuses": [
@@ -1181,15 +1173,6 @@
       ],
       "titleDe": "Winterurlaub 2026"
     },
-    "raidhour20261223": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Lugia-Raid-Stunde"
-    },
     "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1207,35 +1190,6 @@
       "eggs": [],
       "research": [],
       "titleDe": "Dynamax-Karpador während Dyna-Montag"
-    },
-    "lugia-in-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Lugia",
-              "dex": 249,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Lugia in 5-Sterne-Raids"
-    },
-    "raidhour20261230": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Boreos (Tiergeistform), Voltolos (Tiergeistform) und Demeteros (Tiergeistform) Raid-Stunde"
     },
     "mega-glalie-in-mega-raids-december-2026": {
       "freeBonuses": [],
@@ -1257,14 +1211,34 @@
       "research": [],
       "titleDe": "Mega-Firnontor in Mega-Raids"
     },
-    "january-communitydayclassic2027": {
+    "raidhour20261230": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Januar Community Day Classic"
+      "titleDe": "Boreos (Tiergeistform), Voltolos (Tiergeistform) und Demeteros (Tiergeistform) Raid-Stunde"
+    },
+    "lugia-in-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Lugia",
+              "dex": 249,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Lugia in 5-Sterne-Raids"
     },
     "pokemonspotlighthour2026-12-31": {
       "freeBonuses": [
@@ -1288,81 +1262,14 @@
       "research": [],
       "titleDe": "Plusle und Minun Rampenlicht-Stunde"
     },
-    "duolingo-timed-research-2026": {
-      "freeBonuses": [
-        "Beginn: Dienstag, 17. November 2026, um 10:00 Uhr JST (Montag, 16. November, um 17:00 Uhr PST)",
-        "Melde dich an: Montag, 21. Dezember 2026, 23:59 Uhr. Ortszeit",
-        "Beende die Quest und hole dir Belohnungen bis: Dienstag, 29. Dezember 2026, 23:59 Uhr. Ortszeit",
-        "Nimm bis zum 21. Dezember an Duos Pokémon-Party in Duolingo teil.",
-        "Absolviere bis zum 29. Dezember mindestens eine Unterrichtsstunde pro Tag an sieben verschiedenen Tagen."
-      ],
-      "deluxeBonuses": [
-        "Löse deinen Angebotscode im Pokémon GO Web Store ein."
-      ],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Pokémon GO und Duolingo Befristete Forschung"
-    },
-    "go-pass-december-2026": {
-      "freeBonuses": [
-        "Begegnung mit Kyurem*",
-        "Sonderbonbon-XL",
-        "Premium-Kampf-Pass",
-        "Glücks-Ei",
-        "Und noch mehr Extras!",
-        "(Ab Pass-Rang 1) 1,5× EP durch steigende Freundschaftsstufen",
-        "(Ab Pass-Rang 1) 2× Freundschaftsbonusschaden bei Raids",
-        "(Ab Pass-Rang 25) Öffne bis zu 40 Geschenke pro Tag",
-        "(Ab Pass-Rang 25) Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
-        "(Ab Pass-Rang 25) Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
-        "(Ab Pass-Rang 50) 2× Täglicher Abenteuerrauch Dauer",
-        "(Ab Pass-Rang 75) EP und Sternenstaub durch Bruteier erhöht"
-      ],
-      "deluxeBonuses": [
-        "Ein zeitgesteuerter Inkubator",
-        "Ein Super-Brutmaschinen",
-        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
-        "Und noch mehr Extras!",
-        "(Ab Pass-Rang 25) Öffne bis zu 50 Geschenke pro Tag",
-        "(Ab Pass-Rang 25) Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
-        "(Ab Pass-Rang 25) Bewahre bis zu 20 weitere Geschenke in deiner Artikeltasche auf"
-      ],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "GO Pass: Dezember"
-    },
-    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
+    "january-communitydayclassic2027": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition | Daydream-Reiseziele"
-    },
-    "shadow-dialga-in-shadow-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Crypto",
-          "pokemon": [
-            {
-              "name": "Dialga",
-              "dex": 483,
-              "canBeShiny": false
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Crypto-Dialga in Crypto-Raids"
+      "titleDe": "Januar Community Day Classic"
     },
     "new-years-2027": {
       "freeBonuses": [
@@ -1497,6 +1404,45 @@
       ],
       "titleDe": "Neujahr 2027"
     },
+    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition | Daydream-Reiseziele"
+    },
+    "go-pass-december-2026": {
+      "freeBonuses": [
+        "Begegnung mit Kyurem*",
+        "Sonderbonbon-XL",
+        "Premium-Kampf-Pass",
+        "Glücks-Ei",
+        "Und noch mehr Extras!",
+        "(Ab Pass-Rang 1) 1,5× EP durch steigende Freundschaftsstufen",
+        "(Ab Pass-Rang 1) 2× Freundschaftsbonusschaden bei Raids",
+        "(Ab Pass-Rang 25) Öffne bis zu 40 Geschenke pro Tag",
+        "(Ab Pass-Rang 25) Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "(Ab Pass-Rang 25) Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
+        "(Ab Pass-Rang 50) 2× Täglicher Abenteuerrauch Dauer",
+        "(Ab Pass-Rang 75) EP und Sternenstaub durch Bruteier erhöht"
+      ],
+      "deluxeBonuses": [
+        "Ein zeitgesteuerter Inkubator",
+        "Ein Super-Brutmaschinen",
+        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
+        "Und noch mehr Extras!",
+        "(Ab Pass-Rang 25) Öffne bis zu 50 Geschenke pro Tag",
+        "(Ab Pass-Rang 25) Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "(Ab Pass-Rang 25) Bewahre bis zu 20 weitere Geschenke in deiner Artikeltasche auf"
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "GO Pass: Dezember"
+    },
     "mega-falinks-in-mega-raids-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1516,6 +1462,26 @@
       "eggs": [],
       "research": [],
       "titleDe": "Mega-Legios in Mega-Raids"
+    },
+    "shadow-dialga-in-shadow-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Crypto",
+          "pokemon": [
+            {
+              "name": "Dialga",
+              "dex": 483,
+              "canBeShiny": false
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Crypto-Dialga in Crypto-Raids"
     },
     "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
       "freeBonuses": [],
@@ -1547,24 +1513,6 @@
       "research": [],
       "titleDe": "Boreos, Voltolos und Demeteros (Tiergeistformen) in 5-Sterne-Raids"
     },
-    "super-mega-raid-day-january-2027": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Super-Mega-Raid-Tag"
-    },
-    "pokemon-x-adidas-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "adidas × Pokémon Befristete Forschung"
-    },
     "gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1574,14 +1522,14 @@
       "research": [],
       "titleDe": "Superliga: Mega Edition und Fighting Cup: Superliga Edition | Daydream-Reiseziele"
     },
-    "january-communityday2027": {
+    "super-mega-raid-day-january-2027": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Januar-Community Day"
+      "titleDe": "Super-Mega-Raid-Tag"
     },
     "choose-your-path-daydream-destinations-2027-01-12": {
       "freeBonuses": [
@@ -1596,6 +1544,24 @@
       "research": [],
       "titleDe": "Wähle deinen Weg: Daydream Destinations (12. Januar 2027)"
     },
+    "january-communityday2027": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Januar-Community Day"
+    },
+    "pokemon-x-adidas-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "adidas × Pokémon Befristete Forschung"
+    },
     "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1605,15 +1571,6 @@
       "research": [],
       "titleDe": "Hyperliga: Mega Edition und Jungle Cup: Superliga Edition | Daydream-Reiseziele"
     },
-    "gbl-daydream-destinations_master-league-mega-edition_master-league": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Meisterliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
-    },
     "super-mega-raid-day-january-30-2027": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1622,6 +1579,24 @@
       "eggs": [],
       "research": [],
       "titleDe": "Super-Mega-Raid-Tag"
+    },
+    "max-battle-day-january-2027": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Dyna-Kämpfe Tag"
+    },
+    "gbl-daydream-destinations_master-league-mega-edition_master-league": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Meisterliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
     "choose-your-path-daydream-destinations-2027-01-26": {
       "freeBonuses": [
@@ -1636,15 +1611,6 @@
       "research": [],
       "titleDe": "Wähle deinen Weg: Daydream Destinations (26. Januar 2027)"
     },
-    "february-communityday2027": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Februar-Community Day"
-    },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1653,6 +1619,23 @@
       "eggs": [],
       "research": [],
       "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition | Daydream-Reiseziele"
+    },
+    "duolingo-timed-research-2026": {
+      "freeBonuses": [
+        "Beginn: Dienstag, 17. November 2026, um 10:00 Uhr JST (Montag, 16. November, um 17:00 Uhr PST)",
+        "Melde dich an: Montag, 21. Dezember 2026, 23:59 Uhr. Ortszeit",
+        "Beende die Quest und hole dir Belohnungen bis: Dienstag, 29. Dezember 2026, 23:59 Uhr. Ortszeit",
+        "Nimm bis zum 21. Dezember an Duos Pokémon-Party in Duolingo teil.",
+        "Absolviere bis zum 29. Dezember mindestens eine Unterrichtsstunde pro Tag an sieben verschiedenen Tagen."
+      ],
+      "deluxeBonuses": [
+        "Löse deinen Angebotscode im Pokémon GO Web Store ein."
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Pokémon GO und Duolingo Befristete Forschung"
     },
     "gbl-daydream-destinations_great-league-mega-edition_master-league": {
       "freeBonuses": [],
@@ -1663,32 +1646,1016 @@
       "research": [],
       "titleDe": "Superliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
-    "max-battle-day-january-2027": {
+    "february-communityday2027": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
-      "titleDe": "Dyna-Kämpfe Tag"
+      "titleDe": "Februar-Community Day"
     },
-    "gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
+    "pokemon-go-tour-alola-kaohsiung-2027": {
+      "freeBonuses": [
+        "Verdiene bis zu 3 Herzen pro Tag, wenn du mit deinem Kumpel spielst.",
+        "Verdiene bis zu 3 Herzen pro Tag, wenn du Schnappschüsse von deinem Kumpel machst.",
+        "Verdiene bis zu 3 Herzen pro Tag, wenn du mit deinem Kumpel einer Route folgst.",
+        "Verdiene bis zu 3 Herzen pro Tag, wenn du mit deinem Kumpel einen neuen Ort besuchst."
+      ],
+      "deluxeBonuses": [
+        "Erhöhte Chance, auf schillernde Pokémon zu stoßen",
+        "1/2 Schlüpf-Distanz für Eier, die während der Veranstaltung in Brutkästen gelegt werden",
+        "Bis zu 6 Spezialtausche pro Tag",
+        "1/2 Sternenstaub Kosten für Tausche",
+        "Bis zu 9 tägliche Raid-Pässe beim Drehen der Fotoscheiben von Arenen"
+      ],
+      "spawns": [
+        {
+          "name": "Alolan Rattata",
+          "dex": 19,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Grimer",
+          "dex": 88,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Marowak",
+          "dex": 105,
+          "canBeShiny": true
+        },
+        {
+          "name": "Rowlet",
+          "dex": 722,
+          "canBeShiny": true
+        },
+        {
+          "name": "Litten",
+          "dex": 725,
+          "canBeShiny": true
+        },
+        {
+          "name": "Popplio",
+          "dex": 728,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikipek",
+          "dex": 731,
+          "canBeShiny": true
+        },
+        {
+          "name": "Yungoos",
+          "dex": 734,
+          "canBeShiny": true
+        },
+        {
+          "name": "Crabrawler",
+          "dex": 739,
+          "canBeShiny": true
+        },
+        {
+          "name": "Stufful",
+          "dex": 759,
+          "canBeShiny": true
+        },
+        {
+          "name": "Passimian",
+          "dex": 766,
+          "canBeShiny": true
+        },
+        {
+          "name": "Komala",
+          "dex": 775,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Geodude",
+          "dex": 74,
+          "canBeShiny": true
+        },
+        {
+          "name": "Rockruff",
+          "dex": 744,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mareanie",
+          "dex": 747,
+          "canBeShiny": true
+        },
+        {
+          "name": "Dewpider",
+          "dex": 751,
+          "canBeShiny": true
+        },
+        {
+          "name": "Fomantis",
+          "dex": 753,
+          "canBeShiny": true
+        },
+        {
+          "name": "Wimpod",
+          "dex": 767,
+          "canBeShiny": true
+        },
+        {
+          "name": "Bruxish",
+          "dex": 779,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Raichu",
+          "dex": 26,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Sandshrew",
+          "dex": 27,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Vulpix",
+          "dex": 37,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Meowth",
+          "dex": 52,
+          "canBeShiny": true
+        },
+        {
+          "name": "Grubbin",
+          "dex": 736,
+          "canBeShiny": true
+        },
+        {
+          "name": "Sandygast",
+          "dex": 769,
+          "canBeShiny": true
+        },
+        {
+          "name": "Togedemaru",
+          "dex": 777,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mimikyu",
+          "dex": 778,
+          "canBeShiny": false
+        },
+        {
+          "name": "Alolan Diglett",
+          "dex": 50,
+          "canBeShiny": true
+        },
+        {
+          "name": "Alolan Exeggutor",
+          "dex": 103,
+          "canBeShiny": true
+        },
+        {
+          "name": "Cutiefly",
+          "dex": 742,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mudbray",
+          "dex": 749,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Bounsweet",
+          "dex": 761,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oranguru",
+          "dex": 765,
+          "canBeShiny": true
+        },
+        {
+          "name": "Jangmo-o",
+          "dex": 782,
+          "canBeShiny": true
+        },
+        {
+          "name": "Drampa",
+          "dex": 780,
+          "canBeShiny": true
+        },
+        {
+          "name": "Dhelmise",
+          "dex": 781,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Elio's cap",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Selene's beanie",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Elio's hat",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Pikachu wearing Selene's hat",
+          "dex": 25,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown M",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown N",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown O",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown S",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
+        }
+      ],
+      "spawnGroups": [
+        {
+          "label": "Meisterhaftes Trainingsgelände",
+          "pokemon": [
+            {
+              "name": "Alolan Rattata",
+              "dex": 19,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Grimer",
+              "dex": 88,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikipek",
+              "dex": 731,
+              "canBeShiny": true
+            },
+            {
+              "name": "Yungoos",
+              "dex": 734,
+              "canBeShiny": true
+            },
+            {
+              "name": "Crabrawler",
+              "dex": 739,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stufful",
+              "dex": 759,
+              "canBeShiny": true
+            },
+            {
+              "name": "Passimian",
+              "dex": 766,
+              "canBeShiny": true
+            },
+            {
+              "name": "Komala",
+              "dex": 775,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Reichlich vorhandenes Felsenriff",
+          "pokemon": [
+            {
+              "name": "Alolan Geodude",
+              "dex": 74,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Marowak",
+              "dex": 105,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rockruff",
+              "dex": 744,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mareanie",
+              "dex": 747,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dewpider",
+              "dex": 751,
+              "canBeShiny": true
+            },
+            {
+              "name": "Fomantis",
+              "dex": 753,
+              "canBeShiny": true
+            },
+            {
+              "name": "Wimpod",
+              "dex": 767,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bruxish",
+              "dex": 779,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Unheimlicher Mini-Mart",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Sandshrew",
+              "dex": 27,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Meowth",
+              "dex": 52,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Grubbin",
+              "dex": 736,
+              "canBeShiny": true
+            },
+            {
+              "name": "Sandygast",
+              "dex": 769,
+              "canBeShiny": true
+            },
+            {
+              "name": "Togedemaru",
+              "dex": 777,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mimikyu",
+              "dex": 778,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "label": "Paradise Surf Shack",
+          "pokemon": [
+            {
+              "name": "Alolan Raichu",
+              "dex": 26,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Diglett",
+              "dex": 50,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Exeggutor",
+              "dex": 103,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rowlet",
+              "dex": 722,
+              "canBeShiny": true
+            },
+            {
+              "name": "Litten",
+              "dex": 725,
+              "canBeShiny": true
+            },
+            {
+              "name": "Popplio",
+              "dex": 728,
+              "canBeShiny": true
+            },
+            {
+              "name": "Cutiefly",
+              "dex": 742,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mudbray",
+              "dex": 749,
+              "canBeShiny": true
+            },
+            {
+              "name": "Morelull",
+              "dex": 755,
+              "canBeShiny": true
+            },
+            {
+              "name": "Bounsweet",
+              "dex": 761,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oranguru",
+              "dex": 765,
+              "canBeShiny": true
+            },
+            {
+              "name": "Jangmo-o",
+              "dex": 782,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Alle Habitate",
+          "pokemon": [
+            {
+              "name": "Drampa",
+              "dex": 780,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dhelmise",
+              "dex": 781,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Rauch-Begegnungen",
+          "pokemon": [
+            {
+              "name": "Pikachu wearing Elio's cap",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Selene's beanie",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Elio's hat",
+              "dex": 25,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pikachu wearing Selene's hat",
+              "dex": 25,
+              "canBeShiny": true
+            }
+          ],
+          "kind": "incense"
+        },
+        {
+          "label": "Wild-Spawns",
+          "pokemon": [
+            {
+              "name": "Unown A",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown L",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown M",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown N",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown O",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown S",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown U",
+              "dex": 201,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "raids": [
+        {
+          "tier": "3★",
+          "pokemon": [
+            {
+              "name": "Pyukumuku",
+              "dex": 771,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "tier": "5★",
+          "pokemon": [
+            {
+              "name": "Type: Null",
+              "dex": 772,
+              "canBeShiny": true
+            },
+            {
+              "name": "Solgaleo",
+              "dex": 791,
+              "canBeShiny": true
+            },
+            {
+              "name": "Lunala",
+              "dex": 792,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [
+        {
+          "dist": "2 km",
+          "pokemon": [
+            {
+              "name": "Alolan Sandshrew",
+              "dex": 27,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Vulpix",
+              "dex": 37,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Diglett",
+              "dex": 50,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Meowth",
+              "dex": 52,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Geodude",
+              "dex": 74,
+              "canBeShiny": true
+            },
+            {
+              "name": "Alolan Grimer",
+              "dex": 88,
+              "canBeShiny": true
+            },
+            {
+              "name": "Exeggcute",
+              "dex": 102,
+              "canBeShiny": true
+            },
+            {
+              "name": "Cubone",
+              "dex": 104,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pichu",
+              "dex": 172,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "dist": "5 km",
+          "pokemon": [
+            {
+              "name": "Rockruff",
+              "dex": 744,
+              "canBeShiny": true
+            },
+            {
+              "name": "Salandit",
+              "dex": 757,
+              "canBeShiny": true
+            },
+            {
+              "name": "Turtonator",
+              "dex": 776,
+              "canBeShiny": true
+            },
+            {
+              "name": "Drampa",
+              "dex": 780,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dhelmise",
+              "dex": 781,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "dist": "10 km",
+          "pokemon": [
+            {
+              "name": "Oricorio (Baile Style)",
+              "dex": 741,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oricorio (Pom-Pom Style)",
+              "dex": 741,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oricorio (Pa'u Style)",
+              "dex": 741,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oricorio (Sensu Style)",
+              "dex": 741,
+              "canBeShiny": true
+            },
+            {
+              "name": "Comfey",
+              "dex": 764,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
       "research": [],
-      "titleDe": "Hyperliga: Mega Edition, Love Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
+      "titleDe": "Pokémon GO Tour: Alola – Kaohsiung 2027"
     },
-    "raid-day-february-2027": {
+    "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
       "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
+      "deluxeBonuses": [
+        "Zusätzliche 5.000 EP durch abgeschlossene Raids",
+        "2× Bonbons beim Fangen von Pokémon"
+      ],
+      "spawns": [
+        {
+          "name": "Alolan Rattata",
+          "dex": 19,
+          "canBeShiny": true
+        },
+        {
+          "name": "Clefairy",
+          "dex": 35,
+          "canBeShiny": true
+        },
+        {
+          "name": "Oddish",
+          "dex": 43,
+          "canBeShiny": true
+        },
+        {
+          "name": "Spinarak",
+          "dex": 167,
+          "canBeShiny": true
+        },
+        {
+          "name": "Misdreavus",
+          "dex": 200,
+          "canBeShiny": true
+        },
+        {
+          "name": "Teddiursa",
+          "dex": 216,
+          "canBeShiny": true
+        },
+        {
+          "name": "Surskit",
+          "dex": 283,
+          "canBeShiny": true
+        },
+        {
+          "name": "Lunatone",
+          "dex": 337,
+          "canBeShiny": true
+        },
+        {
+          "name": "Elgyem",
+          "dex": 605,
+          "canBeShiny": true
+        },
+        {
+          "name": "Vullaby",
+          "dex": 629,
+          "canBeShiny": true
+        },
+        {
+          "name": "Rockruff",
+          "dex": 744,
+          "canBeShiny": true
+        },
+        {
+          "name": "Morelull",
+          "dex": 755,
+          "canBeShiny": true
+        },
+        {
+          "name": "Greavard",
+          "dex": 971,
+          "canBeShiny": true
+        },
+        {
+          "name": "Umbreon",
+          "dex": 197,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown A",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown L",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown R",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown T",
+          "dex": 201,
+          "canBeShiny": true
+        },
+        {
+          "name": "Unown U",
+          "dex": 201,
+          "canBeShiny": true
+        }
+      ],
+      "spawnGroups": [
+        {
+          "label": "Nächtliche wilde Begegnungen",
+          "pokemon": [
+            {
+              "name": "Alolan Rattata",
+              "dex": 19,
+              "canBeShiny": true
+            },
+            {
+              "name": "Clefairy",
+              "dex": 35,
+              "canBeShiny": true
+            },
+            {
+              "name": "Oddish",
+              "dex": 43,
+              "canBeShiny": true
+            },
+            {
+              "name": "Spinarak",
+              "dex": 167,
+              "canBeShiny": true
+            },
+            {
+              "name": "Misdreavus",
+              "dex": 200,
+              "canBeShiny": true
+            },
+            {
+              "name": "Teddiursa",
+              "dex": 216,
+              "canBeShiny": true
+            },
+            {
+              "name": "Surskit",
+              "dex": 283,
+              "canBeShiny": true
+            },
+            {
+              "name": "Lunatone",
+              "dex": 337,
+              "canBeShiny": true
+            },
+            {
+              "name": "Elgyem",
+              "dex": 605,
+              "canBeShiny": true
+            },
+            {
+              "name": "Vullaby",
+              "dex": 629,
+              "canBeShiny": true
+            },
+            {
+              "name": "Rockruff",
+              "dex": 744,
+              "canBeShiny": true
+            },
+            {
+              "name": "Morelull",
+              "dex": 755,
+              "canBeShiny": true
+            },
+            {
+              "name": "Greavard",
+              "dex": 971,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Wild-Spawns",
+          "pokemon": [
+            {
+              "name": "Umbreon",
+              "dex": 197,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown A",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown L",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown R",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown T",
+              "dex": 201,
+              "canBeShiny": true
+            },
+            {
+              "name": "Unown U",
+              "dex": 201,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Nihilego",
+              "dex": 793,
+              "canBeShiny": true
+            },
+            {
+              "name": "Buzzwole",
+              "dex": 794,
+              "canBeShiny": true
+            },
+            {
+              "name": "Pheromosa",
+              "dex": 795,
+              "canBeShiny": true
+            },
+            {
+              "name": "Xurkitree",
+              "dex": 796,
+              "canBeShiny": true
+            },
+            {
+              "name": "Celesteela",
+              "dex": 797,
+              "canBeShiny": true
+            },
+            {
+              "name": "Kartana",
+              "dex": 798,
+              "canBeShiny": true
+            },
+            {
+              "name": "Guzzlord",
+              "dex": 799,
+              "canBeShiny": true
+            },
+            {
+              "name": "Stakataka",
+              "dex": 805,
+              "canBeShiny": true
+            },
+            {
+              "name": "Blacephalon",
+              "dex": 806,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
       "eggs": [],
       "research": [],
-      "titleDe": "Raid-Tag"
+      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Kaohsiung 2027"
     },
     "pokemon-go-tour-alola-los-angeles-2027": {
       "freeBonuses": [
@@ -2426,7 +3393,38 @@
       "research": [],
       "titleDe": "Pokémon GO Tour: Alola – Los Angeles 2027"
     },
-    "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
+    "gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Hyperliga: Mega Edition, Love Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
+    },
+    "choose-your-path-daydream-destinations-2027-02-16": {
+      "freeBonuses": [
+        "Erkunden",
+        "Fangen",
+        "Schlacht"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Wähle deinen Weg: Daydream Destinations (16. Februar 2027)"
+    },
+    "raid-day-february-2027": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Raid-Tag"
+    },
+    "ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
       "freeBonuses": [],
       "deluxeBonuses": [
         "Zusätzliche 5.000 EP durch abgeschlossene Raids",
@@ -2690,637 +3688,50 @@
       ],
       "eggs": [],
       "research": [],
-      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Kaohsiung 2027"
+      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Los Angeles 2027"
     },
-    "choose-your-path-daydream-destinations-2027-02-16": {
+    "season-25-daydream-destinations": {
       "freeBonuses": [
-        "Erkunden",
-        "Fangen",
-        "Schlacht"
+        "(Ab Pass-Rang 1) EP wurde durch das Aufsteigen einer Freundschaftsstufe erhöht",
+        "(Ab Pass-Rang 1) 2× Freundschaftsbonusschaden bei Raids",
+        "(Ab Pass-Rang 25) Erhöhte Beschränkungen für das Öffnen von Geschenken, den Empfang von Geschenken von PokéStop und Arena-Fotoscheiben sowie das Aufbewahren von Geschenken",
+        "(Ab Pass-Rang 50) 2× Täglicher Abenteuerrauch Dauer",
+        "(Ab Pass-Rang 75) EP und Sternenstaub durch Bruteier erhöht"
       ],
       "deluxeBonuses": [],
       "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Wähle deinen Weg: Daydream Destinations (16. Februar 2027)"
-    },
-    "pokemon-go-tour-alola-kaohsiung-2027": {
-      "freeBonuses": [
-        "Verdiene bis zu 3 Herzen pro Tag, wenn du mit deinem Kumpel spielst.",
-        "Verdiene bis zu 3 Herzen pro Tag, wenn du Schnappschüsse von deinem Kumpel machst.",
-        "Verdiene bis zu 3 Herzen pro Tag, wenn du mit deinem Kumpel einer Route folgst.",
-        "Verdiene bis zu 3 Herzen pro Tag, wenn du mit deinem Kumpel einen neuen Ort besuchst."
-      ],
-      "deluxeBonuses": [
-        "Erhöhte Chance, auf schillernde Pokémon zu stoßen",
-        "1/2 Schlüpf-Distanz für Eier, die während der Veranstaltung in Brutkästen gelegt werden",
-        "Bis zu 6 Spezialtausche pro Tag",
-        "1/2 Sternenstaub Kosten für Tausche",
-        "Bis zu 9 tägliche Raid-Pässe beim Drehen der Fotoscheiben von Arenen"
-      ],
-      "spawns": [
+      "raids": [
         {
-          "name": "Alolan Rattata",
-          "dex": 19,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Grimer",
-          "dex": 88,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Marowak",
-          "dex": 105,
-          "canBeShiny": true
-        },
-        {
-          "name": "Rowlet",
-          "dex": 722,
-          "canBeShiny": true
-        },
-        {
-          "name": "Litten",
-          "dex": 725,
-          "canBeShiny": true
-        },
-        {
-          "name": "Popplio",
-          "dex": 728,
-          "canBeShiny": true
-        },
-        {
-          "name": "Pikipek",
-          "dex": 731,
-          "canBeShiny": true
-        },
-        {
-          "name": "Yungoos",
-          "dex": 734,
-          "canBeShiny": true
-        },
-        {
-          "name": "Crabrawler",
-          "dex": 739,
-          "canBeShiny": true
-        },
-        {
-          "name": "Stufful",
-          "dex": 759,
-          "canBeShiny": true
-        },
-        {
-          "name": "Passimian",
-          "dex": 766,
-          "canBeShiny": true
-        },
-        {
-          "name": "Komala",
-          "dex": 775,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Geodude",
-          "dex": 74,
-          "canBeShiny": true
-        },
-        {
-          "name": "Rockruff",
-          "dex": 744,
-          "canBeShiny": true
-        },
-        {
-          "name": "Mareanie",
-          "dex": 747,
-          "canBeShiny": true
-        },
-        {
-          "name": "Dewpider",
-          "dex": 751,
-          "canBeShiny": true
-        },
-        {
-          "name": "Fomantis",
-          "dex": 753,
-          "canBeShiny": true
-        },
-        {
-          "name": "Wimpod",
-          "dex": 767,
-          "canBeShiny": true
-        },
-        {
-          "name": "Bruxish",
-          "dex": 779,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Raichu",
-          "dex": 26,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Sandshrew",
-          "dex": 27,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Vulpix",
-          "dex": 37,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Meowth",
-          "dex": 52,
-          "canBeShiny": true
-        },
-        {
-          "name": "Grubbin",
-          "dex": 736,
-          "canBeShiny": true
-        },
-        {
-          "name": "Sandygast",
-          "dex": 769,
-          "canBeShiny": true
-        },
-        {
-          "name": "Togedemaru",
-          "dex": 777,
-          "canBeShiny": true
-        },
-        {
-          "name": "Mimikyu",
-          "dex": 778,
-          "canBeShiny": false
-        },
-        {
-          "name": "Alolan Diglett",
-          "dex": 50,
-          "canBeShiny": true
-        },
-        {
-          "name": "Alolan Exeggutor",
-          "dex": 103,
-          "canBeShiny": true
-        },
-        {
-          "name": "Cutiefly",
-          "dex": 742,
-          "canBeShiny": true
-        },
-        {
-          "name": "Mudbray",
-          "dex": 749,
-          "canBeShiny": true
-        },
-        {
-          "name": "Morelull",
-          "dex": 755,
-          "canBeShiny": true
-        },
-        {
-          "name": "Bounsweet",
-          "dex": 761,
-          "canBeShiny": true
-        },
-        {
-          "name": "Oranguru",
-          "dex": 765,
-          "canBeShiny": true
-        },
-        {
-          "name": "Jangmo-o",
-          "dex": 782,
-          "canBeShiny": true
-        },
-        {
-          "name": "Drampa",
-          "dex": 780,
-          "canBeShiny": true
-        },
-        {
-          "name": "Dhelmise",
-          "dex": 781,
-          "canBeShiny": true
-        },
-        {
-          "name": "Pikachu wearing Elio's cap",
-          "dex": 25,
-          "canBeShiny": true
-        },
-        {
-          "name": "Pikachu wearing Selene's beanie",
-          "dex": 25,
-          "canBeShiny": true
-        },
-        {
-          "name": "Pikachu wearing Elio's hat",
-          "dex": 25,
-          "canBeShiny": true
-        },
-        {
-          "name": "Pikachu wearing Selene's hat",
-          "dex": 25,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown A",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown L",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown M",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown N",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown O",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown S",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown U",
-          "dex": 201,
-          "canBeShiny": true
-        }
-      ],
-      "spawnGroups": [
-        {
-          "label": "Meisterhaftes Trainingsgelände",
+          "tier": "Dyna",
           "pokemon": [
-            {
-              "name": "Alolan Rattata",
-              "dex": 19,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Grimer",
-              "dex": 88,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Marowak",
-              "dex": 105,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rowlet",
-              "dex": 722,
-              "canBeShiny": true
-            },
-            {
-              "name": "Litten",
-              "dex": 725,
-              "canBeShiny": true
-            },
-            {
-              "name": "Popplio",
-              "dex": 728,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pikipek",
-              "dex": 731,
-              "canBeShiny": true
-            },
-            {
-              "name": "Yungoos",
-              "dex": 734,
-              "canBeShiny": true
-            },
-            {
-              "name": "Crabrawler",
-              "dex": 739,
-              "canBeShiny": true
-            },
-            {
-              "name": "Stufful",
-              "dex": 759,
-              "canBeShiny": true
-            },
-            {
-              "name": "Passimian",
-              "dex": 766,
-              "canBeShiny": true
-            },
-            {
-              "name": "Komala",
-              "dex": 775,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "label": "Reichlich vorhandenes Felsenriff",
-          "pokemon": [
-            {
-              "name": "Alolan Geodude",
-              "dex": 74,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Marowak",
-              "dex": 105,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rowlet",
-              "dex": 722,
-              "canBeShiny": true
-            },
-            {
-              "name": "Litten",
-              "dex": 725,
-              "canBeShiny": true
-            },
-            {
-              "name": "Popplio",
-              "dex": 728,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rockruff",
-              "dex": 744,
-              "canBeShiny": true
-            },
-            {
-              "name": "Mareanie",
-              "dex": 747,
-              "canBeShiny": true
-            },
-            {
-              "name": "Dewpider",
-              "dex": 751,
-              "canBeShiny": true
-            },
-            {
-              "name": "Fomantis",
-              "dex": 753,
-              "canBeShiny": true
-            },
-            {
-              "name": "Wimpod",
-              "dex": 767,
-              "canBeShiny": true
-            },
-            {
-              "name": "Bruxish",
-              "dex": 779,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "label": "Unheimlicher Mini-Mart",
-          "pokemon": [
-            {
-              "name": "Alolan Raichu",
-              "dex": 26,
-              "canBeShiny": true
-            },
             {
               "name": "Alolan Sandshrew",
               "dex": 27,
               "canBeShiny": true
             },
             {
-              "name": "Alolan Vulpix",
-              "dex": 37,
+              "name": "Slowpoke",
+              "dex": 79,
               "canBeShiny": true
             },
             {
-              "name": "Alolan Meowth",
-              "dex": 52,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rowlet",
-              "dex": 722,
-              "canBeShiny": true
-            },
-            {
-              "name": "Litten",
-              "dex": 725,
-              "canBeShiny": true
-            },
-            {
-              "name": "Popplio",
-              "dex": 728,
-              "canBeShiny": true
-            },
-            {
-              "name": "Grubbin",
-              "dex": 736,
-              "canBeShiny": true
-            },
-            {
-              "name": "Sandygast",
-              "dex": 769,
-              "canBeShiny": true
-            },
-            {
-              "name": "Togedemaru",
-              "dex": 777,
-              "canBeShiny": true
-            },
-            {
-              "name": "Mimikyu",
-              "dex": 778,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "label": "Paradise Surf Shack",
-          "pokemon": [
-            {
-              "name": "Alolan Raichu",
-              "dex": 26,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Diglett",
-              "dex": 50,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Exeggutor",
-              "dex": 103,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rowlet",
-              "dex": 722,
-              "canBeShiny": true
-            },
-            {
-              "name": "Litten",
-              "dex": 725,
-              "canBeShiny": true
-            },
-            {
-              "name": "Popplio",
-              "dex": 728,
-              "canBeShiny": true
-            },
-            {
-              "name": "Cutiefly",
-              "dex": 742,
-              "canBeShiny": true
-            },
-            {
-              "name": "Mudbray",
-              "dex": 749,
-              "canBeShiny": true
-            },
-            {
-              "name": "Morelull",
-              "dex": 755,
-              "canBeShiny": true
-            },
-            {
-              "name": "Bounsweet",
-              "dex": 761,
-              "canBeShiny": true
-            },
-            {
-              "name": "Oranguru",
-              "dex": 765,
-              "canBeShiny": true
-            },
-            {
-              "name": "Jangmo-o",
-              "dex": 782,
+              "name": "Corphish",
+              "dex": 341,
               "canBeShiny": true
             }
           ]
         },
         {
-          "label": "Alle Habitate",
+          "tier": "G-Max",
           "pokemon": [
             {
-              "name": "Drampa",
-              "dex": 780,
+              "name": "Gigantamax Inteleon",
+              "dex": null,
               "canBeShiny": true
             },
             {
-              "name": "Dhelmise",
-              "dex": 781,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "label": "Rauch-Begegnungen",
-          "pokemon": [
-            {
-              "name": "Pikachu wearing Elio's cap",
-              "dex": 25,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pikachu wearing Selene's beanie",
-              "dex": 25,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pikachu wearing Elio's hat",
-              "dex": 25,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pikachu wearing Selene's hat",
-              "dex": 25,
-              "canBeShiny": true
-            }
-          ],
-          "kind": "incense"
-        },
-        {
-          "label": "Wild-Spawns",
-          "pokemon": [
-            {
-              "name": "Unown A",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown L",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown M",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown N",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown O",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown S",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown U",
-              "dex": 201,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "raids": [
-        {
-          "tier": "3★",
-          "pokemon": [
-            {
-              "name": "Pyukumuku",
-              "dex": 771,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "tier": "5★",
-          "pokemon": [
-            {
-              "name": "Type: Null",
-              "dex": 772,
-              "canBeShiny": true
-            },
-            {
-              "name": "Solgaleo",
-              "dex": 791,
-              "canBeShiny": true
-            },
-            {
-              "name": "Lunala",
-              "dex": 792,
+              "name": "Gigantamax Toxtricity",
+              "dex": 849,
               "canBeShiny": true
             }
           ]
@@ -3331,22 +3742,107 @@
           "dist": "2 km",
           "pokemon": [
             {
-              "name": "Alolan Sandshrew",
-              "dex": 27,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Vulpix",
+              "name": "Vulpix",
               "dex": 37,
               "canBeShiny": true
             },
+            {
+              "name": "Elekid",
+              "dex": 239,
+              "canBeShiny": true
+            },
+            {
+              "name": "Magby",
+              "dex": 240,
+              "canBeShiny": true
+            },
+            {
+              "name": "Azurill",
+              "dex": 298,
+              "canBeShiny": true
+            },
+            {
+              "name": "Swablu",
+              "dex": 333,
+              "canBeShiny": true
+            },
+            {
+              "name": "Larvesta",
+              "dex": 636,
+              "canBeShiny": true
+            },
+            {
+              "name": "Yamper",
+              "dex": 835,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "dist": "5 km",
+          "pokemon": [
+            {
+              "name": "Lickitung",
+              "dex": 108,
+              "canBeShiny": true
+            },
+            {
+              "name": "Munchlax",
+              "dex": 446,
+              "canBeShiny": true
+            },
+            {
+              "name": "Larvesta",
+              "dex": 636,
+              "canBeShiny": true
+            },
+            {
+              "name": "Snom",
+              "dex": 872,
+              "canBeShiny": true
+            },
+            {
+              "name": "Indeedee (Male)",
+              "dex": 876,
+              "canBeShiny": true
+            },
+            {
+              "name": "Indeedee (Female)",
+              "dex": 876,
+              "canBeShiny": true
+            },
+            {
+              "name": "Flittle",
+              "dex": 955,
+              "canBeShiny": false
+            },
+            {
+              "name": "Tyrogue",
+              "dex": 236,
+              "canBeShiny": true
+            },
+            {
+              "name": "Happiny",
+              "dex": 440,
+              "canBeShiny": true
+            },
+            {
+              "name": "Maschiff",
+              "dex": 942,
+              "canBeShiny": false
+            }
+          ]
+        },
+        {
+          "dist": "7 km",
+          "pokemon": [
             {
               "name": "Alolan Diglett",
               "dex": 50,
               "canBeShiny": true
             },
             {
-              "name": "Alolan Meowth",
+              "name": "Galarian Meowth",
               "dex": 52,
               "canBeShiny": true
             },
@@ -3356,53 +3852,43 @@
               "canBeShiny": true
             },
             {
-              "name": "Alolan Grimer",
-              "dex": 88,
+              "name": "Galarian Corsola",
+              "dex": 222,
               "canBeShiny": true
             },
             {
-              "name": "Exeggcute",
-              "dex": 102,
+              "name": "Galarian Zigzagoon",
+              "dex": 263,
               "canBeShiny": true
             },
             {
-              "name": "Cubone",
-              "dex": 104,
+              "name": "Galarian Darumaka",
+              "dex": 554,
               "canBeShiny": true
             },
             {
-              "name": "Pichu",
-              "dex": 172,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "dist": "5 km",
-          "pokemon": [
+              "name": "Galarian Stunfisk",
+              "dex": 618,
+              "canBeShiny": false
+            },
             {
-              "name": "Rockruff",
-              "dex": 744,
+              "name": "Hisuian Growlithe",
+              "dex": 58,
               "canBeShiny": true
             },
             {
-              "name": "Salandit",
-              "dex": 757,
+              "name": "Galarian Slowpoke",
+              "dex": 79,
               "canBeShiny": true
             },
             {
-              "name": "Turtonator",
-              "dex": 776,
+              "name": "Hisuian Sneasel",
+              "dex": 215,
               "canBeShiny": true
             },
             {
-              "name": "Drampa",
-              "dex": 780,
-              "canBeShiny": true
-            },
-            {
-              "name": "Dhelmise",
-              "dex": 781,
+              "name": "Basculin (White Striped)",
+              "dex": 550,
               "canBeShiny": true
             }
           ]
@@ -3411,35 +3897,151 @@
           "dist": "10 km",
           "pokemon": [
             {
-              "name": "Oricorio (Baile Style)",
-              "dex": 741,
+              "name": "Dratini",
+              "dex": 147,
               "canBeShiny": true
             },
             {
-              "name": "Oricorio (Pom-Pom Style)",
-              "dex": 741,
+              "name": "Larvesta",
+              "dex": 636,
               "canBeShiny": true
             },
             {
-              "name": "Oricorio (Pa'u Style)",
-              "dex": 741,
+              "name": "Honedge",
+              "dex": 679,
               "canBeShiny": true
             },
             {
-              "name": "Oricorio (Sensu Style)",
-              "dex": 741,
+              "name": "Goomy",
+              "dex": 704,
               "canBeShiny": true
             },
             {
-              "name": "Comfey",
-              "dex": 764,
+              "name": "Charcadet",
+              "dex": 935,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tinkatink",
+              "dex": 957,
+              "canBeShiny": true
+            },
+            {
+              "name": "Gible",
+              "dex": 443,
+              "canBeShiny": true
+            },
+            {
+              "name": "Drampa",
+              "dex": 780,
+              "canBeShiny": true
+            },
+            {
+              "name": "Frigibax",
+              "dex": 996,
               "canBeShiny": true
             }
           ]
         }
       ],
       "research": [],
-      "titleDe": "Pokémon GO Tour: Alola – Kaohsiung 2027"
+      "titleDe": "Daydream-Reiseziele"
+    },
+    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition, Meisterliga: Mega Edition und Mega Catch Cup: Superliga Edition | Daydream-Reiseziele"
+    },
+    "gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Meisterliga: Mega Edition, Mega Catch Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
+    },
+    "minior-showers-southern-delta-aquariids-2027": {
+      "freeBonuses": [
+        "Sternenstaub für das Fangen von Minor erhöht",
+        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
+        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
+        "Orioniden: 19.–24. Oktober 2026",
+        "Leoniden: 14.–19. November 2026",
+        "Geminiden: 11.–16. Dezember 2026",
+        "Eta-Aquariiden: 3.–8. Mai 2027",
+        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
+        "Perseiden: 10.–15. August 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Minior (Meteor Form)",
+          "dex": null,
+          "canBeShiny": false
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Meteno-Schauer: Süddelta-Aquariiden 2027"
+    },
+    "minior-showers-perseids-2027": {
+      "freeBonuses": [
+        "Sternenstaub für das Fangen von Minor erhöht",
+        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
+        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
+        "Orioniden: 19.–24. Oktober 2026",
+        "Leoniden: 14.–19. November 2026",
+        "Geminiden: 11.–16. Dezember 2026",
+        "Eta-Aquariiden: 3.–8. Mai 2027",
+        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
+        "Perseiden: 10.–15. August 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Minior (Meteor Form)",
+          "dex": null,
+          "canBeShiny": false
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Meteno-Schauer: Perseiden 2027"
+    },
+    "minior-showers-eta-aquariids-2027": {
+      "freeBonuses": [
+        "Sternenstaub für das Fangen von Minor erhöht",
+        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
+        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
+        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
+        "Orioniden: 19.–24. Oktober 2026",
+        "Leoniden: 14.–19. November 2026",
+        "Geminiden: 11.–16. Dezember 2026",
+        "Eta-Aquariiden: 3.–8. Mai 2027",
+        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
+        "Perseiden: 10.–15. August 2027"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Minior (Meteor Form)",
+          "dex": null,
+          "canBeShiny": false
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleDe": "Meteno-Schauer: Eta Aquariids 2027"
     },
     "pokemon-go-tour-alola-global-2027": {
       "freeBonuses": [
@@ -4201,625 +4803,6 @@
       ],
       "research": [],
       "titleDe": "Pokémon GO Tour: Alola – Global 2027"
-    },
-    "ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
-      "freeBonuses": [],
-      "deluxeBonuses": [
-        "Zusätzliche 5.000 EP durch abgeschlossene Raids",
-        "2× Bonbons beim Fangen von Pokémon"
-      ],
-      "spawns": [
-        {
-          "name": "Alolan Rattata",
-          "dex": 19,
-          "canBeShiny": true
-        },
-        {
-          "name": "Clefairy",
-          "dex": 35,
-          "canBeShiny": true
-        },
-        {
-          "name": "Oddish",
-          "dex": 43,
-          "canBeShiny": true
-        },
-        {
-          "name": "Spinarak",
-          "dex": 167,
-          "canBeShiny": true
-        },
-        {
-          "name": "Misdreavus",
-          "dex": 200,
-          "canBeShiny": true
-        },
-        {
-          "name": "Teddiursa",
-          "dex": 216,
-          "canBeShiny": true
-        },
-        {
-          "name": "Surskit",
-          "dex": 283,
-          "canBeShiny": true
-        },
-        {
-          "name": "Lunatone",
-          "dex": 337,
-          "canBeShiny": true
-        },
-        {
-          "name": "Elgyem",
-          "dex": 605,
-          "canBeShiny": true
-        },
-        {
-          "name": "Vullaby",
-          "dex": 629,
-          "canBeShiny": true
-        },
-        {
-          "name": "Rockruff",
-          "dex": 744,
-          "canBeShiny": true
-        },
-        {
-          "name": "Morelull",
-          "dex": 755,
-          "canBeShiny": true
-        },
-        {
-          "name": "Greavard",
-          "dex": 971,
-          "canBeShiny": true
-        },
-        {
-          "name": "Umbreon",
-          "dex": 197,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown A",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown L",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown R",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown T",
-          "dex": 201,
-          "canBeShiny": true
-        },
-        {
-          "name": "Unown U",
-          "dex": 201,
-          "canBeShiny": true
-        }
-      ],
-      "spawnGroups": [
-        {
-          "label": "Nächtliche wilde Begegnungen",
-          "pokemon": [
-            {
-              "name": "Alolan Rattata",
-              "dex": 19,
-              "canBeShiny": true
-            },
-            {
-              "name": "Clefairy",
-              "dex": 35,
-              "canBeShiny": true
-            },
-            {
-              "name": "Oddish",
-              "dex": 43,
-              "canBeShiny": true
-            },
-            {
-              "name": "Spinarak",
-              "dex": 167,
-              "canBeShiny": true
-            },
-            {
-              "name": "Misdreavus",
-              "dex": 200,
-              "canBeShiny": true
-            },
-            {
-              "name": "Teddiursa",
-              "dex": 216,
-              "canBeShiny": true
-            },
-            {
-              "name": "Surskit",
-              "dex": 283,
-              "canBeShiny": true
-            },
-            {
-              "name": "Lunatone",
-              "dex": 337,
-              "canBeShiny": true
-            },
-            {
-              "name": "Elgyem",
-              "dex": 605,
-              "canBeShiny": true
-            },
-            {
-              "name": "Vullaby",
-              "dex": 629,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rockruff",
-              "dex": 744,
-              "canBeShiny": true
-            },
-            {
-              "name": "Morelull",
-              "dex": 755,
-              "canBeShiny": true
-            },
-            {
-              "name": "Greavard",
-              "dex": 971,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "label": "Wild-Spawns",
-          "pokemon": [
-            {
-              "name": "Umbreon",
-              "dex": 197,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown A",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown L",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown R",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown T",
-              "dex": 201,
-              "canBeShiny": true
-            },
-            {
-              "name": "Unown U",
-              "dex": 201,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Nihilego",
-              "dex": 793,
-              "canBeShiny": true
-            },
-            {
-              "name": "Buzzwole",
-              "dex": 794,
-              "canBeShiny": true
-            },
-            {
-              "name": "Pheromosa",
-              "dex": 795,
-              "canBeShiny": true
-            },
-            {
-              "name": "Xurkitree",
-              "dex": 796,
-              "canBeShiny": true
-            },
-            {
-              "name": "Celesteela",
-              "dex": 797,
-              "canBeShiny": true
-            },
-            {
-              "name": "Kartana",
-              "dex": 798,
-              "canBeShiny": true
-            },
-            {
-              "name": "Guzzlord",
-              "dex": 799,
-              "canBeShiny": true
-            },
-            {
-              "name": "Stakataka",
-              "dex": 805,
-              "canBeShiny": true
-            },
-            {
-              "name": "Blacephalon",
-              "dex": 806,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Los Angeles 2027"
-    },
-    "minior-showers-eta-aquariids-2027": {
-      "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Minior (Meteor Form)",
-          "dex": null,
-          "canBeShiny": false
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Meteno-Schauer: Eta Aquariids 2027"
-    },
-    "season-25-daydream-destinations": {
-      "freeBonuses": [
-        "(Ab Pass-Rang 1) EP wurde durch das Aufsteigen einer Freundschaftsstufe erhöht",
-        "(Ab Pass-Rang 1) 2× Freundschaftsbonusschaden bei Raids",
-        "(Ab Pass-Rang 25) Erhöhte Beschränkungen für das Öffnen von Geschenken, den Empfang von Geschenken von PokéStop und Arena-Fotoscheiben sowie das Aufbewahren von Geschenken",
-        "(Ab Pass-Rang 50) 2× Täglicher Abenteuerrauch Dauer",
-        "(Ab Pass-Rang 75) EP und Sternenstaub durch Bruteier erhöht"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Dyna",
-          "pokemon": [
-            {
-              "name": "Alolan Sandshrew",
-              "dex": 27,
-              "canBeShiny": true
-            },
-            {
-              "name": "Slowpoke",
-              "dex": 79,
-              "canBeShiny": true
-            },
-            {
-              "name": "Corphish",
-              "dex": 341,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "tier": "G-Max",
-          "pokemon": [
-            {
-              "name": "Gigantamax Inteleon",
-              "dex": null,
-              "canBeShiny": true
-            },
-            {
-              "name": "Gigantamax Toxtricity",
-              "dex": 849,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [
-        {
-          "dist": "2 km",
-          "pokemon": [
-            {
-              "name": "Vulpix",
-              "dex": 37,
-              "canBeShiny": true
-            },
-            {
-              "name": "Elekid",
-              "dex": 239,
-              "canBeShiny": true
-            },
-            {
-              "name": "Magby",
-              "dex": 240,
-              "canBeShiny": true
-            },
-            {
-              "name": "Azurill",
-              "dex": 298,
-              "canBeShiny": true
-            },
-            {
-              "name": "Swablu",
-              "dex": 333,
-              "canBeShiny": true
-            },
-            {
-              "name": "Larvesta",
-              "dex": 636,
-              "canBeShiny": true
-            },
-            {
-              "name": "Yamper",
-              "dex": 835,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "dist": "5 km",
-          "pokemon": [
-            {
-              "name": "Lickitung",
-              "dex": 108,
-              "canBeShiny": true
-            },
-            {
-              "name": "Munchlax",
-              "dex": 446,
-              "canBeShiny": true
-            },
-            {
-              "name": "Larvesta",
-              "dex": 636,
-              "canBeShiny": true
-            },
-            {
-              "name": "Snom",
-              "dex": 872,
-              "canBeShiny": true
-            },
-            {
-              "name": "Indeedee (Male)",
-              "dex": 876,
-              "canBeShiny": true
-            },
-            {
-              "name": "Indeedee (Female)",
-              "dex": 876,
-              "canBeShiny": true
-            },
-            {
-              "name": "Flittle",
-              "dex": 955,
-              "canBeShiny": false
-            },
-            {
-              "name": "Tyrogue",
-              "dex": 236,
-              "canBeShiny": true
-            },
-            {
-              "name": "Happiny",
-              "dex": 440,
-              "canBeShiny": true
-            },
-            {
-              "name": "Maschiff",
-              "dex": 942,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "dist": "7 km",
-          "pokemon": [
-            {
-              "name": "Alolan Diglett",
-              "dex": 50,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Meowth",
-              "dex": 52,
-              "canBeShiny": true
-            },
-            {
-              "name": "Alolan Geodude",
-              "dex": 74,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Corsola",
-              "dex": 222,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Zigzagoon",
-              "dex": 263,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Darumaka",
-              "dex": 554,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Stunfisk",
-              "dex": 618,
-              "canBeShiny": false
-            },
-            {
-              "name": "Hisuian Growlithe",
-              "dex": 58,
-              "canBeShiny": true
-            },
-            {
-              "name": "Galarian Slowpoke",
-              "dex": 79,
-              "canBeShiny": true
-            },
-            {
-              "name": "Hisuian Sneasel",
-              "dex": 215,
-              "canBeShiny": true
-            },
-            {
-              "name": "Basculin (White Striped)",
-              "dex": 550,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "dist": "10 km",
-          "pokemon": [
-            {
-              "name": "Dratini",
-              "dex": 147,
-              "canBeShiny": true
-            },
-            {
-              "name": "Larvesta",
-              "dex": 636,
-              "canBeShiny": true
-            },
-            {
-              "name": "Honedge",
-              "dex": 679,
-              "canBeShiny": true
-            },
-            {
-              "name": "Goomy",
-              "dex": 704,
-              "canBeShiny": true
-            },
-            {
-              "name": "Charcadet",
-              "dex": 935,
-              "canBeShiny": true
-            },
-            {
-              "name": "Tinkatink",
-              "dex": 957,
-              "canBeShiny": true
-            },
-            {
-              "name": "Gible",
-              "dex": 443,
-              "canBeShiny": true
-            },
-            {
-              "name": "Drampa",
-              "dex": 780,
-              "canBeShiny": true
-            },
-            {
-              "name": "Frigibax",
-              "dex": 996,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "research": [],
-      "titleDe": "Daydream-Reiseziele"
-    },
-    "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition, Meisterliga: Mega Edition und Mega Catch Cup: Superliga Edition | Daydream-Reiseziele"
-    },
-    "gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Meisterliga: Mega Edition, Mega Catch Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
-    },
-    "minior-showers-perseids-2027": {
-      "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Minior (Meteor Form)",
-          "dex": null,
-          "canBeShiny": false
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Meteno-Schauer: Perseiden 2027"
-    },
-    "minior-showers-southern-delta-aquariids-2027": {
-      "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Minior (Meteor Form)",
-          "dex": null,
-          "canBeShiny": false
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleDe": "Meteno-Schauer: Süddelta-Aquariiden 2027"
     }
   }
 }
