@@ -8774,11 +8774,20 @@
             if (rawResolved) {
                 const parsed = JSON.parse(rawResolved);
                 if (parsed && typeof parsed === 'object') {
+                    let purgedPoisoned = false;
                     Object.entries(parsed).forEach(([k, v]) => {
                         if (typeof k === 'string' && typeof v === 'string') {
+                            // Alte vergiftete Mappings (männlich -> weiblich) automatisch bereinigen
+                            if (!k.includes('/female/') && v.includes('/female/')) {
+                                purgedPoisoned = true;
+                                return;
+                            }
                             SPRITE_RESOLVED_URL.set(k, v);
                         }
                     });
+                    if (purgedPoisoned) {
+                        localStorage.setItem(SPRITE_RESOLVED_LS_KEY, JSON.stringify(Object.fromEntries(SPRITE_RESOLVED_URL.entries())));
+                    }
                 }
             }
         } catch (e) {}
@@ -8981,16 +8990,18 @@
         function onSpriteImgLoad(imgEl, origUrl) {
             if (!imgEl) return;
             if (imgEl.parentElement) imgEl.parentElement.classList.add('is-loaded');
+            const effectiveOrig = imgEl.getAttribute('data-orig-src') || origUrl || '';
             const finalSrc = imgEl.currentSrc || imgEl.getAttribute('src') || '';
-            if (origUrl) SPRITE_MEM_LOADED.add(origUrl);
+            if (effectiveOrig) SPRITE_MEM_LOADED.add(effectiveOrig);
             if (finalSrc) SPRITE_MEM_LOADED.add(finalSrc);
-            if (origUrl && finalSrc && !finalSrc.startsWith('blob:') && finalSrc !== origUrl) {
-                if (SPRITE_RESOLVED_URL.get(origUrl) !== finalSrc) {
-                    SPRITE_RESOLVED_URL.set(origUrl, finalSrc);
+            const isCrossGenderPoison = effectiveOrig && finalSrc && !effectiveOrig.includes('/female/') && finalSrc.includes('/female/');
+            if (effectiveOrig && finalSrc && !finalSrc.startsWith('blob:') && finalSrc !== effectiveOrig && !isCrossGenderPoison) {
+                if (SPRITE_RESOLVED_URL.get(effectiveOrig) !== finalSrc) {
+                    SPRITE_RESOLVED_URL.set(effectiveOrig, finalSrc);
                     persistSpriteResolvedMap();
                 }
             }
-            const persistTarget = (!finalSrc.startsWith('blob:') && finalSrc) ? finalSrc : origUrl;
+            const persistTarget = (!finalSrc.startsWith('blob:') && finalSrc) ? finalSrc : effectiveOrig;
             if (persistTarget && !SPRITE_BLOB_URLS.has(persistTarget)) {
                 if (typeof requestIdleCallback === 'function') {
                     requestIdleCallback(() => saveSpriteBlobToIdb(persistTarget), { timeout: 2500 });
@@ -16338,10 +16349,26 @@
                 const img = spriteWrap.querySelector('img');
                 if (img && spriteId) {
                     const nextUrl = getSpriteUrlById(spriteId, isShiny, fallbackDex, isFemale);
+                    const fb1Url = getFallbackSpriteUrlById(spriteId, fallbackDex, isShiny, isFemale);
+                    const fb2Url = getSpriteUrlById(spriteId, false, fallbackDex, false);
                     const { src } = getCachedSpriteSrc(nextUrl);
                     delete img.dataset.fb1;
                     delete img.dataset.fb2;
+                    if (img.parentElement) img.parentElement.classList.remove('is-error');
                     img.setAttribute('data-orig-src', nextUrl);
+                    img.onload = function () { onSpriteImgLoad(this, nextUrl); };
+                    img.onerror = function () {
+                        if (!this.dataset.fb1) {
+                            this.dataset.fb1 = '1';
+                            this.src = SPRITE_BLOB_URLS.get(fb1Url) || fb1Url;
+                        } else if ((isShiny || isFemale) && !this.dataset.fb2) {
+                            this.dataset.fb2 = '1';
+                            this.src = SPRITE_BLOB_URLS.get(fb2Url) || fb2Url;
+                        } else {
+                            this.onerror = null;
+                            if (this.parentElement) this.parentElement.classList.add('is-error');
+                        }
+                    };
                     img.src = src;
                 }
                 const femaleBadge = document.getElementById('fsSpriteFemaleBadge');
