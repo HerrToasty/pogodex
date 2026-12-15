@@ -573,6 +573,12 @@ function parseLeekDuckHtml(html) {
         result.featuredMoves.push(...parsedMoves);
       }
     } else if (/bonus|ticket|pass|deluxe|add-?on|feature/.test(secKey)) {
+      if (/feature/.test(secKey) && /\b(?:Fast|Charged)\s+Attack\b/i.test(body)) {
+        const parsedMoves = parseMovesFromSection(body);
+        if (parsedMoves.length > 0) {
+          result.featuredMoves.push(...parsedMoves);
+        }
+      }
       const DELUXE_LEAD_RE = /\b(optional\s+us?\$|optional\s+paid|us?\$[\d.,]+\s+ticket|paid\s+ticket|paid\s+(?:timed|special)\s+research(?:\s+ticket)?|event\s+ticket|ticketed\s+bonus|go\s+pass\s+deluxe|upgrade\s+to\s+(?:the\s+)?go\s+pass\s+deluxe|purchase\s+a\s+ticket|for\s+us?\$[\d.,]+)\b/i;
       const FREE_LEAD_RE = /\b(complete\s+pass\s+tasks\s+to\s+rank\s+up|the\s+event\s+go\s+pass\s+features|reach\s+major\s+milestones\s+on\s+your\s+go\s+pass|free\s+(?:go\s+pass|version|track)|all\s+trainers\s+will\s+(?:receive|enjoy))\b/i;
       const TIER_TITLE_RE = /^tier\s+\d+|rank\s+\d+/i;

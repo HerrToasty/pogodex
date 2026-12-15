@@ -1263,13 +1263,49 @@
       "titleDe": "Plusle und Minun Rampenlicht-Stunde"
     },
     "january-communitydayclassic2027": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Erhöhte Spawns",
+        "3× Fang-EP",
+        "3 Std. Rauch*",
+        "1 Std. Lockmodule**"
+      ],
       "deluxeBonuses": [],
-      "spawns": [],
+      "spawns": [
+        {
+          "name": "Treecko",
+          "dex": 252,
+          "canBeShiny": true
+        }
+      ],
+      "featuredMoves": [
+        {
+          "pokemon": "Sceptile",
+          "dex": 254,
+          "move": "Flora-Statue",
+          "moveType": "Pflanze",
+          "moveKind": "charged",
+          "method": "evolve"
+        }
+      ],
       "raids": [],
       "eggs": [],
-      "research": [],
-      "titleDe": "Januar Community Day Classic"
+      "research": [
+        "Fange 3 Geckarbor POSSIBLE REWARDS Treecko Max CP 451 Min CP 417",
+        "Fange 5 Pokémon im Team REWARD Treecko Max CP 451 Min CP 417",
+        "Fange 50 Pokémon REWARD Treecko Max CP 451 Min CP 417",
+        "Geckarbor Community Day Classic (1/3): Fange 3 Pokémon",
+        "Geckarbor Community Day Classic (1/3): Fange 5 Pokémon",
+        "Geckarbor Community Day Classic (1/3): Fange 10 Pokémon",
+        "Geckarbor Community Day Classic (1/3): Lande 7 gute Würfe",
+        "Geckarbor Community Day Classic (1/3): Lande 5 großartige Würfe",
+        "Geckarbor Community Day Classic (1/3): Lande 5 Curveball-Würfe",
+        "Geckarbor Community Day Classic (2/3): Setze 3 Beeren beim Fangen von Pokémon ein",
+        "Geckarbor Community Day Classic (2/3): Setze 5 Beeren beim Fangen von Pokémon ein",
+        "Geckarbor Community Day Classic (2/3): Setze 7 Beeren beim Fangen von Pokémon ein",
+        "Geckarbor Community Day Classic (3/3): Drehe 3 PokéStops oder Arenen",
+        "Geckarbor Community Day Classic (3/3): Erkunde 1 km"
+      ],
+      "titleDe": "Geckarbor Community Day Classic"
     },
     "new-years-2027": {
       "freeBonuses": [
