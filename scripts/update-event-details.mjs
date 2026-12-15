@@ -1157,6 +1157,8 @@ function postCleanGermanText(text) {
     .replace(/\b(?:von\s+Spinning|durch\s+das\s+Drehen\s+von)\s+Gym\s+Photo\s+Discs\b/gi, 'beim Drehen der Fotoscheiben von Arenen')
     .replace(/\bdurch\s+das\s+Drehen\s+von\s+Pok[eé]Stop-\s+und\s+Gym-Foto-Discs\b/gi, 'beim Drehen von PokéStop- und Arena-Fotoscheiben')
     .replace(/\bGym-Foto-Discs\b/gi, 'Arena-Fotoscheiben')
+    .replace(/\bFitnessstudios\b/gi, 'Arenen')
+    .replace(/\bFitnessstudio\b/gi, 'Arena')
     .replace(/\bim\s+5-Sterne-Hotel\s+Raid-Kämpfe\b/gi, 'in 5-Sterne-Raids')
     .replace(/\bim\s+5-Sterne-Raid-Kämpfe\b/gi, 'in 5-Sterne-Raids')
     .replace(/\bKleinere\s+Schauer:/gi, 'Meteno-Schauer:')
