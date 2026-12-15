@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: update-event-details
+  cancel-in-progress: false
+
 jobs:
   update-event-details:
     runs-on: ubuntu-latest
@@ -33,4 +37,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/event-details.json
           git commit -m "chore(events): auto-update LeekDuck event details"
+          git pull --rebase origin main
           git push
