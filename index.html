@@ -22805,7 +22805,9 @@
             const rawSpawns = Array.isArray(scraped?.spawns) && scraped.spawns.length > 0
                 ? scraped.spawns
                 : (Array.isArray(ev.featuredEntries)
-                    ? ev.featuredEntries.filter(fp => !/raid/i.test(fp.role || '')).map(fp => ({ name: fp.name, dex: fp.dex, canBeShiny: fp.canBeShiny }))
+                    ? ev.featuredEntries
+                        .filter(fp => !/raid|shiny|ei/i.test(fp.role || ''))
+                        .map(fp => ({ name: fp.name, dex: fp.dex, canBeShiny: fp.canBeShiny }))
                     : []);
 
             const spawns = [];
@@ -22834,20 +22836,27 @@
 
             const research = [];
             const seenR = new Set();
+            const hasScrapedResearch = Array.isArray(scraped?.research) && scraped.research.length > 0;
             const researchSource = [
-                ...(Array.isArray(scraped?.research) && scraped.research.length > 0
+                ...(hasScrapedResearch
                     ? scraped.research
                     : (Array.isArray(ev.researchTasks) ? ev.researchTasks : [])),
                 ...passTasksFromBonuses
             ];
             researchSource.forEach(t => {
-                const clean = String(t || '').trim();
-                if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return;
+                const rawLine = String(t || '').trim();
+                if (!rawLine || /^\?{2,}\s+REWARD/i.test(rawLine)) return;
+                const clean = hasScrapedResearch
+                    ? localizeEventPokemonNamesDe(rawLine)
+                    : translateEventResearchTaskToGerman(rawLine);
+                if (!clean) return;
                 const k = clean.toLowerCase();
                 if (!seenR.has(k)) { seenR.add(k); research.push(clean); }
             });
 
-            const disclaimers = Array.isArray(ev.disclaimers) ? ev.disclaimers : [];
+            const disclaimers = (Array.isArray(ev.disclaimers) ? ev.disclaimers : [])
+                .map(d => translateEventDisclaimerToGerman(d))
+                .filter(Boolean);
             const hasDetails = freeBonuses.length > 0 || deluxeBonuses.length > 0 || spawns.length > 0 || spawnGroups.length > 0 || featuredMoves.length > 0 || raids.length > 0 || eggs.length > 0 || research.length > 0 || disclaimers.length > 0;
 
             return { freeBonuses, deluxeBonuses, spawns, spawnGroups, featuredMoves, raids, eggs, research, disclaimers, hasDetails };
@@ -24431,6 +24440,8 @@
             let s = String(rawText || '').trim();
             if (!s) return '';
             const replacements = [
+                [/\bIncreased Spawns\b/gi, 'Erhöhte Spawns'],
+                [/\bDaily Adventure Incense\b/gi, 'Täglicher Abenteuerrauch'],
                 [/\bCatch Stardust\b/gi, 'Fang-Sternenstaub'],
                 [/\bCatch XP\b/gi, 'Fang-EP'],
                 [/\bCatch Candy\b/gi, 'Fang-Bonbons'],
@@ -24442,10 +24453,14 @@
                 [/\bHatch Candy\b/gi, 'Schlüpf-Bonbons'],
                 [/\bHatch Distance\b/gi, 'Schlüpf-Distanz'],
                 [/\bLure Modules?\b/gi, 'Lockmodule'],
+                [/\bLures\b/gi, 'Lockmodule'],
                 [/\bIncense\b/gi, 'Rauch'],
                 [/\bSpecial Trades?\b/gi, 'Spezialtausche'],
+                [/\bTrades? made will require (\d+)% less Stardust\b/gi, 'Tausche kosten $1 % weniger Sternenstaub'],
                 [/\bPhotobomb encounters?\b/gi, 'Schnappschuss-Begegnungen'],
                 [/\bUp to (\d+)\b/gi, 'Bis zu $1'],
+                [/\bUp to two\b/gi, 'Bis zu zwei'],
+                [/\bUp to three\b/gi, 'Bis zu drei'],
                 [/\b(\d+)-hour\b/gi, '$1 Std.'],
                 [/\bduration\b/gi, 'Dauer'],
                 [/\bStardust\b/gi, 'Sternenstaub'],
@@ -24455,7 +24470,96 @@
                 [/\b1\/4\b/g, '¼']
             ];
             replacements.forEach(([re, rep]) => { s = s.replace(re, rep); });
-            return s;
+            return localizeEventPokemonNamesDe(s);
+        }
+
+        function translateEventResearchTaskToGerman(rawText) {
+            let s = String(rawText || '').trim();
+            if (!s) return '';
+            const translateClause = (part) => {
+                let c = String(part || '').trim();
+                const rules = [
+                    [/^Catch (\d+) Pok[eé]mon while in a [Pp]arty$/i, 'Fange $1 Pokémon im Team'],
+                    [/^Catch (\d+) (.+?) Pok[eé]mon$/i, 'Fange $1 $2-Pokémon'],
+                    [/^Catch (\d+) (.+)$/i, 'Fange $1 $2'],
+                    [/^Make (\d+) Nice Curveball Throws?(?: in a row)?$/i, 'Lande $1 gute Curveball-Würfe'],
+                    [/^Make (\d+) Great Curveball Throws?(?: in a row)?$/i, 'Lande $1 großartige Curveball-Würfe'],
+                    [/^Make (\d+) Excellent Curveball Throws?(?: in a row)?$/i, 'Lande $1 fabelhafte Curveball-Würfe'],
+                    [/^Make (\d+) Nice Throws?$/i, 'Lande $1 gute Würfe'],
+                    [/^Make (\d+) Great Throws?$/i, 'Lande $1 großartige Würfe'],
+                    [/^Make (\d+) Excellent Throws?$/i, 'Lande $1 fabelhafte Würfe'],
+                    [/^Make (\d+) Curveball Throws?$/i, 'Lande $1 Curveball-Würfe'],
+                    [/^Use (\d+) Berries to help catch Pok[eé]mon$/i, 'Setze $1 Beeren beim Fangen von Pokémon ein'],
+                    [/^Use (\d+) Pinap Berries to help catch Pok[eé]mon$/i, 'Setze $1 Sananabeeren beim Fangen von Pokémon ein'],
+                    [/^Use (\d+) Razz Berries to help catch Pok[eé]mon$/i, 'Setze $1 Himmihbeeren beim Fangen von Pokémon ein'],
+                    [/^Power up Pok[eé]mon (\d+) times$/i, 'Gib Pokémon $1 Power-ups'],
+                    [/^Evolve (\d+) (.+)$/i, 'Entwickle $1 $2'],
+                    [/^Transfer (\d+) Pok[eé]mon$/i, 'Verschicke $1 Pokémon'],
+                    [/^Spin (\d+) Pok[eé]Stops? or Gyms?$/i, 'Drehe $1 PokéStops oder Arenen'],
+                    [/^Spin (\d+) Pok[eé]Stops?$/i, 'Drehe $1 PokéStops'],
+                    [/^Explore (\d+(?:[.,]\d+)?)\s*km$/i, 'Erkunde $1 km'],
+                    [/^Walk (\d+(?:[.,]\d+)?)\s*km$/i, 'Laufe $1 km'],
+                    [/^Hatch (\d+) Eggs?$/i, 'Brüte $1 Eier aus'],
+                    [/^Send (\d+) Gifts? to friends$/i, 'Sende $1 Geschenke an Freunde'],
+                    [/^Send (\d+) Gifts?$/i, 'Sende $1 Geschenke'],
+                    [/^Take (\d+) snapshots? of wild Pok[eé]mon$/i, 'Mache $1 Schnappschüsse von wilden Pokémon'],
+                    [/^Take a snapshot of (.+)$/i, 'Mache einen Schnappschuss von $1'],
+                    [/^Earn (\d+) Cand(?:y|ies) walking with your buddy$/i, 'Verdiene $1 Bonbons beim Spazieren mit deinem Kumpel'],
+                    [/^Earn (\d+) hearts? with your buddy$/i, 'Verdiene $1 Herzen mit deinem Kumpel'],
+                    [/^Win (\d+) Raids?$/i, 'Gewinne $1 Raids'],
+                    [/^Win a Raid$/i, 'Gewinne einen Raid'],
+                    [/^Complete (\d+) Field Research tasks?$/i, 'Schließe $1 Feldforschungen ab'],
+                    [/^Claim Reward!?$/i, 'Belohnung abholen']
+                ];
+                for (const [re, rep] of rules) {
+                    if (re.test(c)) {
+                        c = c.replace(re, rep);
+                        break;
+                    }
+                }
+                return localizeEventPokemonNamesDe(c);
+            };
+
+            const colonIdx = s.indexOf(': ');
+            if (colonIdx > 0 && colonIdx < 70) {
+                const head = localizeEventPokemonNamesDe(s.slice(0, colonIdx));
+                const body = translateClause(s.slice(colonIdx + 2));
+                return `${head}: ${body}`;
+            }
+            return translateClause(s);
+        }
+
+        function translateEventDisclaimerToGerman(rawText) {
+            let s = String(rawText || '').replace(/\s+/g, ' ').trim();
+            if (!s) return '';
+            const to24h = (hRaw, mRaw, ap) => {
+                let h = Number(hRaw);
+                const m = mRaw || '00';
+                const low = String(ap || '').toLowerCase().replace(/\./g, '');
+                if (low === 'pm' && h < 12) h += 12;
+                if (low === 'am' && h === 12) h = 0;
+                return `${String(h).padStart(2, '0')}:${m}`;
+            };
+            s = s.replace(/(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)\s+to\s+(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)\s+local time/gi,
+                (_, h1, m1, ap1, h2, m2, ap2) => `${to24h(h1, m1, ap1)} bis ${to24h(h2, m2, ap2)} Uhr Ortszeit`);
+            const replacements = [
+                [/Incense activated during the event lasts for three hours\.\s*This excludes Daily Adventure Incense\.?/gi,
+                    'Während des Events aktivierter Rauch hält 3 Stunden an (ausgenommen Täglicher Abenteuerrauch).'],
+                [/The three-hour Incense bonus excludes Daily Adventure Incense\.?/gi,
+                    'Der 3-stündige Rauch-Bonus gilt nicht für den Täglichen Abenteuerrauch.'],
+                [/The one-hour Lure Module bonus runs from /gi,
+                    'Der 1-stündige Lockmodul-Bonus läuft von '],
+                [/While most bonuses are only active/gi,
+                    'Während die meisten Boni nur aktiv sind'],
+                [/these bonuses will be active from/gi,
+                    'sind diese Boni aktiv von'],
+                [/Daily Adventure Incense/gi, 'Täglicher Abenteuerrauch'],
+                [/Lure Modules?/gi, 'Lockmodule'],
+                [/\bIncense\b/gi, 'Rauch'],
+                [/\blocal time\b/gi, 'Ortszeit']
+            ];
+            replacements.forEach(([re, rep]) => { s = s.replace(re, rep); });
+            return localizeEventPokemonNamesDe(s);
         }
 
         const GENERIC_EVENT_BONUS_LABELS = new Set([
