@@ -22609,32 +22609,107 @@
             `;
         }
 
+        function localizeEventItemNameDe(rawName, qtyNum = 1) {
+            let s = String(rawName || '').replace(/\s+/g, ' ').trim();
+            if (!s) return '';
+            const plural = Number(qtyNum) > 1;
+            const map = [
+                [/^Great\s+Balls?$/i, plural ? 'Superbälle' : 'Superball'],
+                [/^Ultra\s+Balls?$/i, plural ? 'Hyperbälle' : 'Hyperball'],
+                [/^Pok[eé]\s*Balls?$/i, plural ? 'Pokébälle' : 'Pokéball'],
+                [/^Master\s+Balls?$/i, plural ? 'Meisterbälle' : 'Meisterball'],
+                [/^Premier\s+Balls?$/i, plural ? 'Premierbälle' : 'Premierball'],
+                [/^Silver\s+Pinap\s+Berr(?:y|ies)$/i, plural ? 'Silberne Sananabeeren' : 'Silberne Sananabeere'],
+                [/^Golden\s+Razz\s+Berr(?:y|ies)$/i, plural ? 'Goldene Himmihbeeren' : 'Goldene Himmihbeere'],
+                [/^Pinap\s+Berr(?:y|ies)$/i, plural ? 'Sananabeeren' : 'Sananabeere'],
+                [/^Razz\s+Berr(?:y|ies)$/i, plural ? 'Himmihbeeren' : 'Himmihbeere'],
+                [/^Nanab\s+Berr(?:y|ies)$/i, plural ? 'Nanabbeeren' : 'Nanabbeere'],
+                [/^Stardust$/i, 'Sternenstaub'],
+                [/^Rare\s+Cand(?:y|ies)\s*XL$/i, plural ? 'Sonderbonbons-XL' : 'Sonderbonbon-XL'],
+                [/^Rare\s+Cand(?:y|ies)$/i, plural ? 'Sonderbonbons' : 'Sonderbonbon'],
+                [/^Charged\s+TMs?$/i, plural ? 'Lade-TMs' : 'Lade-TM'],
+                [/^Fast\s+TMs?$/i, plural ? 'Sofort-TMs' : 'Sofort-TM'],
+                [/^Lucky\s+Eggs?$/i, plural ? 'Glücks-Eier' : 'Glücks-Ei'],
+                [/^Star\s+Pieces?$/i, plural ? 'Sternenstücke' : 'Sternenstück'],
+                [/^Incense$/i, 'Rauch'],
+                [/^Lure\s+Modules?$/i, plural ? 'Lockmodule' : 'Lockmodul'],
+                [/^Premium\s+Battle\s+Pass(?:es)?$/i, plural ? 'Premium-Kampf-Pässe' : 'Premium-Kampf-Pass'],
+                [/^Rocket\s+Radars?$/i, 'Rocket-Radar']
+            ];
+            for (const [re, rep] of map) {
+                if (re.test(s)) return rep;
+            }
+            return s
+                .replace(/\bGreat\s+Balls\b/gi, 'Superbälle')
+                .replace(/\bGreat\s+Ball\b/gi, plural ? 'Superbälle' : 'Superball')
+                .replace(/\bUltra\s+Balls\b/gi, 'Hyperbälle')
+                .replace(/\bUltra\s+Ball\b/gi, plural ? 'Hyperbälle' : 'Hyperball')
+                .replace(/\bPok[eé]\s+Balls\b/gi, 'Pokébälle')
+                .replace(/\bPok[eé]\s+Ball\b/gi, plural ? 'Pokébälle' : 'Pokéball');
+        }
+
         function formatEventResearchLineHtml(rawLine, uidPrefix = 'res') {
             const clean = String(rawLine || '').replace(/\s+/g, ' ').trim();
             if (!clean || /^\?{2,}\s+REWARD/i.test(clean)) return '';
             const m = clean.match(/^(.+?)\s+(?:POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
             if (!m) {
-                return `<li class="flex items-start gap-1.5"><span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(clean, 'w-4 h-4')}</span></li>`;
+                const normClean = clean
+                    .replace(/\bGreat\s+Balls\b/gi, 'Superbälle')
+                    .replace(/\bGreat\s+Ball\b/gi, 'Superball')
+                    .replace(/\bUltra\s+Balls\b/gi, 'Hyperbälle')
+                    .replace(/\bUltra\s+Ball\b/gi, 'Hyperball');
+                return `<li class="flex items-start gap-1.5"><span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span><span class="leading-relaxed">${formatEventTextWithItemIconsHtml(normClean, 'w-4 h-4')}</span></li>`;
             }
             const task = m[1].trim();
             let rewardRaw = m[2].trim();
             // Entferne doppelte führende Mengen (z. B. "×25 Slowbro Mega Energy ×25")
             rewardRaw = rewardRaw.replace(/^[×x]\d+\s+/i, '');
 
-            // 1) Begegnungs-Belohnungen mit Max/Min CP -> klickbare Pokémon-Kacheln rendern
+            // 1) Begegnungs-Belohnungen mit Max/Min CP -> klickbare Pokémon-Kacheln + ggf. nachgestellte Item-Belohnungen sauber getrennt rendern
             if (/Max CP\s+\d+/i.test(rewardRaw)) {
-                const names = rewardRaw
-                    .split(/\s*Max CP\s+\d+\s*Min CP\s+\d+\s*/i)
-                    .map(s => s.trim())
-                    .filter(Boolean);
-                if (names.length > 0) {
-                    const tilesHtml = names.map((nm, idx) => renderEventMiniStageTile({ name: nm }, `${uidPrefix}_pk_${idx}`)).join('');
+                const encRe = /(.+?)\s+Max CP\s+\d+\s+Min CP\s+\d+/gi;
+                const pokeNames = [];
+                let lastEnd = 0;
+                let em;
+                while ((em = encRe.exec(rewardRaw)) !== null) {
+                    const nm = em[1].trim().replace(/^(?:(?:\+\d+|[×x]\d+)\s+)+/i, '').trim();
+                    if (nm) pokeNames.push(nm);
+                    lastEnd = encRe.lastIndex;
+                }
+                const trailingRaw = rewardRaw
+                    .slice(lastEnd)
+                    .replace(/(?:^|\s)\+\d+(?=\s|$)/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+
+                const trailingItems = [];
+                if (trailingRaw) {
+                    const itemRe = /[×x](\d+(?:[.,]\d+)?)\s+(.+?)(?:\s+[×x]\1)?(?=\s+[×x]\d+|$)/gi;
+                    let im;
+                    while ((im = itemRe.exec(trailingRaw)) !== null) {
+                        const qtyStr = im[1];
+                        const qtyNum = Number(String(qtyStr).replace(/[.,]/g, '')) || 1;
+                        const itemDe = localizeEventItemNameDe(im[2], qtyNum);
+                        if (itemDe) trailingItems.push(`${qtyStr} ${itemDe}`);
+                    }
+                    if (trailingItems.length === 0) {
+                        const fallbackDe = localizeEventItemNameDe(trailingRaw, 2);
+                        if (fallbackDe) trailingItems.push(fallbackDe);
+                    }
+                }
+
+                if (pokeNames.length > 0) {
+                    const tilesHtml = pokeNames.map((nm, idx) => renderEventMiniStageTile({ name: nm }, `${uidPrefix}_pk_${idx}`)).join('');
+                    const itemsHtml = trailingItems.length > 0
+                        ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-semibold">${trailingItems.map(it => `<span class="inline-flex items-center gap-1">${formatEventTextWithItemIconsHtml(it, 'w-4 h-4')}</span>`).join('<span class="opacity-40">·</span>')}</div>`
+                        : '';
                     return `
                         <li class="flex items-start gap-1.5">
                             <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0 mt-0.5">&bull;</span>
                             <div class="min-w-0 flex-1 space-y-1.5">
                                 <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
                                 <div class="flex flex-wrap gap-2">${tilesHtml}</div>
+                                ${itemsHtml}
                             </div>
                         </li>
                     `;
@@ -22726,7 +22801,11 @@
                 .replace(/\bOrigin\s+Forme\b/gi, 'Urform')
                 .replace(/\bzum\s+Fangen\b/gi, 'beim Fangen')
                 .replace(/\bFitnessstudios\b/gi, 'Arenen')
-                .replace(/\bFitnessstudio\b/gi, 'Arena');
+                .replace(/\bFitnessstudio\b/gi, 'Arena')
+                .replace(/\bGreat\s+Balls\b/gi, 'Superbälle')
+                .replace(/\bGreat\s+Ball\b/gi, 'Superball')
+                .replace(/\bUltra\s+Balls\b/gi, 'Hyperbälle')
+                .replace(/\bUltra\s+Ball\b/gi, 'Hyperball');
         }
 
         function buildMergedEventDetails(ev) {
