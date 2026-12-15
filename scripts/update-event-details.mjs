@@ -1426,17 +1426,36 @@ async function main() {
 
   await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
 
+  // Deterministische Key-Sortierung, damit asynchrone Worker-Reihenfolge keine unnötigen Diffs erzeugt
+  const sortedEventsMap = Object.fromEntries(
+    Object.entries(eventsMap).sort(([a], [b]) => a.localeCompare(b))
+  );
+
   // Cache auf max. 800 Einträge begrenzen, damit die JSON kompakt bleibt
   const cacheEntries = Object.entries(translationCache);
   const trimmedCache = Object.fromEntries(cacheEntries.slice(-800));
+
+  // Wenn sich an den Event-Daten inhaltlich nichts geändert hat, Datei unverändert lassen (kein Noise-Commit)
+  if (fs.existsSync(OUT_PATH)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(OUT_PATH, 'utf8'));
+      const prevSortedEvents = prev?.events && typeof prev.events === 'object'
+        ? Object.fromEntries(Object.entries(prev.events).sort(([a], [b]) => a.localeCompare(b)))
+        : null;
+      if (prevSortedEvents && JSON.stringify(prevSortedEvents) === JSON.stringify(sortedEventsMap)) {
+        console.log(`No content changes in ${Object.keys(sortedEventsMap).length} event details – skipping write.`);
+        return;
+      }
+    } catch {}
+  }
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   const payload = {
     updatedAt: new Date().toISOString(),
     source: 'leekduck+scrapedduck+de',
-    count: Object.keys(eventsMap).length,
+    count: Object.keys(sortedEventsMap).length,
     translations: trimmedCache,
-    events: eventsMap
+    events: sortedEventsMap
   };
   fs.writeFileSync(OUT_PATH, JSON.stringify(payload, null, 2) + '\n', 'utf8');
   console.log(`Wrote ${payload.count} event details (${scrapedOk} LeekDuck pages parsed, ${Object.keys(trimmedCache).length} DE translations cached) -> ${OUT_PATH}`);
