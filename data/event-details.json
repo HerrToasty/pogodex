@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-16T15:25:39.802Z",
+  "updatedAt": "2026-12-16T23:04:55.248Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 82,
+  "count": 79,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -759,21 +759,6 @@
       "titleEn": "Great League: Mega Edition and Master League | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
-    "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
-      "freeBonuses": [
-        "Die Superliga: Mega Edition und der Mountain Cup: Superliga Edition laufen ab dem 8. Dezember 2026 um 13:00 Uhr. bis 15. Dezember 2026, 13:00 Uhr PT.",
-        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
-        "Mega-entwickelte Pokémon sind erlaubt.",
-        "Teilnahmeberechtigt sind nur Fels-, Boden-, Eis- und Stahl-Typ-Pokémon."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Great League: Mega Edition and Mountain Cup: Great League Edition | Daydream Destinations",
-      "titleDe": "Superliga: Mega Edition und Mountain Cup: Superliga Edition | Daydream-Reiseziele"
-    },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
       "freeBonuses": [
         "Die Superliga: Mega Edition, die Hyperliga: Mega Edition, die Meisterliga: Mega Edition und der Mega Catch Cup: Superliga Edition laufen ab dem 23. Februar 2027 um 13:00 Uhr. bis 2. März 2027, 13:00 Uhr PT.",
@@ -1315,27 +1300,6 @@
       "titleEn": "Mega Falinks in Mega Raids",
       "titleDe": "Mega-Legios in Mega-Raids"
     },
-    "mega-gengar-in-mega-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Mega Gengar",
-              "dex": 94,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Mega Gengar in Mega Raids",
-      "titleDe": "Mega-Gengar in Mega-Raids"
-    },
     "mega-glalie-in-mega-raids-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1703,62 +1667,6 @@
       ],
       "titleEn": "New Year's 2027",
       "titleDe": "Neujahr 2027"
-    },
-    "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Latias",
-              "dex": 380,
-              "canBeShiny": true
-            },
-            {
-              "name": "Latios",
-              "dex": 381,
-              "canBeShiny": true
-            },
-            {
-              "name": "Heatran",
-              "dex": 485,
-              "canBeShiny": true
-            },
-            {
-              "name": "Cobalion",
-              "dex": 638,
-              "canBeShiny": true
-            },
-            {
-              "name": "Terrakion",
-              "dex": 639,
-              "canBeShiny": true
-            },
-            {
-              "name": "Virizion",
-              "dex": 640,
-              "canBeShiny": true
-            },
-            {
-              "name": "Regieleki",
-              "dex": 894,
-              "canBeShiny": true
-            },
-            {
-              "name": "Regidrago",
-              "dex": 895,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Pokémon Champions Celebration 5-star Raid Battles",
-      "titleDe": "Pokémon Champions Celebration 5-Sterne Raid-Kämpfe"
     },
     "pokemon-champions-celebration-event-2026": {
       "freeBonuses": [
