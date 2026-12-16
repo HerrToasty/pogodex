@@ -472,6 +472,85 @@ function parseMovesFromSection(bodyHtml) {
   return out;
 }
 
+function extractBalancedHtmlByClass(html, classToken) {
+  const out = [];
+  if (!html || typeof html !== 'string') return out;
+  const openRe = new RegExp(`<([a-z0-9]+)\\b[^>]*class="[^"]*\\b${classToken}\\b[^"]*"[^>]*>`, 'gi');
+  let m;
+  while ((m = openRe.exec(html)) !== null) {
+    const tag = m[1].toLowerCase();
+    const startIdx = m.index;
+    const contentStart = openRe.lastIndex;
+    const tagRe = new RegExp(`<(\\/?)${tag}\\b[^>]*>`, 'gi');
+    tagRe.lastIndex = contentStart;
+    let depth = 1;
+    let tm;
+    let endIdx = -1;
+    let contentEnd = -1;
+    while ((tm = tagRe.exec(html)) !== null) {
+      if (tm[1] === '/') {
+        depth--;
+        if (depth === 0) {
+          contentEnd = tm.index;
+          endIdx = tagRe.lastIndex;
+          break;
+        }
+      } else if (!/\/>$/.test(tm[0])) {
+        depth++;
+      }
+    }
+    if (contentEnd >= contentStart) {
+      out.push({ start: startIdx, end: endIdx, innerHtml: html.slice(contentStart, contentEnd) });
+      openRe.lastIndex = endIdx;
+    }
+  }
+  return out;
+}
+
+function parseSpecialResearchSteps(html) {
+  const lines = [];
+  if (!html || typeof html !== 'string') return lines;
+  const steps = extractBalancedHtmlByClass(html, 'step-item');
+  if (steps.length === 0) return lines;
+  const multiStep = steps.length > 1;
+
+  for (let sIdx = 0; sIdx < steps.length; sIdx++) {
+    const stepHtml = steps[sIdx].innerHtml;
+    const numBlocks = extractBalancedHtmlByClass(stepHtml, 'step-number');
+    const stepNum = (numBlocks[0] ? stripTags(numBlocks[0].innerHtml) : String(sIdx + 1)).replace(/[^\d]/g, '') || String(sIdx + 1);
+    const stepPrefix = multiStep ? `(Schritt ${stepNum}/${steps.length}) ` : '';
+
+    // Aufgaben + Einzelbelohnungen (.task-reward, nicht .task-reward-wrapper)
+    const taskBlocks = extractBalancedHtmlByClass(stepHtml, 'task-reward(?!-wrapper)');
+    for (const tb of taskBlocks) {
+      const taskTextBlocks = extractBalancedHtmlByClass(tb.innerHtml, 'task-text');
+      const rewardLabelBlocks = extractBalancedHtmlByClass(tb.innerHtml, 'reward-label');
+      const taskTxt = taskTextBlocks[0] ? stripTags(taskTextBlocks[0].innerHtml) : '';
+      const rewardTxt = rewardLabelBlocks[0] ? stripTags(rewardLabelBlocks[0].innerHtml) : '';
+      if (!taskTxt) continue;
+      if (rewardTxt) {
+        lines.push(`${stepPrefix}${taskTxt} REWARDS ${rewardTxt}`);
+      } else {
+        lines.push(`${stepPrefix}${taskTxt}`);
+      }
+    }
+
+    // Schritt-Abschlussbelohnungen (.page-reward)
+    const pageRewards = extractBalancedHtmlByClass(stepHtml, 'page-reward(?!-wrapper|-list|-item)');
+    const compRewards = [];
+    for (const pr of pageRewards) {
+      const lbls = extractBalancedHtmlByClass(pr.innerHtml, 'reward-label');
+      const txt = lbls[0] ? stripTags(lbls[0].innerHtml) : stripTags(pr.innerHtml);
+      if (txt) compRewards.push(txt);
+    }
+    if (compRewards.length > 0) {
+      const label = multiStep ? `Abschluss Schritt ${stepNum}/${steps.length}` : 'Abschluss-Belohnung';
+      lines.push(`${label} REWARDS ${compRewards.join(' · ')}`);
+    }
+  }
+  return lines;
+}
+
 function parseLeekDuckHtml(html) {
   const result = {
     pageTitle: '',
@@ -672,6 +751,46 @@ function parseLeekDuckHtml(html) {
     }
   }
 
+  // Befristete & Spezialforschungen (.special-research-list / .step-item / .task-reward) unabhängig von h2-Überschriften parsen
+  const stepResearchLines = parseSpecialResearchSteps(html);
+  if (stepResearchLines.length > 0) {
+    result.research.push(...stepResearchLines);
+  }
+
+  // Fallback: Bonus-Karten (.bonus-text) auch dann erfassen, wenn kein passendes h2-Header-Element darüber steht
+  if (result.freeBonuses.length === 0 && result.deluxeBonuses.length === 0) {
+    const bonusBlocks = extractBalancedHtmlByClass(html, 'bonus-text');
+    for (const bb of bonusBlocks) {
+      const txt = stripTags(bb.innerHtml);
+      if (txt && txt.length >= 4 && txt.length <= 220) {
+        if (DELUXE_RE.test(txt)) result.deluxeBonuses.push(txt);
+        else result.freeBonuses.push(txt);
+      }
+    }
+  }
+
+  // Letzter Fallback für reine Info-/Forschungs-Events ohne strukturierte Sektionen: Beschreibung aus .event-description
+  if (
+    result.freeBonuses.length === 0 &&
+    result.deluxeBonuses.length === 0 &&
+    result.spawns.length === 0 &&
+    result.raids.length === 0 &&
+    result.eggs.length === 0 &&
+    result.research.length === 0
+  ) {
+    const descBlocks = extractBalancedHtmlByClass(html, 'event-description');
+    for (const db of descBlocks) {
+      const pRe = /<(?:p|li)\b[^>]*>([\s\S]*?)<\/(?:p|li)>/gi;
+      let pm;
+      while ((pm = pRe.exec(db.innerHtml)) !== null) {
+        const txt = stripTags(pm[1]);
+        if (txt && txt.length >= 12 && txt.length <= 220) {
+          result.freeBonuses.push(txt);
+        }
+      }
+    }
+  }
+
   const isIsolatedAttackPower = (s) => /^(?:Trainer\s*Battles?|Raid\s*Battles?|Gyms?\s*(?:and|&)\s*Raids?|Trainerk[aä]mpfe?|Raid-?K[aä]mpfe?|Arenen?\s*(?:und|&)\s*Raids?)\s*:\s*\d+\s*(?:power|St[aä]rke|Leistung|Schaden)\b/i.test(String(s || '').trim());
   const isNonBonusNoiseLine = (s) => {
     const t = String(s || '').trim();
@@ -689,7 +808,7 @@ function parseLeekDuckHtml(html) {
   result.spawns = dedupeByName(result.spawns).slice(0, 64);
   result.spawnGroups = Array.isArray(result.spawnGroups) && result.spawnGroups.length >= 2 ? result.spawnGroups : [];
   result.featuredMoves = Array.isArray(result.featuredMoves) ? result.featuredMoves.slice(0, 32) : [];
-  result.research = dedupeStrings(result.research).slice(0, 14);
+  result.research = dedupeStrings(result.research).slice(0, 40);
   return result;
 }
 
@@ -762,7 +881,7 @@ function mergeScrapedDuckExtra(ev, parsed) {
   parsed.spawns = dedupeByName(parsed.spawns).slice(0, 64);
   parsed.spawnGroups = Array.isArray(parsed.spawnGroups) && parsed.spawnGroups.length >= 2 ? parsed.spawnGroups : [];
   parsed.featuredMoves = Array.isArray(parsed.featuredMoves) ? parsed.featuredMoves.slice(0, 32) : [];
-  parsed.research = dedupeStrings(parsed.research).slice(0, 14);
+  parsed.research = dedupeStrings(parsed.research).slice(0, 40);
   return parsed;
 }
 
@@ -1325,12 +1444,28 @@ async function translateResearchLineEnToDe(rawLine, cache) {
   if (!clean) return '';
   const m = clean.match(/^(.+?)\s+(POSSIBLE\s+REWARDS|REWARDS?)\s+(.+)$/i);
   if (!m) {
+    const stepM = clean.match(/^(\(Schritt\s+\d+(?:\/\d+)?\)\s+)(.+)$/);
+    if (stepM) {
+      const restDe = await translateTextEnToDe(stepM[2].trim(), cache);
+      return `${stepM[1]}${restDe}`;
+    }
     return translateTextEnToDe(clean, cache);
   }
-  const taskEn = m[1].trim();
+  const taskRaw = m[1].trim();
   const sep = m[2].toUpperCase();
   const rewardPart = m[3].trim();
-  const taskDe = /^\?+$/.test(taskEn) ? taskEn : await translateTextEnToDe(taskEn, cache);
+  let taskDe;
+  if (/^\?+$/.test(taskRaw) || /^Abschluss(?:-Belohnung|\s+Schritt\s+\d+(?:\/\d+)?)$/.test(taskRaw)) {
+    taskDe = taskRaw;
+  } else {
+    const stepM = taskRaw.match(/^(\(Schritt\s+\d+(?:\/\d+)?\)\s+)(.+)$/);
+    if (stepM) {
+      const bodyDe = await translateTextEnToDe(stepM[2].trim(), cache);
+      taskDe = `${stepM[1]}${bodyDe}`;
+    } else {
+      taskDe = await translateTextEnToDe(taskRaw, cache);
+    }
+  }
   // Begegnungen (Max CP / Min CP) & Mega Energy unverändert lassen, damit das Frontend Pokémon-Kacheln & Mega-Energie sauber auflöst
   if (/Max CP\s+\d+/i.test(rewardPart) || /Mega\s+Energy/i.test(rewardPart)) {
     return `${taskDe} ${sep} ${rewardPart}`;
