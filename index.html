@@ -28972,9 +28972,17 @@
         async function loadLiveChangelogData(force = false) {
             if (pogoChangelogState.loading || (pogoChangelogState.loaded && !force)) return;
             pogoChangelogState.loading = true;
+            const btn = document.getElementById('pogoChangelogSyncBtn');
+            if (btn) {
+                btn.disabled = true;
+                btn.classList.add('opacity-60', 'pointer-events-none');
+                btn.textContent = 'Lädt…';
+            }
             try {
-                const data = (await fetchJsonWithTimeout('./changelog.json', 6500, true))
-                    || (await fetchJsonWithTimeout('https://raw.githubusercontent.com/HerrToasty/pogodex/main/changelog.json', 6500, true));
+                const rawUrl = 'https://raw.githubusercontent.com/HerrToasty/pogodex/main/changelog.json';
+                const data = force
+                    ? ((await fetchJsonWithTimeout(rawUrl, 6500, true)) || (await fetchJsonWithTimeout('./changelog.json', 6500, true)))
+                    : ((await fetchJsonWithTimeout('./changelog.json', 6500, true)) || (await fetchJsonWithTimeout(rawUrl, 6500, true)));
                 if (data && Array.isArray(data.entries) && data.entries.length > 0) {
                     pogoChangelogState.entries = data.entries;
                     pogoChangelogState.generatedAt = data.generatedAt || '';
@@ -29582,7 +29590,7 @@
             if (pogoChangelogState.isLive && pogoChangelogState.generatedAt) {
                 const d = new Date(pogoChangelogState.generatedAt);
                 if (!Number.isNaN(d.getTime())) {
-                    standLabel = `Stand: ${d.toLocaleDateString('de-DE')}`;
+                    standLabel = `Stand: ${d.toLocaleDateString('de-DE')}, ${d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' })} Uhr`;
                 }
             } else if (pogoChangelogState.entries[0]?.date) {
                 standLabel = `Stand: ${pogoChangelogState.entries[0].date}`;
@@ -29600,15 +29608,27 @@
                         </div>
                         <h2 class="text-lg sm:text-xl font-black mt-0.5">Pokémon GO Changelog</h2>
                     </div>
-                    <input
-                        type="text"
-                        id="pogoChangelogSearchInput"
-                        value="${escapeHtml(pogoChangelogState.query)}"
-                        oninput="onChangelogSearchInput(this.value)"
-                        placeholder="Pokémon, Attacke oder Liga..."
-                        class="themed-sub rounded-xl px-3 py-1.5 text-xs font-bold focus:outline-none w-full sm:w-56 border"
-                        style="border-color: var(--border-color);"
-                    />
+                    <div class="flex items-center gap-2 w-full sm:w-auto">
+                        <input
+                            type="text"
+                            id="pogoChangelogSearchInput"
+                            value="${escapeHtml(pogoChangelogState.query)}"
+                            oninput="onChangelogSearchInput(this.value)"
+                            placeholder="Pokémon, Attacke oder Liga..."
+                            class="themed-sub rounded-xl px-3 py-1.5 text-xs font-bold focus:outline-none flex-1 sm:flex-none sm:w-56 border"
+                            style="border-color: var(--border-color);"
+                        />
+                        <button
+                            type="button"
+                            id="pogoChangelogSyncBtn"
+                            onclick="loadLiveChangelogData(true)"
+                            ${pogoChangelogState.loading ? 'disabled' : ''}
+                            class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:brightness-105 text-white text-xs font-extrabold inline-flex items-center gap-1 transition cursor-pointer shadow-sm shrink-0${pogoChangelogState.loading ? ' opacity-60 pointer-events-none' : ''}"
+                            title="Aktuelle Changelog-Daten neu laden"
+                        >
+                            ${pogoChangelogState.loading ? 'Lädt…' : '&#8635; Live-Sync'}
+                        </button>
+                    </div>
                 </div>
                 <div id="pogoChangelogFeed" class="space-y-4"></div>
             `;
