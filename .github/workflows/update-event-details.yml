@@ -3,6 +3,7 @@ name: Update Event Details
 on:
   schedule:
     - cron: '17 */2 * * *'
+    - cron: '1 8,9 * * *' # 10:01 Uhr deutsche Zeit (MESZ/MEZ) nach Raid- & Event-Wechsel
   workflow_dispatch:
 
 permissions:
