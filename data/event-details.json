@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-15T22:21:39.661Z",
+  "updatedAt": "2026-12-16T09:53:35.270Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 80,
+  "count": 82,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -291,7 +291,186 @@
     "Shadow Palkia in Shadow Raids": "Crypto-Palkia in Crypto-Raids",
     "Mega Steelix in Mega Raids": "Mega-Stahlos in Mega-Raids",
     "Reshiram in 5-star Raid Battles": "Reshiram in 5-Sterne-Raids",
-    "Charcadet Community Day": "Knarbon Community Day"
+    "Charcadet Community Day": "Knarbon Community Day",
+    "Power Spots will refresh more frequently.": "Kraftquellen werden häufiger aktualisiert",
+    "×5": "×5",
+    "×5 · 5000 XP · ×5000": "×5 · 5000 EP · ×5000",
+    "Hatch an Egg": "Brüte ein Ei aus",
+    "×2 · 2500 XP · ×2500": "×2 · 2500 EP · ×2500",
+    "Ultra Ball ×30": "Hyperball ×30",
+    "Golden Razz Berry ×2": "Goldene Himmihbeere ×2",
+    "Stardust ×2500": "Sternenstaub ×2500",
+    "Charged TM ×1": "Lade-TM ×1",
+    "The Great League: Mega Edition and Mountain Cup: Great League Edition will run from December 8, 2026, at 1:00 p.m. to December 15, 2026, at 1:00 p.m. PT.": "Die Superliga: Mega Edition und der Mountain Cup: Superliga Edition laufen ab dem 8. Dezember 2026 um 13:00 Uhr. bis 15. Dezember 2026, 13:00 Uhr PT.",
+    "Pokémon must be at or below 1,500 CP to enter.": "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+    "Mega-Evolved Pokémon are allowed.": "Mega-entwickelte Pokémon sind erlaubt.",
+    "Only Rock-, Ground-, Ice-, and Steel-type Pokémon are eligible.": "Teilnahmeberechtigt sind nur Fels-, Boden-, Eis- und Stahl-Typ-Pokémon.",
+    "Dynamax Eevee may appear in Max Battles from December 14, 2026 through December 20, 2026 .": "Dynamax-Evoli kann vom 14. Dezember 2026 bis zum 20. Dezember 2026 in Dyna-Kämpfe erscheinen.",
+    "These Dynamax Pokémon may appear in Max Battles throughout Daydream Destinations. Max Battles will be available from 6:00 a.m. to 9:00 p.m. local time on Mondays.": "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
+    "Additional Power Spots will be active on Mondays compared to the rest of the week.": "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+    "Max Battles will rotate to feature different Dynamax Pokémon.": "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
+    "On December 14, 2026 , the featured Dynamax Pokémon is Eevee .": "Am 14. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Evoli.",
+    "A Raid Hour featuring Ho-Oh is scheduled from 6:00 p.m. to 7:00 p.m. local time. During this hour there will be an increased number of five-star raids.": "Ab 18:00 Uhr ist eine Raid-Stunde mit Ho-Oh geplant. bis 19:00 Uhr Ortszeit. In dieser Stunde wird es vermehrt Fünf-Sterne-Raids geben.",
+    "Claim Reward!": "Fordere eine Belohnung an!",
+    "Stardust ×500": "Sternenstaub ×500",
+    "Hatch 4 Eggs": "4 Eier ausbrüten",
+    "Silver Pinap Berry ×4": "Silberne Sananabeere ×4",
+    "Spin 30 PokéStops or Gyms": "Drehe 30 PokéStops oder Arenen",
+    "5000 XP": "5000 EP",
+    "Complete 5 Field Research tasks": "Schließe 5 Feldforschungsaufgaben ab",
+    "Golden Razz Berry ×4": "Goldene Himmihbeere ×4",
+    "Explore 5 km": "Erkunde 5 km",
+    "Stardust ×5000": "Sternenstaub ×5000",
+    "Use 25 Berries to help catch Pokémon": "Benutze 25 Beeren, um Pokémon zu fangen",
+    "Make 15 Great Throws": "Mache 15 großartige Würfe",
+    "Great Ball ×15": "Superball ×15",
+    "Spin a PokéStop you haven't visited before": "Drehe einen PokéStop, den du noch nie besucht hast",
+    "Defeat 3 Team GO Rocket Grunts": "Besiege 3 Team GO Rocket Grunts",
+    "Fast TM ×4": "Sofort-TM ×4",
+    "Defeat a Team GO Rocket Leader": "Besiege einen Team GO Rocket-Anführer",
+    "Power up Pokémon 25 times": "Verstärke Pokémon 25 Mal",
+    "Charged TM ×4": "Lade-TM ×4",
+    "Win a five-star or higher raid": "Gewinne einen Raid mit fünf Sternen oder höher",
+    "Spin 10 PokéStops or Gyms": "Drehe 10 PokéStops oder Arenen",
+    "2500 XP": "2500 EP",
+    "Catch 20 Pokémon": "Fange 20 Pokémon",
+    "Ultra Ball ×20": "Hyperball ×20",
+    "Use 10 Berries to help catch Pokémon": "Benutze 10 Beeren, um Pokémon zu fangen",
+    "Spin 5 PokéStops or Gyms": "Drehe 5 PokéStops oder Arenen",
+    "Power up Pokémon 7 times": "Verstärke Pokémon 7 Mal",
+    "Dynamax Alolan Sandshrew may appear in Max Battles from December 21, 2026 through December 27, 2026 .": "Dynamax-Alola-Sandan kann vom 21. Dezember 2026 bis zum 27. Dezember 2026 in Dyna-Kämpfe erscheinen.",
+    "On December 21, 2026 , the featured Dynamax Pokémon is Alolan Sandshrew .": "Am 21. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Alola-Sandan.",
+    "Alolan Sandshrew": "Alola-Sandan",
+    "The Ultra League: Mega Edition and Holiday Cup: Great League Edition will run from December 15, 2026, at 1:00 p.m. to December 22, 2026, at 1:00 p.m. PT.": "Die Hyperliga: Mega Edition und der Holiday Cup: Superliga Edition laufen ab dem 15. Dezember 2026 um 13:00 Uhr. bis 22. Dezember 2026, 13:00 Uhr PT.",
+    "Pokémon must be at or below 2,500 CP to enter.": "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+    "Only Normal-, Grass-, Electric-, Flying-, Ice-, and Ghost-type Pokémon are eligible.": "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Flug-, Eis- und Geist-Typ-Pokémon.",
+    "A Raid Hour featuring Lugia is scheduled from 6:00 p.m. to 7:00 p.m. local time. During this hour there will be an increased number of five-star raids.": "Ab 18:00 Uhr ist eine Raid-Stunde mit Lugia geplant. bis 19:00 Uhr Ortszeit. In dieser Stunde wird es vermehrt Fünf-Sterne-Raids geben.",
+    "×10": "×10",
+    "Meowth · 2026 XP · ×2026": "Mauzi · 2026 EP · ×2026",
+    "Chatot · 2026 XP · ×2026": "Plaudagei · 2026 EP · ×2026",
+    "Stardust ×300": "Sternenstaub ×300",
+    "Grookey": "Chimpep",
+    "Holiday Gift Timed Research": "Weihnachtsgeschenk Befristete Forschung",
+    "Lucky Egg ×1": "Glücks-Ei ×1",
+    "Rare Candy ×?": "Sonderbonbon ×?",
+    "Premium Battle Pass ×1": "Premium-Kampf-Pass ×1",
+    "Rolycoly": "Klonkett",
+    "Dynamax Magikarp may appear in Max Battles from December 28, 2026 through January 3, 2027 .": "Dynamax-Karpador kann vom 28. Dezember 2026 bis zum 3. Januar 2027 in Dyna-Kämpfe erscheinen.",
+    "On December 28, 2026 , the featured Dynamax Pokémon is Magikarp .": "Am 28. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Karpador.",
+    "Treecko · ×50 · ×5": "Geckarbor · ×50 · ×5",
+    "Treecko · ×7500 · ×3": "Geckarbor · ×7500 · ×3",
+    "Treecko · 10000 XP · ×1": "Geckarbor · 10000 EP · ×1",
+    "Rocket Radar ×1": "Rocket-Radar ×1",
+    "The Master League: Mega Edition and Holiday Cup: Great League Edition will run from December 22, 2026, at 1:00 p.m. to December 29, 2026, at 1:00 p.m. PT.": "Die Meisterliga: Mega Edition und der Holiday Cup: Superliga Edition laufen ab dem 22. Dezember 2026 um 13:00 Uhr. bis 29. Dezember 2026, 13:00 Uhr PT.",
+    "Trainers will also receive 4× Stardust from win rewards (this does not include end-of-set rewards).": "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+    "No CP limit.": "Kein CP-Limit.",
+    "Catch a Pokémon": "Fange ein Pokémon",
+    "Chespin": "Igamaro",
+    "Catch 5 Pokémon": "Fange 5 Pokémon",
+    "Fennekin": "Fynx",
+    "Great Ball ×10": "Superball ×10",
+    "Treecko": "Geckarbor",
+    "Make 3 Nice Throws": "Mache 3 schöne Würfe",
+    "Froakie": "Froxy",
+    "Fuecoco": "Krokel",
+    "Lucario · 2026 XP · ×2026": "Lucario · 2026 EP · ×2026",
+    "Spin a PokéStop or Gym": "Drehe einen PokéStop oder ein Arena",
+    "Litten": "Flamiau",
+    "Explore 2 km": "Erkunde 2 km",
+    "Popplio": "Robball",
+    "Spin 4 PokéStops or Gyms": "Drehe 4 PokéStops oder Arenen",
+    "Rowlet": "Bauz",
+    "Quaxly": "Kwaks",
+    "Power up Pokémon 6 times": "Verstärke Pokémon 6 Mal",
+    "Scorbunny": "Hopplo",
+    "Sprigatito": "Felori",
+    "Evolve 2 Pokémon": "Entwickle 2 Pokémon",
+    "Sobble": "Memmeon",
+    "Pikachu · 2026 XP · ×2026": "Pikachu · 2026 EP · ×2026",
+    "Holiday Delibird": "Feiertag Botogel",
+    "Winter Attire Sudowoodo": "Winterkleidung Mogelbaum",
+    "Catch 3 Pokémon": "Fange 3 Pokémon",
+    "Catch 10 Pokémon": "Fange 10 Pokémon",
+    "Grovyle": "Reptain",
+    "Sceptile": "Gewaldro",
+    "Make 7 Nice Throws": "Mache 7 schöne Würfe",
+    "Make 5 Great Throws": "Mache 5 großartige Würfe",
+    "Make 5 Curveball Throws": "Mache 5 Curveball-Würfe",
+    "Incense ×1": "Rauch ×1",
+    "Use 3 Berries to help catch Pokémon": "Benutze 3 Beeren, um Pokémon zu fangen",
+    "Use 5 Berries to help catch Pokémon": "Benutze 5 Beeren, um Pokémon zu fangen",
+    "Use 7 Berries to help catch Pokémon": "Benutze 7 Beeren, um Pokémon zu fangen",
+    "Silver Pinap Berry ×3": "Silberne Sananabeere ×3",
+    "Spin 3 PokéStops or Gyms": "Drehe 3 PokéStops oder Arenen",
+    "Earn XP Every Day": "Verdiene jeden Tag EP",
+    "9000 XP": "9000 EP",
+    "3000 XP": "3000 EP",
+    "6000 XP": "6000 EP",
+    "Dynamax Roggenrola may appear in Max Battles from January 4, 2027 through January 10, 2027 .": "Dynamax-Kiesling kann vom 4. Januar 2027 bis zum 10. Januar 2027 in Dyna-Kämpfe erscheinen.",
+    "During Daydream Destinations, Max Battles will be available from 6:00 a.m. to 9:00 p.m. local time on Mondays.": "Während Daydream Destinations ist Dyna-Kämpfe von 6:00 bis 21:00 Uhr verfügbar. Ortszeit montags.",
+    "The Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition will run from December 29, 2026, at 1:00 p.m. to January 5, 2027, at 1:00 p.m. PT.": "Die Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition laufen ab dem 29. Dezember 2026 um 13:00 Uhr. bis 5. Januar 2027, 13:00 Uhr PT.",
+    "A Raid Hour featuring Mega Latios is scheduled from 6:00 p.m. to 7:00 p.m. local time. The featured Pokémon will appear more frequently in Mega Raids during this hour.": "Ab 18:00 Uhr ist eine Raid-Stunde mit Mega-Latios geplant. bis 19:00 Uhr Ortszeit. Die vorgestellten Pokémon werden in dieser Stunde häufiger in Mega-Raids auftauchen.",
+    "Catch 15 Pokémon": "Fange 15 Pokémon",
+    "The Super Mega Raid Day event will take place on January 9, 2027 from 2 pm to 5 pm. Stay tuned for more details.": "Das Super Mega-Raid Day-Event findet am 9. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details.",
+    "Incense ×3": "Rauch ×3",
+    "Dynamax Slowpoke may appear in Max Battles from January 11, 2027 through January 17, 2027 .": "Dynamax-Flegmon kann vom 11. Januar 2027 bis zum 17. Januar 2027 in Dyna-Kämpfe erscheinen.",
+    "Charcadet · ×50 · ×5": "Knarbon · ×50 · ×5",
+    "Charcadet · ×7500 · ×3": "Knarbon · ×7500 · ×3",
+    "Charcadet · 10000 XP · ×1": "Knarbon · 10000 EP · ×1",
+    "Charcadet Community Day (1/3)": "Knarbon Community Day (1/3)",
+    "Charcadet Community Day (2/3)": "Knarbon Community Day (2/3)",
+    "Charcadet Community Day (3/3)": "Knarbon Community Day (3/3)",
+    "Charcadet": "Knarbon",
+    "Star Piece ×1": "Sternenstück ×1",
+    "Armarouge": "Crimanzo",
+    "Ceruledge": "Azugladis",
+    "The Great League: Mega Edition and Fighting Cup: Great League Edition will run from January 5, 2027, at 1:00 p.m. to January 12, 2027, at 1:00 p.m. PT.": "Die Superliga: Mega Edition und der Fighting Cup: Superliga Edition laufen ab dem 5. Januar 2027 um 13:00 Uhr. bis 12. Januar 2027, 13:00 Uhr PT.",
+    "Only Fighting-type Pokémon are eligible.": "Nur Kampf-Typ-Pokémon sind teilnahmeberechtigt.",
+    "Flying-, Psychic-, and Ghost-type Pokémon are not eligible.": "Flug-, Psycho- und Geist-Typ-Pokémon sind nicht teilnahmeberechtigt.",
+    "A Raid Hour featuring Mega Latias is scheduled from 6:00 p.m. to 7:00 p.m. local time. The featured Pokémon will appear more frequently in Mega Raids during this hour.": "Ab 18:00 Uhr ist eine Raid-Stunde mit Mega-Latias geplant. bis 19:00 Uhr Ortszeit. Die vorgestellten Pokémon werden in dieser Stunde häufiger in Mega-Raids auftauchen.",
+    "adidas Pokémon Cap · 1000 XP · ×50": "adidas Pokémon-Kappe · 1000 EP · ×50",
+    "Hatch 10 Eggs": "Brüte 10 Eier aus",
+    "Explore 20 km": "Erkunde 20 km",
+    "Great Ball ×20": "Superball ×20",
+    "adidas Pokémon Jacket · 2000 XP · ×2000": "adidas Pokémon Jacke · 2000 EP · ×2000",
+    "Earn 3 candies while exploring with your buddy": "Verdiene 3 Bonbons, während Sie mit deinem Kumpel erkunden",
+    "Make 20 Great Throws": "Mache 20 großartige Würfe",
+    "Spin 100 PokéStops or Gyms": "Drehe 100 PokéStops oder Arenen",
+    "Use 30 Berries to help catch Pokémon": "Benutze 30 Beeren, um Pokémon zu fangen",
+    "Explore 30 km": "Entdecke 30 km",
+    "Lucario · 3000 XP · ×3000": "Lucario · 3000 EP · ×3000",
+    "Razz Berry ×5": "Razz-Beere ×5",
+    "Poké Ball ×30": "Pokéball ×30",
+    "Hyper Potion ×10": "Hypertrank ×10",
+    "Dynamax Mareanie may appear in Max Battles from January 18, 2027 through January 24, 2027 .": "Dynamax-Garstella kann vom 18. Januar 2027 bis zum 24. Januar 2027 in Dyna-Kämpfe erscheinen.",
+    "The Ultra League: Mega Edition and Jungle Cup: Great League Edition will run from January 12, 2027, at 1:00 p.m. to January 19, 2027, at 1:00 p.m. PT.": "Die Hyperliga: Mega Edition und der Jungle Cup: Superliga Edition laufen ab dem 12. Januar 2027 um 13:00 Uhr. bis 19. Januar 2027, 13:00 Uhr PT.",
+    "Only Normal-, Grass-, Electric-, Bug-, Flying-, Poison-, Ground-, and Dark-type Pokémon are eligible.": "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Käfer-, Flug-, Gift-, Boden- und Unlicht-Typ-Pokémon.",
+    "A Raid Hour featuring Raikou, Entei, and Suicune is scheduled from 6:00 p.m. to 7:00 p.m. local time. The featured Pokémon will appear more frequently in five-star raids during this hour.": "Ab 18:00 Uhr ist eine Raid-Stunde mit Raikou, Entei und Suicune geplant. bis 19:00 Uhr Ortszeit. Das vorgestellte Pokémon wird in dieser Stunde häufiger in Fünf-Sterne-Raids auftauchen.",
+    "Pinap Berry ×15": "Pinapbeere ×15",
+    "The Max Battle Day event will take place on January 23, 2027 from 2 pm to 5 pm. Stay tuned for more details.": "Die Dyna-Kämpfe Day-Veranstaltung findet am 23. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details.",
+    "Gone Fishing is scheduled for January 19–25, 2027. Times are provisional. Stay tuned for event details.": "Gone Fishing ist für den 19. bis 25. Januar 2027 geplant. Die Zeiten sind vorläufig. Bleibe dran für Veranstaltungsdetails.",
+    "Dynamax Trapinch may appear in Max Battles from January 25, 2027 through January 31, 2027 .": "Dynamax-Knacklion kann vom 25. Januar 2027 bis zum 31. Januar 2027 in Dyna-Kämpfe erscheinen.",
+    "The Master League: Mega Edition and Master League will run from January 19, 2027, at 1:00 p.m. to January 26, 2027, at 1:00 p.m. PT.": "Die Meisterliga: Mega Edition und die Meisterliga laufen ab dem 19. Januar 2027 um 13:00 Uhr. bis 26. Januar 2027, 13:00 Uhr PT.",
+    "All Pokémon are eligible.": "Alle Pokémon sind teilnahmeberechtigt.",
+    "A Raid Hour featuring Reshiram is scheduled from 6:00 p.m. to 7:00 p.m. local time. The featured Pokémon will appear more frequently in five-star raids during this hour.": "Ab 18:00 Uhr ist eine Raid-Stunde mit Reshiram geplant. bis 19:00 Uhr Ortszeit. Das vorgestellte Pokémon wird in dieser Stunde häufiger in Fünf-Sterne-Raids auftauchen.",
+    "The Super Mega Raid Day event will take place on January 30, 2027 from 2 pm to 5 pm. Stay tuned for more details.": "Das Super Mega-Raid Day-Event findet am 30. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details.",
+    "The Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition will run from January 26, 2027, at 1:00 p.m. to February 2, 2027, at 1:00 p.m. PT.": "Die Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition laufen ab dem 26. Januar 2027 um 13:00 Uhr. bis 2. Februar 2027, 13:00 Uhr PT.",
+    "The February Community Day event will take place on February 6, 2027 from 2 pm to 5 pm. Stay tuned for more details.": "Die Februar-Community Day-Veranstaltung findet am 6. Februar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details.",
+    "The Great League: Mega Edition and Master League will run from February 2, 2027, at 1:00 p.m. to February 9, 2027, at 1:00 p.m. PT.": "Die Superliga: Mega Edition und Meisterliga laufen ab dem 2. Februar 2027 um 13:00 Uhr. bis 9. Februar 2027, 13:00 Uhr PT.",
+    "The Raid Day event will take place on February 13, 2027 from 2 pm to 5 pm. Stay tuned for more details.": "Die Raid Day-Veranstaltung findet am 13. Februar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details.",
+    "The Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup will run from February 9, 2027, at 1:00 p.m. to February 16, 2027, at 1:00 p.m. PT.": "Die Hyperliga: Mega Edition, der Love Cup: Superliga Edition und der 2027 GO EUIC Cup laufen ab dem 9. Februar 2027 um 13:00 Uhr. bis 16. Februar 2027, 13:00 Uhr PT.",
+    "Only red- or pink-colored Pokémon are eligible.": "Teilnahmeberechtigt sind nur rot- oder rosafarbene Pokémon.",
+    "Only Electric-, Rock-, Poison-, Ice-, and Dark-type Pokémon are eligible.": "Teilnahmeberechtigt sind nur Elektro-, Stein-, Gift-, Eis- und Unlicht-Typ-Pokémon.",
+    "Grass-, Ground-, Fighting-, Steel-, and Fairy-type Pokémon are not eligible.": "Gras-, Boden-, Kampf-, Stahl- und Fee-Typ-Pokémon sind nicht teilnahmeberechtigt.",
+    "The following Pokémon will not be allowed.": "Die folgenden Pokémon sind nicht erlaubt.",
+    "Mega Sableye": "Mega-Zobiris",
+    "Mega Malamar": "Mega-Calamanero",
+    "Minior (Meteor Form)": "Meteno (Meteorform)",
+    "The Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup will run from February 16, 2027, at 1:00 p.m. to February 23, 2027, at 1:00 p.m. PT.": "Die Meisterliga: Mega Edition, der Mega Catch Cup: Superliga Edition und der 2027 GO EUIC Cup laufen ab dem 16. Februar 2027 um 13:00 Uhr. bis 23. Februar 2027, 13:00 Uhr PT.",
+    "Only Pokémon caught during the Daydream Destinations Season are eligible.*": "Teilnahmeberechtigt sind nur Pokémon, die während der Daydream Destinations-Saison gefangen wurden.*",
+    "Mythical Pokémon are not eligible.": "Mysteriöse Pokémon sind nicht teilnahmeberechtigt.",
+    "*Pokémon must be caught between December 1, 2026, at 1:00 p.m. and March 2, 2027, at 1:00 p.m. PST.": "*Pokémon müssen zwischen dem 1. Dezember 2026 und 13:00 Uhr gefangen werden. und 2. März 2027, 13:00 Uhr PST.",
+    "The Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition will run from February 23, 2027, at 1:00 p.m. to March 2, 2027, at 1:00 p.m. PT.": "Die Superliga: Mega Edition, die Hyperliga: Mega Edition, die Meisterliga: Mega Edition und der Mega Catch Cup: Superliga Edition laufen ab dem 23. Februar 2027 um 13:00 Uhr. bis 2. März 2027, 13:00 Uhr PT."
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -311,6 +490,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Chingling Hatch Day",
       "titleDe": "Klingplim Schlüpf-Tag"
     },
     "choose-your-path-daydream-destinations-2026-12-15": {
@@ -326,8 +506,34 @@
       "research": [
         "Mache 5 schöne Würfe REWARD ×1 Sonderbonbon ×1",
         "Erkunde 1 km REWARD ×1 Sonderbonbon ×1",
-        "Besiege einen Team GO Rocket Grunt REWARD ×1 Sonderbonbon ×1"
+        "Besiege einen Team GO Rocket Grunt REWARD ×1 Sonderbonbon ×1",
+        "(Schritt 1/7) Fordere eine Belohnung an! REWARDS Sternenstaub ×500",
+        "Abschluss Schritt 1/7 REWARDS ×5",
+        "(Schritt 1/7) 4 Eier ausbrüten REWARDS Silberne Sananabeere ×4",
+        "(Schritt 1/7) Drehe 30 PokéStops oder Arenen REWARDS 5000 EP",
+        "(Schritt 1/7) Schließe 5 Feldforschungsaufgaben ab REWARDS Goldene Himmihbeere ×4",
+        "(Schritt 1/7) Erkunde 5 km REWARDS Sternenstaub ×5000",
+        "Abschluss Schritt 1/7 REWARDS ×5 · 5000 EP · ×5000",
+        "(Schritt 1/7) Fange 50 Pokémon REWARDS Hyperball ×30",
+        "(Schritt 1/7) Benutze 25 Beeren, um Pokémon zu fangen REWARDS 5000 EP",
+        "(Schritt 1/7) Mache 15 großartige Würfe REWARDS Superball ×15",
+        "(Schritt 1/7) Drehe einen PokéStop, den du noch nie besucht hast REWARDS Sternenstaub ×5000",
+        "(Schritt 1/7) Besiege 3 Team GO Rocket Grunts REWARDS Sofort-TM ×4",
+        "(Schritt 1/7) Besiege einen Team GO Rocket-Anführer REWARDS 5000 EP",
+        "(Schritt 1/7) Verstärke Pokémon 25 Mal REWARDS Lade-TM ×4",
+        "(Schritt 1/7) Gewinne einen Raid mit fünf Sternen oder höher REWARDS Sternenstaub ×5000",
+        "(Schritt 1/7) Brüte ein Ei aus REWARDS Goldene Himmihbeere ×2",
+        "(Schritt 1/7) Drehe 10 PokéStops oder Arenen REWARDS 2500 EP",
+        "(Schritt 1/7) Erkunde 1 km REWARDS Sternenstaub ×2500",
+        "Abschluss Schritt 1/7 REWARDS ×2 · 2500 EP · ×2500",
+        "(Schritt 1/7) Fange 20 Pokémon REWARDS Hyperball ×20",
+        "(Schritt 1/7) Benutze 10 Beeren, um Pokémon zu fangen REWARDS 2500 EP",
+        "(Schritt 1/7) Drehe 5 PokéStops oder Arenen REWARDS Sternenstaub ×2500",
+        "(Schritt 1/7) Besiege einen Team GO Rocket Grunt REWARDS Lade-TM ×1",
+        "(Schritt 1/7) Verstärke Pokémon 7 Mal REWARDS 2500 EP",
+        "(Schritt 1/7) Gewinne einen Raid REWARDS Sternenstaub ×2500"
       ],
+      "titleEn": "Choose Your Path: Daydream Destinations (December 15, 2026)",
       "titleDe": "Wähle deinen Weg: Daydream Destinations (15. Dezember 2026)"
     },
     "choose-your-path-daydream-destinations-2027-01-12": {
@@ -341,6 +547,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Choose Your Path: Daydream Destinations (January 12, 2027)",
       "titleDe": "Wähle deinen Weg: Daydream Destinations (12. Januar 2027)"
     },
     "choose-your-path-daydream-destinations-2027-01-26": {
@@ -354,6 +561,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Choose Your Path: Daydream Destinations (January 26, 2027)",
       "titleDe": "Wähle deinen Weg: Daydream Destinations (26. Januar 2027)"
     },
     "choose-your-path-daydream-destinations-2027-02-16": {
@@ -367,6 +575,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Choose Your Path: Daydream Destinations (February 16, 2027)",
       "titleDe": "Wähle deinen Weg: Daydream Destinations (16. Februar 2027)"
     },
     "clone-special-raid-day-2026": {
@@ -434,6 +643,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Clone Special Raid Day",
       "titleDe": "Klon-Spezial-Raid-Tag"
     },
     "duolingo-timed-research-2026": {
@@ -450,124 +660,267 @@
       "spawns": [],
       "raids": [],
       "eggs": [],
-      "research": [],
+      "research": [
+        "(Schritt 1/5) Fordere eine Belohnung an! REWARDS Sternenstaub ×300",
+        "Abschluss Schritt 1/5 REWARDS ×10",
+        "(Schritt 2/5) Fange ein Pokémon REWARDS Igamaro",
+        "(Schritt 2/5) Fange 5 Pokémon REWARDS Fynx",
+        "(Schritt 2/5) Mache 3 schöne Würfe REWARDS Froxy",
+        "Abschluss Schritt 2/5 REWARDS Lucario · 2026 EP · ×2026",
+        "(Schritt 3/5) Drehe einen PokéStop oder ein Arena REWARDS Flamiau",
+        "(Schritt 3/5) Erkunde 2 km REWARDS Robball",
+        "(Schritt 3/5) Drehe 4 PokéStops oder Arenen REWARDS Bauz",
+        "Abschluss Schritt 3/5 REWARDS Mauzi · 2026 EP · ×2026",
+        "(Schritt 4/5) Verstärke Pokémon 6 Mal REWARDS Hopplo",
+        "(Schritt 4/5) Entwickle 2 Pokémon REWARDS Memmeon",
+        "(Schritt 4/5) Brüte ein Ei aus REWARDS Chimpep",
+        "Abschluss Schritt 4/5 REWARDS Pikachu · 2026 EP · ×2026",
+        "(Schritt 5/5) Fange 5 Pokémon REWARDS Superball ×10",
+        "(Schritt 5/5) Mache 3 schöne Würfe REWARDS Krokel",
+        "(Schritt 5/5) Drehe 4 PokéStops oder Arenen REWARDS Kwaks",
+        "(Schritt 5/5) Verstärke Pokémon 6 Mal REWARDS Felori",
+        "Abschluss Schritt 5/5 REWARDS Plaudagei · 2026 EP · ×2026"
+      ],
+      "titleEn": "Pokémon GO and Duolingo Timed Research",
       "titleDe": "Pokémon GO und Duolingo Befristete Forschung"
     },
-    "february-communityday2027": {
+    "earn-xp-every-day": {
       "freeBonuses": [],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
+      "research": [
+        "Fange 5 Pokémon REWARDS 3000 EP",
+        "Fange 10 Pokémon REWARDS 6000 EP",
+        "Fange 15 Pokémon REWARDS 9000 EP",
+        "Abschluss-Belohnung REWARDS 9000 EP"
+      ],
+      "titleEn": "Earn XP Every Day",
+      "titleDe": "Verdiene jeden Tag EP"
+    },
+    "february-communityday2027": {
+      "freeBonuses": [
+        "Die Februar-Community Day-Veranstaltung findet am 6. Februar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details."
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
       "research": [],
+      "titleEn": "February Community Day",
       "titleDe": "Februar-Community Day"
     },
     "gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Superliga: Mega Edition und der Fighting Cup: Superliga Edition laufen ab dem 5. Januar 2027 um 13:00 Uhr. bis 12. Januar 2027, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Nur Kampf-Typ-Pokémon sind teilnahmeberechtigt.",
+        "Flug-, Psycho- und Geist-Typ-Pokémon sind nicht teilnahmeberechtigt."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Great League: Mega Edition and Fighting Cup: Great League Edition | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition und Fighting Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_great-league-mega-edition_master-league": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Superliga: Mega Edition und Meisterliga laufen ab dem 2. Februar 2027 um 13:00 Uhr. bis 9. Februar 2027, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Alle Pokémon sind teilnahmeberechtigt."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Great League: Mega Edition and Master League | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Superliga: Mega Edition und der Mountain Cup: Superliga Edition laufen ab dem 8. Dezember 2026 um 13:00 Uhr. bis 15. Dezember 2026, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Teilnahmeberechtigt sind nur Fels-, Boden-, Eis- und Stahl-Typ-Pokémon."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Great League: Mega Edition and Mountain Cup: Great League Edition | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition und Mountain Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Superliga: Mega Edition, die Hyperliga: Mega Edition, die Meisterliga: Mega Edition und der Mega Catch Cup: Superliga Edition laufen ab dem 23. Februar 2027 um 13:00 Uhr. bis 2. März 2027, 13:00 Uhr PT.",
+        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+        "Kein CP-Limit.",
+        "Teilnahmeberechtigt sind nur Pokémon, die während der Daydream Destinations-Saison gefangen wurden.*",
+        "Mysteriöse Pokémon sind nicht teilnahmeberechtigt.",
+        "*Pokémon müssen zwischen dem 1. Dezember 2026 und 13:00 Uhr gefangen werden. und 2. März 2027, 13:00 Uhr PST."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Great League: Mega Edition, Ultra League: Mega Edition, Master League: Mega Edition, and Mega Catch Cup: Great League Edition | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition, Meisterliga: Mega Edition und Mega Catch Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-2": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition laufen ab dem 29. Dezember 2026 um 13:00 Uhr. bis 5. Januar 2027, 13:00 Uhr PT.",
+        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+        "Kein CP-Limit."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition-split-3": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition laufen ab dem 26. Januar 2027 um 13:00 Uhr. bis 2. Februar 2027, 13:00 Uhr PT.",
+        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+        "Kein CP-Limit."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Meisterliga: Mega Edition und der Holiday Cup: Superliga Edition laufen ab dem 22. Dezember 2026 um 13:00 Uhr. bis 29. Dezember 2026, 13:00 Uhr PT.",
+        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+        "Kein CP-Limit.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Flug-, Eis- und Geist-Typ-Pokémon."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
       "titleDe": "Meisterliga: Mega Edition und Holiday Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_master-league-mega-edition_master-league": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Meisterliga: Mega Edition und die Meisterliga laufen ab dem 19. Januar 2027 um 13:00 Uhr. bis 26. Januar 2027, 13:00 Uhr PT.",
+        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+        "Kein CP-Limit.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Alle Pokémon sind teilnahmeberechtigt."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Master League: Mega Edition and Master League | Daydream Destinations",
       "titleDe": "Meisterliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_master-league-mega-edition_mega-catch-cup-great-league-edition_2027-go-euic-cup": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Meisterliga: Mega Edition, der Mega Catch Cup: Superliga Edition und der 2027 GO EUIC Cup laufen ab dem 16. Februar 2027 um 13:00 Uhr. bis 23. Februar 2027, 13:00 Uhr PT.",
+        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
+        "Kein CP-Limit.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Teilnahmeberechtigt sind nur Pokémon, die während der Daydream Destinations-Saison gefangen wurden.*",
+        "Mysteriöse Pokémon sind nicht teilnahmeberechtigt.",
+        "*Pokémon müssen zwischen dem 1. Dezember 2026 und 13:00 Uhr gefangen werden. und 2. März 2027, 13:00 Uhr PST.",
+        "Teilnahmeberechtigt sind nur Elektro-, Stein-, Gift-, Eis- und Unlicht-Typ-Pokémon.",
+        "Gras-, Boden-, Kampf-, Stahl- und Fee-Typ-Pokémon sind nicht teilnahmeberechtigt.",
+        "Die folgenden Pokémon sind nicht erlaubt.",
+        "Mega-Zobiris",
+        "Mega-Calamanero",
+        "Meteno (Meteorform)"
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
       "titleDe": "Meisterliga: Mega Edition, Mega Catch Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Hyperliga: Mega Edition und der Holiday Cup: Superliga Edition laufen ab dem 15. Dezember 2026 um 13:00 Uhr. bis 22. Dezember 2026, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Flug-, Eis- und Geist-Typ-Pokémon."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Ultra League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
       "titleDe": "Hyperliga: Mega Edition und Holiday Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Hyperliga: Mega Edition und der Jungle Cup: Superliga Edition laufen ab dem 12. Januar 2027 um 13:00 Uhr. bis 19. Januar 2027, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Käfer-, Flug-, Gift-, Boden- und Unlicht-Typ-Pokémon."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Ultra League: Mega Edition and Jungle Cup: Great League Edition | Daydream Destinations",
       "titleDe": "Hyperliga: Mega Edition und Jungle Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_ultra-league-mega-edition_love-cup-great-league-edition_2027-go-euic-cup": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Hyperliga: Mega Edition, der Love Cup: Superliga Edition und der 2027 GO EUIC Cup laufen ab dem 9. Februar 2027 um 13:00 Uhr. bis 16. Februar 2027, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Teilnahmeberechtigt sind nur rot- oder rosafarbene Pokémon.",
+        "Teilnahmeberechtigt sind nur Elektro-, Stein-, Gift-, Eis- und Unlicht-Typ-Pokémon.",
+        "Gras-, Boden-, Kampf-, Stahl- und Fee-Typ-Pokémon sind nicht teilnahmeberechtigt.",
+        "Die folgenden Pokémon sind nicht erlaubt.",
+        "Mega-Zobiris",
+        "Mega-Calamanero",
+        "Meteno (Meteorform)"
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
       "titleDe": "Hyperliga: Mega Edition, Love Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
     },
     "go-pass-december-2026": {
@@ -598,15 +951,19 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "GO Pass: December",
       "titleDe": "GO Pass: Dezember"
     },
     "gone-fishing-2027": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Gone Fishing ist für den 19. bis 25. Januar 2027 geplant. Die Zeiten sind vorläufig. Bleibe dran für Veranstaltungsdetails."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Gone Fishing",
       "titleDe": "Angeln gegangen"
     },
     "ho-oh-in-5-star-raid-battles-december-2026": {
@@ -627,7 +984,25 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Ho-Oh in 5-star Raid Battles",
       "titleDe": "Ho-Oh in 5-Sterne-Raids"
+    },
+    "holiday-gift-timed-research": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "??? REWARDS Feiertag Botogel",
+        "??? REWARDS Winterkleidung Mogelbaum",
+        "??? REWARDS Glücks-Ei ×1",
+        "??? REWARDS Sonderbonbon ×?",
+        "??? REWARDS Premium-Kampf-Pass ×1",
+        "Abschluss-Belohnung REWARDS Klonkett"
+      ],
+      "titleEn": "Holiday Gift Timed Research",
+      "titleDe": "Weihnachtsgeschenk Befristete Forschung"
     },
     "january-communityday2027": {
       "freeBonuses": [
@@ -665,10 +1040,34 @@
       "research": [
         "Fange 3 Knarbon POSSIBLE REWARDS Charcadet Max CP 313 Min CP 285 ×5 Great Ball ×5 ×2 Ultra Ball ×2 +2 ×2 Pinap Berry ×2 ×500 Stardust ×500",
         "Fange in einer Party 5 Pokémon REWARD Charcadet Max CP 313 Min CP 285",
-        "Fange 50 Pokémon REWARD Charcadet Max CP 313 Min CP 285"
+        "Fange 50 Pokémon REWARD Charcadet Max CP 313 Min CP 285",
+        "(Schritt 1/3) Fange 3 Pokémon REWARDS Knarbon",
+        "(Schritt 1/3) Fange 5 Pokémon REWARDS Knarbon",
+        "(Schritt 1/3) Fange 10 Pokémon REWARDS Knarbon",
+        "(Schritt 1/3) Mache 7 schöne Würfe REWARDS Hyperball ×20",
+        "(Schritt 1/3) Mache 5 großartige Würfe REWARDS Sternenstück ×1",
+        "(Schritt 1/3) Mache 5 Curveball-Würfe REWARDS Rauch ×1",
+        "Abschluss Schritt 1/3 REWARDS Knarbon · ×50 · ×5",
+        "(Schritt 2/3) Fange 3 Pokémon REWARDS Knarbon",
+        "(Schritt 2/3) Fange 5 Pokémon REWARDS Knarbon",
+        "(Schritt 2/3) Fange 10 Pokémon REWARDS Crimanzo",
+        "(Schritt 2/3) Benutze 3 Beeren, um Pokémon zu fangen REWARDS Hyperball ×20",
+        "(Schritt 2/3) Benutze 5 Beeren, um Pokémon zu fangen REWARDS Lade-TM ×1",
+        "(Schritt 2/3) Benutze 7 Beeren, um Pokémon zu fangen REWARDS Silberne Sananabeere ×3",
+        "Abschluss Schritt 2/3 REWARDS Knarbon · ×7500 · ×3",
+        "(Schritt 3/3) Fange 3 Pokémon REWARDS Knarbon",
+        "(Schritt 3/3) Fange 5 Pokémon REWARDS Knarbon",
+        "(Schritt 3/3) Fange 10 Pokémon REWARDS Azugladis",
+        "(Schritt 3/3) Drehe 3 PokéStops oder Arenen REWARDS Hyperball ×20",
+        "(Schritt 3/3) Drehe 5 PokéStops oder Arenen REWARDS Rocket-Radar ×1",
+        "(Schritt 3/3) Erkunde 1 km REWARDS Premium-Kampf-Pass ×1",
+        "Abschluss Schritt 3/3 REWARDS Knarbon · 10000 EP · ×1",
+        "Knarbon Community Day (1/3)",
+        "Knarbon Community Day (2/3)",
+        "Knarbon Community Day (3/3)"
       ],
-      "titleDe": "Knarbon Community Day",
-      "titleEn": "Charcadet Community Day"
+      "titleEn": "Charcadet Community Day",
+      "titleDe": "Knarbon Community Day"
     },
     "january-communitydayclassic2027": {
       "freeBonuses": [
@@ -701,10 +1100,32 @@
         "Fange 3 Geckarbor POSSIBLE REWARDS Treecko Max CP 451 Min CP 417 ×5 Great Ball ×5 ×2 Ultra Ball ×2 +2 ×2 Pinap Berry ×2 ×500 Stardust ×500",
         "Fange in einer Party 5 Pokémon REWARD Treecko Max CP 451 Min CP 417",
         "Fange 50 Pokémon REWARD Treecko Max CP 451 Min CP 417",
+        "(Schritt 1/3) Fange 3 Pokémon REWARDS Geckarbor",
+        "(Schritt 1/3) Fange 5 Pokémon REWARDS Geckarbor",
+        "(Schritt 1/3) Fange 10 Pokémon REWARDS Geckarbor",
+        "(Schritt 1/3) Mache 7 schöne Würfe REWARDS Hyperball ×20",
+        "(Schritt 1/3) Mache 5 großartige Würfe REWARDS Glücks-Ei ×1",
+        "(Schritt 1/3) Mache 5 Curveball-Würfe REWARDS Rauch ×1",
+        "Abschluss Schritt 1/3 REWARDS Geckarbor · ×50 · ×5",
+        "(Schritt 2/3) Fange 3 Pokémon REWARDS Geckarbor",
+        "(Schritt 2/3) Fange 5 Pokémon REWARDS Geckarbor",
+        "(Schritt 2/3) Fange 10 Pokémon REWARDS Reptain",
+        "(Schritt 2/3) Benutze 3 Beeren, um Pokémon zu fangen REWARDS Hyperball ×20",
+        "(Schritt 2/3) Benutze 5 Beeren, um Pokémon zu fangen REWARDS Lade-TM ×1",
+        "(Schritt 2/3) Benutze 7 Beeren, um Pokémon zu fangen REWARDS Silberne Sananabeere ×3",
+        "Abschluss Schritt 2/3 REWARDS Geckarbor · ×7500 · ×3",
+        "(Schritt 3/3) Fange 3 Pokémon REWARDS Geckarbor",
+        "(Schritt 3/3) Fange 5 Pokémon REWARDS Geckarbor",
+        "(Schritt 3/3) Fange 10 Pokémon REWARDS Gewaldro",
+        "(Schritt 3/3) Drehe 3 PokéStops oder Arenen REWARDS Hyperball ×20",
+        "(Schritt 3/3) Drehe 5 PokéStops oder Arenen REWARDS Rocket-Radar ×1",
+        "(Schritt 3/3) Erkunde 1 km REWARDS Premium-Kampf-Pass ×1",
+        "Abschluss Schritt 3/3 REWARDS Geckarbor · 10000 EP · ×1",
         "Geckarbor Community Day Classic (1/3)",
         "Geckarbor Community Day Classic (2/3)",
         "Geckarbor Community Day Classic (3/3)"
       ],
+      "titleEn": "Treecko Community Day Classic",
       "titleDe": "Geckarbor Community Day Classic"
     },
     "lugia-in-5-star-raid-battles-december-2026": {
@@ -725,78 +1146,135 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Lugia in 5-star Raid Battles",
       "titleDe": "Lugia in 5-Sterne-Raids"
     },
     "max-battle-day-january-2027": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Dyna-Kämpfe Day-Veranstaltung findet am 23. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Max Battle Day",
       "titleDe": "Dyna-Kämpfe Tag"
     },
     "max-mondays-2026-12-14": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Evoli kann vom 14. Dezember 2026 bis zum 20. Dezember 2026 in Dyna-Kämpfe erscheinen.",
+        "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
+        "Am 14. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Evoli."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Eevee during Max Monday",
       "titleDe": "Dynamax-Evoli während Dyna-Montag"
     },
     "max-mondays-2026-12-21": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Alola-Sandan kann vom 21. Dezember 2026 bis zum 27. Dezember 2026 in Dyna-Kämpfe erscheinen.",
+        "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
+        "Am 21. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Alola-Sandan.",
+        "Alola-Sandan"
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Alolan Sandshrew during Max Monday",
       "titleDe": "Dynamax-Alola-Sandan während Dyna-Montag"
     },
     "max-mondays-2026-12-28": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Karpador kann vom 28. Dezember 2026 bis zum 3. Januar 2027 in Dyna-Kämpfe erscheinen.",
+        "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
+        "Am 28. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Karpador."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Magikarp during Max Monday",
       "titleDe": "Dynamax-Karpador während Dyna-Montag"
     },
     "max-mondays-2027-01-04": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Kiesling kann vom 4. Januar 2027 bis zum 10. Januar 2027 in Dyna-Kämpfe erscheinen.",
+        "Während Daydream Destinations ist Dyna-Kämpfe von 6:00 bis 21:00 Uhr verfügbar. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Roggenrola during Max Monday",
       "titleDe": "Dynamax-Kiesling während des Max-Montags"
     },
     "max-mondays-2027-01-11": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Flegmon kann vom 11. Januar 2027 bis zum 17. Januar 2027 in Dyna-Kämpfe erscheinen.",
+        "Während Daydream Destinations ist Dyna-Kämpfe von 6:00 bis 21:00 Uhr verfügbar. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Slowpoke during Max Monday",
       "titleDe": "Dynamax-Flegmon während des Max-Montags"
     },
     "max-mondays-2027-01-18": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Garstella kann vom 18. Januar 2027 bis zum 24. Januar 2027 in Dyna-Kämpfe erscheinen.",
+        "Während Daydream Destinations ist Dyna-Kämpfe von 6:00 bis 21:00 Uhr verfügbar. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Mareanie during Max Monday",
       "titleDe": "Dynamax-Garstella während des Max-Montags"
     },
     "max-mondays-2027-01-25": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Dynamax-Knacklion kann vom 25. Januar 2027 bis zum 31. Januar 2027 in Dyna-Kämpfe erscheinen.",
+        "Während Daydream Destinations ist Dyna-Kämpfe von 6:00 bis 21:00 Uhr verfügbar. Ortszeit montags.",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
+        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Dynamax Trapinch during Max Monday",
       "titleDe": "Dynamax-Knacklion während des Max-Montags"
     },
     "mega-falinks-in-mega-raids-december-2026": {
@@ -817,6 +1295,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Falinks in Mega Raids",
       "titleDe": "Mega-Legios in Mega-Raids"
     },
     "mega-gengar-in-mega-raids-december-2026": {
@@ -837,6 +1316,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Gengar in Mega Raids",
       "titleDe": "Mega-Gengar in Mega-Raids"
     },
     "mega-glalie-in-mega-raids-december-2026": {
@@ -857,6 +1337,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Glalie in Mega Raids",
       "titleDe": "Mega-Firnontor in Mega-Raids"
     },
     "mega-latias-in-mega-raids-january-2027": {
@@ -877,6 +1358,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Latias in Mega Raids",
       "titleDe": "Mega-Latias in Mega-Raids"
     },
     "mega-latios-in-mega-raids-january-2027": {
@@ -897,6 +1379,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Latios in Mega Raids",
       "titleDe": "Mega-Latios in Mega-Raids"
     },
     "mega-mawile-in-mega-raids-january-2027": {
@@ -917,6 +1400,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Mawile in Mega Raids",
       "titleDe": "Mega-Flunkifer in Mega-Raids"
     },
     "mega-skarmory-in-mega-raids-december-2026": {
@@ -937,6 +1421,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Skarmory in Mega Raids",
       "titleDe": "Mega-Panzaeron in Mega-Raids"
     },
     "mega-steelix-in-mega-raids-january-2027": {
@@ -957,6 +1442,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Steelix in Mega Raids",
       "titleDe": "Mega-Stahlos in Mega-Raids"
     },
     "minior-showers-eta-aquariids-2027": {
@@ -983,6 +1469,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Minior Showers: Eta Aquariids 2027",
       "titleDe": "Meteno-Schauer: Eta Aquariids 2027"
     },
     "minior-showers-geminids-2026": {
@@ -1009,6 +1496,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Minior Showers: Geminids 2026",
       "titleDe": "Meteno-Schauer: Geminiden 2026"
     },
     "minior-showers-perseids-2027": {
@@ -1035,6 +1523,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Minior Showers: Perseids 2027",
       "titleDe": "Meteno-Schauer: Perseiden 2027"
     },
     "minior-showers-southern-delta-aquariids-2027": {
@@ -1061,6 +1550,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Minior Showers: Southern Delta Aquariids 2027",
       "titleDe": "Meteno-Schauer: Süddelta-Aquariiden 2027"
     },
     "new-years-2027": {
@@ -1194,6 +1684,7 @@
         "??? REWARD ×2027 Sternenstaub ×2027",
         "??? POSSIBLE REWARDS Abra Max CP 575 Min CP 534 Aipom Max CP 578 Min CP 539 Popplio Max CP 483 Min CP 448"
       ],
+      "titleEn": "New Year's 2027",
       "titleDe": "Neujahr 2027"
     },
     "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
@@ -1249,6 +1740,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Pokémon Champions Celebration 5-star Raid Battles",
       "titleDe": "Pokémon Champions Celebration 5-Sterne Raid-Kämpfe"
     },
     "pokemon-champions-celebration-event-2026": {
@@ -1450,6 +1942,7 @@
         "Entwickle 3 Pokémon REWARD ×5 Sonderbonbon ×5",
         "Gewinne einen Raid REWARD ×2 Sonderbonbon ×2"
       ],
+      "titleEn": "Pokémon Champions Celebration Event 2026",
       "titleDe": "Pokémon-Champions-Feier 2026"
     },
     "pokemon-go-tour-alola-global-2027": {
@@ -2211,6 +2704,7 @@
         }
       ],
       "research": [],
+      "titleEn": "Pokémon GO Tour: Alola - Global 2027",
       "titleDe": "Pokémon GO Tour: Alola – Global 2027"
     },
     "pokemon-go-tour-alola-kaohsiung-2027": {
@@ -2947,6 +3441,7 @@
         }
       ],
       "research": [],
+      "titleEn": "Pokémon GO Tour: Alola - Kaohsiung 2027",
       "titleDe": "Pokémon GO Tour: Alola – Kaohsiung 2027"
     },
     "pokemon-go-tour-alola-los-angeles-2027": {
@@ -3683,6 +4178,7 @@
         }
       ],
       "research": [],
+      "titleEn": "Pokémon GO Tour: Alola - Los Angeles 2027",
       "titleDe": "Pokémon GO Tour: Alola – Los Angeles 2027"
     },
     "pokemon-x-adidas-2026": {
@@ -3691,7 +4187,23 @@
       "spawns": [],
       "raids": [],
       "eggs": [],
-      "research": [],
+      "research": [
+        "(Schritt 1/3) Drehe 10 PokéStops oder Arenen REWARDS Razz-Beere ×5",
+        "(Schritt 1/3) Fange 20 Pokémon REWARDS Rauch ×3",
+        "(Schritt 1/3) Erkunde 5 km REWARDS Pokéball ×30",
+        "Abschluss Schritt 1/3 REWARDS adidas Pokémon-Kappe · 1000 EP · ×50",
+        "(Schritt 2/3) Brüte 10 Eier aus REWARDS Pinapbeere ×15",
+        "(Schritt 2/3) Fange 50 Pokémon REWARDS Hypertrank ×10",
+        "(Schritt 2/3) Erkunde 20 km REWARDS Superball ×20",
+        "Abschluss Schritt 2/3 REWARDS adidas Pokémon Jacke · 2000 EP · ×2000",
+        "(Schritt 3/3) Verdiene 3 Bonbons, während Sie mit deinem Kumpel erkunden REWARDS Lucario Mega Energy ×40",
+        "(Schritt 3/3) Mache 20 großartige Würfe REWARDS Lucario Mega Energy ×40",
+        "(Schritt 3/3) Drehe 100 PokéStops oder Arenen REWARDS Lucario Mega Energy ×40",
+        "(Schritt 3/3) Benutze 30 Beeren, um Pokémon zu fangen REWARDS Lucario Mega Energy ×40",
+        "(Schritt 3/3) Entdecke 30 km REWARDS Lucario Mega Energy ×40",
+        "Abschluss Schritt 3/3 REWARDS Lucario · 3000 EP · ×3000"
+      ],
+      "titleEn": "adidas × Pokémon Timed Research",
       "titleDe": "adidas × Pokémon Befristete Forschung"
     },
     "pokemonspotlighthour2026-12-17": {
@@ -3709,6 +4221,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Bergmite Spotlight Hour",
       "titleDe": "Arktip Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2026-12-24": {
@@ -3726,6 +4239,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Delibird Spotlight Hour",
       "titleDe": "Botogel Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2026-12-31": {
@@ -3748,6 +4262,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Plusle and Minun Spotlight Hour",
       "titleDe": "Plusle und Minun Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2027-01-07": {
@@ -3765,6 +4280,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Machop Spotlight Hour",
       "titleDe": "Machollo Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2027-01-14": {
@@ -3782,6 +4298,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Shroomish Spotlight Hour",
       "titleDe": "Knilz Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2027-01-21": {
@@ -3809,6 +4326,7 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Goldeen, Remoraid, and Finneon Spotlight Hour",
       "titleDe": "Goldini, Remoraid und Finneon Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2027-01-28": {
@@ -3826,33 +4344,43 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Stunky Spotlight Hour",
       "titleDe": "Skunkapuh Rampenlicht-Stunde"
     },
     "raid-day-february-2027": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Die Raid Day-Veranstaltung findet am 13. Februar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Raid Day",
       "titleDe": "Raid-Tag"
     },
     "raidhour20261216": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Ab 18:00 Uhr ist eine Raid-Stunde mit Ho-Oh geplant. bis 19:00 Uhr Ortszeit. In dieser Stunde wird es vermehrt Fünf-Sterne-Raids geben."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Ho-Oh Raid Hour",
       "titleDe": "Ho-Oh-Raid-Stunde"
     },
     "raidhour20261223": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Ab 18:00 Uhr ist eine Raid-Stunde mit Lugia geplant. bis 19:00 Uhr Ortszeit. In dieser Stunde wird es vermehrt Fünf-Sterne-Raids geben."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Lugia Raid Hour",
       "titleDe": "Lugia-Raid-Stunde"
     },
     "raidhour20261230": {
@@ -3862,42 +4390,55 @@
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
       "titleDe": "Boreos (Tiergeistform), Voltolos (Tiergeistform) und Demeteros (Tiergeistform) Raid-Stunde"
     },
     "raidhour20270106": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Ab 18:00 Uhr ist eine Raid-Stunde mit Mega-Latios geplant. bis 19:00 Uhr Ortszeit. Die vorgestellten Pokémon werden in dieser Stunde häufiger in Mega-Raids auftauchen."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Latios Raid Hour",
       "titleDe": "Mega-Latios Raid-Stunde"
     },
     "raidhour20270113": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Ab 18:00 Uhr ist eine Raid-Stunde mit Mega-Latias geplant. bis 19:00 Uhr Ortszeit. Die vorgestellten Pokémon werden in dieser Stunde häufiger in Mega-Raids auftauchen."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Mega Latias Raid Hour",
       "titleDe": "Mega-Latias-Raid-Stunde"
     },
     "raidhour20270120": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Ab 18:00 Uhr ist eine Raid-Stunde mit Raikou, Entei und Suicune geplant. bis 19:00 Uhr Ortszeit. Das vorgestellte Pokémon wird in dieser Stunde häufiger in Fünf-Sterne-Raids auftauchen."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Raikou, Entei, and Suicune Raid Hour",
       "titleDe": "Raikou-, Entei- und Suicune-Raid-Stunde"
     },
     "raidhour20270127": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Ab 18:00 Uhr ist eine Raid-Stunde mit Reshiram geplant. bis 19:00 Uhr Ortszeit. Das vorgestellte Pokémon wird in dieser Stunde häufiger in Fünf-Sterne-Raids auftauchen."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Reshiram Raid Hour",
       "titleDe": "Reshiram-Raid-Stunde"
     },
     "raikou-entei-suicune-in-5-star-raid-battles-january-2027": {
@@ -3928,6 +4469,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Raikou, Entei, and Suicune in 5-star Raid Battles",
       "titleDe": "Raikou, Entei und Suicune in 5-Sterne-Raids"
     },
     "reshiram-in-5-star-raid-battles-january-2027": {
@@ -3948,6 +4490,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Reshiram in 5-star Raid Battles",
       "titleDe": "Reshiram in 5-Sterne-Raids"
     },
     "season-25-daydream-destinations": {
@@ -4205,6 +4748,7 @@
         }
       ],
       "research": [],
+      "titleEn": "Daydream Destinations",
       "titleDe": "Daydream-Reiseziele"
     },
     "shadow-dialga-in-shadow-raids-december-2026": {
@@ -4225,6 +4769,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Shadow Dialga in Shadow Raids",
       "titleDe": "Crypto-Dialga in Crypto-Raids"
     },
     "shadow-palkia-in-shadow-raids-january-2027": {
@@ -4245,24 +4790,31 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Shadow Palkia in Shadow Raids",
       "titleDe": "Crypto-Palkia in Crypto-Raids"
     },
     "super-mega-raid-day-january-2027": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Das Super Mega-Raid Day-Event findet am 9. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Super Mega Raid Day",
       "titleDe": "Super-Mega-Raid-Tag"
     },
     "super-mega-raid-day-january-30-2027": {
-      "freeBonuses": [],
+      "freeBonuses": [
+        "Das Super Mega-Raid Day-Event findet am 30. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details."
+      ],
       "deluxeBonuses": [],
       "spawns": [],
       "raids": [],
       "eggs": [],
       "research": [],
+      "titleEn": "Super Mega Raid Day",
       "titleDe": "Super-Mega-Raid-Tag"
     },
     "tornadus-thundurus-landorus-therian-formes-in-5-star-raid-battles-december-2026": {
@@ -4293,6 +4845,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Tornadus, Thundurus, and Landorus (Therian Formes) in 5-star Raid Battles",
       "titleDe": "Boreos, Voltolos und Demeteros (Tiergeistformen) in 5-Sterne-Raids"
     },
     "ultra-night-pokemon-go-tour-alola-kaohsiung-2027": {
@@ -4559,6 +5112,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Ultra Night at Pokémon GO Tour: Alola - Kaohsiung 2027",
       "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Kaohsiung 2027"
     },
     "ultra-night-pokemon-go-tour-alola-los-angeles-2027": {
@@ -4825,6 +5379,7 @@
       ],
       "eggs": [],
       "research": [],
+      "titleEn": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
       "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Los Angeles 2027"
     },
     "winter-holiday-2026": {
@@ -4927,6 +5482,7 @@
         "??? POSSIBLE REWARDS Swinub Max CP 317 Min CP 288 Holiday Delibird Max CP 469 Min CP 433 Cetoddle Max CP 557 Min CP 516",
         "??? REWARD ×? Glalie Mega Energy ×?"
       ],
+      "titleEn": "Winter Holiday 2026",
       "titleDe": "Winterurlaub 2026"
     },
     "winter-marathon-warming-up-2027": {
@@ -4990,6 +5546,7 @@
         }
       ],
       "research": [],
+      "titleEn": "Winter Marathon: Warming Up",
       "titleDe": "Wintermarathon: Aufwärmen"
     }
   }
