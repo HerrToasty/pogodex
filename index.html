@@ -19834,7 +19834,8 @@
         }
 
         function jumpToBossCounters(bossId) {
-            const boss = RAID_BOSSES_DATA.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
+            const activeBosses = typeof getEffectiveActiveRaidBosses === 'function' ? getEffectiveActiveRaidBosses() : RAID_BOSSES_DATA;
+            const boss = activeBosses.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
             if (!boss) return;
             const byId = typeof getDexIndex === 'function' ? getDexIndex().byId : null;
             const match = (boss.dexId && byId?.get(boss.dexId))
@@ -19844,7 +19845,8 @@
         }
 
         function jumpToBossDex(bossId) {
-            const boss = RAID_BOSSES_DATA.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
+            const activeBosses = typeof getEffectiveActiveRaidBosses === 'function' ? getEffectiveActiveRaidBosses() : RAID_BOSSES_DATA;
+            const boss = activeBosses.find(b => b.id === bossId) || UPCOMING_RAID_BOSSES_DATA.find(b => b.id === bossId);
             if (!boss) return;
             const isCrypto = boss.tier === 'Crypto';
             const isMax = boss.tier === 'Max';
@@ -21532,6 +21534,185 @@
             return upcoming;
         }
 
+        function extractLiveRaidRotationBossesFromEvents(nowMs = Date.now()) {
+            const liveByTier = { '5★': [], Mega: [], Crypto: [] };
+            const seenKeys = new Set();
+
+            const parseTs = (val) => {
+                if (!val) return NaN;
+                if (typeof val === 'number') return val > 1e12 ? val : val * 1000;
+                const t = Date.parse(String(val));
+                return Number.isFinite(t) ? t : NaN;
+            };
+
+            const resolveWeatherString = (types) => {
+                const boosts = getPokemonWeatherBoosts(types || []);
+                if (!boosts.length) return '';
+                return [...new Set(boosts.map(w => w.label))].join(' / ');
+            };
+
+            const idx = getDexIndex();
+
+            (EVENTS_DATA || []).forEach((ev, evIdx) => {
+                if (!ev) return;
+                const startMs = parseTs(ev.startIso || ev.startDate || ev.start);
+                const endMs = parseTs(ev.endIso || ev.endDate || ev.end);
+                if (!Number.isFinite(startMs) || !Number.isFinite(endMs)) return;
+                if (startMs > nowMs || endMs < nowMs) return;
+
+                const title = String(ev.title || '');
+                const category = String(ev.category || '');
+                const catTitle = `${category} ${title}`;
+
+                // Reine 1-Stunden-Raid-Stunden nicht als Ganztags-Rotation werten
+                if (/raid[\s-]*stunde|raid[\s-]*hour/i.test(catTitle)) return;
+
+                const isMegaRotation = /\bin\s+mega[\s-]*raids?\b|\bmega[\s-]*raid(?:s|[\s-]*(?:tag|day|debüt|debut))\b|\b(?:proto|primal)[\s-]*raids?\b/i.test(catTitle);
+                const isCryptoRotation = /\bin\s+(?:shadow|crypto)[\s-]*raids?\b|\b(?:shadow|crypto)[\s-]*raid(?:s|[\s-]*(?:weekend|tag|day))\b/i.test(catTitle);
+                const isFiveStarRotation = /\bin\s+5[\s-]*(?:star|sterne)[\s-]*raid|\b5[\s-]*(?:star|sterne)[\s-]*raid\s*battles?\b|\b5★[\s-]*raid/i.test(catTitle)
+                    || (/raid[\s-]*(?:tag|day)\b/i.test(catTitle) && !isMegaRotation && !isCryptoRotation);
+
+                if (!isMegaRotation && !isCryptoRotation && !isFiveStarRotation) return;
+
+                const targetTier = isMegaRotation ? 'Mega' : (isCryptoRotation ? 'Crypto' : '5★');
+                const featuredList = Array.isArray(ev.featuredEntries) ? ev.featuredEntries : [];
+                const raidRoleEntries = featuredList.filter(fp => fp && fp.dex && /raid/i.test(String(fp.role || '')));
+                const sourceEntries = raidRoleEntries.length > 0 ? raidRoleEntries : featuredList.filter(fp => fp && fp.dex);
+
+                const rawCandidates = sourceEntries.map(fp => ({
+                    dex: Number(fp.dex),
+                    rawName: String(fp.name || ''),
+                    shiny: Boolean(fp.canBeShiny)
+                }));
+
+                if (rawCandidates.length === 0) {
+                    const matchedDexes = new Set();
+                    if (Array.isArray(ev.featuredSprites) && ev.featuredSprites.length > 0) {
+                        ev.featuredSprites.forEach(sid => {
+                            const d = Number(sid);
+                            if (Number.isFinite(d) && d > 0 && !matchedDexes.has(d)) {
+                                matchedDexes.add(d);
+                                rawCandidates.push({ dex: d, rawName: title, shiny: true });
+                            }
+                        });
+                    }
+                    const words = [...new Set([
+                        ...title.split(/[\s:,()–—]+/),
+                        ...title.split(/[\s:,()–—-]+/)
+                    ])].filter(w => w.length >= 3);
+                    words.forEach(w => {
+                        const low = w.toLowerCase();
+                        const enDex = EN_NAME_TO_DEX_MAP[low];
+                        if (enDex && !matchedDexes.has(enDex)) {
+                            matchedDexes.add(enDex);
+                            rawCandidates.push({ dex: enDex, rawName: title, shiny: true });
+                            return;
+                        }
+                        const deMatch = idx.nameLowerToBase.get(low);
+                        if (deMatch && !matchedDexes.has(deMatch.dex)) {
+                            matchedDexes.add(deMatch.dex);
+                            rawCandidates.push({ dex: deMatch.dex, rawName: title, shiny: true });
+                        }
+                    });
+                }
+
+                rawCandidates.forEach((cand, cIdx) => {
+                    const baseEntry = getBaseEntryForDex(cand.dex);
+                    if (!baseEntry) return;
+                    const combText = `${cand.rawName} ${title} ${category}`;
+                    const formEntry = resolveFormDexEntryForRaidBoss(cand.dex, combText);
+
+                    let displayEntry = formEntry || baseEntry;
+                    let displayName = displayEntry.name;
+                    let tierSubLabel = '5★ Raid';
+
+                    if (targetTier === 'Mega') {
+                        const isPrimal = /proto|primal/i.test(combText);
+                        tierSubLabel = isPrimal ? 'Proto-Raid' : 'Mega-Raid';
+                        const xyzMatch = combText.match(/\b([XYZ])\b/i);
+                        const megaList = idx.megasByDex.get(cand.dex) || [];
+                        const matchedMega = (xyzMatch && megaList.find(m => m.id.endsWith(`-${xyzMatch[1].toLowerCase()}`))) || megaList[0];
+                        if (matchedMega) {
+                            displayEntry = matchedMega;
+                            displayName = matchedMega.name;
+                        } else {
+                            displayName = `${isPrimal ? 'Proto-' : 'Mega-'}${baseEntry.name}`;
+                        }
+                    } else if (targetTier === 'Crypto') {
+                        tierSubLabel = '5★ Crypto-Raid';
+                        displayName = displayEntry.name.startsWith('Crypto-') ? displayEntry.name : `Crypto-${displayEntry.name}`;
+                    }
+
+                    const dedupKey = `${targetTier}|${displayEntry.id}`;
+                    if (seenKeys.has(dedupKey)) return;
+                    seenKeys.add(dedupKey);
+
+                    const catchStatsEntry = targetTier === 'Mega' ? baseEntry : displayEntry;
+                    const ivFloor = targetTier === 'Crypto' ? 6 : 10;
+                    const cp20Min = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 20, ivFloor, ivFloor, ivFloor);
+                    const cp20 = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 20, 15, 15, 15);
+                    const cp25Min = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 25, ivFloor, ivFloor, ivFloor);
+                    const cp25 = calculatePokemonCp(catchStatsEntry.atk, catchStatsEntry.def, catchStatsEntry.hp, 25, 15, 15, 15);
+                    const bossTypes = Array.isArray(displayEntry.types) && displayEntry.types.length ? displayEntry.types : (baseEntry.types || ['Normal']);
+
+                    liveByTier[targetTier].push({
+                        id: `ev-live-boss-${evIdx}-${cIdx}-${displayEntry.id}`,
+                        dexId: displayEntry.id,
+                        dex: Number(displayEntry.dex || baseEntry.dex),
+                        enName: cand.rawName || title,
+                        name: displayName,
+                        spriteId: displayEntry.spriteId || baseEntry.dex,
+                        tier: targetTier,
+                        tierSubLabel,
+                        types: bossTypes,
+                        shiny: Boolean(cand.shiny),
+                        cp20Min,
+                        cp20,
+                        cp25Min,
+                        cp25,
+                        weather: resolveWeatherString(bossTypes),
+                        startIso: ev.startIso || ev.startDate || ev.start || null,
+                        endIso: ev.endIso || ev.endDate || ev.end || null,
+                        eventTitle: title,
+                        eventSynced: true
+                    });
+                });
+            });
+
+            return liveByTier;
+        }
+
+        function getEffectiveActiveRaidBosses(baseList = RAID_BOSSES_DATA, nowMs = Date.now()) {
+            const list = Array.isArray(baseList) ? baseList : [];
+            if (!Array.isArray(EVENTS_DATA) || EVENTS_DATA.length === 0) return list;
+
+            const liveByTier = extractLiveRaidRotationBossesFromEvents(nowMs);
+            let out = list.slice();
+
+            ['5★', 'Mega', 'Crypto'].forEach(tier => {
+                const evBosses = liveByTier[tier] || [];
+                if (evBosses.length === 0) return;
+
+                const isMatchingSlot = (b) => {
+                    if (!b || b.tier !== tier) return false;
+                    if (tier === 'Crypto') return /5/.test(String(b.tierSubLabel || ''));
+                    return true;
+                };
+
+                const existingInTier = out.filter(isMatchingSlot);
+                const evDexSet = new Set(evBosses.map(b => Number(b.dex || b.spriteId)).filter(Boolean));
+                const hasAnyOverlap = existingInTier.some(b => evDexSet.has(Number(b.dex || b.spriteId)));
+
+                // Wenn die aktuelle Raid-Rotation laut Events bereits läuft, die Raid-API (/boss/) aber noch alte Bosse listet -> durch die aktiven Event-Bosse ersetzen
+                if (!hasAnyOverlap) {
+                    out = out.filter(b => !isMatchingSlot(b));
+                    out.unshift(...evBosses);
+                }
+            });
+
+            return out;
+        }
+
         function resolveBossUpcomingInfo(boss) {
             const nowMs = Date.now();
             const startMs = Number.isFinite(boss.startMs)
@@ -21623,13 +21804,14 @@
                 _upcomingRaidBossesMemoRef = EVENTS_DATA;
                 _upcomingRaidBossesMemoKey = upKey;
             }
+            const effectiveActiveBosses = getEffectiveActiveRaidBosses();
             const curBadge = document.getElementById('raidCurrentCountBadge');
             const upBadge = document.getElementById('raidUpcomingCountBadge');
-            if (curBadge) curBadge.textContent = String(RAID_BOSSES_DATA.length);
+            if (curBadge) curBadge.textContent = String(effectiveActiveBosses.length);
             if (upBadge) upBadge.textContent = String(UPCOMING_RAID_BOSSES_DATA.length);
 
             const isUpcomingTab = appState.raidBossTab === 'upcoming';
-            const sourceList = isUpcomingTab ? UPCOMING_RAID_BOSSES_DATA : RAID_BOSSES_DATA;
+            const sourceList = isUpcomingTab ? UPCOMING_RAID_BOSSES_DATA : effectiveActiveBosses;
             const searchVal = (document.getElementById('raidBossSearchInput')?.value || '').trim().toLowerCase();
 
             const list = sourceList.filter(b => {
@@ -24251,7 +24433,10 @@
                 return 3;
             };
             const seenTodayRaid = new Set();
-            const topRaids = (Array.isArray(RAID_BOSSES_DATA) ? RAID_BOSSES_DATA : [])
+            const effectiveTodayRaidSource = typeof getEffectiveActiveRaidBosses === 'function'
+                ? getEffectiveActiveRaidBosses(RAID_BOSSES_DATA, now)
+                : (Array.isArray(RAID_BOSSES_DATA) ? RAID_BOSSES_DATA : []);
+            const topRaids = effectiveTodayRaidSource
                 .filter(isTodayTopRaid)
                 .slice()
                 .sort((a, b) => raidTierRank(a) - raidTierRank(b))
@@ -26098,6 +26283,60 @@
                 renderPvpView();
             }
             appState.lastGlobalSyncTs = Date.now();
+            initPokemonGoRotationAutoCheck();
+        }
+
+        let _pogoRotationAutoCheckInit = false;
+        let _pogoRotationTimerId = null;
+        let _pogoRotationLastCheckTs = Date.now();
+        const POGO_ROTATION_CHECK_HOURS = [6, 10, 18]; // 06:01, 10:01 & 18:01 Uhr Ortszeit (Raid-/Event-Wechsel)
+
+        function getNextPogoRotationCheckpointMs(fromMs = Date.now()) {
+            const base = new Date(fromMs);
+            for (const hr of POGO_ROTATION_CHECK_HOURS) {
+                const cand = new Date(base.getFullYear(), base.getMonth(), base.getDate(), hr, 1, 0, 0);
+                if (cand.getTime() > fromMs) return cand.getTime();
+            }
+            const tomorrow = new Date(base.getFullYear(), base.getMonth(), base.getDate() + 1, POGO_ROTATION_CHECK_HOURS[0], 1, 0, 0);
+            return tomorrow.getTime();
+        }
+
+        function crossedPogoRotationCheckpoint(prevMs, nowMs) {
+            if (!Number.isFinite(prevMs) || nowMs <= prevMs) return false;
+            const nextAfterPrev = getNextPogoRotationCheckpointMs(prevMs);
+            return nowMs >= nextAfterPrev;
+        }
+
+        function runPogoRotationLiveRecheck() {
+            _pogoRotationLastCheckTs = Date.now();
+            syncScrapedDuckEvents(true)
+                .then(() => syncScrapedDuckRaids(true))
+                .catch(() => {});
+        }
+
+        function scheduleNextPogoRotationCheck() {
+            if (_pogoRotationTimerId) clearTimeout(_pogoRotationTimerId);
+            const nowMs = Date.now();
+            const delayMs = Math.max(5000, getNextPogoRotationCheckpointMs(nowMs) - nowMs);
+            _pogoRotationTimerId = setTimeout(() => {
+                runPogoRotationLiveRecheck();
+                scheduleNextPogoRotationCheck();
+            }, delayMs);
+        }
+
+        function initPokemonGoRotationAutoCheck() {
+            _pogoRotationLastCheckTs = Date.now();
+            if (_pogoRotationAutoCheckInit) return;
+            _pogoRotationAutoCheckInit = true;
+            scheduleNextPogoRotationCheck();
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState !== 'visible') return;
+                const nowMs = Date.now();
+                if (crossedPogoRotationCheckpoint(_pogoRotationLastCheckTs, nowMs)) {
+                    runPogoRotationLiveRecheck();
+                    scheduleNextPogoRotationCheck();
+                }
+            });
         }
 
         let activeBossTypePickerSlot = 1;
