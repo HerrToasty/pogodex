@@ -22967,6 +22967,54 @@
                 `;
             }
 
+            // 3) Direkte Pokémon-Begegnungen ohne Max/Min CP (z. B. aus Befristeten / Spezialforschungen: "Igamaro" oder "Lucario · 2026 EP · ×2026")
+            const NON_POKE_REWARD_RE = /\d|[×x]\s*\d|\b(?:ep|xp|sternenstaub|stardust|bonbons?|candy|b[aä]lle?|balls?|beeren?|berr(?:y|ies)|tr[aä]nke?|potions?|beleber|revives?|p[aä]sse?|pass|rauch|incense|lockmodule?|lures?|brutmaschinen?|incubators?|kappe|cap|jacke|jacket|shirt|m[uü]tze|hat|avatar|sticker|energie|energy|tm\b|pose|medaille|medal|eier?|eggs?|st[uü]ck|pieces?|sternst[uü]ck|gl[uü]cks-?ei|lucky\s*egg|pofin|poffin|radar|m[uü]nzen|coins?)\b/i;
+            const matchPlainPokemonReward = (rawPart) => {
+                const part = String(rawPart || '').replace(/\s+/g, ' ').trim();
+                if (!part || part.length < 3 || part.length > 48 || NON_POKE_REWARD_RE.test(part)) return null;
+                const low = part.toLowerCase();
+                const idx = typeof getDexIndex === 'function' ? getDexIndex() : null;
+                const deHit = idx?.nameLowerToBase?.get(low);
+                if (deHit) return { name: part, dex: deHit.dex };
+                const enDex = typeof EN_NAME_TO_DEX_MAP === 'object' && EN_NAME_TO_DEX_MAP ? EN_NAME_TO_DEX_MAP[low] : 0;
+                if (enDex) return { name: part, dex: enDex };
+                const formM = low.match(/^(?:alola(?:n)?|galar(?:ian)?|hisui(?:an)?|paldea(?:n)?|crypto|shadow)[\s-]+(.+)$/);
+                if (formM) {
+                    const baseLow = formM[1].trim();
+                    const baseDe = idx?.nameLowerToBase?.get(baseLow);
+                    if (baseDe) return { name: part, dex: baseDe.dex };
+                    const baseEn = typeof EN_NAME_TO_DEX_MAP === 'object' && EN_NAME_TO_DEX_MAP ? EN_NAME_TO_DEX_MAP[baseLow] : 0;
+                    if (baseEn) return { name: part, dex: baseEn };
+                }
+                return null;
+            };
+
+            const rewardParts = rewardRaw.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean);
+            const matchedMons = [];
+            const otherRewardParts = [];
+            rewardParts.forEach(part => {
+                const hit = matchPlainPokemonReward(part);
+                if (hit) matchedMons.push(hit);
+                else otherRewardParts.push(part);
+            });
+
+            if (matchedMons.length > 0) {
+                const tilesHtml = matchedMons.map((mon, idx) => renderEventMiniStageTile({ name: mon.name, dex: mon.dex }, `${uidPrefix}_sr_${idx}`)).join('');
+                const extrasHtml = otherRewardParts.length > 0
+                    ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-semibold">${otherRewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatEventTextWithItemIconsHtml(it, 'w-4 h-4')}</span>`).join('<span class="opacity-40">·</span>')}</div>`
+                    : '';
+                return `
+                    <li class="flex items-start gap-1.5">
+                        <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0 mt-0.5">&bull;</span>
+                        <div class="min-w-0 flex-1 space-y-1.5">
+                            <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
+                            <div class="flex flex-wrap gap-2">${tilesHtml}</div>
+                            ${extrasHtml}
+                        </div>
+                    </li>
+                `;
+            }
+
             return `
                 <li class="flex items-start gap-1.5">
                     <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
