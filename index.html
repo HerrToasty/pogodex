@@ -23010,6 +23010,55 @@
                 return null;
             };
 
+            const AVATAR_CLOTHING_RULES = [
+                {
+                    re: /(?:kappe|m[uü]tze|beanie|krone|helm|stirnband|kopfh[oö]rer|visier|\bcap\b|\bhat\b|\bcrown\b|\bhelmet\b|\bheadband\b|\bheadphones\b|\bvisor\b)/i,
+                    title: 'Kopfbedeckung (Avatar-Item)',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5a7 7 0 0 0-7 7v3.2c0 .7.5 1.3 1.2 1.3h12.2c2.2 0 3.6-.7 3.6-1.8 0-.9-.9-1.5-2.5-1.7H19V12a7 7 0 0 0-7-7Zm0 2a5 5 0 0 1 4.9 4H7.1A5 5 0 0 1 12 7Z"/></svg>'
+                },
+                {
+                    re: /(?:sonnenbrille|brille|maske|\bglasses\b|\bsunglasses\b|\bmask\b)/i,
+                    title: 'Brille / Maske (Avatar-Item)',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="13" r="3.5"/><circle cx="17.5" cy="13" r="3.5"/><path d="M10 13h4"/><path d="M3 12 4.5 7.5"/><path d="M21 12 19.5 7.5"/></svg>'
+                },
+                {
+                    re: /(?:schuh(?:e)?|stiefel|sneaker|sandalen?|socken?|\bshoes?\b|\bboots?\b|\bsocks?\b|\bfootwear\b)/i,
+                    title: 'Schuhe (Avatar-Item)',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 16.5V9.5c0-.8.7-1.4 1.5-1.2l3.1.8c.7.2 1.3.7 1.6 1.4l.7 1.4c.4.8 1.2 1.3 2.1 1.4l4.8.7c1.3.2 2.2 1.2 2.2 2.5 0 .8-.7 1.5-1.5 1.5H5.5C4.7 18 4 17.3 4 16.5Z"/></svg>'
+                },
+                {
+                    re: /(?:hose|shorts?|jeans|leggings|\brock\b|\bpants\b|\btrousers\b|\bskirt\b)/i,
+                    title: 'Hose (Avatar-Item)',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.5 3h11c.6 0 1 .4 1 1l1 16.2c0 .5-.4.8-.9.8h-4.1c-.4 0-.8-.3-.9-.7L12 11.5l-1.6 8.8c-.1.4-.5.7-.9.7H5.4c-.5 0-.9-.3-.9-.8L5.5 4c0-.6.4-1 1-1Z"/></svg>'
+                },
+                {
+                    re: /(?:rucksack|tasche|beutel|\bbackpack\b|\bbag\b)/i,
+                    title: 'Rucksack / Tasche (Avatar-Item)',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v1h1.5A3.5 3.5 0 0 1 20 9.5V19a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9.5A3.5 3.5 0 0 1 7.5 6H9V5Zm2 1h2V5a1 1 0 1 0-2 0v1Zm-3 7v4h8v-4H8Z"/></svg>'
+                },
+                {
+                    re: /\bpose\b/i,
+                    title: 'Avatar-Pose',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4.8" r="2.3"/><path d="M18.8 7.5a1.1 1.1 0 0 0-1.5.2l-2.6 2.8H9.3L6.7 7.7a1.1 1.1 0 1 0-1.6 1.5l3.2 3.5V20a1.1 1.1 0 0 0 2.2 0v-4.2h3V20a1.1 1.1 0 0 0 2.2 0v-7.3l3.2-3.5a1.1 1.1 0 0 0-.1-1.7Z"/></svg>'
+                },
+                {
+                    re: /(?:jacke|jacket|hoodie|pullover|sweater|t-?shirt|\bshirt\b|oberteil|mantel|\bcoat\b|weste|\bvest\b|handschuhe|\bgloves\b|kost[uü]m|outfit|kleidung|avatar[\s-]?item|anzug|kleid|\bdress\b|trikot|\bjersey\b)/i,
+                    title: 'Kleidungsstück (Avatar-Item)',
+                    svg: '<svg class="w-3.5 h-3.5 shrink-0 opacity-80" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.2 3.2 21 6.4l-2.3 4.1-2.2-1.1V20a1 1 0 0 1-1 1H8.5a1 1 0 0 1-1-1V9.4l-2.2 1.1L3 6.4l4.8-3.2a1 1 0 0 1 .9-.1A3.6 3.6 0 0 0 12 4.8a3.6 3.6 0 0 0 3.3-1.7 1 1 0 0 1 .9.1Z"/></svg>'
+                }
+            ];
+            const formatResearchRewardPartHtml = (rawPart) => {
+                const part = String(rawPart || '').trim();
+                if (part && !/^[×x]\s*\d/i.test(part) && !/\b(?:ep|xp|sternenstaub|stardust|bonbons?|candy|pok[eé]ball|superball|hyperball|beere|trank|beleber)\b/i.test(part)) {
+                    for (const rule of AVATAR_CLOTHING_RULES) {
+                        if (rule.re.test(part)) {
+                            return `<span class="inline-flex items-center gap-1.5 px-2 py-[2px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 font-extrabold whitespace-nowrap" title="${rule.title}">${rule.svg}<span>${escapeHtml(part)}</span></span>`;
+                        }
+                    }
+                }
+                return formatEventTextWithItemIconsHtml(part, 'w-4 h-4');
+            };
+
             const rewardParts = rewardRaw.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean);
             const matchedMons = [];
             const otherRewardParts = [];
@@ -23022,7 +23071,7 @@
             if (matchedMons.length > 0) {
                 const tilesHtml = matchedMons.map((mon, idx) => renderEventMiniStageTile({ name: mon.name, dex: mon.dex }, `${uidPrefix}_sr_${idx}`)).join('');
                 const extrasHtml = otherRewardParts.length > 0
-                    ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-semibold">${otherRewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatEventTextWithItemIconsHtml(it, 'w-4 h-4')}</span>`).join('<span class="opacity-40">·</span>')}</div>`
+                    ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-semibold">${otherRewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatResearchRewardPartHtml(it)}</span>`).join('<span class="opacity-40">·</span>')}</div>`
                     : '';
                 if (isCompletionTask) {
                     return renderCompletionCardHtml(`<div class="flex flex-wrap items-center gap-2">${tilesHtml}${extrasHtml}</div>`);
@@ -23040,16 +23089,17 @@
             }
 
             if (isCompletionTask) {
-                const partsHtml = rewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatEventTextWithItemIconsHtml(it, 'w-4 h-4')}</span>`).join('<span class="opacity-40">·</span>');
+                const partsHtml = rewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatResearchRewardPartHtml(it)}</span>`).join('<span class="opacity-40">·</span>');
                 return renderCompletionCardHtml(`<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold leading-relaxed">${partsHtml}</div>`);
             }
 
+            const stdPartsHtml = rewardParts.map(it => formatResearchRewardPartHtml(it)).join(' <span class="opacity-40">·</span> ');
             return `
                 <li class="flex items-start gap-1.5">
                     <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
                     <div class="min-w-0">
                         <div class="font-bold leading-snug">${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</div>
-                        <div class="text-[11px] opacity-85 leading-relaxed">→ ${formatEventTextWithItemIconsHtml(rewardRaw, 'w-4 h-4')}</div>
+                        <div class="text-[11px] opacity-85 leading-relaxed">→ ${stdPartsHtml}</div>
                     </div>
                 </li>
             `;
