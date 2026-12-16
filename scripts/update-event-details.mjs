@@ -507,6 +507,57 @@ function extractBalancedHtmlByClass(html, classToken) {
   return out;
 }
 
+function resolveResearchRewardFromBlock(blockHtml, rawLabel) {
+  const txt = String(rawLabel || '').replace(/\s+/g, ' ').trim();
+  if (!txt) return '';
+  const bareQtyM = txt.match(/^[×x]\s*(\d[\d.,]*)$/i);
+  if (!bareQtyM) return txt;
+  const qty = bareQtyM[1];
+  const imgM = String(blockHtml || '').match(/<img\b[^>]*>/i);
+  const imgTag = imgM ? imgM[0] : '';
+  const srcM = imgTag.match(/\bsrc="([^"]+)"/i);
+  const altM = imgTag.match(/\balt="([^"]+)"/i);
+  const hint = `${altM ? altM[1] : ''} ${srcM ? srcM[1] : ''}`.toLowerCase();
+
+  const ITEM_IMG_RULES = [
+    [/stardust/i, 'Stardust'],
+    [/\bxp\b|experience/i, 'XP'],
+    [/silver[-_\s]?pinap/i, 'Silver Pinap Berry'],
+    [/golden[-_\s]?razz/i, 'Golden Razz Berry'],
+    [/pinap/i, 'Pinap Berry'],
+    [/razz/i, 'Razz Berry'],
+    [/nanab/i, 'Nanab Berry'],
+    [/ultra[-_\s]?ball/i, 'Ultra Ball'],
+    [/great[-_\s]?ball/i, 'Great Ball'],
+    [/poke[-_\s]?ball/i, 'Poké Ball'],
+    [/rare[-_\s]?candy[-_\s]?xl/i, 'Rare Candy XL'],
+    [/rare[-_\s]?candy/i, 'Rare Candy'],
+    [/mega[-_\s]?energy|mega_energy/i, 'Mega Energy'],
+    [/candy[-_\s]?xl/i, 'Candy XL'],
+    [/\bcandy\b/i, 'Candy'],
+    [/star[-_\s]?piece/i, 'Star Piece'],
+    [/lucky[-_\s]?egg/i, 'Lucky Egg'],
+    [/incense/i, 'Incense'],
+    [/super[-_\s]?incubator/i, 'Super Incubator'],
+    [/incubator/i, 'Incubator'],
+    [/raid[-_\s]?pass|battle[-_\s]?pass|paid[-_\s]?raid/i, 'Premium Battle Pass'],
+    [/lure/i, 'Lure Module'],
+    [/max[-_\s]?revive/i, 'Max Revive'],
+    [/revive/i, 'Revive'],
+    [/max[-_\s]?potion/i, 'Max Potion'],
+    [/hyper[-_\s]?potion/i, 'Hyper Potion'],
+    [/super[-_\s]?potion/i, 'Super Potion'],
+    [/potion/i, 'Potion'],
+    [/poffin/i, 'Poffin']
+  ];
+  for (const [re, name] of ITEM_IMG_RULES) {
+    if (re.test(hint)) {
+      return `${qty} ${name}`;
+    }
+  }
+  return txt;
+}
+
 function parseSpecialResearchSteps(html) {
   const lines = [];
   if (!html || typeof html !== 'string') return lines;
@@ -526,7 +577,8 @@ function parseSpecialResearchSteps(html) {
       const taskTextBlocks = extractBalancedHtmlByClass(tb.innerHtml, 'task-text');
       const rewardLabelBlocks = extractBalancedHtmlByClass(tb.innerHtml, 'reward-label');
       const taskTxt = taskTextBlocks[0] ? stripTags(taskTextBlocks[0].innerHtml) : '';
-      const rewardTxt = rewardLabelBlocks[0] ? stripTags(rewardLabelBlocks[0].innerHtml) : '';
+      const rawRewardTxt = rewardLabelBlocks[0] ? stripTags(rewardLabelBlocks[0].innerHtml) : '';
+      const rewardTxt = resolveResearchRewardFromBlock(tb.innerHtml, rawRewardTxt);
       if (!taskTxt) continue;
       if (rewardTxt) {
         lines.push(`${stepPrefix}${taskTxt} REWARDS ${rewardTxt}`);
@@ -537,12 +589,16 @@ function parseSpecialResearchSteps(html) {
 
     // Schritt-Abschlussbelohnungen (.page-reward)
     const pageRewards = extractBalancedHtmlByClass(stepHtml, 'page-reward(?!-wrapper|-list|-item)');
-    const compRewards = [];
+    const rawCompRewards = [];
     for (const pr of pageRewards) {
       const lbls = extractBalancedHtmlByClass(pr.innerHtml, 'reward-label');
-      const txt = lbls[0] ? stripTags(lbls[0].innerHtml) : stripTags(pr.innerHtml);
-      if (txt) compRewards.push(txt);
+      const rawTxt = lbls[0] ? stripTags(lbls[0].innerHtml) : stripTags(pr.innerHtml);
+      const resolved = resolveResearchRewardFromBlock(pr.innerHtml, rawTxt);
+      if (resolved) rawCompRewards.push(resolved);
     }
+    const dedupedComp = dedupeStrings(rawCompRewards);
+    const namedComp = dedupedComp.filter(r => !/^[×x]\s*\d[\d.,]*$/i.test(r));
+    const compRewards = namedComp.length > 0 ? namedComp : dedupedComp;
     if (compRewards.length > 0) {
       const label = multiStep ? `Abschluss Schritt ${stepNum}/${steps.length}` : 'Abschluss-Belohnung';
       lines.push(`${label} REWARDS ${compRewards.join(' · ')}`);

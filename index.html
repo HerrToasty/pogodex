@@ -22893,6 +22893,14 @@
             let rewardRaw = m[2].trim();
             // Entferne doppelte führende Mengen (z. B. "×25 Slowbro Mega Energy ×25")
             rewardRaw = rewardRaw.replace(/^[×x]\d+\s+/i, '');
+            // Entferne isolierte nackte Mengenangaben ohne Item-Namen (z. B. "1000 EP · ×50" oder "2000 EP · ×2000")
+            if (rewardRaw.includes('·')) {
+                const cleanedParts = rewardRaw.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean);
+                const namedParts = cleanedParts.filter(p => !/^[×x]\s*\d[\d.,]*$/i.test(p));
+                if (namedParts.length > 0) {
+                    rewardRaw = namedParts.join(' · ');
+                }
+            }
 
             // 1) Begegnungs-Belohnungen mit Max/Min CP -> klickbare Pokémon-Kacheln + ggf. nachgestellte Item-Belohnungen sauber getrennt rendern
             if (/Max CP\s+\d+/i.test(rewardRaw)) {
