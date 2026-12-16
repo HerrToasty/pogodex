@@ -2280,6 +2280,30 @@
                                 <button type="button" data-pp="4" onclick="setRankingPartyPower(4)" title="Team-Power mit 4 Trainern (Aufladung nach 4,5 Sofort-Attacken)" class="ranking-pp-btn px-1.5 h-[22px] rounded-full text-[10.5px] font-black cursor-pointer transition opacity-70 hover:opacity-100">4er</button>
                             </span>
                         </div>
+                        <div class="relative flex-1 min-w-[200px] w-full sm:w-auto">
+                            <svg class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 opacity-50 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.3-4.3"/>
+                            </svg>
+                            <input
+                                type="text"
+                                id="fullRankingSearchInput"
+                                placeholder="Pokémon, Attacke, Typ oder #Dex in der Rangliste suchen..."
+                                oninput="onFullRankingSearchInput(this.value)"
+                                class="themed-sub rounded-full pl-8 pr-7 h-[34px] text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500/60 w-full border"
+                                style="border-color: var(--border-color);"
+                            />
+                            <button
+                                type="button"
+                                id="fullRankingSearchClearBtn"
+                                onclick="clearFullRankingSearch()"
+                                class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full inline-flex items-center justify-center opacity-60 hover:opacity-100 cursor-pointer transition"
+                                title="Suche leeren"
+                                aria-label="Suche leeren"
+                            >
+                                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                            </button>
+                        </div>
                     </div>
 
                     <div id="fullRankingTypeFilterRow" class="pogo-tierlist-block-grid grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 w-full pt-0.5"></div>
@@ -14221,10 +14245,34 @@
             if (box) box.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function getFullRankingSearchQuery() {
+            const own = (document.getElementById('fullRankingSearchInput')?.value || '').trim();
+            if (own) return own.toLowerCase();
+            return (document.getElementById('tierlistSearchInput')?.value || '').trim().toLowerCase();
+        }
+
+        function onFullRankingSearchInput(val) {
+            const clearBtn = document.getElementById('fullRankingSearchClearBtn');
+            if (clearBtn) clearBtn.classList.toggle('hidden', !String(val || '').trim());
+            appState.fullRankingLimit = 80;
+            debounceUiSearch('fullRanking', () => renderFullRankingSection(getFullRankingSearchQuery()), 100);
+        }
+
+        function clearFullRankingSearch() {
+            const inp = document.getElementById('fullRankingSearchInput');
+            if (inp) {
+                inp.value = '';
+                inp.focus();
+            }
+            const clearBtn = document.getElementById('fullRankingSearchClearBtn');
+            if (clearBtn) clearBtn.classList.add('hidden');
+            appState.fullRankingLimit = 80;
+            renderFullRankingSection(getFullRankingSearchQuery());
+        }
+
         function loadMoreFullRanking(step = 150) {
             appState.fullRankingLimit += step;
-            const q = (document.getElementById('tierlistSearchInput')?.value || '').trim().toLowerCase();
-            renderFullRankingSection(q);
+            renderFullRankingSection(getFullRankingSearchQuery());
         }
 
         function handleFullRankingScroll(el) {
@@ -14233,8 +14281,7 @@
                 const total = Number(el.dataset.totalCount || 0);
                 if (appState.fullRankingLimit < total) {
                     appState.fullRankingLimit = Math.min(total, appState.fullRankingLimit + 100);
-                    const q = (document.getElementById('tierlistSearchInput')?.value || '').trim().toLowerCase();
-                    renderFullRankingSection(q);
+                    renderFullRankingSection(getFullRankingSearchQuery());
                 }
             }
         }
@@ -15037,7 +15084,7 @@
                 : `<div class="themed-card rounded-3xl p-8 text-center text-sm font-black opacity-75">Keine passenden Typen oder Pokémon in der Tierlist gefunden.</div>`;
             hydrateLazySpritesIn(rowsBox);
 
-            renderFullRankingSection(q);
+            renderFullRankingSection(getFullRankingSearchQuery());
         }
 
         function renderTop6ByTypeSection() {
