@@ -290,7 +290,8 @@
     "Stunky Spotlight Hour": "Skunkapuh Rampenlicht-Stunde",
     "Shadow Palkia in Shadow Raids": "Crypto-Palkia in Crypto-Raids",
     "Mega Steelix in Mega Raids": "Mega-Stahlos in Mega-Raids",
-    "Reshiram in 5-star Raid Battles": "Reshiram in 5-Sterne-Raids"
+    "Reshiram in 5-star Raid Battles": "Reshiram in 5-Sterne-Raids",
+    "Charcadet Community Day": "Knarbon Community Day"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -666,7 +667,8 @@
         "Fange in einer Party 5 Pokémon REWARD Charcadet Max CP 313 Min CP 285",
         "Fange 50 Pokémon REWARD Charcadet Max CP 313 Min CP 285"
       ],
-      "titleDe": "Januar-Community Day"
+      "titleDe": "Knarbon Community Day",
+      "titleEn": "Charcadet Community Day"
     },
     "january-communitydayclassic2027": {
       "freeBonuses": [
