@@ -474,6 +474,7 @@ function parseMovesFromSection(bodyHtml) {
 
 function parseLeekDuckHtml(html) {
   const result = {
+    pageTitle: '',
     freeBonuses: [],
     deluxeBonuses: [],
     spawns: [],
@@ -484,6 +485,16 @@ function parseLeekDuckHtml(html) {
     research: []
   };
   if (!html || typeof html !== 'string') return result;
+
+  // Aktuellen Event-Titel direkt von der LeekDuck-Detailseite lesen (oft aktueller als ScrapedDuck)
+  const h1M = html.match(/<h1[^>]*class="[^"]*page-title[^"]*"[^>]*>([\s\S]*?)<\/h1>/i)
+    || html.match(/<meta[^>]*property="og:title"[^>]*content="([^"]+)"/i);
+  if (h1M && h1M[1]) {
+    result.pageTitle = stripTags(h1M[1])
+      .replace(/\s*[–—|-]\s*Leek\s*Duck\b.*$/i, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
 
   // Split by LeekDuck h2 event-section-header blocks
   const h2Re = /<h2[^>]*class="[^"]*event-section-header[^"]*"[^>]*>([\s\S]*?)<\/h2>/gi;
@@ -1399,9 +1410,16 @@ async function main() {
         parsed.raids.length > 0 ||
         parsed.eggs.length > 0 ||
         parsed.research.length > 0;
-      if (hasAny || ev.name) {
-        const titleDe = ev.name ? await translateTextEnToDe(ev.name, translationCache) : '';
-        parsed.titleDe = titleDe || ev.name || '';
+      if (hasAny || ev.name || parsed.pageTitle) {
+        const sourceTitle = String(parsed.pageTitle || ev.name || '').trim();
+        delete parsed.pageTitle;
+        if (sourceTitle) {
+          parsed.titleEn = sourceTitle;
+          const titleDe = await translateTextEnToDe(sourceTitle, translationCache);
+          parsed.titleDe = titleDe || sourceTitle;
+        } else {
+          parsed.titleDe = '';
+        }
         parsed.freeBonuses = dedupeSingularPluralBonuses(await Promise.all(parsed.freeBonuses.map(b => translateTextEnToDe(b, translationCache))));
         parsed.deluxeBonuses = dedupeSingularPluralBonuses(await Promise.all(parsed.deluxeBonuses.map(b => translateTextEnToDe(b, translationCache))));
         parsed.research = await Promise.all(parsed.research.map(r => translateResearchLineEnToDe(r, translationCache)));

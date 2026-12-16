@@ -23494,9 +23494,51 @@
             }
         }
 
+        function localizeEventTitleLiveDe(rawTitle) {
+            let s = String(rawTitle || '').trim();
+            if (!s) return 'Pokémon GO Event';
+            s = s
+                .replace(/\bin\s+5-Star\s+Raid\s+Battles\b/gi, 'in 5-Sterne-Raids')
+                .replace(/\bin\s+Shadow\s+Raids\b/gi, 'in Crypto-Raids')
+                .replace(/\bin\s+Mega\s+Raids\b/gi, 'in Mega-Raids')
+                .replace(/\bSuper\s+Mega\s+Raid\s+Day\b/gi, 'Super-Mega-Raid-Tag')
+                .replace(/\bMax\s+Battle\s+Day\b/gi, 'Dyna-Kämpfe Tag')
+                .replace(/\bMax\s+Battle\s+Weekend\b/gi, 'Dyna-Kämpfe-Wochenende')
+                .replace(/\bMax\s+Battles\b/gi, 'Dyna-Kämpfe')
+                .replace(/\bMax\s+Monday\b/gi, 'Dyna-Montag')
+                .replace(/\bSpotlight\s+Hour\b/gi, 'Rampenlicht-Stunde')
+                .replace(/\bRaid\s+Hour\b/gi, 'Raid-Stunde')
+                .replace(/\bRaid\s+Day\b/gi, 'Raid-Tag')
+                .replace(/\bHatch\s+Day\b/gi, 'Schlüpf-Tag')
+                .replace(/\bResearch\s+Day\b/gi, 'Forschungstag')
+                .replace(/\bIncense\s+Day\b/gi, 'Rauch-Tag')
+                .replace(/\bBattle\s+Weekend\b/gi, 'Kampf-Wochenende');
+            return localizeEventPokemonNamesDe(s);
+        }
+
         function getLocalizedEventTitle(ev) {
-            const de = LIVE_EVENT_DETAILS_MAP[ev?.id]?.titleDe;
-            const raw = (de && typeof de === 'string' && de.trim()) ? de.trim() : String(ev?.title || 'Pokémon GO Event');
+            const det = LIVE_EVENT_DETAILS_MAP[ev?.id];
+            const cachedDe = (det?.titleDe && typeof det.titleDe === 'string') ? det.titleDe.trim() : '';
+            const cachedEn = (det?.titleEn && typeof det.titleEn === 'string') ? det.titleEn.trim() : '';
+            const liveEn = String(ev?.title || '').trim();
+
+            // Prüfen, ob der gecachte deutsche Titel veraltet ist, weil ScrapedDuck den Eventnamen bereits aktualisiert hat
+            let cachedIsStale = false;
+            if (cachedDe && liveEn) {
+                if (cachedEn) {
+                    cachedIsStale = cachedEn.toLowerCase() !== liveEn.toLowerCase();
+                } else {
+                    const genericCachedRe = /^(?:(?:Januar|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember)[-\s]+)?(?:Community\s+Day(?:\s+Classic)?|Raid-?Tag|Dyna-?Kämpfe\s+Tag|Super-?Mega-?Raid-?Tag|Schlüpf-?Tag|Rampenlicht-?Stunde|Raid-?Stunde)$/i;
+                    const genericLiveRe = /^(?:(?:January|February|March|April|May|June|July|August|September|October|November|December)[-\s]+)?(?:Community\s+Day(?:\s+Classic)?|Raid\s+Day|Max\s+Battle\s+Day|Super\s+Mega\s+Raid\s+Day|Hatch\s+Day|Spotlight\s+Hour|Raid\s+Hour)$/i;
+                    if (genericCachedRe.test(cachedDe) && !genericLiveRe.test(liveEn)) {
+                        cachedIsStale = true;
+                    }
+                }
+            }
+
+            const raw = (cachedDe && !cachedIsStale)
+                ? cachedDe
+                : (liveEn ? localizeEventTitleLiveDe(liveEn) : 'Pokémon GO Event');
             return localizeEventPokemonNamesDe(raw);
         }
 
