@@ -12444,11 +12444,11 @@
             { re: /\b(k[oö]nigsschwert-?energie|crowned\s*sword\s*energy)\b/i, file: 'crowned-sword-energy.webp', alt: 'Königsschwert-Energie' },
             { re: /\b(k[oö]nigsschild-?energie|crowned\s*shield\s*energy)\b/i, file: 'crowned-shield-energy.webp', alt: 'Königsschild-Energie' },
             // Beeren
-            { re: /\b(goldene?\s*himmihbeere[n]?|golden\s*razz(?:\s*berr(?:y|ies))?)\b/i, file: 'golden-razz.webp', alt: 'Goldene Himmihbeere' },
-            { re: /\b(silberne?\s*sananabeere[n]?|silver\s*pinap(?:\s*berr(?:y|ies))?)\b/i, file: 'silver-pinap.webp', alt: 'Silberne Sananabeere' },
-            { re: /\b(himmihbeere[n]?|razz\s*berr(?:y|ies))\b/i, file: 'razz-berry.webp', alt: 'Himmihbeere' },
-            { re: /\b(sananabeere[n]?|pinap\s*berr(?:y|ies))\b/i, file: 'pinap-berry.webp', alt: 'Sananabeere' },
-            { re: /\b(nanabbeere[n]?|nanab\s*berr(?:y|ies))\b/i, file: 'nanab-berry.webp', alt: 'Nanabbeere' },
+            { re: /\b(goldene?\s*(?:himmih|razz-?)beere[n]?|golden\s*razz(?:\s*berr(?:y|ies))?)\b/i, file: 'golden-razz.webp', alt: 'Goldene Himmihbeere' },
+            { re: /\b(silberne?\s*(?:sanana|pinap-?)beere[n]?|silver\s*pinap(?:\s*berr(?:y|ies))?)\b/i, file: 'silver-pinap.webp', alt: 'Silberne Sananabeere' },
+            { re: /\b((?:himmih|razz-?)beere[n]?|razz\s*berr(?:y|ies))\b/i, file: 'razz-berry.webp', alt: 'Himmihbeere' },
+            { re: /\b((?:sanana|pinap-?)beere[n]?|pinap\s*berr(?:y|ies))\b/i, file: 'pinap-berry.webp', alt: 'Sananabeere' },
+            { re: /\b(nanab-?beere[n]?|nanab\s*berr(?:y|ies))\b/i, file: 'nanab-berry.webp', alt: 'Nanabbeere' },
             // Bälle
             { re: /\b(meisterb[aä]ll(?:e)?|master\s*balls?)\b/i, file: 'master-ball.webp', alt: 'Meisterball' },
             { re: /\b(ultrab[aä]ll(?:e)?|beast\s*balls?)\b/i, file: 'beast-ball.webp', alt: 'Ultraball' },
@@ -22892,7 +22892,13 @@
             const task = m[1].trim();
             let rewardRaw = m[2].trim();
             // Entferne doppelte führende Mengen (z. B. "×25 Slowbro Mega Energy ×25")
-            rewardRaw = rewardRaw.replace(/^[×x]\d+\s+/i, '');
+            rewardRaw = rewardRaw
+                .replace(/^[×x]\d+\s+/i, '')
+                .replace(/\bGoldene?\s+Razz-?Beere(n)?\b/gi, (_, p) => `Goldene Himmihbeere${p || ''}`)
+                .replace(/\bSilberne?\s+Pinap-?Beere(n)?\b/gi, (_, p) => `Silberne Sananabeere${p || ''}`)
+                .replace(/\bRazz-?Beere(n)?\b/gi, (_, p) => `Himmihbeere${p || ''}`)
+                .replace(/\bPinap-?Beere(n)?\b/gi, (_, p) => `Sananabeere${p || ''}`)
+                .replace(/\bNanab-Beere(n)?\b/gi, (_, p) => `Nanabbeere${p || ''}`);
             // Entferne isolierte nackte Mengenangaben ohne Item-Namen (z. B. "1000 EP · ×50" oder "2000 EP · ×2000")
             if (rewardRaw.includes('·')) {
                 const cleanedParts = rewardRaw.split(/\s*·\s*/).map(s => s.trim()).filter(Boolean);
@@ -23169,7 +23175,12 @@
                 .replace(/\bGreat\s+Balls\b/gi, 'Superbälle')
                 .replace(/\bGreat\s+Ball\b/gi, 'Superball')
                 .replace(/\bUltra\s+Balls\b/gi, 'Hyperbälle')
-                .replace(/\bUltra\s+Ball\b/gi, 'Hyperball');
+                .replace(/\bUltra\s+Ball\b/gi, 'Hyperball')
+                .replace(/\bGoldene?\s+Razz-?Beere(n)?\b/gi, (_, p) => `Goldene Himmihbeere${p || ''}`)
+                .replace(/\bSilberne?\s+Pinap-?Beere(n)?\b/gi, (_, p) => `Silberne Sananabeere${p || ''}`)
+                .replace(/\bRazz-?Beere(n)?\b/gi, (_, p) => `Himmihbeere${p || ''}`)
+                .replace(/\bPinap-?Beere(n)?\b/gi, (_, p) => `Sananabeere${p || ''}`)
+                .replace(/\bNanab-Beere(n)?\b/gi, (_, p) => `Nanabbeere${p || ''}`);
         }
 
         function buildMergedEventDetails(ev) {
