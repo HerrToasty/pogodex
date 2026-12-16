@@ -22947,6 +22947,24 @@
 
             // 2) Mega-Energie-Belohnung (z. B. "Slowbro Mega Energy ×25") -> Anzahl + Mega-Energie-SVG
             const megaM = rewardRaw.match(/^(.+?)\s+Mega\s+Energ(?:y|ie)(?:\s*[×x]\s*(\d+))?$/i);
+            const isCompletionTask = /^Abschluss(?:-Belohnung|\s+Schritt\s+\d+(?:\/\d+)?)\b/i.test(task);
+            const renderCompletionCardHtml = (bodyHtml) => {
+                const badgeText = /Schritt\s+\d+/i.test(task) ? 'Schritt-Belohnung' : 'Abschluss';
+                const trophySvg = '<svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 4h2a1 1 0 0 1 1 1v2a4 4 0 0 1-3.34 3.94A6 6 0 0 1 13 15.92V19h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.08A6 6 0 0 1 6.34 10.94 4 4 0 0 1 3 7V5a1 1 0 0 1 1-1h2V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1z"/></svg>';
+                return `
+                    <li class="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2.5 space-y-2 my-1">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="inline-flex items-center gap-1.5 text-xs font-black text-amber-600 dark:text-amber-400">
+                                ${trophySvg}
+                                <span>${formatEventTextWithItemIconsHtml(task, 'w-4 h-4')}</span>
+                            </div>
+                            <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-300 text-[10px] font-black uppercase tracking-wider">${badgeText}</span>
+                        </div>
+                        ${bodyHtml}
+                    </li>
+                `;
+            };
+
             if (megaM) {
                 const pokeMeta = resolveEventPokemonMeta({ name: megaM[1].trim() });
                 const qty = megaM[2] ? `${megaM[2]}×` : '';
@@ -22956,6 +22974,9 @@
                 const pillHtml = qty
                     ? `<span class="inline-flex items-center gap-1 px-1.5 py-[1px] rounded-md bg-slate-500/10 dark:bg-white/10 border border-slate-500/15 dark:border-white/15 align-middle font-extrabold whitespace-nowrap"><span>${escapeHtml(qty)}</span>${megaSvg}</span> <span class="align-middle">${escapeHtml(pokeMeta.name)} Mega-Energie</span>`
                     : `<span class="inline-flex items-center gap-1 align-middle">${megaSvg}<span>${escapeHtml(pokeMeta.name)} Mega-Energie</span></span>`;
+                if (isCompletionTask) {
+                    return renderCompletionCardHtml(`<div class="text-[11px] font-bold leading-relaxed">${pillHtml}</div>`);
+                }
                 return `
                     <li class="flex items-start gap-1.5">
                         <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0">&bull;</span>
@@ -23003,6 +23024,9 @@
                 const extrasHtml = otherRewardParts.length > 0
                     ? `<div class="flex flex-wrap items-center gap-1.5 pt-0.5 text-[11px] font-semibold">${otherRewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatEventTextWithItemIconsHtml(it, 'w-4 h-4')}</span>`).join('<span class="opacity-40">·</span>')}</div>`
                     : '';
+                if (isCompletionTask) {
+                    return renderCompletionCardHtml(`<div class="flex flex-wrap items-center gap-2">${tilesHtml}${extrasHtml}</div>`);
+                }
                 return `
                     <li class="flex items-start gap-1.5">
                         <span class="text-indigo-600 dark:text-indigo-300 font-black shrink-0 mt-0.5">&bull;</span>
@@ -23013,6 +23037,11 @@
                         </div>
                     </li>
                 `;
+            }
+
+            if (isCompletionTask) {
+                const partsHtml = rewardParts.map(it => `<span class="inline-flex items-center gap-1">${formatEventTextWithItemIconsHtml(it, 'w-4 h-4')}</span>`).join('<span class="opacity-40">·</span>');
+                return renderCompletionCardHtml(`<div class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold leading-relaxed">${partsHtml}</div>`);
             }
 
             return `
