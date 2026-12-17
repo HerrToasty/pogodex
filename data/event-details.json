@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-16T23:04:55.248Z",
+  "updatedAt": "2026-12-17T05:56:04.791Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 79,
+  "count": 80,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -759,6 +759,21 @@
       "titleEn": "Great League: Mega Edition and Master League | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition und Meisterliga | Daydream-Reiseziele"
     },
+    "gbl-daydream-destinations_great-league-mega-edition_mountain-cup-great-league-edition": {
+      "freeBonuses": [
+        "Die Superliga: Mega Edition und der Mountain Cup: Superliga Edition laufen ab dem 8. Dezember 2026 um 13:00 Uhr. bis 15. Dezember 2026, 13:00 Uhr PT.",
+        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
+        "Mega-entwickelte Pokémon sind erlaubt.",
+        "Teilnahmeberechtigt sind nur Fels-, Boden-, Eis- und Stahl-Typ-Pokémon."
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleEn": "Great League: Mega Edition and Mountain Cup: Great League Edition | Daydream Destinations",
+      "titleDe": "Superliga: Mega Edition und Mountain Cup: Superliga Edition | Daydream-Reiseziele"
+    },
     "gbl-daydream-destinations_great-league-mega-edition_ultra-league-mega-edition_master-league-mega-edition_mega-catch-cup-great-league-edition": {
       "freeBonuses": [
         "Die Superliga: Mega Edition, die Hyperliga: Mega Edition, die Meisterliga: Mega Edition und der Mega Catch Cup: Superliga Edition laufen ab dem 23. Februar 2027 um 13:00 Uhr. bis 2. März 2027, 13:00 Uhr PT.",
@@ -1163,23 +1178,6 @@
       "titleEn": "Max Battle Day",
       "titleDe": "Dyna-Kämpfe Tag"
     },
-    "max-mondays-2026-12-14": {
-      "freeBonuses": [
-        "Dynamax-Evoli kann vom 14. Dezember 2026 bis zum 20. Dezember 2026 in Dyna-Kämpfe erscheinen.",
-        "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
-        "Kraftquellen werden häufiger aktualisiert",
-        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
-        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
-        "Am 14. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Evoli."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Dynamax Eevee during Max Monday",
-      "titleDe": "Dynamax-Evoli während Dyna-Montag"
-    },
     "max-mondays-2026-12-21": {
       "freeBonuses": [
         "Dynamax-Alola-Sandan kann vom 21. Dezember 2026 bis zum 27. Dezember 2026 in Dyna-Kämpfe erscheinen.",
@@ -1299,6 +1297,27 @@
       "research": [],
       "titleEn": "Mega Falinks in Mega Raids",
       "titleDe": "Mega-Legios in Mega-Raids"
+    },
+    "mega-gengar-in-mega-raids-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Raids",
+          "pokemon": [
+            {
+              "name": "Mega Gengar",
+              "dex": 94,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [],
+      "titleEn": "Mega Gengar in Mega Raids",
+      "titleDe": "Mega-Gengar in Mega-Raids"
     },
     "mega-glalie-in-mega-raids-december-2026": {
       "freeBonuses": [],
@@ -1668,207 +1687,61 @@
       "titleEn": "New Year's 2027",
       "titleDe": "Neujahr 2027"
     },
-    "pokemon-champions-celebration-event-2026": {
-      "freeBonuses": [
-        "Erhöhte Chance, Kecleon an PokéStops zu treffen",
-        "(Ab Pass-Rang 1) 7× GO-Transporter-Energie pro Stunde gewonnen, um ein Pokémon von Pokémon GO zu Pokémon HOME zu schicken",
-        "(Ab Pass-Rang 10) 2× Bonbons für das Fangen von Pokémon*",
-        "(Ab Pass-Rang 20) 3.000 zusätzliche EP durch Abschluss von Raid-Kämpfe",
-        "Begegnungen mit Event-Pokémon",
-        "Goldene Himmihbeere",
-        "Silberne Sananabeere",
-        "Premium-Kampf-Pass",
-        "Und noch mehr Extras!"
-      ],
-      "deluxeBonuses": [
-        "(Ab Pass-Rang 20) GO Pass Deluxe: Bis zu zwei kostenlose Raid-Pässe pro Tag beim Drehen der Fotoscheiben von Arenen",
-        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
-        "Premium-Kampf-Pässe",
-        "Top-Lade-TM",
-        "Sonderbonbon-XL",
-        "Und noch mehr Extras!"
-      ],
-      "spawns": [
-        {
-          "name": "Charmander",
-          "dex": 4,
-          "canBeShiny": true
-        },
-        {
-          "name": "Porygon",
-          "dex": 137,
-          "canBeShiny": true
-        },
-        {
-          "name": "Mudkip",
-          "dex": 258,
-          "canBeShiny": true
-        },
-        {
-          "name": "Bagon",
-          "dex": 371,
-          "canBeShiny": true
-        },
-        {
-          "name": "Starly",
-          "dex": 396,
-          "canBeShiny": true
-        },
-        {
-          "name": "Cottonee",
-          "dex": 546,
-          "canBeShiny": true
-        },
-        {
-          "name": "Wimpod",
-          "dex": 767,
-          "canBeShiny": true
-        },
-        {
-          "name": "Grookey",
-          "dex": 810,
-          "canBeShiny": true
-        },
-        {
-          "name": "Flamigo",
-          "dex": 973,
-          "canBeShiny": true
-        },
-        {
-          "name": "Grumpig",
-          "dex": 326,
-          "canBeShiny": true,
-          "rare": true
-        },
-        {
-          "name": "Flygon",
-          "dex": 330,
-          "canBeShiny": true,
-          "rare": true
-        },
-        {
-          "name": "Absol",
-          "dex": 359,
-          "canBeShiny": true,
-          "rare": true
-        },
-        {
-          "name": "Gible",
-          "dex": 443,
-          "canBeShiny": true,
-          "rare": true
-        }
-      ],
+    "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
+      "freeBonuses": [],
+      "deluxeBonuses": [],
+      "spawns": [],
       "raids": [
         {
-          "tier": "1★",
-          "pokemon": [
-            {
-              "name": "Bagon",
-              "dex": 371,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
-            },
-            {
-              "name": "Litten",
-              "dex": 725,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
-            },
-            {
-              "name": "Frigibax",
-              "dex": 996,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
-            }
-          ]
-        },
-        {
-          "tier": "3★",
-          "pokemon": [
-            {
-              "name": "Raichu",
-              "dex": 26,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
-            },
-            {
-              "name": "Garchomp",
-              "dex": 445,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
-            },
-            {
-              "name": "Rillaboom",
-              "dex": 812,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
-            }
-          ]
-        },
-        {
-          "tier": "5★",
+          "tier": "Raids",
           "pokemon": [
             {
               "name": "Latias",
               "dex": 380,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Latios",
               "dex": 381,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Heatran",
               "dex": 485,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Cobalion",
               "dex": 638,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Terrakion",
               "dex": 639,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Virizion",
               "dex": 640,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Regieleki",
               "dex": 894,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             },
             {
               "name": "Regidrago",
               "dex": 895,
-              "canBeShiny": true,
-              "hasSpecialBackground": true
+              "canBeShiny": true
             }
           ]
         }
       ],
       "eggs": [],
-      "research": [
-        "Verstärke Pokémon 10 Mal REWARD ×2 Sonderbonbon ×2",
-        "Entwickle ein Pokémon REWARD ×2 Sonderbonbon ×2",
-        "Entwickle 3 Pokémon REWARD ×5 Sonderbonbon ×5",
-        "Gewinne einen Raid REWARD ×2 Sonderbonbon ×2"
-      ],
-      "titleEn": "Pokémon Champions Celebration Event 2026",
-      "titleDe": "Pokémon-Champions-Feier 2026"
+      "research": [],
+      "titleEn": "Pokémon Champions Celebration 5-star Raid Battles",
+      "titleDe": "Pokémon Champions Celebration 5-Sterne Raid-Kämpfe"
     },
     "pokemon-go-tour-alola-global-2027": {
       "freeBonuses": [
