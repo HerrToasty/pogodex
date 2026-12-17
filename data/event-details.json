@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T19:02:22.221Z",
+  "updatedAt": "2026-12-17T23:39:34.332Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 79,
+  "count": 77,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -487,7 +487,24 @@
     "Pikachu · 2026 XP · 2026 Stardust": "Pikachu · 2026 EP · 2026 Sternenstaub",
     "adidas Pokémon Cap · 1000 XP · 50 Candy": "adidas Pokémon-Kappe · 1000 EP · 50 Bonbons",
     "adidas Pokémon Jacket · 2000 XP · 2000 Stardust": "adidas Pokémon Jacke · 2000 EP · 2000 Sternenstaub",
-    "Lucario · 3000 XP · 3000 Stardust": "Lucario · 3000 EP · 3000 Sternenstaub"
+    "Lucario · 3000 XP · 3000 Stardust": "Lucario · 3000 EP · 3000 Sternenstaub",
+    "Froslass Super Mega Raid Day": "Frosdedje Super Mega-Raid Day",
+    "Remote Raid limit increased to 20 from Friday, January 8, at 4:00 p.m. to Saturday, January 9, 2027, at 8:00 p.m. PST": "Das Fern-Raids-Limit wurde ab Freitag, 8. Januar, um 16:00 Uhr auf 20 erhöht. bis Samstag, 9. Januar 2027, 20:00 Uhr PST",
+    "Receive up to six free Raid Passes from spinning Gym Photo Discs": "Erhalte bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen",
+    "Froslass caught from Super Mega Raids will have Mega Level 1 unlocked": "Bei Frosdedje, die bei Super-Mega-Raids gefangen wurden, wird Mega-Level 1 freigeschaltet",
+    "Increased chance of encountering Shiny Froslass from Super Mega Raids": "Erhöhte Chance, bei Super-Mega-Raids auf Shiny Frosdedje zu stoßen",
+    "Mega Froslass at Mega Level 1 or higher will receive a boost to Ice-type Weather Ball+’s base power. This bonus does not apply in GO Battle League.": "Mega-Frosdedje auf Mega-Level 1 oder höher erhält einen Boost auf die Basiskraft von Eis-Typ Weather Ball+. Dieser Bonus gilt nicht in der GO Battle League.",
+    "Mega Froslass at Super Max Level will receive a CP boost.": "Mega-Frosdedje auf Super-Max-Level erhält einen CP-Boost.",
+    "An additional 5,000 XP from Super Mega Raids": "Zusätzliche 5.000 EP durch Super Mega-Raids",
+    "An additional 5,000 Stardust from Super Mega Raids": "Zusätzliche 5.000 Sternenstaub durch Super Mega-Raids",
+    "1 Premium Battle Pass": "1 Premium-Kampf-Pass",
+    "Charged TM ×3": "Lade-TM ×3",
+    "Catch 1 Pokémon": "Fange 1 Pokémon",
+    "Houndoom": "Hundemon",
+    "Power up Pokémon 15 times": "Verstärke Pokémon 15 Mal",
+    "Use 3 Charged Attacks": "Benutze 3 aufgeladene Angriffe",
+    "Defeat an Ice-type or Ghost-type Raid Boss": "Besiege einen Eis-Typ- oder Geist-Typ-Raid-Boss",
+    "Houndour Candy XL ×10": "Hunduster XL-Bonbons ×10"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -727,6 +744,46 @@
       "research": [],
       "titleEn": "February Community Day",
       "titleDe": "Februar-Community Day"
+    },
+    "froslass-super-mega-raid-day-2027": {
+      "freeBonuses": [
+        "Das Fern-Raids-Limit wurde ab Freitag, 8. Januar, um 16:00 Uhr auf 20 erhöht. bis Samstag, 9. Januar 2027, 20:00 Uhr PST",
+        "Erhalte bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen",
+        "Bei Frosdedje, die bei Super-Mega-Raids gefangen wurden, wird Mega-Level 1 freigeschaltet",
+        "Erhöhte Chance, bei Super-Mega-Raids auf Shiny Frosdedje zu stoßen",
+        "Mega-Frosdedje auf Mega-Level 1 oder höher erhält einen Boost auf die Basiskraft von Eis-Typ Weather Ball+. Dieser Bonus gilt nicht in der GO Battle League.",
+        "Mega-Frosdedje auf Super-Max-Level erhält einen CP-Boost."
+      ],
+      "deluxeBonuses": [
+        "Erhalte bis zu 14 Raid-Pässe beim Drehen der Fotoscheiben von Arenen",
+        "Erhöhte Chance, Sonderbonbon-XL von Raid-Kämpfe zu erhalten",
+        "Zusätzliche 5.000 EP durch Super Mega-Raids",
+        "Zusätzliche 5.000 Sternenstaub durch Super Mega-Raids"
+      ],
+      "spawns": [],
+      "raids": [
+        {
+          "tier": "Mega",
+          "pokemon": [
+            {
+              "name": "Froslass",
+              "dex": 478,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "eggs": [],
+      "research": [
+        "Fange 1 Pokémon REWARDS Hundemon",
+        "Verstärke Pokémon 15 Mal REWARDS Houndoom Mega Energy ×300",
+        "Benutze 3 aufgeladene Angriffe REWARDS Sternenstaub ×5000",
+        "Gewinne einen Raid REWARDS Lade-TM ×3",
+        "Besiege einen Eis-Typ- oder Geist-Typ-Raid-Boss REWARDS Hunduster XL-Bonbons ×10",
+        "Abschluss-Belohnung REWARDS 1 Premium-Kampf-Pass"
+      ],
+      "titleEn": "Froslass Super Mega Raid Day",
+      "titleDe": "Frosdedje Super Mega-Raid Day"
     },
     "gbl-daydream-destinations_great-league-mega-edition_fighting-cup-great-league-edition": {
       "freeBonuses": [
@@ -1283,27 +1340,6 @@
       "titleEn": "Mega Falinks in Mega Raids",
       "titleDe": "Mega-Legios in Mega-Raids"
     },
-    "mega-gengar-in-mega-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Mega Gengar",
-              "dex": 94,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Mega Gengar in Mega Raids",
-      "titleDe": "Mega-Gengar in Mega-Raids"
-    },
     "mega-glalie-in-mega-raids-december-2026": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1671,62 +1707,6 @@
       ],
       "titleEn": "New Year's 2027",
       "titleDe": "Neujahr 2027"
-    },
-    "pokemon-champions-celebration-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Latias",
-              "dex": 380,
-              "canBeShiny": true
-            },
-            {
-              "name": "Latios",
-              "dex": 381,
-              "canBeShiny": true
-            },
-            {
-              "name": "Heatran",
-              "dex": 485,
-              "canBeShiny": true
-            },
-            {
-              "name": "Cobalion",
-              "dex": 638,
-              "canBeShiny": true
-            },
-            {
-              "name": "Terrakion",
-              "dex": 639,
-              "canBeShiny": true
-            },
-            {
-              "name": "Virizion",
-              "dex": 640,
-              "canBeShiny": true
-            },
-            {
-              "name": "Regieleki",
-              "dex": 894,
-              "canBeShiny": true
-            },
-            {
-              "name": "Regidrago",
-              "dex": 895,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Pokémon Champions Celebration 5-star Raid Battles",
-      "titleDe": "Pokémon Champions Celebration 5-Sterne Raid-Kämpfe"
     },
     "pokemon-go-tour-alola-global-2027": {
       "freeBonuses": [
@@ -4575,16 +4555,6 @@
       "research": [],
       "titleEn": "Shadow Palkia in Shadow Raids",
       "titleDe": "Crypto-Palkia in Crypto-Raids"
-    },
-    "super-mega-raid-day-january-2027": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Super Mega Raid Day",
-      "titleDe": "Super-Mega-Raid-Tag"
     },
     "super-mega-raid-day-january-30-2027": {
       "freeBonuses": [
