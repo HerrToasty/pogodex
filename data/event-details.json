@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T14:43:50.948Z",
+  "updatedAt": "2026-12-18T23:44:24.441Z",
   "source": "leekduck+scrapedduck+de",
   "count": 77,
   "translations": {
@@ -509,7 +509,20 @@
     "Collect up to 1,600 Max Particles": "Sammle bis zu 1.600 Dyna-Partikel",
     "More Power Spots will be active": "Weitere Kraftquellen werden aktiv sein",
     "2× Max Particles from exploring": "2× Dyna-Partikel vom Erkunden",
-    "1/4 the usual walking distance to earn Max Particles": "1/4 der üblichen Laufstrecke, um Dyna-Partikel zu verdienen"
+    "1/4 the usual walking distance to earn Max Particles": "1/4 der üblichen Laufstrecke, um Dyna-Partikel zu verdienen",
+    "A Rainy Lure Module": "Regen-Lockmodul",
+    "Rainy Lure Modules activated during the event will last twice as long": "Regen-Lockmodul, das während des Ereignisses aktiviert wird, hält doppelt so lange",
+    "2× XP for Nice Throws or better": "2× EP für schöne Würfe oder besser",
+    "School Form: While its HP is at least 25% of its maximum, Wishiwashi’s Attack and Defense are increased by one stage.": "Schulform: Während seine HP mindestens 25 % seines Maximums beträgt, werden Angriff und Verteidigung von Lusardin um eine Stufe erhöht.",
+    "Solo Form: When its HP falls below 25%, Wishiwashi loses those boosts.": "Solo-Form: Wenn seine HP unter 25 % fallen, verliert Lusardin diese Boosts.",
+    "GO Pass: January": "GO Pass: Januar",
+    "GO Pass Deluxe: 2× XP for winning Raid Battles": "GO Pass Deluxe: 2× EP für den Gewinn von Raid-Kämpfe",
+    "An event-themed avatar pose": "Eine Avatar-Pose zum Thema Event",
+    "Rainy Lure Modules": "Regen-Lockmodul",
+    "Encounter with Reshiram*": "Begegnung mit Reshiram*",
+    "Increased XP from increasing Friendship levels": "Erhöhtes EP durch steigende Freundschaftsstufen",
+    "January 22 at 10 am to January 25 at 8 pm local time": "22. Januar um 10 Uhr bis 25. Januar um 20 Uhr Ortszeit",
+    "A Lucky Trinket": "Ein Glücksbringer"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -1037,13 +1050,308 @@
       "titleEn": "GO Pass: December",
       "titleDe": "GO Pass: Dezember"
     },
-    "gone-fishing-2027": {
+    "go-pass-january-2027": {
       "freeBonuses": [
-        "Gone Fishing ist für den 19. bis 25. Januar 2027 geplant. Die Zeiten sind vorläufig. Bleibe dran für Veranstaltungsdetails."
+        "Begegnung mit Reshiram*",
+        "Sonderbonbon-XL",
+        "Premium-Kampf-Pass",
+        "Glücks-Ei",
+        "Und noch mehr Extras!",
+        "(Ab Pass-Rang 1) Erhöhtes EP durch steigende Freundschaftsstufen",
+        "(Ab Pass-Rang 1) 2× Freundschaftsbonusschaden bei Raids",
+        "(Ab Pass-Rang 25) Öffne bis zu 40 Geschenke pro Tag",
+        "(Ab Pass-Rang 25) Erhalte bis zu 125 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "(Ab Pass-Rang 25) Bewahre 10 weitere Geschenke in deiner Gegenstandstasche auf",
+        "(Ab Pass-Rang 50) 2× Täglicher Abenteuerrauch Dauer",
+        "(Ab Pass-Rang 75) EP und Sternenstaub durch Bruteier erhöht"
       ],
-      "deluxeBonuses": [],
+      "deluxeBonuses": [
+        "Ein Glücksbringer",
+        "Zusätzliche Begegnungen mit noch mehr Pokémon!",
+        "Und noch mehr Extras!",
+        "(Ab Pass-Rang 25) Öffne bis zu 50 Geschenke pro Tag",
+        "(Ab Pass-Rang 25) Erhalte bis zu 150 Geschenke pro Tag beim Drehen von PokéStop- und Arena-Fotoscheiben",
+        "(Ab Pass-Rang 25) Bewahre bis zu 20 weitere Geschenke in deiner Artikeltasche auf"
+      ],
       "spawns": [],
       "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleEn": "GO Pass: January",
+      "titleDe": "GO Pass: Januar"
+    },
+    "gone-fishing-2027": {
+      "freeBonuses": [
+        "(Ab Pass-Rang 1) Regen-Lockmodul, das während des Ereignisses aktiviert wird, hält doppelt so lange",
+        "(Ab Pass-Rang 20) 2× EP für schöne Würfe oder besser",
+        "Schulform: Während seine HP mindestens 25 % seines Maximums beträgt, werden Angriff und Verteidigung von Lusardin um eine Stufe erhöht.",
+        "Solo-Form: Wenn seine HP unter 25 % fallen, verliert Lusardin diese Boosts.",
+        "Begegnungen mit Event-Pokémon",
+        "Regen-Lockmodul",
+        "Premium Kampf-Pass",
+        "Goldene Himmihbeere",
+        "Zusätzliche Belohnungen"
+      ],
+      "deluxeBonuses": [
+        "(Ab Pass-Rang 1) GO Pass Deluxe: 2× EP für den Gewinn von Raid-Kämpfe",
+        "Zusätzliche Begegnungen mit Event-Pokémon",
+        "Eine Avatar-Pose zum Thema Event",
+        "Premium-Kampf-Pässe",
+        "Regen-Lockmodul",
+        "Zusätzliche Belohnungen"
+      ],
+      "spawns": [
+        {
+          "name": "Goldeen",
+          "dex": 118,
+          "canBeShiny": true
+        },
+        {
+          "name": "Magikarp",
+          "dex": 129,
+          "canBeShiny": true
+        },
+        {
+          "name": "Remoraid",
+          "dex": 223,
+          "canBeShiny": true
+        },
+        {
+          "name": "Finneon",
+          "dex": 456,
+          "canBeShiny": true
+        },
+        {
+          "name": "Slowpoke",
+          "dex": 79,
+          "canBeShiny": true
+        },
+        {
+          "name": "Shellder",
+          "dex": 90,
+          "canBeShiny": true
+        },
+        {
+          "name": "Staryu",
+          "dex": 120,
+          "canBeShiny": true
+        },
+        {
+          "name": "Gyarados",
+          "dex": 130,
+          "canBeShiny": true
+        },
+        {
+          "name": "Lapras",
+          "dex": 131,
+          "canBeShiny": true
+        },
+        {
+          "name": "Feraligatr",
+          "dex": 160,
+          "canBeShiny": true
+        },
+        {
+          "name": "Sharpedo",
+          "dex": 319,
+          "canBeShiny": true
+        },
+        {
+          "name": "Wailmer",
+          "dex": 320,
+          "canBeShiny": true
+        },
+        {
+          "name": "Dewpider",
+          "dex": 751,
+          "canBeShiny": true
+        },
+        {
+          "name": "Arrokuda",
+          "dex": null,
+          "canBeShiny": false
+        },
+        {
+          "name": "Starmie",
+          "dex": 121,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mantine",
+          "dex": 226,
+          "canBeShiny": true
+        },
+        {
+          "name": "Wailord",
+          "dex": 321,
+          "canBeShiny": true
+        },
+        {
+          "name": "Frillish",
+          "dex": 592,
+          "canBeShiny": true
+        },
+        {
+          "name": "Mareanie",
+          "dex": 747,
+          "canBeShiny": true
+        }
+      ],
+      "spawnGroups": [
+        {
+          "label": "Wild-Spawns",
+          "pokemon": [
+            {
+              "name": "Goldeen",
+              "dex": 118,
+              "canBeShiny": true
+            },
+            {
+              "name": "Magikarp",
+              "dex": 129,
+              "canBeShiny": true
+            },
+            {
+              "name": "Remoraid",
+              "dex": 223,
+              "canBeShiny": true
+            },
+            {
+              "name": "Finneon",
+              "dex": 456,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "label": "Regen-Lockmodul",
+          "pokemon": [
+            {
+              "name": "Slowpoke",
+              "dex": 79,
+              "canBeShiny": true
+            },
+            {
+              "name": "Shellder",
+              "dex": 90,
+              "canBeShiny": true
+            },
+            {
+              "name": "Staryu",
+              "dex": 120,
+              "canBeShiny": true
+            },
+            {
+              "name": "Magikarp",
+              "dex": 129,
+              "canBeShiny": true
+            },
+            {
+              "name": "Gyarados",
+              "dex": 130,
+              "canBeShiny": true
+            },
+            {
+              "name": "Lapras",
+              "dex": 131,
+              "canBeShiny": true
+            },
+            {
+              "name": "Feraligatr",
+              "dex": 160,
+              "canBeShiny": true
+            },
+            {
+              "name": "Sharpedo",
+              "dex": 319,
+              "canBeShiny": true
+            },
+            {
+              "name": "Wailmer",
+              "dex": 320,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dewpider",
+              "dex": 751,
+              "canBeShiny": true
+            },
+            {
+              "name": "Arrokuda",
+              "dex": null,
+              "canBeShiny": false
+            }
+          ],
+          "kind": "incense"
+        },
+        {
+          "label": "22. Januar um 10 Uhr bis 25. Januar um 20 Uhr Ortszeit",
+          "pokemon": [
+            {
+              "name": "Starmie",
+              "dex": 121,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mantine",
+              "dex": 226,
+              "canBeShiny": true
+            },
+            {
+              "name": "Wailord",
+              "dex": 321,
+              "canBeShiny": true
+            },
+            {
+              "name": "Frillish",
+              "dex": 592,
+              "canBeShiny": true
+            },
+            {
+              "name": "Mareanie",
+              "dex": 747,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
+      "raids": [
+        {
+          "tier": "1★",
+          "pokemon": [
+            {
+              "name": "Tatsugiri (Curly)",
+              "dex": 978,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tatsugiri (Droopy)",
+              "dex": 978,
+              "canBeShiny": true
+            },
+            {
+              "name": "Tatsugiri (Stretchy)",
+              "dex": 978,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "tier": "3★",
+          "pokemon": [
+            {
+              "name": "Pyukumuku",
+              "dex": 771,
+              "canBeShiny": true
+            },
+            {
+              "name": "Dondozo",
+              "dex": 977,
+              "canBeShiny": true
+            }
+          ]
+        }
+      ],
       "eggs": [],
       "research": [],
       "titleEn": "Gone Fishing",
@@ -1516,33 +1824,6 @@
       "research": [],
       "titleEn": "Minior Showers: Eta Aquariids 2027",
       "titleDe": "Meteno-Schauer: Eta Aquariids 2027"
-    },
-    "minior-showers-geminids-2026": {
-      "freeBonuses": [
-        "Sternenstaub für das Fangen von Minor erhöht",
-        "Erhöhte Chance, Meteno ab 17:00 Uhr zu begegnen. bis 21:00 Uhr Ortszeit jeden Tag",
-        "Meteorform: Höhere Verteidigung und geringerer Angriff.",
-        "Kern freigelegt: Höherer Angriff und geringere Verteidigung.",
-        "Orioniden: 19.–24. Oktober 2026",
-        "Leoniden: 14.–19. November 2026",
-        "Geminiden: 11.–16. Dezember 2026",
-        "Eta-Aquariiden: 3.–8. Mai 2027",
-        "Süddelta-Aquariiden: 28. Juli – 2. August 2027",
-        "Perseiden: 10.–15. August 2027"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Minior (Meteor Form)",
-          "dex": null,
-          "canBeShiny": false
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Minior Showers: Geminids 2026",
-      "titleDe": "Meteno-Schauer: Geminiden 2026"
     },
     "minior-showers-perseids-2027": {
       "freeBonuses": [
