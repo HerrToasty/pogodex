@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T12:50:47.843Z",
+  "updatedAt": "2026-12-18T14:43:50.948Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 78,
+  "count": 77,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -4145,18 +4145,6 @@
       "research": [],
       "titleEn": "Raid Day",
       "titleDe": "Raid-Tag"
-    },
-    "raidhour20261216": {
-      "freeBonuses": [
-        "Ab 18:00 Uhr ist eine Raid-Stunde mit Ho-Oh geplant. bis 19:00 Uhr Ortszeit. In dieser Stunde wird es vermehrt Fünf-Sterne-Raids geben."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Ho-Oh Raid Hour",
-      "titleDe": "Ho-Oh-Raid-Stunde"
     },
     "raidhour20261223": {
       "freeBonuses": [
