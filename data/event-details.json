@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-17T23:39:34.332Z",
+  "updatedAt": "2026-12-18T12:50:47.843Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 77,
+  "count": 78,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -504,7 +504,12 @@
     "Power up Pokémon 15 times": "Verstärke Pokémon 15 Mal",
     "Use 3 Charged Attacks": "Benutze 3 aufgeladene Angriffe",
     "Defeat an Ice-type or Ghost-type Raid Boss": "Besiege einen Eis-Typ- oder Geist-Typ-Raid-Boss",
-    "Houndour Candy XL ×10": "Hunduster XL-Bonbons ×10"
+    "Houndour Candy XL ×10": "Hunduster XL-Bonbons ×10",
+    "[Makeup] Gigantamax Inteleon Max Battle Day": "[Makeup] Gigadynamax-Intelleon Dyna-Kämpfe Tag",
+    "Collect up to 1,600 Max Particles": "Sammle bis zu 1.600 Dyna-Partikel",
+    "More Power Spots will be active": "Weitere Kraftquellen werden aktiv sein",
+    "2× Max Particles from exploring": "2× Dyna-Partikel vom Erkunden",
+    "1/4 the usual walking distance to earn Max Particles": "1/4 der üblichen Laufstrecke, um Dyna-Partikel zu verdienen"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -981,6 +986,25 @@
       "research": [],
       "titleEn": "Ultra League: Mega Edition, Love Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
       "titleDe": "Hyperliga: Mega Edition, Love Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
+    },
+    "gigantamax-inteleon-max-battle-day-makeup": {
+      "freeBonuses": [
+        "Sammle bis zu 1.600 Dyna-Partikel",
+        "Alle Kraftquellen hosten Gigadynamax-Kämpfe",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Weitere Kraftquellen werden aktiv sein",
+        "8× Dyna-Partikel aus Kraftquellen",
+        "Bis zu drei Spezialtausche pro Tag",
+        "2× Dyna-Partikel vom Erkunden",
+        "1/4 der üblichen Laufstrecke, um Dyna-Partikel zu verdienen"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleEn": "[Makeup] Gigantamax Inteleon Max Battle Day",
+      "titleDe": "[Makeup] Gigadynamax-Intelleon Dyna-Kämpfe Tag"
     },
     "go-pass-december-2026": {
       "freeBonuses": [
