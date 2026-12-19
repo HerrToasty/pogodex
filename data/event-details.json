@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-18T23:44:24.441Z",
+  "updatedAt": "2026-12-19T13:52:56.075Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 77,
+  "count": 76,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -4273,24 +4273,6 @@
       ],
       "titleEn": "adidas × Pokémon Timed Research",
       "titleDe": "adidas × Pokémon Befristete Forschung"
-    },
-    "pokemonspotlighthour2026-12-17": {
-      "freeBonuses": [
-        "2× Evolution EP"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Bergmite",
-          "dex": 712,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Bergmite Spotlight Hour",
-      "titleDe": "Arktip Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2026-12-24": {
       "freeBonuses": [
