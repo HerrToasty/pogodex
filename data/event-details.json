@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-19T13:52:56.075Z",
+  "updatedAt": "2026-12-21T23:03:28.710Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 76,
+  "count": 75,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -522,7 +522,21 @@
     "Encounter with Reshiram*": "Begegnung mit Reshiram*",
     "Increased XP from increasing Friendship levels": "Erhöhtes EP durch steigende Freundschaftsstufen",
     "January 22 at 10 am to January 25 at 8 pm local time": "22. Januar um 10 Uhr bis 25. Januar um 20 Uhr Ortszeit",
-    "A Lucky Trinket": "Ein Glücksbringer"
+    "A Lucky Trinket": "Ein Glücksbringer",
+    "Catch 10 Ice‑type Pokémon": "Fange 10 Eis-Typ-Pokémon",
+    "Send 5 Gifts to friends": "Sende 5 Geschenke an Freunde",
+    "Gigantamax Toxtricity Max Battle Day": "Gigadynamax-Riffex Dyna-Kämpfe Tag",
+    "From January 22 at 4:00 p.m. to January 23 at 8:00 p.m. PST (GMT −8), the daily Remote Raid limit will increase from 10 to 20": "Ab 22. Januar um 16:00 Uhr bis 23. Januar um 20:00 Uhr PST (GMT −8) wird das tägliche Fern-Raids-Limit von 10 auf 20 erhöht",
+    "25000 XP": "25000 EP",
+    "Win a Max Battle": "Gewinne ein Dyna-Kämpfe",
+    "Max Particle ×800": "Dyna-Partikel ×800",
+    "Win 2 Max Battles": "Gewinne 2 Dyna-Kämpfe",
+    "Win 3 Max Battles": "Win 3 Dyna-Kämpfe",
+    "Win 4 Max Battles": "Win 4 Dyna-Kämpfe",
+    "Win 5 Max Battles": "Win 5 Dyna-Kämpfe",
+    "Win 6 Max Battles": "Win 6 Dyna-Kämpfe",
+    "Win 7 Max Battles": "Win 7 Dyna-Kämpfe",
+    "Win 8 Max Battles": "Win 8 Dyna-Kämpfe"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -629,74 +643,6 @@
       "research": [],
       "titleEn": "Choose Your Path: Daydream Destinations (February 16, 2027)",
       "titleDe": "Wähle deinen Weg: Daydream Destinations (16. Februar 2027)"
-    },
-    "clone-special-raid-day-2026": {
-      "freeBonuses": [
-        "Das Fern-Raids-Limit wurde von Freitag, 18. Dezember, 2:00 Uhr, bis Sonntag, 20. Dezember 2026, 1:59 Uhr PST, auf 20 erhöht",
-        "Erhalte von 12:00 bis 23:59 Uhr bis zu sechs kostenlose Raid-Pässe beim Drehen der Fotoscheiben von Arenen. Ortszeit"
-      ],
-      "deluxeBonuses": [
-        "Erhalte bis zu 14 Raid-Pässe beim Drehen der Fotoscheiben von Arenen",
-        "Erhöhte Chance, Sonderbonbon-XL von Raid-Kämpfe zu erhalten",
-        "50 % mehr EP gegenüber Raid-Kämpfe",
-        "2× Sternenstaub von Raid-Kämpfe"
-      ],
-      "spawns": [],
-      "featuredMoves": [
-        {
-          "pokemon": "Armored Mewtwo",
-          "move": "Psychostoß",
-          "moveKind": "charged",
-          "method": "raid",
-          "moveType": "Psycho"
-        }
-      ],
-      "raids": [
-        {
-          "tier": "1★",
-          "pokemon": [
-            {
-              "name": "Pikachu",
-              "dex": null,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "tier": "3★",
-          "pokemon": [
-            {
-              "name": "Venusaur",
-              "dex": null,
-              "canBeShiny": false
-            },
-            {
-              "name": "Charizard",
-              "dex": null,
-              "canBeShiny": false
-            },
-            {
-              "name": "Blastoise",
-              "dex": null,
-              "canBeShiny": false
-            }
-          ]
-        },
-        {
-          "tier": "5★",
-          "pokemon": [
-            {
-              "name": "Armored Mewtwo",
-              "dex": null,
-              "canBeShiny": false
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Clone Special Raid Day",
-      "titleDe": "Klon-Spezial-Raid-Tag"
     },
     "duolingo-timed-research-2026": {
       "freeBonuses": [
@@ -1018,6 +964,38 @@
       "research": [],
       "titleEn": "[Makeup] Gigantamax Inteleon Max Battle Day",
       "titleDe": "[Makeup] Gigadynamax-Intelleon Dyna-Kämpfe Tag"
+    },
+    "gigantamax-toxtricity-max-battle-day-2027": {
+      "freeBonuses": [
+        "Das Erfassungslimit von Dyna-Partikel wurde auf 1.600 erhöht",
+        "Alle Kraftquellen hosten Gigadynamax-Kämpfe",
+        "Kraftquellen werden häufiger aktualisiert",
+        "Zusätzliche Kraftquellen werden aktiv sein",
+        "8× Dyna-Partikel aus Kraftquellen",
+        "Bis zu drei Spezialtausche pro Tag",
+        "Ab 22. Januar um 16:00 Uhr bis 23. Januar um 20:00 Uhr PST (GMT −8) wird das tägliche Fern-Raids-Limit von 10 auf 20 erhöht",
+        "2× Dyna-Partikel vom Erkunden*",
+        "1/4 Abenteuerdistanz zum Empfang von Dyna-Partikel**"
+      ],
+      "deluxeBonuses": [
+        "2× EP von Dyna-Kämpfe"
+      ],
+      "spawns": [],
+      "raids": [],
+      "eggs": [],
+      "research": [
+        "Gewinne ein Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Gewinne 2 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Win 3 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Win 4 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Win 5 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Win 6 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Win 7 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Win 8 Dyna-Kämpfe REWARDS Dyna-Partikel ×800",
+        "Abschluss-Belohnung REWARDS 25000 EP"
+      ],
+      "titleEn": "Gigantamax Toxtricity Max Battle Day",
+      "titleDe": "Gigadynamax-Riffex Dyna-Kämpfe Tag"
     },
     "go-pass-december-2026": {
       "freeBonuses": [
@@ -1539,18 +1517,6 @@
       "research": [],
       "titleEn": "Lugia in 5-star Raid Battles",
       "titleDe": "Lugia in 5-Sterne-Raids"
-    },
-    "max-battle-day-january-2027": {
-      "freeBonuses": [
-        "Die Dyna-Kämpfe Day-Veranstaltung findet am 23. Januar 2027 von 14:00 bis 17:00 Uhr statt. Bleibe dran für weitere Details."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Max Battle Day",
-      "titleDe": "Dyna-Kämpfe Tag"
     },
     "max-mondays-2026-12-21": {
       "freeBonuses": [
@@ -5411,26 +5377,31 @@
     "winter-holiday-2026": {
       "freeBonuses": [
         "(Ab Pass-Rang 1) 1/2 Schlüpf-Distanz, wenn während des Events Eier in einen Inkubator gelegt werden",
-        "(Ab Pass-Rang 20) 1,5× EP von Raid-Kämpfe",
-        "Begegnungen mit Event-Pokémon",
-        "Premium Kampf-Pass",
-        "Goldene Himmihbeere",
-        "Firnontor Mega-Energie",
-        "Zusätzliche Belohnungen"
+        "(Ab Pass-Rang 20) 1,5× EP von Raid-Kämpfe"
       ],
       "deluxeBonuses": [
         "(Ab Pass-Rang 1) GO Pass Deluxe: 2× Sternenstaub beim Öffnen von Geschenken",
-        "(Ab Pass-Rang 20) GO Pass Deluxe: Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen",
-        "Zusätzliche Begegnungen mit Event-Pokémon",
-        "Ein Avatar-Gegenstand zum Thema Event",
-        "Firnontor Mega-Energie",
-        "Premium-Kampf-Pässe",
-        "Zusätzliche Belohnungen"
+        "(Ab Pass-Rang 20) GO Pass Deluxe: Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen"
       ],
       "spawns": [
         {
           "name": "Holiday Delibird",
           "dex": 225,
+          "canBeShiny": true
+        },
+        {
+          "name": "Snorunt",
+          "dex": 361,
+          "canBeShiny": true
+        },
+        {
+          "name": "Snover",
+          "dex": 459,
+          "canBeShiny": true
+        },
+        {
+          "name": "Galarian Darumaka",
+          "dex": 554,
           "canBeShiny": true
         },
         {
@@ -5444,14 +5415,19 @@
           "canBeShiny": true
         },
         {
+          "name": "Bergmite",
+          "dex": 712,
+          "canBeShiny": true
+        },
+        {
           "name": "Winter Attire Tangela",
-          "dex": null,
+          "dex": 114,
           "canBeShiny": true,
           "rare": true
         },
         {
           "name": "Winter Attire Paldean Wooper",
-          "dex": null,
+          "dex": 194,
           "canBeShiny": true,
           "rare": true
         }
@@ -5487,7 +5463,7 @@
             },
             {
               "name": "Winter Attire Tangrowth",
-              "dex": null,
+              "dex": 465,
               "canBeShiny": true
             },
             {
@@ -5497,7 +5473,17 @@
             },
             {
               "name": "Winter Attire Clodsire",
-              "dex": null,
+              "dex": 980,
+              "canBeShiny": true
+            }
+          ]
+        },
+        {
+          "tier": "Mega",
+          "pokemon": [
+            {
+              "name": "Mega Glalie",
+              "dex": 362,
               "canBeShiny": true
             }
           ]
@@ -5505,8 +5491,11 @@
       ],
       "eggs": [],
       "research": [
-        "??? POSSIBLE REWARDS Swinub Max CP 317 Min CP 288 Holiday Delibird Max CP 469 Min CP 433 Cetoddle Max CP 557 Min CP 516",
-        "??? REWARD ×? Glalie Mega Energy ×?"
+        "Fange 10 Eis-Typ-Pokémon POSSIBLE REWARDS Swinub Max CP 317 Min CP 288 Galarian Darumaka Max CP 618 Min CP 576 Cubchoo Max CP 458 Min CP 422",
+        "Drehe 10 PokéStops oder Arenen POSSIBLE REWARDS Alolan Sandshrew Max CP 554 Min CP 516 Alolan Vulpix Max CP 378 Min CP 347 Cetoddle Max CP 557 Min CP 516",
+        "Sende 5 Geschenke an Freunde POSSIBLE REWARDS Delibird Max CP 469 Min CP 433 Holiday Delibird Max CP 469 Min CP 433",
+        "Verstärke Pokémon 15 Mal REWARD ×25 Glalie Mega Energy ×25",
+        "Gewinne einen Raid POSSIBLE REWARDS Galarian Mr. Mime Max CP 886 Min CP 838 Lapras Max CP 1131 Min CP 1076 Sneasel Max CP 879 Min CP 831"
       ],
       "titleEn": "Winter Holiday 2026",
       "titleDe": "Winterurlaub 2026"
