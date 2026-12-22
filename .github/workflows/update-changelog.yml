@@ -2,11 +2,15 @@ name: Update GameMaster Changelog
 
 on:
   schedule:
-    - cron: '0 */6 * * *'
+    - cron: '37 */3 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: update-changelog
+  cancel-in-progress: false
 
 jobs:
   update-changelog:
@@ -35,4 +39,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add changelog.json
           git commit -m "chore(changelog): auto-update GameMaster changelog"
+          git pull --rebase origin main
           git push
