@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-21T23:03:28.710Z",
+  "updatedAt": "2026-12-23T19:01:04.065Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 75,
+  "count": 73,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -558,49 +558,6 @@
       "research": [],
       "titleEn": "Chingling Hatch Day",
       "titleDe": "Klingplim Schlüpf-Tag"
-    },
-    "choose-your-path-daydream-destinations-2026-12-15": {
-      "freeBonuses": [
-        "Erkunden (Schraffur) – 1/2 Schlüpf-Distanz",
-        "Fangen (Bonbons) – Zusätzliches Bonbons beim Fangen von Pokémon mit Schönen Würfen oder besser",
-        "Kampf (Team GO Rocket) – Extra mysteriöse Komponenten von Team GO Rocket Grunts"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [
-        "Mache 5 schöne Würfe REWARD ×1 Sonderbonbon ×1",
-        "Erkunde 1 km REWARD ×1 Sonderbonbon ×1",
-        "Besiege einen Team GO Rocket Grunt REWARD ×1 Sonderbonbon ×1",
-        "(Schritt 1/7) Fordere eine Belohnung an! REWARDS Sternenstaub ×500",
-        "Abschluss Schritt 1/7 REWARDS 5 Pokébälle",
-        "(Schritt 1/7) 4 Eier ausbrüten REWARDS Silberne Sananabeere ×4",
-        "(Schritt 1/7) Drehe 30 PokéStops oder Arenen REWARDS 5000 EP",
-        "(Schritt 1/7) Schließe 5 Feldforschungsaufgaben ab REWARDS Goldene Himmihbeere ×4",
-        "(Schritt 1/7) Erkunde 5 km REWARDS Sternenstaub ×5000",
-        "Abschluss Schritt 1/7 REWARDS 5 Sonderbonbon · 5000 EP · 5000 Sternenstaub",
-        "(Schritt 1/7) Fange 50 Pokémon REWARDS Hyperball ×30",
-        "(Schritt 1/7) Benutze 25 Beeren, um Pokémon zu fangen REWARDS 5000 EP",
-        "(Schritt 1/7) Mache 15 großartige Würfe REWARDS Superball ×15",
-        "(Schritt 1/7) Drehe einen PokéStop, den du noch nie besucht hast REWARDS Sternenstaub ×5000",
-        "(Schritt 1/7) Besiege 3 Team GO Rocket Grunts REWARDS Sofort-TM ×4",
-        "(Schritt 1/7) Besiege einen Team GO Rocket-Anführer REWARDS 5000 EP",
-        "(Schritt 1/7) Verstärke Pokémon 25 Mal REWARDS Lade-TM ×4",
-        "(Schritt 1/7) Gewinne einen Raid mit fünf Sternen oder höher REWARDS Sternenstaub ×5000",
-        "(Schritt 1/7) Brüte ein Ei aus REWARDS Goldene Himmihbeere ×2",
-        "(Schritt 1/7) Drehe 10 PokéStops oder Arenen REWARDS 2500 EP",
-        "(Schritt 1/7) Erkunde 1 km REWARDS Sternenstaub ×2500",
-        "Abschluss Schritt 1/7 REWARDS 2 Sonderbonbon · 2500 EP · 2500 Sternenstaub",
-        "(Schritt 1/7) Fange 20 Pokémon REWARDS Hyperball ×20",
-        "(Schritt 1/7) Benutze 10 Beeren, um Pokémon zu fangen REWARDS 2500 EP",
-        "(Schritt 1/7) Drehe 5 PokéStops oder Arenen REWARDS Sternenstaub ×2500",
-        "(Schritt 1/7) Besiege einen Team GO Rocket Grunt REWARDS Lade-TM ×1",
-        "(Schritt 1/7) Verstärke Pokémon 7 Mal REWARDS 2500 EP",
-        "(Schritt 1/7) Gewinne einen Raid REWARDS Sternenstaub ×2500"
-      ],
-      "titleEn": "Choose Your Path: Daydream Destinations (December 15, 2026)",
-      "titleDe": "Wähle deinen Weg: Daydream Destinations (15. Dezember 2026)"
     },
     "choose-your-path-daydream-destinations-2027-01-12": {
       "freeBonuses": [
@@ -1517,24 +1474,6 @@
       "research": [],
       "titleEn": "Lugia in 5-star Raid Battles",
       "titleDe": "Lugia in 5-Sterne-Raids"
-    },
-    "max-mondays-2026-12-21": {
-      "freeBonuses": [
-        "Dynamax-Alola-Sandan kann vom 21. Dezember 2026 bis zum 27. Dezember 2026 in Dyna-Kämpfe erscheinen.",
-        "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
-        "Kraftquellen werden häufiger aktualisiert",
-        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
-        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
-        "Am 21. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Alola-Sandan.",
-        "Alola-Sandan"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Dynamax Alolan Sandshrew during Max Monday",
-      "titleDe": "Dynamax-Alola-Sandan während Dyna-Montag"
     },
     "max-mondays-2026-12-28": {
       "freeBonuses": [
