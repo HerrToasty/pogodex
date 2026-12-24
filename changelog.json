@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T10:52:59.318Z",
+  "generatedAt": "2026-12-24T19:12:06.601Z",
   "source": "mgrann03/pokemon-resources + pvpoke",
   "entries": [
     {
@@ -29,103 +29,20 @@
       "impacts": []
     },
     {
-      "id": "640a37b-rel-128-Paldea_aqua",
+      "id": "640a37b-rel-771-Normal",
       "date": "02.12.2026",
       "isoDate": "2026-12-02T21:43:52Z",
       "patch": "Pyukumuku",
       "cat": "release",
-      "title": "Tauros (Paldea_aqua)",
-      "subtitle": "#0128 • Kampf / Wasser",
+      "title": "Gufa",
+      "subtitle": "#0771 • Wasser",
       "summary": "Neu in Pokémon GO veröffentlicht.",
       "pokemon": {
-        "dex": 128,
-        "id": "dex-128",
-        "name": "Tauros (Paldea_aqua)",
+        "dex": 771,
+        "id": "dex-771",
+        "name": "Gufa",
         "types": [
-          "Kampf",
           "Wasser"
-        ],
-        "mode": "normal",
-        "badge": "NEU"
-      },
-      "chips": [
-        {
-          "label": "Release",
-          "tone": "emerald"
-        }
-      ],
-      "impacts": []
-    },
-    {
-      "id": "640a37b-rel-128-Paldea_blaze",
-      "date": "02.12.2026",
-      "isoDate": "2026-12-02T21:43:52Z",
-      "patch": "Pyukumuku",
-      "cat": "release",
-      "title": "Tauros (Paldea_blaze)",
-      "subtitle": "#0128 • Kampf / Feuer",
-      "summary": "Neu in Pokémon GO veröffentlicht.",
-      "pokemon": {
-        "dex": 128,
-        "id": "dex-128",
-        "name": "Tauros (Paldea_blaze)",
-        "types": [
-          "Kampf",
-          "Feuer"
-        ],
-        "mode": "normal",
-        "badge": "NEU"
-      },
-      "chips": [
-        {
-          "label": "Release",
-          "tone": "emerald"
-        }
-      ],
-      "impacts": []
-    },
-    {
-      "id": "640a37b-rel-128-Paldea_combat",
-      "date": "02.12.2026",
-      "isoDate": "2026-12-02T21:43:52Z",
-      "patch": "Pyukumuku",
-      "cat": "release",
-      "title": "Tauros (Paldea_combat)",
-      "subtitle": "#0128 • Kampf",
-      "summary": "Neu in Pokémon GO veröffentlicht.",
-      "pokemon": {
-        "dex": 128,
-        "id": "dex-128",
-        "name": "Tauros (Paldea_combat)",
-        "types": [
-          "Kampf"
-        ],
-        "mode": "normal",
-        "badge": "NEU"
-      },
-      "chips": [
-        {
-          "label": "Release",
-          "tone": "emerald"
-        }
-      ],
-      "impacts": []
-    },
-    {
-      "id": "640a37b-rel-222-Galarian",
-      "date": "02.12.2026",
-      "isoDate": "2026-12-02T21:43:52Z",
-      "patch": "Pyukumuku",
-      "cat": "release",
-      "title": "Galar-Corasonn",
-      "subtitle": "#0222 • Geist",
-      "summary": "Neu in Pokémon GO veröffentlicht.",
-      "pokemon": {
-        "dex": 222,
-        "id": "dex-222",
-        "name": "Galar-Corasonn",
-        "types": [
-          "Geist"
         ],
         "mode": "normal",
         "badge": "NEU"
@@ -141,7 +58,7 @@
           "mode": "PvP",
           "scope": "Superliga",
           "isNew": true,
-          "to": "#11"
+          "to": "#58"
         }
       ]
     },
