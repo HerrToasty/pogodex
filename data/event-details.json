@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:54:03.227Z",
+  "updatedAt": "2026-12-24T17:17:05.385Z",
   "source": "leekduck+scrapedduck+de",
   "count": 72,
   "translations": {
@@ -536,7 +536,8 @@
     "Win 5 Max Battles": "Win 5 Dyna-Kämpfe",
     "Win 6 Max Battles": "Win 6 Dyna-Kämpfe",
     "Win 7 Max Battles": "Win 7 Dyna-Kämpfe",
-    "Win 8 Max Battles": "Win 8 Dyna-Kämpfe"
+    "Win 8 Max Battles": "Win 8 Dyna-Kämpfe",
+    "Rare Candy ×1": "Sonderbonbon ×1"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -1304,11 +1305,11 @@
       "raids": [],
       "eggs": [],
       "research": [
-        "??? REWARDS Feiertag Botogel",
-        "??? REWARDS Winterkleidung Mogelbaum",
-        "??? REWARDS Glücks-Ei ×1",
-        "??? REWARDS Sonderbonbon ×?",
-        "??? REWARDS Premium-Kampf-Pass ×1",
+        "Fordere eine Belohnung an! REWARDS Feiertag Botogel",
+        "Fordere eine Belohnung an! REWARDS Winterkleidung Mogelbaum",
+        "Fordere eine Belohnung an! REWARDS Glücks-Ei ×1",
+        "Fordere eine Belohnung an! REWARDS Sonderbonbon ×1",
+        "Fordere eine Belohnung an! REWARDS Premium-Kampf-Pass ×1",
         "Abschluss-Belohnung REWARDS Klonkett"
       ],
       "titleEn": "Holiday Gift Timed Research",
@@ -5418,7 +5419,13 @@
         "Drehe 10 PokéStops oder Arenen POSSIBLE REWARDS Alolan Sandshrew Max CP 554 Min CP 516 Alolan Vulpix Max CP 378 Min CP 347 Cetoddle Max CP 557 Min CP 516",
         "Sende 5 Geschenke an Freunde POSSIBLE REWARDS Delibird Max CP 469 Min CP 433 Holiday Delibird Max CP 469 Min CP 433",
         "Verstärke Pokémon 15 Mal REWARD ×25 Glalie Mega Energy ×25",
-        "Gewinne einen Raid POSSIBLE REWARDS Galarian Mr. Mime Max CP 886 Min CP 838 Lapras Max CP 1131 Min CP 1076 Sneasel Max CP 879 Min CP 831"
+        "Gewinne einen Raid POSSIBLE REWARDS Galarian Mr. Mime Max CP 886 Min CP 838 Lapras Max CP 1131 Min CP 1076 Sneasel Max CP 879 Min CP 831",
+        "Fordere eine Belohnung an! REWARDS Feiertag Botogel",
+        "Fordere eine Belohnung an! REWARDS Winterkleidung Mogelbaum",
+        "Fordere eine Belohnung an! REWARDS Glücks-Ei ×1",
+        "Fordere eine Belohnung an! REWARDS Sonderbonbon ×1",
+        "Fordere eine Belohnung an! REWARDS Premium-Kampf-Pass ×1",
+        "Abschluss-Belohnung REWARDS Klonkett"
       ],
       "titleEn": "Winter Holiday 2026",
       "titleDe": "Winterurlaub 2026"
