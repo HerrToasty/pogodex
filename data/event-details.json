@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-24T17:17:05.385Z",
+  "updatedAt": "2026-12-24T22:58:07.228Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 72,
+  "count": 70,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -1277,27 +1277,6 @@
       "titleEn": "Gone Fishing",
       "titleDe": "Angeln gegangen"
     },
-    "ho-oh-in-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Ho-Oh",
-              "dex": 250,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Ho-Oh in 5-star Raid Battles",
-      "titleDe": "Ho-Oh in 5-Sterne-Raids"
-    },
     "holiday-gift-timed-research": {
       "freeBonuses": [],
       "deluxeBonuses": [],
@@ -1645,27 +1624,6 @@
       "research": [],
       "titleEn": "Mega Mawile in Mega Raids",
       "titleDe": "Mega-Flunkifer in Mega-Raids"
-    },
-    "mega-skarmory-in-mega-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Mega Skarmory",
-              "dex": null,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Mega Skarmory in Mega Raids",
-      "titleDe": "Mega-Panzaeron in Mega-Raids"
     },
     "mega-steelix-in-mega-raids-january-2027": {
       "freeBonuses": [],
