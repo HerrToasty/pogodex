@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-23T19:01:04.065Z",
+  "updatedAt": "2026-12-24T08:54:03.227Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 73,
+  "count": 72,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -848,22 +848,6 @@
       "research": [],
       "titleEn": "Master League: Mega Edition, Mega Catch Cup: Great League Edition, and 2027 GO EUIC Cup | Daydream Destinations",
       "titleDe": "Meisterliga: Mega Edition, Mega Catch Cup: Superliga Edition und 2027 GO EUIC Cup | Daydream-Reiseziele"
-    },
-    "gbl-daydream-destinations_ultra-league-mega-edition_holiday-cup-great-league-edition": {
-      "freeBonuses": [
-        "Die Hyperliga: Mega Edition und der Holiday Cup: Superliga Edition laufen ab dem 15. Dezember 2026 um 13:00 Uhr. bis 22. Dezember 2026, 13:00 Uhr PT.",
-        "Um teilnehmen zu können, müssen Pokémon 2.500 CP oder weniger haben.",
-        "Mega-entwickelte Pokémon sind erlaubt.",
-        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
-        "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Flug-, Eis- und Geist-Typ-Pokémon."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Ultra League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
-      "titleDe": "Hyperliga: Mega Edition und Holiday Cup: Superliga Edition | Daydream-Reiseziele"
     },
     "gbl-daydream-destinations_ultra-league-mega-edition_jungle-cup-great-league-edition": {
       "freeBonuses": [
