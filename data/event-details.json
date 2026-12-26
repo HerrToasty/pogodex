@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T19:51:40.178Z",
+  "updatedAt": "2026-12-26T00:02:04.754Z",
   "source": "leekduck+scrapedduck+de",
   "count": 69,
   "translations": {
@@ -4122,6 +4122,24 @@
       "titleEn": "adidas × Pokémon Timed Research",
       "titleDe": "adidas × Pokémon Befristete Forschung"
     },
+    "pokemonspotlighthour2026-12-24": {
+      "freeBonuses": [
+        "2× Fang-EP"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Delibird",
+          "dex": 225,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleEn": "Delibird Spotlight Hour",
+      "titleDe": "Botogel Rampenlicht-Stunde"
+    },
     "pokemonspotlighthour2026-12-31": {
       "freeBonuses": [
         "2× Fang-Bonbons"
@@ -4238,18 +4256,6 @@
       "research": [],
       "titleEn": "Raid Day",
       "titleDe": "Raid-Tag"
-    },
-    "raidhour20261223": {
-      "freeBonuses": [
-        "Ab 18:00 Uhr ist eine Raid-Stunde mit Lugia geplant. bis 19:00 Uhr Ortszeit. In dieser Stunde wird es vermehrt Fünf-Sterne-Raids geben."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Lugia Raid Hour",
-      "titleDe": "Lugia-Raid-Stunde"
     },
     "raidhour20261230": {
       "freeBonuses": [],
