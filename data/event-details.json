@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T00:02:04.754Z",
+  "updatedAt": "2026-12-26T10:59:43.580Z",
   "source": "leekduck+scrapedduck+de",
   "count": 69,
   "translations": {
@@ -537,7 +537,9 @@
     "Win 6 Max Battles": "Win 6 Dyna-Kämpfe",
     "Win 7 Max Battles": "Win 7 Dyna-Kämpfe",
     "Win 8 Max Battles": "Win 8 Dyna-Kämpfe",
-    "Rare Candy ×1": "Sonderbonbon ×1"
+    "Rare Candy ×1": "Sonderbonbon ×1",
+    "2026 XP": "2026 EP",
+    "Incubator ×1": "Inkubator ×1"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -556,7 +558,10 @@
       "spawns": [],
       "raids": [],
       "eggs": [],
-      "research": [],
+      "research": [
+        "Brüte ein Ei aus REWARDS Inkubator ×1",
+        "Abschluss-Belohnung REWARDS 2026 EP"
+      ],
       "titleEn": "Chingling Hatch Day",
       "titleDe": "Klingplim Schlüpf-Tag"
     },
