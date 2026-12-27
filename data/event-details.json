@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T10:59:43.580Z",
+  "updatedAt": "2026-12-27T15:07:09.145Z",
   "source": "leekduck+scrapedduck+de",
   "count": 69,
   "translations": {
@@ -539,7 +539,8 @@
     "Win 8 Max Battles": "Win 8 Dyna-Kämpfe",
     "Rare Candy ×1": "Sonderbonbon ×1",
     "2026 XP": "2026 EP",
-    "Incubator ×1": "Inkubator ×1"
+    "Incubator ×1": "Inkubator ×1",
+    "Increased chance to encounter Shiny Abra, Shiny Aipom, and Shiny Popplio from Field Research and Timed Research": "Erhöhte Chance, Shiny Abra, Shiny Griffel und Shiny Robball von Feldforschung und Befristete Forschung zu begegnen"
   },
   "events": {
     "chingling-hatch-day-2026": {
@@ -1734,9 +1735,7 @@
     },
     "new-years-2027": {
       "freeBonuses": [
-        "Erhöhte Chance, Shiny Abra zu treffen",
-        "Schillerndes Griffel",
-        "und Shiny Robball von Feldforschung und Befristete Forschung"
+        "Erhöhte Chance, Shiny Abra, Shiny Griffel und Shiny Robball von Feldforschung und Befristete Forschung zu begegnen"
       ],
       "deluxeBonuses": [],
       "spawns": [],
