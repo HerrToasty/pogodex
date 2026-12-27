@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-27T15:07:09.145Z",
+  "updatedAt": "2026-12-27T18:53:32.499Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 69,
+  "count": 68,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -4125,24 +4125,6 @@
       ],
       "titleEn": "adidas × Pokémon Timed Research",
       "titleDe": "adidas × Pokémon Befristete Forschung"
-    },
-    "pokemonspotlighthour2026-12-24": {
-      "freeBonuses": [
-        "2× Fang-EP"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Delibird",
-          "dex": 225,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Delibird Spotlight Hour",
-      "titleDe": "Botogel Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2026-12-31": {
       "freeBonuses": [
