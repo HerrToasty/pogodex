@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-29T02:59:14.961Z",
+  "updatedAt": "2026-12-31T01:04:32.557Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 67,
+  "count": 65,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -1432,27 +1432,6 @@
       "titleEn": "Treecko Community Day Classic",
       "titleDe": "Geckarbor Community Day Classic"
     },
-    "lugia-in-5-star-raid-battles-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Lugia",
-              "dex": 249,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Lugia in 5-star Raid Battles",
-      "titleDe": "Lugia in 5-Sterne-Raids"
-    },
     "max-mondays-2026-12-28": {
       "freeBonuses": [
         "Dynamax-Karpador kann vom 28. Dezember 2026 bis zum 3. Januar 2027 in Dyna-Kämpfe erscheinen.",
@@ -1554,27 +1533,6 @@
       "research": [],
       "titleEn": "Mega Falinks in Mega Raids",
       "titleDe": "Mega-Legios in Mega-Raids"
-    },
-    "mega-glalie-in-mega-raids-december-2026": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [
-        {
-          "tier": "Raids",
-          "pokemon": [
-            {
-              "name": "Mega Glalie",
-              "dex": 362,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Mega Glalie in Mega Raids",
-      "titleDe": "Mega-Firnontor in Mega-Raids"
     },
     "mega-latias-in-mega-raids-january-2027": {
       "freeBonuses": [],
