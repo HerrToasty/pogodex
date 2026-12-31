@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T01:04:32.557Z",
+  "updatedAt": "2026-12-31T23:38:31.736Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 65,
+  "count": 61,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -806,23 +806,6 @@
       "titleEn": "Great League: Mega Edition, Ultra League: Mega Edition, and Master League: Mega Edition | Daydream Destinations",
       "titleDe": "Superliga: Mega Edition, Hyperliga: Mega Edition und Meisterliga: Mega Edition | Daydream-Reiseziele"
     },
-    "gbl-daydream-destinations_master-league-mega-edition_holiday-cup-great-league-edition": {
-      "freeBonuses": [
-        "Die Meisterliga: Mega Edition und der Holiday Cup: Superliga Edition laufen ab dem 22. Dezember 2026 um 13:00 Uhr. bis 29. Dezember 2026, 13:00 Uhr PT.",
-        "Trainer erhalten außerdem 4× Sternenstaub aus Siegbelohnungen (davon ausgenommen sind die Belohnungen am Ende des Satzes).",
-        "Kein CP-Limit.",
-        "Mega-entwickelte Pokémon sind erlaubt.",
-        "Um teilnehmen zu können, müssen Pokémon 1.500 CP oder weniger haben.",
-        "Teilnahmeberechtigt sind nur Normal-, Gras-, Elektro-, Flug-, Eis- und Geist-Typ-Pokémon."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Master League: Mega Edition and Holiday Cup: Great League Edition | Daydream Destinations",
-      "titleDe": "Meisterliga: Mega Edition und Holiday Cup: Superliga Edition | Daydream-Reiseziele"
-    },
     "gbl-daydream-destinations_master-league-mega-edition_master-league": {
       "freeBonuses": [
         "Die Meisterliga: Mega Edition und die Meisterliga laufen ab dem 19. Januar 2027 um 13:00 Uhr. bis 26. Januar 2027, 13:00 Uhr PT.",
@@ -1291,23 +1274,6 @@
       "titleEn": "Gone Fishing",
       "titleDe": "Angeln gegangen"
     },
-    "holiday-gift-timed-research": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [
-        "Fordere eine Belohnung an! REWARDS Feiertag Botogel",
-        "Fordere eine Belohnung an! REWARDS Winterkleidung Mogelbaum",
-        "Fordere eine Belohnung an! REWARDS Glücks-Ei ×1",
-        "Fordere eine Belohnung an! REWARDS Sonderbonbon ×1",
-        "Fordere eine Belohnung an! REWARDS Premium-Kampf-Pass ×1",
-        "Abschluss-Belohnung REWARDS Klonkett"
-      ],
-      "titleEn": "Holiday Gift Timed Research",
-      "titleDe": "Weihnachtsgeschenk Befristete Forschung"
-    },
     "january-communityday2027": {
       "freeBonuses": [
         "Erhöhte Spawns",
@@ -1431,23 +1397,6 @@
       ],
       "titleEn": "Treecko Community Day Classic",
       "titleDe": "Geckarbor Community Day Classic"
-    },
-    "max-mondays-2026-12-28": {
-      "freeBonuses": [
-        "Dynamax-Karpador kann vom 28. Dezember 2026 bis zum 3. Januar 2027 in Dyna-Kämpfe erscheinen.",
-        "Diese Dynamax-Pokémon können in allen Daydream-Reisezielen in Dyna-Kämpfe auftauchen. Dyna-Kämpfe wird von 6:00 bis 21:00 Uhr verfügbar sein. Ortszeit montags.",
-        "Kraftquellen werden häufiger aktualisiert",
-        "Im Vergleich zum Rest der Woche wird montags zusätzlich Kraftquellen aktiv sein.",
-        "Dyna-Kämpfe wird rotieren, um verschiedene Dynamax-Pokémon zu präsentieren.",
-        "Am 28. Dezember 2026 ist das vorgestellte Dynamax-Pokémon Karpador."
-      ],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Dynamax Magikarp during Max Monday",
-      "titleDe": "Dynamax-Karpador während Dyna-Montag"
     },
     "max-mondays-2027-01-04": {
       "freeBonuses": [
@@ -5231,138 +5180,6 @@
       "research": [],
       "titleEn": "Ultra Night at Pokémon GO Tour: Alola - Los Angeles 2027",
       "titleDe": "Ultra Night bei Pokémon GO Tour: Alola – Los Angeles 2027"
-    },
-    "winter-holiday-2026": {
-      "freeBonuses": [
-        "(Ab Pass-Rang 1) 1/2 Schlüpf-Distanz, wenn während des Events Eier in einen Inkubator gelegt werden",
-        "(Ab Pass-Rang 20) 1,5× EP von Raid-Kämpfe"
-      ],
-      "deluxeBonuses": [
-        "(Ab Pass-Rang 1) GO Pass Deluxe: 2× Sternenstaub beim Öffnen von Geschenken",
-        "(Ab Pass-Rang 20) GO Pass Deluxe: Ein zusätzlicher kostenloser Raid-Pass pro Tag beim Drehen der Fotoscheiben von Arenen"
-      ],
-      "spawns": [
-        {
-          "name": "Holiday Delibird",
-          "dex": 225,
-          "canBeShiny": true
-        },
-        {
-          "name": "Snorunt",
-          "dex": 361,
-          "canBeShiny": true
-        },
-        {
-          "name": "Snover",
-          "dex": 459,
-          "canBeShiny": true
-        },
-        {
-          "name": "Galarian Darumaka",
-          "dex": 554,
-          "canBeShiny": true
-        },
-        {
-          "name": "Vanillite",
-          "dex": 582,
-          "canBeShiny": true
-        },
-        {
-          "name": "Cryogonal",
-          "dex": 615,
-          "canBeShiny": true
-        },
-        {
-          "name": "Bergmite",
-          "dex": 712,
-          "canBeShiny": true
-        },
-        {
-          "name": "Winter Attire Tangela",
-          "dex": 114,
-          "canBeShiny": true,
-          "rare": true
-        },
-        {
-          "name": "Winter Attire Paldean Wooper",
-          "dex": 194,
-          "canBeShiny": true,
-          "rare": true
-        }
-      ],
-      "raids": [
-        {
-          "tier": "1★",
-          "pokemon": [
-            {
-              "name": "Holiday Attire Dedenne",
-              "dex": 702,
-              "canBeShiny": true
-            },
-            {
-              "name": "Holiday Wooloo",
-              "dex": 831,
-              "canBeShiny": true
-            },
-            {
-              "name": "Rolycoly",
-              "dex": 837,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "tier": "3★",
-          "pokemon": [
-            {
-              "name": "Winter Attire Sudowoodo",
-              "dex": 185,
-              "canBeShiny": true
-            },
-            {
-              "name": "Winter Attire Tangrowth",
-              "dex": 465,
-              "canBeShiny": true
-            },
-            {
-              "name": "Winter Attire Charjabug",
-              "dex": 737,
-              "canBeShiny": true
-            },
-            {
-              "name": "Winter Attire Clodsire",
-              "dex": 980,
-              "canBeShiny": true
-            }
-          ]
-        },
-        {
-          "tier": "Mega",
-          "pokemon": [
-            {
-              "name": "Mega Glalie",
-              "dex": 362,
-              "canBeShiny": true
-            }
-          ]
-        }
-      ],
-      "eggs": [],
-      "research": [
-        "Fange 10 Eis-Typ-Pokémon POSSIBLE REWARDS Swinub Max CP 317 Min CP 288 Galarian Darumaka Max CP 618 Min CP 576 Cubchoo Max CP 458 Min CP 422",
-        "Drehe 10 PokéStops oder Arenen POSSIBLE REWARDS Alolan Sandshrew Max CP 554 Min CP 516 Alolan Vulpix Max CP 378 Min CP 347 Cetoddle Max CP 557 Min CP 516",
-        "Sende 5 Geschenke an Freunde POSSIBLE REWARDS Delibird Max CP 469 Min CP 433 Holiday Delibird Max CP 469 Min CP 433",
-        "Verstärke Pokémon 15 Mal REWARD ×25 Glalie Mega Energy ×25",
-        "Gewinne einen Raid POSSIBLE REWARDS Galarian Mr. Mime Max CP 886 Min CP 838 Lapras Max CP 1131 Min CP 1076 Sneasel Max CP 879 Min CP 831",
-        "Fordere eine Belohnung an! REWARDS Feiertag Botogel",
-        "Fordere eine Belohnung an! REWARDS Winterkleidung Mogelbaum",
-        "Fordere eine Belohnung an! REWARDS Glücks-Ei ×1",
-        "Fordere eine Belohnung an! REWARDS Sonderbonbon ×1",
-        "Fordere eine Belohnung an! REWARDS Premium-Kampf-Pass ×1",
-        "Abschluss-Belohnung REWARDS Klonkett"
-      ],
-      "titleEn": "Winter Holiday 2026",
-      "titleDe": "Winterurlaub 2026"
     },
     "winter-marathon-warming-up-2027": {
       "freeBonuses": [
