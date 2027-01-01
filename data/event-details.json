@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-31T23:38:31.736Z",
+  "updatedAt": "2027-01-01T23:41:36.762Z",
   "source": "leekduck+scrapedduck+de",
-  "count": 61,
+  "count": 60,
   "translations": {
     "Regidrago Raid Hour": "Regidrago-Raid-Stunde",
     "Tropical Paradise": "Tropisches Paradies",
@@ -4076,29 +4076,6 @@
       ],
       "titleEn": "adidas × Pokémon Timed Research",
       "titleDe": "adidas × Pokémon Befristete Forschung"
-    },
-    "pokemonspotlighthour2026-12-31": {
-      "freeBonuses": [
-        "2× Fang-Bonbons"
-      ],
-      "deluxeBonuses": [],
-      "spawns": [
-        {
-          "name": "Plusle",
-          "dex": 311,
-          "canBeShiny": true
-        },
-        {
-          "name": "Minun",
-          "dex": 312,
-          "canBeShiny": true
-        }
-      ],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Plusle and Minun Spotlight Hour",
-      "titleDe": "Plusle und Minun Rampenlicht-Stunde"
     },
     "pokemonspotlighthour2027-01-07": {
       "freeBonuses": [
