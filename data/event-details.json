@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T23:41:36.762Z",
+  "updatedAt": "2027-01-02T06:24:50.408Z",
   "source": "leekduck+scrapedduck+de",
   "count": 60,
   "translations": {
@@ -571,7 +571,10 @@
     "Donphan": "Donphan",
     "Alolan Marowak": "Alola-Knogga",
     "Girafarig": "Girafarig",
-    "Emolga": "Emolga"
+    "Emolga": "Emolga",
+    "Community Day Classic: Treecko (1/3)": "Community Day Classic: Geckarbor (1/3)",
+    "Community Day Classic: Treecko (2/3)": "Community Day Classic: Geckarbor (2/3)",
+    "Community Day Classic: Treecko (3/3)": "Community Day Classic: Geckarbor (3/3)"
   },
   "events": {
     "choose-your-path-daydream-destinations-2027-01-12": {
@@ -1332,9 +1335,9 @@
         "(Schritt 3/3) Drehe 5 PokéStops oder Arenen REWARDS Rocket-Radar ×1",
         "(Schritt 3/3) Erkunde 1 km REWARDS Premium-Kampf-Pass ×1",
         "Abschluss Schritt 3/3 REWARDS Knarbon · 10000 EP · 1 Sonderbonbon-XL",
-        "Knarbon Community Day (1/3)",
-        "Knarbon Community Day (2/3)",
-        "Knarbon Community Day (3/3)"
+        "Tale of Two Flames (1/3)",
+        "Tale of Two Flames (2/3)",
+        "Tale of Two Flames (3/3)"
       ],
       "titleEn": "Charcadet Community Day",
       "titleDe": "Knarbon Community Day"
@@ -1391,9 +1394,9 @@
         "(Schritt 3/3) Drehe 5 PokéStops oder Arenen REWARDS Rocket-Radar ×1",
         "(Schritt 3/3) Erkunde 1 km REWARDS Premium-Kampf-Pass ×1",
         "Abschluss Schritt 3/3 REWARDS Geckarbor · 10000 EP · 1 Sonderbonbon-XL",
-        "Geckarbor Community Day Classic (1/3)",
-        "Geckarbor Community Day Classic (2/3)",
-        "Geckarbor Community Day Classic (3/3)"
+        "Community Day Classic: Geckarbor (1/3)",
+        "Community Day Classic: Geckarbor (2/3)",
+        "Community Day Classic: Geckarbor (3/3)"
       ],
       "titleEn": "Treecko Community Day Classic",
       "titleDe": "Geckarbor Community Day Classic"
@@ -4077,6 +4080,29 @@
       "titleEn": "adidas × Pokémon Timed Research",
       "titleDe": "adidas × Pokémon Befristete Forschung"
     },
+    "pokemonspotlighthour2026-12-31": {
+      "freeBonuses": [
+        "2× Fang-Bonbons"
+      ],
+      "deluxeBonuses": [],
+      "spawns": [
+        {
+          "name": "Plusle",
+          "dex": 311,
+          "canBeShiny": true
+        },
+        {
+          "name": "Minun",
+          "dex": 312,
+          "canBeShiny": true
+        }
+      ],
+      "raids": [],
+      "eggs": [],
+      "research": [],
+      "titleEn": "Plusle and Minun Spotlight Hour",
+      "titleDe": "Plusle und Minun Rampenlicht-Stunde"
+    },
     "pokemonspotlighthour2027-01-07": {
       "freeBonuses": [
         "2× Verschick-Bonbons"
@@ -4170,16 +4196,6 @@
       "research": [],
       "titleEn": "Raid Day",
       "titleDe": "Raid-Tag"
-    },
-    "raidhour20261230": {
-      "freeBonuses": [],
-      "deluxeBonuses": [],
-      "spawns": [],
-      "raids": [],
-      "eggs": [],
-      "research": [],
-      "titleEn": "Tornadus (Therian Forme), Thundurus (Therian Forme), and Landorus (Therian Forme) Raid Hour",
-      "titleDe": "Boreos (Tiergeistform), Voltolos (Tiergeistform) und Demeteros (Tiergeistform) Raid-Stunde"
     },
     "raidhour20270106": {
       "freeBonuses": [
